@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="bright/product.css?v=2" />
 <script src="image-slot.js"></script>
 </head>
-<body>
+<body data-sheet-product="RAVEN">
 <site-nav></site-nav>
 
 <!-- ════════════ HERO ════════════ -->
@@ -98,7 +98,7 @@
 </nav>
 
 <!-- ════════════ 產品簡介 ════════════ -->
-<section class="page-section prod-intro" id="intro" data-sheet-product="RAVEN" hidden>
+<section class="page-section prod-intro" id="intro" hidden>
   <div class="prod-intro__bg" aria-hidden="true">
     <div class="prod-intro__glow prod-intro__glow--a"></div>
     <div class="prod-intro__glow prod-intro__glow--b"></div>
@@ -296,6 +296,8 @@
 <site-footer></site-footer>
 
 <script>
+function initProductPage(){
+if(window.__productInited)return;window.__productInited=true;
 
 
 
@@ -427,10 +429,12 @@ revealEls.forEach(el => {
   el.style.transition = 'opacity .5s var(--b-ease), transform .5s var(--b-ease)';
   observer.observe(el);
 });
+}
+setTimeout(initProductPage,4000);
 </script>
 <site-back-to-top></site-back-to-top>
   <script src="site-chrome.js"></script>
-  <script src="product-sheet.js"></script>
+<script src="product-sheet.js"></script>
 <script>(function(){var nav=document.querySelector('.page-tabs');if(!nav)return;function onScroll(){nav.classList.toggle('is-stuck',nav.getBoundingClientRect().top<=72);}onScroll();window.addEventListener('scroll',onScroll,{passive:true});var tabs=document.querySelectorAll('.page-tab');tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('is-active');});t.classList.add('is-active');});});var sections=Array.from(tabs).map(function(t){return document.querySelector(t.getAttribute('href'));}).filter(Boolean);var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){tabs.forEach(function(t){t.classList.remove('is-active');});var a=document.querySelector('.page-tab[href="#'+e.target.id+'"]');if(a)a.classList.add('is-active');}});},{rootMargin:'-140px 0px -50% 0px',threshold:0});sections.forEach(function(s){io.observe(s);});})();</script>
 </body>
 </html>
