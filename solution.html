@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>解決方案 · uniXecure 智慧資安科技</title>
+<meta name="description" content="" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://kit.fontawesome.com/fb083deec1.js" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    try {
+      var k = 'ux-theme';
+      var saved = localStorage.getItem(k);
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="ds/colors_and_type.css" />
+<link rel="stylesheet" href="bright/bright.css" />
+<link rel="stylesheet" href="bright/sections.css" />
+<link rel="stylesheet" href="bright/back-to-top.css" />
+<link rel="stylesheet" href="bright/catalog.css" />
+</head>
+<body>
+<site-nav active="solutions"></site-nav>
+
+<main id="page"></main>
+
+<site-cta title-pre="想規劃" title-amber="適合你們的組合？" btn-label="預約諮詢"></site-cta>
+<site-footer></site-footer>
+
+<script src="catalog-data.js"></script>
+<script src="catalog.js"></script>
+<script>
+(function () {
+  var esc = UXC.esc, all = UXC.data.scenarios, page = document.getElementById('page');
+  var i = all.findIndex(function (s) { return s.id === UXC.param('id'); });
+  if (i < 0) {
+    page.innerHTML = '<div class="cat-missing wrap"><p>找不到這個解決方案</p><a class="btn btn--primary" href="solutions.html">回解決方案</a></div>';
+    return;
+  }
+  var s = all[i], prev = all[(i - 1 + all.length) % all.length], next = all[(i + 1) % all.length];
+  document.title = s.name + '｜解決方案 · uniXecure 智慧資安科技';
+  document.querySelector('meta[name="description"]').setAttribute('content', s.pain + s.goal);
+
+  function prod(id) {
+    var p = UXC.PROD[id];
+    return '<a class="sf-prod" href="' + UXC.href(p) + '">' + UXC.logo(p) +
+      '<span><span class="sf-prod__name">' + esc(p.name) + '</span><span class="sf-prod__sub">' + esc(p.sub) + '</span></span></a>';
+  }
+
+  page.innerHTML =
+    '<header class="cat-detail-hero"><div class="wrap">' +
+      '<nav class="breadcrumb" aria-label="麵包屑"><a href="index.html">首頁</a><span class="breadcrumb__sep">/</span><a href="solutions.html">解決方案</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">' + esc(s.name) + '</span></nav>' +
+      '<div style="display:flex;align-items:center;gap:16px"><div class="sc-card__ic" style="width:56px;height:56px;font-size:24px"><i class="fa-solid ' + s.icon + '"></i></div>' +
+      '<h1 class="pd-head__name">' + esc(s.name) + '</h1></div>' +
+    '</div></header>' +
+    '<section class="cat-sec cat-sec--wash"><div class="wrap">' +
+      '<div class="sf-pain"><span class="sf-pain__ic"><i class="fa-solid fa-triangle-exclamation"></i></span><div><p class="sf-label">客戶痛點</p><p class="sf-text">' + esc(s.pain) + '</p></div></div>' +
+      '<div class="sf-steps">' + s.steps.map(function (st, n) {
+        return '<div class="sf-step"><span class="sf-step__no">STEP ' + (n + 1) + '</span><h2 class="sf-step__title">' + esc(st.title) + '</h2>' + st.products.map(prod).join('') + '</div>';
+      }).join('') + '</div>' +
+      '<div class="sf-goal"><span class="sf-goal__ic"><i class="fa-solid fa-check"></i></span><div><p class="sf-label">達成目標</p><p class="sf-text">' + esc(s.goal) + '</p></div></div>' +
+      '<p class="cat-note">方案內容為常見的規劃方式，實際架構會依企業環境與需求評估調整</p>' +
+      '<nav class="sf-nav" aria-label="其他解決方案"><a href="solution.html?id=' + prev.id + '"><i class="fa-solid fa-arrow-left"></i>' + esc(prev.name) + '</a>' +
+      '<a href="solution.html?id=' + next.id + '">' + esc(next.name) + '<i class="fa-solid fa-arrow-right"></i></a></nav>' +
+    '</div></section>';
+})();
+</script>
+<site-back-to-top></site-back-to-top>
+<script src="site-chrome.js"></script>
+</body>
+</html>

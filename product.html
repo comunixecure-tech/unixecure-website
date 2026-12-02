@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>產品介紹 · uniXecure 智慧資安科技</title>
+<meta name="description" content="" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://kit.fontawesome.com/fb083deec1.js" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    try {
+      var k = 'ux-theme';
+      var saved = localStorage.getItem(k);
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="ds/colors_and_type.css" />
+<link rel="stylesheet" href="bright/bright.css" />
+<link rel="stylesheet" href="bright/sections.css" />
+<link rel="stylesheet" href="bright/back-to-top.css" />
+<link rel="stylesheet" href="bright/catalog.css" />
+</head>
+<body>
+<site-nav active="products"></site-nav>
+
+<main id="page"></main>
+
+<site-cta title-pre="想了解這項產品" title-amber="怎麼導入？" btn-label="產品諮詢"></site-cta>
+<site-footer></site-footer>
+
+<script src="catalog-data.js"></script>
+<script src="catalog.js"></script>
+<script>
+(function () {
+  var esc = UXC.esc, p = UXC.PROD[UXC.param('id')], page = document.getElementById('page');
+  if (!p) {
+    page.innerHTML = '<div class="cat-missing wrap"><p>找不到這項產品</p><a class="btn btn--primary" href="products.html">回產品總覽</a></div>';
+    return;
+  }
+  document.title = p.name + '｜' + p.sub + ' · uniXecure 智慧資安科技';
+  document.querySelector('meta[name="description"]').setAttribute('content', p.desc);
+
+  var GROUPS = [['video', '影片', 'fa-play'], ['pdf', '型錄下載', 'fa-file-arrow-down'], ['site', '官網與文件', 'fa-globe'], ['media', '媒體報導', 'fa-newspaper']];
+  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+  var res = GROUPS.map(function (g) {
+    var ls = p.links.filter(function (l) { return l.type === g[0]; });
+    if (!ls.length) return '';
+    return '<div class="pd-res__group"><h4>' + g[1] + '</h4><div class="pd-res__list">' + ls.map(function (l) {
+      return '<a class="pd-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
+        '<span class="pd-link__ic pd-link__ic--' + g[0] + '"><i class="fa-solid ' + g[2] + '"></i></span>' +
+        '<span class="pd-link__text">' + esc(l.label) + '<span class="pd-link__host">' + esc(host(l.url)) + '</span></span>' +
+        '<i class="fa-solid fa-arrow-up-right-from-square"></i></a>';
+    }).join('') + '</div></div>';
+  }).join('');
+
+  var scen = UXC.scenariosOf(p.id);
+  var related = UXC.data.products.filter(function (x) {
+    return x.id !== p.id && x.dom.some(function (k) { return p.dom.indexOf(k) > -1; });
+  }).slice(0, 6);
+
+  page.innerHTML =
+    '<header class="cat-detail-hero"><div class="wrap">' +
+      '<nav class="breadcrumb" aria-label="麵包屑"><a href="index.html">首頁</a><span class="breadcrumb__sep">/</span><a href="products.html">產品總覽</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">' + esc(p.name) + '</span></nav>' +
+      '<div class="pd-head">' + UXC.logo(p) + '<div>' +
+        '<p class="pd-head__meta">' + esc(UXC.meta(p)) + '</p>' +
+        '<h1 class="pd-head__name">' + esc(p.name) + '</h1>' +
+        '<p class="pd-head__sub">' + esc(p.sub) + '</p>' +
+        '<p class="pd-head__tag">' + esc(p.tag) + '</p>' +
+        '<div class="pc-card__doms" style="margin-top:16px">' + UXC.domPills(p, true) + '</div>' +
+      '</div></div>' +
+    '</div></header>' +
+    '<section class="cat-sec cat-sec--wash"><div class="wrap pd-body"><div>' +
+      '<h3 class="pd-h3">功能與用途</h3><p class="pd-desc">' + esc(p.desc) + '</p>' +
+      '<h3 class="pd-h3">核心能力</h3><ul class="pd-caps">' + p.caps.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+      (p.shot ? '<figure class="pd-shot"><img src="' + esc(p.shot) + '" alt="' + esc(p.name) + ' 產品畫面" /></figure>' : '') +
+    '</div>' +
+    (res ? '<aside><h3 class="pd-h3">相關資源</h3><div class="pd-res">' + res + '</div></aside>' : '') +
+    '</div></section>' +
+    (scen.length ? '<section class="cat-sec"><div class="wrap"><h2 class="cat-sec__title">搭配這項產品的解決方案</h2><div class="sc-grid">' +
+      scen.map(function (s) {
+        var st = s.steps.filter(function (x) { return x.products.indexOf(p.id) > -1; })[0];
+        return '<a class="sc-card" href="solution.html?id=' + s.id + '"><div class="sc-card__ic"><i class="fa-solid ' + s.icon + '"></i></div>' +
+          '<h3 class="sc-card__name">' + esc(s.name) + '</h3><p class="sc-card__pain">' + esc(s.pain) + '</p>' +
+          '<div class="sc-card__steps">在這個方案負責：<b>' + esc(st.title) + '</b></div></a>';
+      }).join('') + '</div></div></section>' : '') +
+    (related.length ? '<section class="cat-sec cat-sec--wash"><div class="wrap"><h2 class="cat-sec__title">同領域的其他產品</h2><div class="pc-grid">' +
+      related.map(function (x) {
+        return '<a class="pc-card" href="' + UXC.href(x) + '">' + UXC.logo(x) + '<div class="pc-card__meta">' + esc(UXC.meta(x)) + '</div>' +
+          '<h3 class="pc-card__name">' + esc(x.name) + '</h3><p class="pc-card__sub">' + esc(x.sub) + '</p><p class="pc-card__tag">' + esc(x.tag) + '</p></a>';
+      }).join('') + '</div></div></section>' : '');
+})();
+</script>
+<site-back-to-top></site-back-to-top>
+<script src="site-chrome.js"></script>
+</body>
+</html>

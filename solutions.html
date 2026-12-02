@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>解決方案 · uniXecure 智慧資安科技</title>
+<meta name="description" content="從企業最常遇到的資安情境出發，看 uniXecure 的產品與服務怎麼分工搭配，組成完整的防護方案。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://kit.fontawesome.com/fb083deec1.js" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    try {
+      var k = 'ux-theme';
+      var saved = localStorage.getItem(k);
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="ds/colors_and_type.css" />
+<link rel="stylesheet" href="bright/bright.css" />
+<link rel="stylesheet" href="bright/sections.css" />
+<link rel="stylesheet" href="bright/back-to-top.css" />
+<link rel="stylesheet" href="bright/list-page.css" />
+<link rel="stylesheet" href="bright/catalog.css" />
+</head>
+<body>
+<site-nav active="solutions"></site-nav>
+
+<header class="page-hero page-hero--list cat-hero">
+  <div class="wrap">
+    <div class="page-hero__titlerow">
+      <h1 class="page-hero__title">解決<em>方案</em></h1>
+    </div>
+    <p class="page-hero__sub">從企業最常遇到的資安情境出發，每個方案拆成四個步驟，一眼看懂產品和服務怎麼分工搭配</p>
+  </div>
+</header>
+
+<section class="list-main">
+  <div class="wrap">
+    <div class="sc-grid" id="grid"></div>
+    <p class="cat-note">方案內容為常見的規劃方式，實際架構會依企業環境與需求評估調整</p>
+  </div>
+</section>
+
+<site-cta title-pre="不確定哪個方案適合？" title-amber="跟我們聊聊" btn-label="預約諮詢"></site-cta>
+<site-footer></site-footer>
+
+<script src="catalog-data.js"></script>
+<script src="catalog.js"></script>
+<script>
+(function () {
+  var esc = UXC.esc;
+  document.getElementById('grid').innerHTML = UXC.data.scenarios.map(function (s) {
+    var steps = s.steps.map(function (st) { return esc(st.title); }).join('<i class="fa-solid fa-chevron-right"></i>');
+    return '<a class="sc-card" href="solution.html?id=' + s.id + '">' +
+      '<div class="sc-card__ic"><i class="fa-solid ' + s.icon + '"></i></div>' +
+      '<h2 class="sc-card__name">' + esc(s.name) + '</h2>' +
+      '<p class="sc-card__pain">' + esc(s.pain) + '</p>' +
+      '<div class="sc-card__steps">' + steps + '</div>' +
+      '<span class="sc-card__more">看方案組合 <i class="fa-solid fa-arrow-right"></i></span></a>';
+  }).join('');
+})();
+</script>
+<site-back-to-top></site-back-to-top>
+<script src="site-chrome.js"></script>
+</body>
+</html>
