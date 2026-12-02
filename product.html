@@ -53,7 +53,7 @@
     if (!ls.length) return '';
     return '<div class="pd-res__group"><h4>' + g[1] + '</h4><div class="pd-res__list">' + ls.map(function (l) {
       if (l.soon) return '<div class="pd-link pd-link--soon"><span class="pd-link__ic"><i class="fa-solid ' + g[2] + '"></i></span>' +
-        '<span class="pd-link__text">' + esc(l.label) + '<span class="pd-link__host">影片準備中，即將上架</span></span></div>';
+        '<span class="pd-link__text">' + esc(l.label) + '<span class="pd-link__host">影片即將上架</span></span></div>';
       return '<a class="pd-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
         '<span class="pd-link__ic pd-link__ic--' + g[0] + '"><i class="fa-solid ' + g[2] + '"></i></span>' +
         '<span class="pd-link__text">' + esc(l.label) + '<span class="pd-link__host">' + esc(host(l.url)) + '</span></span>' +
@@ -72,9 +72,9 @@
 
   function itemCard(it) {
     var tag = it.href ? 'a' : 'div';
-    return '<' + tag + ' class="pc-card' + (it.href ? '' : ' pc-card--static') + '" data-group="' + esc(it.group || '') + '"' + (it.href ? ' href="' + esc(it.href) + '"' : '') + '>' +
-      '<div class="pc-card__meta">' + esc(p.name) + '</div><h3 class="pc-card__name">' + esc(it.name) + '</h3>' +
-      '<p class="pc-card__sub">' + esc(it.sub) + '</p><div class="pc-card__doms"><span class="dom-pill">' + esc(it.tag) + '</span></div></' + tag + '>';
+    return '<' + tag + ' class="bp-card' + (it.href ? ' card-hover' : '') + '" data-group="' + esc(it.group || '') + '"' + (it.href ? ' href="' + esc(it.href) + '"' : '') + '>' +
+      '<span class="bp-card__brand">' + esc(p.name.toUpperCase()) + '</span><h3 class="bp-card__name">' + esc(it.name) + '<br />' + esc(it.sub) + '</h3>' +
+      '<div class="bp-card__foot"><span class="bp-card__tag">' + esc(it.tag) + '</span>' + (it.href ? '<i class="fa-solid fa-arrow-right bp-card__arrow"></i>' : '') + '</div></' + tag + '>';
   }
   function groupTabs() {
     var gs = p.itemGroups || [];
@@ -87,7 +87,7 @@
   }
 
   var sections = [];
-  if (items.length) sections.push('<h2 class="cat-sec__title">' + esc(p.name) + ' 旗下產品</h2>' + groupTabs() + '<div class="pc-grid" id="itemGrid">' + items.map(itemCard).join('') + '</div>');
+  if (items.length) sections.push('<h2 class="cat-sec__title">' + esc(p.name) + ' 旗下產品</h2>' + groupTabs() + '<div class="bp-grid" id="itemGrid">' + items.map(itemCard).join('') + '</div>');
   if (scen.length) sections.push('<h2 class="cat-sec__title">搭配這項產品的解決方案</h2><div class="sc-grid">' +
     scen.map(function (s) {
       var st = s.steps.filter(function (x) { return x.products.indexOf(p.id) > -1; })[0];
@@ -95,11 +95,7 @@
         '<h3 class="sc-card__name">' + esc(s.name) + '</h3><p class="sc-card__pain">' + esc(s.pain) + '</p>' +
         '<div class="sc-card__steps">在這個方案負責：<b>' + esc(st.title) + '</b></div></a>';
     }).join('') + '</div>');
-  if (related.length) sections.push('<h2 class="cat-sec__title">同領域的其他產品</h2><div class="pc-grid">' +
-    related.map(function (x) {
-      return '<a class="pc-card" href="' + UXC.href(x) + '">' + UXC.logo(x) + '<div class="pc-card__meta">' + esc(UXC.meta(x)) + '</div>' +
-        '<h3 class="pc-card__name">' + esc(x.name) + '</h3><p class="pc-card__sub">' + esc(x.sub) + '</p><p class="pc-card__tag">' + esc(x.tag) + '</p></a>';
-    }).join('') + '</div>');
+  if (related.length) sections.push('<h2 class="cat-sec__title">同領域的其他產品</h2><div class="b-grid">' + related.map(UXC.tile).join('') + '</div>');
   if (info.length) sections.push('<div class="prod-related__head"><h2 class="cat-sec__title" style="margin:0">相關資訊</h2></div><div class="prod-related__grid" id="relatedGrid">' +
     info.map(function (r, n) {
       return '<a class="prod-related__card card-hover' + (n >= 4 ? ' is-hidden' : '') + '" href="#">' +
@@ -118,7 +114,7 @@
         '<p class="pd-head__sub">' + esc(p.sub) + '</p>' +
         (p.slogan ? '<p class="pd-head__slogan">' + esc(p.slogan) + '</p>' : '') +
         '<p class="pd-head__tag">' + esc(p.tag) + '</p>' +
-        '<div class="pc-card__doms" style="margin-top:16px">' + UXC.domPills(p, true) + '</div>' +
+        '<div class="pd-doms">' + UXC.domPills(p, true) + '</div>' +
       '</div></div>' +
     '</div></header>' +
     '<section class="cat-sec cat-sec--wash"><div class="wrap pd-body"><div>' +

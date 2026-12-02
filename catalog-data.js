@@ -26,7 +26,7 @@ window.UX_CATALOG = {
   {
    "key": "id",
    "name": "身分與存取",
-   "line": "帳號登入、特權與無密碼驗證",
+   "line": "帳號登入、特權管理與無密碼驗證",
    "icon": "fa-id-badge"
   },
   {
@@ -38,37 +38,37 @@ window.UX_CATALOG = {
   {
    "key": "mail",
    "name": "郵件與人因",
-   "line": "釣魚、BEC 與員工資安意識",
+   "line": "釣魚郵件、BEC 與員工意識",
    "icon": "fa-envelope"
   },
   {
    "key": "app",
    "name": "應用與曝險",
-   "line": "弱點、組態與攻擊面管理",
+   "line": "弱點、組態與攻擊面",
    "icon": "fa-bug"
   },
   {
    "key": "ot",
    "name": "工控與檔案交換",
-   "line": "OT 可視性、USB 與檔案淨化",
+   "line": "工控設備、USB 與檔案淨化",
    "icon": "fa-industry"
   },
   {
    "key": "pqc",
    "name": "密碼與後量子",
-   "line": "PKI、金鑰、PQC 盤點與遷移",
+   "line": "PKI、金鑰與後量子遷移",
    "icon": "fa-key"
   },
   {
    "key": "ai",
    "name": "AI 安全",
-   "line": "生成式 AI 與 AI Agent 治理",
+   "line": "生成式 AI 與 Agent 治理",
    "icon": "fa-robot"
   },
   {
    "key": "soc",
    "name": "偵測與維運",
-   "line": "SOC、情資、自動化與跡證",
+   "line": "SOC、情資、自動化與日誌跡證",
    "icon": "fa-tower-broadcast"
   }
  ],
@@ -82,8 +82,8 @@ window.UX_CATALOG = {
     "id"
    ],
    "logo": "assets/agents/authentrend.png",
-   "tag": "指紋一觸，無密碼登入。",
-   "desc": "以指紋辨識結合 FIDO2／U2F 協定的硬體安全金鑰，提供多因素驗證與無密碼登入，有效抵禦帳密竊取與釣魚攻擊，完美支援零信任與遠距辦公。",
+   "tag": "用指紋取代密碼",
+   "desc": "ATKey 把指紋辨識和 FIDO2 硬體金鑰做在一起，登入不用再打密碼，帳密就算被釣走也派不上用場",
    "caps": [
     "FIDO2 指紋金鑰",
     "無密碼登入",
@@ -123,8 +123,8 @@ window.UX_CATALOG = {
     "mail"
    ],
    "logo": "assets/agents/cellopoint.png",
-   "tag": "惡意郵件，在抵達信箱前就攔下。",
-   "desc": "多層掃描結合 AI 偵測，攔阻釣魚郵件、惡意附件、勒索郵件與商務郵件詐騙（BEC），可部署於地端、VM 或公有雲，同時補強 Microsoft 365 與 Google Workspace 的郵件防護。",
+   "tag": "惡意郵件在進信箱前就被攔下",
+   "desc": "釣魚信、惡意附件和冒名詐騙（BEC）都會先經過多層掃描與 AI 判斷，地端、VM 或公有雲都能部署，也能補強 Microsoft 365 和 Google Workspace 的郵件防護",
    "caps": [
     "AI 釣魚偵測",
     "BEC 變臉詐騙防護",
@@ -164,8 +164,8 @@ window.UX_CATALOG = {
     "ot"
    ],
    "logo": "assets/agents/claroty.png",
-   "tag": "看見產線上的每一台設備。",
-   "desc": "專為 OT／ICS 工控環境打造，提供設備資產盤點、網路流量監控、異常行為偵測與威脅識別，讓製造場域與關鍵基礎設施的工控網路全面可視、風險可控。",
+   "tag": "產線上每台設備都看得到",
+   "desc": "專為 OT 與工控環境設計，從設備盤點、流量監控到異常偵測一次到位，工廠與關鍵基礎設施的網路風險終於管得動",
    "caps": [
     "OT 資產盤點",
     "弱點與風險管理",
@@ -206,8 +206,8 @@ window.UX_CATALOG = {
     "ai"
    ],
    "logo": "assets/agents/delinea.png",
-   "tag": "高權限帳號，集中保管、全程留痕。",
-   "desc": "集中管理高權限帳號與密碼保管，結合權限申請、即時（JIT）授權、操作錄影與稽核追蹤，防範內部濫權與帳號外洩，也能管住 AI Agent 使用的機敏憑證。",
+   "tag": "高權限帳號集中保管",
+   "desc": "管理者帳號的密碼統一收進保管庫並自動輪替，搭配即時授權（JIT）與操作錄影，連 AI Agent 用到的憑證也能一起管",
    "caps": [
     "特權密碼保管庫",
     "自動輪替",
@@ -248,8 +248,8 @@ window.UX_CATALOG = {
     "id"
    ],
    "logo": "assets/agents/elock.png",
-   "tag": "簽署流程數位化，身分與文件都可信。",
-   "desc": "提供電子簽署與文件簽核解決方案，涵蓋桌面、伺服器與網頁簽署，透過 API／SDK 整合既有系統，完成文件簽署、流程追蹤與簽署者身分驗證。",
+   "tag": "文件簽核全程數位化",
+   "desc": "桌面、伺服器和網頁都能簽署，透過 API 或 SDK 接進既有系統後，誰在什麼時候簽了哪份文件都留有紀錄",
    "caps": [
     "電子／數位簽章",
     "簽核流程追蹤",
@@ -274,8 +274,8 @@ window.UX_CATALOG = {
     "id"
    ],
    "logo": "assets/agents/entrust.png",
-   "tag": "數位信任的根基，從金鑰到憑證。",
-   "desc": "提供 PKI、憑證生命週期管理、金鑰管理與 nShield 硬體安全模組，應用於使用者身分驗證、裝置信任、資料保護與安全通訊；Cryptographic Security Platform 更把加密資產治理與 PQC 轉型整合在同一平台。",
+   "tag": "從金鑰到憑證的信任基礎",
+   "desc": "結合 PKI、憑證生命週期管理和 nShield 硬體安全模組，用在身分驗證、裝置信任與加密通訊，Cryptographic Security Platform 更把加密資產治理和 PQC 轉型放進同一個平台",
    "caps": [
     "PKI／PKIaaS",
     "憑證生命週期管理",
@@ -316,8 +316,8 @@ window.UX_CATALOG = {
     "net"
    ],
    "logo": "assets/agents/illumio.svg",
-   "tag": "攻擊者進得來，也走不動。",
-   "desc": "以微分段技術細緻控管工作負載與系統間連線，即時呈現流量地圖，限制攻擊者在內網橫向移動，把勒索軟體的擴散範圍縮到最小。",
+   "tag": "駭客進得來也走不動",
+   "desc": "微分段把主機之間的連線一條條管起來，再搭配即時流量地圖，就算一台中毒，勒索軟體也擴散不出去",
    "caps": [
     "流量可視地圖",
     "工作負載微分段",
@@ -358,8 +358,8 @@ window.UX_CATALOG = {
     "app"
    ],
    "logo": "assets/agents/invicti.png",
-   "tag": "找出真正可被利用的弱點。",
-   "desc": "自動掃描 Web 應用程式與 API，以 Proof-Based Scanning 驗證 SQL Injection、XSS、驗證缺陷等常見漏洞，並探索影子 API，協助開發與資安團隊在上線前完成修補。",
+   "tag": "先找出真的打得進去的弱點",
+   "desc": "自動掃描網站和 API 並實際驗證 SQL Injection、XSS 這類漏洞是否成立，開發團隊上線前就知道該先修哪裡",
    "caps": [
     "DAST 動態掃描",
     "API 探索與測試",
@@ -399,8 +399,8 @@ window.UX_CATALOG = {
     "soc"
    ],
    "logo": "assets/agents/neithnet.png",
-   "tag": "在地情資，提早一步看見威脅。",
-   "desc": "以台灣在地威脅情資為核心，提供網路流量分析、威脅偵測與事件分析，搭配代管式偵測與回應（MDR）與 DNS 安全，協助企業及早發現並處置惡意行為。",
+   "tag": "台灣在地的威脅情資",
+   "desc": "以台灣的威脅情資為核心做流量分析與事件調查，另有代管式偵測回應（MDR）和 DNS 安全服務，幫企業提早發現可疑行為",
    "caps": [
     "在地威脅情資",
     "網路流量分析",
@@ -435,8 +435,8 @@ window.UX_CATALOG = {
     "app"
    ],
    "logo": "assets/agents/opswat.svg",
-   "tag": "每一個檔案，進門前先淨化。",
-   "desc": "以內容去武裝與重建（Deep CDR）、多引擎掃描、檔案弱點檢測與裝置合規檢查，加上 SBOM 軟體物料清單管理，守住檔案交換、USB 使用與第三方套件帶來的供應鏈風險。",
+   "tag": "檔案進門前先淨化",
+   "desc": "USB 和檔案交換帶進來的威脅，在 Deep CDR 拆解重建與多引擎掃描之後就進不了內網，第三方套件風險也能用 SBOM 管理",
    "caps": [
     "Deep CDR 淨化",
     "多引擎掃描",
@@ -476,8 +476,8 @@ window.UX_CATALOG = {
     "soc"
    ],
    "logo": "assets/agents/rapid7.png",
-   "tag": "從端點到雲端，曝險一次看清。",
-   "desc": "整合弱點與曝險管理、攻擊面盤點、雲端安全、威脅偵測與回應及安全流程自動化，依資產脈絡與可利用性排定修補優先序，讓修補資源用在刀口上。",
+   "tag": "曝險從端點到雲端一次看清",
+   "desc": "弱點、攻擊面、雲端安全和偵測回應整合在同一個平台，再依資產重要性與可利用程度排出修補順序",
    "caps": [
     "曝險管理",
     "攻擊面盤點",
@@ -628,8 +628,8 @@ window.UX_CATALOG = {
     "soc"
    ],
    "logo": "assets/agents/recordedfuture.svg",
-   "tag": "全球威脅，先一步知道。",
-   "desc": "蒐集、分析並關聯外部威脅情資，掌握惡意 IP、惡意網域、勒索組織、暗網情資與攻擊趨勢，以風險評分協助企業提升預警、事件研判與防禦決策速度。",
+   "tag": "比別人早一步知道威脅",
+   "desc": "整理全球的惡意 IP、網域、勒索組織和暗網動態並給出風險分數，告警進來時能更快判斷要不要處理",
    "caps": [
     "Intelligence Graph",
     "風險評分",
@@ -668,8 +668,8 @@ window.UX_CATALOG = {
     "net"
    ],
    "logo": "assets/agents/tufin.png",
-   "tag": "多品牌防火牆，一個畫面管到底。",
-   "desc": "統一管理多品牌防火牆與網路設備規則，分析網路存取與變更風險，自動化政策清理與變更流程，降低錯誤設定，並大幅提升合規與稽核效率。",
+   "tag": "多品牌防火牆一個畫面管",
+   "desc": "不同品牌的防火牆規則集中管理，哪條沒在用、哪條有風險都看得到，變更流程和稽核報表也能自動化",
    "caps": [
     "多品牌規則集中管理",
     "變更自動化",
@@ -704,8 +704,8 @@ window.UX_CATALOG = {
     "app"
    ],
    "logo": "assets/catalog/logos/upas.png",
-   "tag": "內網裝置，接上來就看得到。",
-   "desc": "多模組資安與 IT 管理平台，涵蓋網路存取控制（NAC）、IP 管理、資產盤點、弱點掃描與修補、組態／GCB 檢測、身分驗證與行動裝置管理，模組可依需求彈性組合。",
+   "tag": "內網裝置一接上就看得到",
+   "desc": "網路存取控制（NAC）、IP 與資產管理、弱點修補、GCB 檢測到行動裝置管理都包含在內，模組可以依需求自由組合",
    "caps": [
     "NAC 網路存取控制",
     "IP／資產管理",
@@ -734,8 +734,8 @@ window.UX_CATALOG = {
     "id"
    ],
    "logo": "assets/catalog/logos/keypasco.png",
-   "tag": "綁定設備，登入就是本人。",
-   "desc": "結合裝置特徵、地理位置與多元驗證因子確認使用者身分，以專利雙通道認證架構抵禦中間人與釣魚攻擊，提供完整 API，快速整合既有系統。",
+   "tag": "綁定設備確認是本人登入",
+   "desc": "依裝置特徵、地理位置和多種驗證因子判斷登入者身分，專利的雙通道架構擋得住中間人與釣魚攻擊，也有完整 API 方便串接",
    "caps": [
     "設備綁定認證",
     "雙通道架構",
@@ -764,8 +764,8 @@ window.UX_CATALOG = {
     "app"
    ],
    "logo": "assets/catalog/logos/rapixus.png",
-   "tag": "GCB／FCB 合規，一個中控搞定。",
-   "desc": "RapixEngine 資產與組態管理平台，涵蓋政府組態基準（GCB）與金融業組態基準（FCB）檢測、VANS 弱點通報與修補、智慧分流軟體派送與端點管控，另提供零信任與 MDR 方案。",
+   "tag": "GCB 和 FCB 合規集中處理",
+   "desc": "政府組態基準（GCB）、金融業組態基準（FCB）檢測、VANS 弱點通報到軟體派送，RapixEngine 用一個平台全部處理",
    "caps": [
     "GCB／FCB 檢測",
     "VANS 弱點通報",
@@ -801,8 +801,8 @@ window.UX_CATALOG = {
     "id"
    ],
    "logo": "assets/catalog/logos/zscaler.png",
-   "tag": "人連 AI、人連應用，全程零信任。",
-   "desc": "透過 ZIA 控管網際網路與 SaaS 流量，ZPA 以零信任方式存取內部應用；AI Security 讓企業看見生成式 AI 的使用狀況，管理 AI 存取與敏感資料外洩，並涵蓋 AI 應用上線前測試與執行期間的輸入／輸出防護。",
+   "tag": "連網路、連應用、連 AI 都走零信任",
+   "desc": "ZIA 管上網與 SaaS 流量，ZPA 讓員工用零信任方式連內部應用，AI Security 則讓企業看見誰在用生成式 AI 並防止機敏資料外流",
    "caps": [
     "ZIA 上網安全",
     "ZPA 零信任存取",
@@ -843,8 +843,8 @@ window.UX_CATALOG = {
     "ai"
    ],
    "logo": "assets/catalog/logos/vulcan.png",
-   "tag": "AI 上線前先攻擊，上線後全程守。",
-   "desc": "Vulcan Attack 以自動化紅隊測試辨識提示注入、越獄與資料外洩；Vulcan Protect 監控 AI 輸入與輸出、管理安全護欄；Vulcan Harness 盤點並監控 AI Agent 與工具呼叫，依身分、權限與業務規則控管行動，高風險操作交由人工核准。",
+   "tag": "AI 上線前先攻擊一輪",
+   "desc": "Attack 用自動化紅隊找出提示注入與越獄風險，Protect 監控 AI 的輸入輸出，Harness 依身分與權限控管 AI Agent 的行動，高風險操作會交給人工確認",
    "caps": [
     "AI 紅隊自動化",
     "執行階段護欄",
@@ -885,8 +885,8 @@ window.UX_CATALOG = {
     "net"
    ],
    "logo": "assets/catalog/logos/tippingpoint.png",
-   "tag": "漏洞還沒修，先用虛擬修補擋住。",
-   "desc": "線上即時檢測網路流量，結合深度封包檢查、Zero Day Initiative（ZDI）弱點情資與 Digital Vaccine 防護規則，阻擋漏洞利用與惡意流量，以虛擬修補守住尚未更新的系統。",
+   "tag": "漏洞修補前先把攻擊擋住",
+   "desc": "線上即時檢查網路流量，結合 ZDI 弱點情資和 Digital Vaccine 規則阻擋漏洞利用，系統來不及更新時也能靠虛擬修補撐住",
    "caps": [
     "NGIPS 線上防禦",
     "ZDI 弱點情資",
@@ -920,13 +920,13 @@ window.UX_CATALOG = {
     "pqc"
    ],
    "logo": "assets/agents/chelpis.png",
-   "tag": "現在攔截，未來解密——先把密碼找出來。",
-   "desc": "PQScan 專注密碼資產盤點與後量子遷移準備度評估，涵蓋 IP／URL、網域、封包、IPsec／VPN、原始碼與檔案等檢視情境，分析金鑰交換、憑證、加密套件與簽章演算法，產出準備度分數、風險發現與優先改善建議。",
+   "tag": "先把密碼資產找出來",
+   "desc": "PQScan 從 IP、網域、封包、VPN 到原始碼掃描密碼資產，分析金鑰交換與加密演算法後給出後量子準備度分數和改善建議",
    "caps": [
-    "六種掃描方式",
+    "多種掃描方式",
     "KEX／PKI 分析",
     "準備度評分",
-    "Top 5 改善建議"
+    "優先改善建議"
    ],
    "links": [
     {
@@ -957,8 +957,8 @@ window.UX_CATALOG = {
     "net"
    ],
    "logo": "assets/catalog/logos/janus.png",
-   "tag": "認得每一台裝置，只放行該走的路。",
-   "desc": "以零信任網路存取控管與微分段為定位，識別裝置通訊行為並設定存取政策，限制未授權連線與內網橫向移動，適用於工控與關鍵基礎設施等場域。",
+   "tag": "只放行該走的連線",
+   "desc": "辨識每台裝置的通訊行為再設定存取政策，擋掉未授權連線與內網橫向移動，特別適合工控和關鍵基礎設施",
    "caps": [
     "裝置行為識別",
     "零信任存取政策",
@@ -982,12 +982,12 @@ window.UX_CATALOG = {
     "pqc"
    ],
    "logo": "assets/catalog/logos/qatlas.png",
-   "tag": "盤點、排序、時程，一路追到遷移完成。",
-   "desc": "對齊金管會《後量子密碼遷移參考指引》的盤點、排序與時程三項要求：彙整多套工具掃描結果與問卷，自動歸戶到應用系統並判定量子安全等級；依 11 個面向評分量子風險與遷移難度，排出遷移波次與時程，逾期即時告警，一鍵產出治理報告與 CycloneDX CBOM。",
+   "tag": "後量子遷移從盤點追到完成",
+   "desc": "依金管會後量子密碼遷移指引整合各工具的掃描結果，自動排出每個應用系統的遷移順序與時程，治理報告和 CycloneDX CBOM 都能一鍵產出",
    "caps": [
     "多來源彙整歸戶",
     "PQC 等級判定",
-    "11 面向風險評分",
+    "多面向風險評分",
     "CycloneDX CBOM"
    ],
    "links": [
@@ -1008,8 +1008,8 @@ window.UX_CATALOG = {
     "mail"
    ],
    "logo": "assets/products/HEIS.svg",
-   "tag": "最後一道防線，是人。",
-   "desc": "提供員工資安意識訓練、釣魚郵件模擬演練、訓練成效評估與高風險人員識別，以量化指標追蹤改善成效，建立「訓練 → 演練 → 評估 → 改善」的人因防護閉環；與 uberAgent 從「人」與「機器」兩個維度強化縱深防護。",
+   "tag": "人是最後一道防線",
+   "desc": "從資安意識訓練、釣魚演練到成效評估，找出組織裡風險較高的人員並持續追蹤改善",
    "caps": [
     "釣魚演練",
     "意識訓練",
@@ -1042,8 +1042,8 @@ window.UX_CATALOG = {
     "mail"
    ],
    "logo": "assets/catalog/logos/sesc.png",
-   "tag": "雲端郵件，多一層專屬防護。",
-   "desc": "結合郵件過濾、異常分析與威脅偵測，因應郵件釣魚、惡意附件、帳號濫用與郵件型攻擊，以雲端服務形式快速導入，強化日常溝通安全。",
+   "tag": "雲端郵件多一層防護",
+   "desc": "以雲端服務快速導入，結合郵件過濾、異常分析和威脅偵測擋下釣魚、惡意附件與帳號濫用",
    "caps": [
     "雲端郵件過濾",
     "異常行為分析",
@@ -1061,8 +1061,8 @@ window.UX_CATALOG = {
     "soc"
    ],
    "logo": "assets/products/LUCAS.svg",
-   "tag": "事件發生後，證據都在。",
-   "desc": "Autonomous SOC 第一層的日誌平台，是第一現場的真相：集中彙整跨伺服器、網路與應用系統的日誌，依合規要求長期保存、事件可追溯，並以關聯查詢串起網路與日誌全貌，供事後調查、稽核與 XSIAM 關聯分析使用。",
+   "tag": "事件發生後證據都還在",
+   "desc": "伺服器、網路和應用系統的日誌集中保存並依合規要求長期留存，出事時透過關聯查詢就能還原經過，調查和稽核都用得上",
    "caps": [
     "集中彙整日誌",
     "合規長期保存",
@@ -1095,8 +1095,8 @@ window.UX_CATALOG = {
     "soc"
    ],
    "logo": "assets/products/RAVEN.svg",
-   "tag": "資產、軟體、弱點，一張圖排好先後。",
-   "desc": "Autonomous SOC 第三層的風險視覺化平台，帶企業從「事件救火」走向「曝險治理」：整合多維度數據，以裝置風險分數、軟體 × 弱點曝險關聯圖、CVE 清單（CVSS／KEV 分級）量化風險等級，並由智能助理建議優先處理順序。",
+   "tag": "資產、軟體、弱點排好先後",
+   "desc": "用裝置風險分數、軟體與弱點關聯圖和 CVE 清單量化曝險，智能助理會建議先處理哪些項目，讓企業從事後救火走向事前治理",
    "caps": [
     "裝置風險分數",
     "軟體 × 弱點關聯圖",
@@ -1124,8 +1124,8 @@ window.UX_CATALOG = {
     "soc"
    ],
    "logo": "assets/products/SRMAS.svg",
-   "tag": "系統狀態一目了然，異常即時掌握。",
-   "desc": "智慧資安自主研發的系統資源監控管理平台，為 MOC 資安監控維運服務的主力產品之一，與 HEIS、SESC 並列，以訂閱式服務提供政府與中小企業持續的系統監控與維運管理，搭配智慧資安監控團隊，串起人員意識到威脅監控的完整防護。",
+   "tag": "系統狀態隨時掌握",
+   "desc": "智慧資安自主研發的系統資源監控平台，以訂閱方式提供政府與中小企業持續的監控維運，一有異常立刻通知",
    "caps": [
     "系統資源監控",
     "異常即時告警",
@@ -1150,12 +1150,12 @@ window.UX_CATALOG = {
     "soc"
    ],
    "logo": "assets/catalog/logos/uberagent.png",
-   "tag": "端點體驗與安全，一個代理看兩面。",
-   "desc": "蒐集裝置效能、使用者體驗、應用程式與端點活動等遙測資料，提供 70+ 儀表板與端點安全分析（ESA）威脅偵測引擎，支援 IT 問題分析與資安調查，可與既有 EDR 互補。",
+   "tag": "一個代理同時看體驗與安全",
+   "desc": "蒐集裝置效能、使用者體驗與端點活動資料，內建端點安全分析（ESA）引擎，IT 排查問題和資安調查都用得上，也能和現有 EDR 互補",
    "caps": [
     "使用者體驗監控",
     "端點安全分析",
-    "70+ 儀表板",
+    "多元儀表板",
     "Splunk 整合"
    ],
    "links": [
@@ -1192,8 +1192,8 @@ window.UX_CATALOG = {
     "soc"
    ],
    "logo": "assets/catalog/logos/paloalto.png",
-   "tag": "端點、網路、雲端，告警一次關聯。",
-   "desc": "Cortex XDR 整合端點等多來源資料進行威脅偵測與回應；XSIAM 將 EDR、XDR、SOAR、SIEM 等 SOC 能力整合為 AI 驅動平台，進行資料整合、關聯分析與自動化應變，並與智慧資安 SOC／MDR 服務整合運作。",
+   "tag": "端點、網路、雲端的告警一次關聯",
+   "desc": "Cortex XDR 整合多來源資料偵測威脅，XSIAM 進一步把 EDR、SIEM 和 SOAR 合成 AI 驅動的 SOC 平台，並和智慧資安的 SOC／MDR 服務一起運作",
    "caps": [
     "XDR 偵測回應",
     "XSIAM AI SOC",
@@ -1233,11 +1233,11 @@ window.UX_CATALOG = {
     "soc"
    ],
    "logo": "assets/catalog/logos/paloalto.png",
-   "tag": "Playbook 一鍵跑完調查與應變。",
-   "desc": "整合告警、威脅情資與各式資安工具，透過 Playbook 自動化調查與應變流程；智慧資安服務團隊依客戶需求整合與客製工作流程，讓 SOC 流程標準化、速度倍增。",
+   "tag": "調查與應變交給 Playbook",
+   "desc": "串接告警、情資和各種資安工具後，Playbook 會自動跑完調查與應變流程，工作流程則由智慧資安團隊依客戶需求客製",
    "caps": [
     "Playbook 自動化",
-    "1,000+ 整合套件",
+    "大量整合套件",
     "案件管理",
     "情資管理（TIM）"
    ],
@@ -1268,8 +1268,8 @@ window.UX_CATALOG = {
     "soc"
    ],
    "logo": "ds/unixecure-logo-black.png",
-   "tag": "全天候守護，專家幫你盯著。",
-   "desc": "由智慧資安服務團隊提供監控、事件分析、威脅獵捕與通報服務，搭配 Cortex、XSOAR 等平台整合告警與自動化流程，服務範圍與分級通報依合約 SLA 規劃。",
+   "tag": "專家全天候幫你盯著",
+   "desc": "監控、事件分析、威脅獵捕與通報都由智慧資安服務團隊負責，搭配 Cortex 和 XSOAR 自動處理告警，服務範圍依合約 SLA 規劃",
    "caps": [
     "7×24 監控",
     "事件分析",
@@ -1305,8 +1305,8 @@ window.UX_CATALOG = {
     "app"
    ],
    "logo": "ds/unixecure-logo-black.png",
-   "tag": "一次完整體檢，風險排好優先序。",
-   "desc": "透過資產盤點、設定基準檢查（CIS Benchmark／GCB）、弱點掃描與人工審視，產出完整暴露面快照報告：高風險弱點清單、CVSS 評級、修補優先順序與改善行動計畫；與 RAVEN 的常態追蹤搭配，形成完整弱點管理閉環。",
+   "tag": "一次完整的資安體檢",
+   "desc": "透過資產盤點、CIS Benchmark 與 GCB 基準檢查、弱點掃描和人工審視，列出高風險弱點與修補順序，之後再交給 RAVEN 持續追蹤",
    "caps": [
     "資產盤點",
     "CIS／GCB 基準",
@@ -1331,8 +1331,8 @@ window.UX_CATALOG = {
     "app"
    ],
    "logo": "ds/unixecure-logo-black.png",
-   "tag": "用駭客的方法，先打一遍。",
-   "desc": "資安專家模擬真實攻擊手法，對網站、API、內部網路與應用程式執行主動滲透測試；源碼檢測以靜態分析直接審查原始碼，找出邏輯缺陷、注入點與安全設計問題，輸出攻擊路徑重現與修補建議。",
+   "tag": "用駭客的方法先打一遍",
+   "desc": "資安專家模擬真實攻擊，對網站、API、內網與應用程式做滲透測試，源碼檢測則直接審查程式碼，最後附上攻擊路徑和修補建議",
    "caps": [
     "網站／API 滲透",
     "內網滲透",
@@ -1354,8 +1354,8 @@ window.UX_CATALOG = {
    "id": "ransom",
    "name": "勒索軟體擴散",
    "icon": "fa-shield-virus",
-   "pain": "一台中毒，整個內網跟著停擺。",
-   "goal": "把攻擊關在一個格子裡，關鍵系統照常運作。",
+   "pain": "一台中毒，整個內網就跟著停擺",
+   "goal": "把攻擊關在小範圍裡，關鍵系統照常運作",
    "steps": [
     {
      "title": "擋入口",
@@ -1391,8 +1391,8 @@ window.UX_CATALOG = {
    "id": "phish",
    "name": "釣魚與 BEC 詐騙",
    "icon": "fa-envelope-open-text",
-   "pain": "一封仿冒老闆的信，就能騙走一筆貨款。",
-   "goal": "信件進門前過濾，員工點下去前有警覺，帳密被偷也登不進來。",
+   "pain": "一封假冒老闆的信就能騙走一筆貨款",
+   "goal": "可疑信件進不了信箱，就算帳密被偷也登不進來",
    "steps": [
     {
      "title": "過濾郵件",
@@ -1426,8 +1426,8 @@ window.UX_CATALOG = {
    "id": "pqc",
    "name": "後量子密碼遷移",
    "icon": "fa-atom",
-   "pain": "主管機關要求盤點，但密碼散在每一層系統。",
-   "goal": "盤點、排序、時程一次到位，持續追蹤到遷移完成。",
+   "pain": "主管機關要求盤點，密碼卻散落在每一層系統",
+   "goal": "盤點、排序和時程一次到位並追蹤到遷移完成",
    "steps": [
     {
      "title": "治理資產",
@@ -1459,8 +1459,8 @@ window.UX_CATALOG = {
    "id": "ai",
    "name": "生成式 AI 與 Agent 治理",
    "icon": "fa-robot",
-   "pain": "員工天天用 AI，Agent 還會自己呼叫工具。",
-   "goal": "AI 上線前先測、上線後全程守，Agent 的權限管得住。",
+   "pain": "員工天天用 AI，Agent 還會自己呼叫工具",
+   "goal": "AI 上線前先測過，上線後持續守住 Agent 的權限",
    "steps": [
     {
      "title": "上線前紅隊",
@@ -1492,8 +1492,8 @@ window.UX_CATALOG = {
    "id": "ot",
    "name": "工控與製造場域",
    "icon": "fa-industry",
-   "pain": "產線設備老舊、不能裝代理，還有 USB 進出。",
-   "goal": "看見每台設備、淨化每個檔案、隔開每條產線。",
+   "pain": "產線設備老舊無法安裝代理程式，USB 又常進進出出",
+   "goal": "每台設備看得見，每個檔案都淨化，每條產線各自隔開",
    "steps": [
     {
      "title": "資產可視",
@@ -1526,8 +1526,8 @@ window.UX_CATALOG = {
    "id": "comply",
    "name": "合規稽核（GCB／FCB）",
    "icon": "fa-clipboard-check",
-   "pain": "稽核前一台一台截圖，規則多到不敢動。",
-   "goal": "組態、弱點、防火牆規則一次盤清，報表一鍵產出。",
+   "pain": "稽核前要一台台截圖，防火牆規則多到沒人敢動",
+   "goal": "組態、弱點和防火牆規則一次盤清，報表一鍵產出",
    "steps": [
     {
      "title": "組態基準",
@@ -1561,8 +1561,8 @@ window.UX_CATALOG = {
    "id": "soc",
    "name": "SOC 現代化",
    "icon": "fa-satellite-dish",
-   "pain": "告警太多、人太少，情資與工具各自為政。",
-   "goal": "告警自動關聯、應變自動執行、證據完整保存。",
+   "pain": "告警太多人手太少，情資和工具又各做各的",
+   "goal": "告警自動關聯、應變自動執行、證據完整保存",
    "steps": [
     {
      "title": "資料來源",
@@ -1598,8 +1598,8 @@ window.UX_CATALOG = {
    "id": "ato",
    "name": "帳號盜用到資料外洩",
    "icon": "fa-user-secret",
-   "pain": "四個低風險告警，各自看都像雜訊。",
-   "goal": "跨源關聯還原攻擊故事，SOAR 分鐘級自動處置。",
+   "pain": "四個低風險告警分開看都像雜訊",
+   "goal": "跨來源關聯還原攻擊全貌，幾分鐘內自動處置",
    "steps": [
     {
      "title": "日誌與體驗",
@@ -1633,8 +1633,8 @@ window.UX_CATALOG = {
    "id": "appsec",
    "name": "應用上線前驗證",
    "icon": "fa-code",
-   "pain": "新系統趕上線，弱點留到正式環境才發現。",
-   "goal": "開發中掃描、上線前實打、AI 應用專屬紅隊。",
+   "pain": "新系統趕著上線，弱點到了正式環境才被發現",
+   "goal": "開發時就掃描，上線前實際攻擊測試，AI 應用另外做紅隊演練",
    "steps": [
     {
      "title": "自動掃描",

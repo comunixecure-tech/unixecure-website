@@ -49,8 +49,7 @@
 
   function prod(id) {
     var p = UXC.PROD[id];
-    return '<a class="sf-prod" href="' + UXC.href(p) + '">' + UXC.logo(p) +
-      '<span><span class="sf-prod__name">' + esc(p.name) + '</span><span class="sf-prod__sub">' + esc(p.sub) + '</span></span></a>';
+    return UXC.tile(p);
   }
 
   page.innerHTML =
@@ -65,7 +64,7 @@
         return '<div class="sf-step"><span class="sf-step__no">STEP ' + (n + 1) + '</span><h2 class="sf-step__title">' + esc(st.title) + '</h2>' + st.products.map(prod).join('') + '</div>';
       }).join('') + '</div>' +
       '<div class="sf-goal"><span class="sf-goal__ic"><i class="fa-solid fa-check"></i></span><div><p class="sf-label">達成目標</p><p class="sf-text">' + esc(s.goal) + '</p></div></div>' +
-      '<p class="cat-note">方案內容為常見的規劃方式，實際架構會依企業環境與需求評估調整</p>' +
+      '<p class="cat-note">實際架構會依企業環境與需求調整</p>' +
       '<nav class="sf-nav" aria-label="其他解決方案"><a href="solution.html?id=' + prev.id + '"><i class="fa-solid fa-arrow-left"></i>' + esc(prev.name) + '</a>' +
       '<a href="solution.html?id=' + next.id + '">' + esc(next.name) + '<i class="fa-solid fa-arrow-right"></i></a></nav>' +
     '</div></section>';

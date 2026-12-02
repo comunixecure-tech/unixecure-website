@@ -16,12 +16,16 @@
   window.UXC = {
     data: D, CAT: CAT, DOM: DOM, PROD: PROD, esc: esc,
     href: function (p) { return p.href || ('product.html?id=' + encodeURIComponent(p.id)); },
-    logo: function (p) {
+    logoImgs: function (p) {
       var alt = ' alt="' + esc(p.name) + '" loading="lazy"';
-      var imgs = p.logoDark
+      return p.logoDark
         ? '<img class="logo-l" src="' + esc(p.logo) + '"' + alt + ' /><img class="logo-d" src="' + esc(p.logoDark) + '"' + alt + ' />'
         : '<img class="logo-auto" src="' + esc(p.logo) + '"' + alt + ' />';
-      return '<div class="logo-plate">' + imgs + '</div>';
+    },
+    logo: function (p) { return '<div class="logo-plate">' + UXC.logoImgs(p) + '</div>'; },
+    tile: function (p) {
+      return '<a class="b-tile" href="' + UXC.href(p) + '"><span class="b-tile__logo-slot">' + UXC.logoImgs(p) + '</span>' +
+        '<span class="b-tile__name">' + esc(p.name) + '</span><span class="b-tile__cue">查看產品 <i class="fa-solid fa-arrow-right"></i></span></a>';
     },
     meta: function (p) { return CAT[p.cat].name; },
     domPills: function (p, linked) {
