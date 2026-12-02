@@ -25,7 +25,7 @@
     logo: function (p) { return '<div class="logo-plate">' + UXC.logoImgs(p) + '</div>'; },
     tile: function (p) {
       return '<a class="b-tile" href="' + UXC.href(p) + '"><span class="b-tile__logo-slot">' + UXC.logoImgs(p) + '</span>' +
-        '<span class="b-tile__name">' + esc(p.name) + '</span><span class="b-tile__cue">查看產品 <i class="fa-solid fa-arrow-right"></i></span></a>';
+        '<span class="b-tile__title">' + esc(p.name) + '</span><span class="b-tile__cat">' + esc(CAT[p.cat].name) + '</span></a>';
     },
     meta: function (p) { return CAT[p.cat].name; },
     domPills: function (p, linked) {

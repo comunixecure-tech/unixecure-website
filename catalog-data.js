@@ -507,38 +507,76 @@ window.UX_CATALOG = {
      "name": "InsightAppSec",
      "sub": "網站應用程式安全防護",
      "tag": "Cybersecurity 資安",
-     "group": "cyber"
+     "group": "cyber",
+     "id": "insightappsec"
     },
     {
      "name": "InsightCloudSec",
      "sub": "雲端資安解決方案",
      "tag": "雲端安全",
-     "group": "cloud"
+     "group": "cloud",
+     "id": "insightcloudsec"
     },
     {
      "name": "InsightIDR",
      "sub": "XDR + SIEM 解決方案",
      "tag": "Cybersecurity 資安",
-     "href": "brand-product-detail.html",
-     "group": "cyber"
+     "group": "cyber",
+     "id": "insightidr",
+     "detail": {
+      "badge": "終端資料安全",
+      "lede": "整合端點、網路、雲端與使用者行為訊號，透過威脅情資與行為分析加速偵測、調查與應變，讓資安團隊在單一平台掌握全環境威脅態勢。",
+      "intro": "InsightIDR 是 Rapid7 的雲原生 XDR + SIEM 平台，整合端點偵測、網路流量分析、雲端服務日誌與使用者行為分析（UEBA），以威脅情資與機器學習模型自動關聯多來源訊號，協助資安團隊快速定位真實威脅、縮短調查時間，並提供自動化應變工作流程，降低事件處理的人力負擔。",
+      "featuresLead": "六大能力涵蓋偵測、關聯、應變全流程，協助資安團隊在同一平台完成端到端威脅處理",
+      "features": [
+       {
+        "title": "使用者行為分析",
+        "desc": "建立使用者與實體行為基準，自動標記憑證竊用、橫向移動等異常存取行為"
+       },
+       {
+        "title": "跨來源訊號關聯",
+        "desc": "整合端點、網路、雲端與身分來源的日誌與告警，自動串連成完整攻擊鏈"
+       },
+       {
+        "title": "自動化應變流程",
+        "desc": "內建應變手冊，可自動隔離端點、停用帳號，加速事件處理並降低人工作業"
+       },
+       {
+        "title": "威脅情資整合",
+        "desc": "結合 Rapid7 威脅情資網絡，即時比對已知攻擊指標，提升偵測準確率"
+       },
+       {
+        "title": "集中式儀表板",
+        "desc": "單一畫面呈現全環境資安態勢，支援自訂報表與主管層級摘要視圖"
+       },
+       {
+        "title": "雲原生架構",
+        "desc": "SaaS 部署模式，快速上線且免維護基礎架構，彈性擴充日誌與資料保存需求"
+       }
+      ],
+      "storyHtml": "<h2 class=\"prod-story__title\">InsightIDR 協助企業專注在更重要的事情上</h2>\n<div class=\"prod-story__media\" style=\"margin:24px 0 40px;border-radius:14px;overflow:hidden\">\n<img src=\"assets/rapid7-insightidr-feature.png\" alt=\"Rapid7 InsightIDR\" style=\"display:block;width:100%;height:auto\" />\n</div>\n<h3 style=\"font-size:22px;font-weight:700;color:var(--b-ink);margin:0 0 16px\">Rapid7 InsightIDR 具以下特色</h3>\n<p class=\"prod-story__body\">InsightIDR 具有強大的高保真檢測，採用了攻擊者行為分析（Attacker Behavior Analytics）檢測以及使用者行為分析（User and Entity Behavior Analytics，UEBA）檢測，涵蓋已知與未知威脅。獨特的情報搜尋引擎加上專家審查，提升早期威脅檢測的可信度。</p>\n<ul style=\"margin:16px 0 0;padding:0 0 0 20px;font-size:16px;line-height:1.9;color:var(--b-ink-3)\">\n<li>嵌入式威脅情報：從 Rapid7 的開源社群、專業服務參與獲取低雜訊的情資</li>\n<li>即時威脅涵蓋：SaaS 產品，可隨時存取最新偵測，並提供尋找新對手的偵查指南</li>\n<li>MITRE ATT&amp;CK 矩陣對應：使用完整矩陣視圖與搜索能力，並具有戰術、技術與 APT 過濾器</li>\n<li>獲專家認證：Rapid7 全球 MDR SOC 專家都在使用 InsightIDR，提供真實且持續的回饋</li>\n</ul>\n<p class=\"prod-story__body\" style=\"margin-top:32px\">當攻擊正在進行時，如何防禦每一秒都至關重要。Rapid7 InsightIDR 可消除雜訊干擾和內容轉換，提供快速、自動的回應阻止攻擊者，分析師可透過劇本和自動化，更快、更自信地做出回應。</p>\n<ul style=\"margin:16px 0 0;padding:0 0 0 20px;font-size:16px;line-height:1.9;color:var(--b-ink-3)\">\n<li>詳細的事件和調查：追蹤用戶資產在網路中的數位足跡，自動化地豐富日誌</li>\n<li>跨不同遙測方法的關聯性分析：為每個警報取得單一調查時間表，簡化工作流程</li>\n<li>專家應對建議：每個警報都帶有 Rapid7 全球 MDR SOC 與數位取證事件回應的操作建議</li>\n<li>一鍵式回應和自動化：透過內建控制工作流程或與 InsightConnect SOAR 無縫整合</li>\n</ul>\n<div class=\"prod-story__media\" style=\"margin-top:40px;border-radius:14px;overflow:hidden\">\n<img src=\"assets/rapid7-insightidr-architecture.png\" alt=\"Rapid7 InsightIDR 系統架構\" style=\"display:block;width:100%;height:auto\" />\n</div>\n<p style=\"margin:12px 0 0;text-align:center;font-size:14px;color:var(--b-ink-4)\">Rapid7 insightIDR 系統架構，從事前檢測、分析、調查、報告到回應</p>\n<p style=\"margin:32px 0 0;font-size:16px;line-height:1.9;color:var(--b-ink-3);text-wrap:pretty\">適用產業：金融、製造、石化、零售、電子商務、遊戲、醫療、通訊 等</p>"
+     }
     },
     {
      "name": "Threat Command",
      "sub": "外部威脅情資解決方案",
      "tag": "Cybersecurity 資安",
-     "group": "cyber"
+     "group": "cyber",
+     "id": "threat-command"
     },
     {
      "name": "Metasploit Pro",
      "sub": "滲透測試工具",
      "tag": "滲透測試",
-     "group": "vuln"
+     "group": "vuln",
+     "id": "metasploit-pro"
     },
     {
      "name": "Nexpose",
      "sub": "弱點掃描管理系統",
      "tag": "弱點管理",
-     "group": "vuln"
+     "group": "vuln",
+     "id": "nexpose"
     }
    ],
    "slogan": "The world's only practitioner-first security solutions are here",

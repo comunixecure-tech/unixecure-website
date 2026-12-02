@@ -39,10 +39,11 @@
 [data-theme="dark"] .b-tile:hover{box-shadow:0 8px 32px -4px rgba(0,0,0,.4)}
 .b-tile__logo-slot{width:160px;height:54px;margin:0 auto;display:flex;align-items:center;justify-content:center}
 .b-tile__logo-slot img{width:100%;height:100%;object-fit:contain}
-.b-tile__name{font-size:12.5px;font-weight:400;color:#a7abb8;letter-spacing:.01em;text-align:center}
-[data-theme="dark"] .b-tile__name{color:rgba(255,255,255,.4)}
-.b-tile__cue{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12px;font-weight:600;color:var(--b-indigo);opacity:0;transition:opacity .25s var(--b-ease);pointer-events:none;display:flex;align-items:center;justify-content:center;gap:4px}
-.b-tile:hover .b-tile__cue{opacity:1}
+.b-grid .b-tile{aspect-ratio:auto;min-height:180px;padding:20px 14px 18px;gap:8px}
+.b-tile__logo-slot{margin-bottom:6px}
+.b-tile__title{font-size:15px;font-weight:700;color:var(--b-ink);text-align:center;line-height:1.4}
+.b-tile__cat{font-size:12px;color:var(--b-ink-3);background:var(--b-bg-tint);border-radius:6px;padding:3px 9px}
+[data-theme="dark"] .b-tile__cat{background:rgba(255,255,255,.06)}
 
 /* 品牌旗下產品卡：沿用舊品牌頁格式 */
 .bp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -143,7 +144,7 @@ a.dom-pill:hover{background:var(--b-indigo);color:#fff}
 .sf-step{position:relative;padding:20px;border-radius:16px;background:var(--b-card);box-shadow:var(--b-shadow-sm);display:flex;flex-direction:column;gap:12px}
 .sf-step__no{font-family:'Azeret Mono',monospace;font-size:12px;font-weight:600;color:var(--b-indigo)}
 .sf-step__title{font-size:18px;font-weight:700;color:var(--b-ink);margin:-6px 0 0}
-.sf-step .b-tile{aspect-ratio:auto;height:96px;box-shadow:none;border:1px solid var(--b-line)}
+.sf-step .b-tile{aspect-ratio:auto;min-height:0;padding:16px 10px 14px;box-shadow:none;border:1px solid var(--b-line)}
 [data-theme="dark"] .sf-step .b-tile{border-color:rgba(255,255,255,.08)}
 .sf-step .b-tile__logo-slot{width:120px;height:40px}
 .sf-step .b-tile:hover{transform:none;box-shadow:var(--b-shadow-sm)}
@@ -159,3 +160,15 @@ a.dom-pill:hover{background:var(--b-indigo);color:#fff}
 [data-theme="dark"] .cat-sec--wash{background:var(--b-bg-tint)}
 .cat-sec__title{font-size:24px;font-weight:700;color:var(--b-ink);margin:0 0 24px}
 .cat-missing{padding:160px 0 120px;text-align:center;color:var(--b-ink-3)}
+
+/* 品牌旗下產品頁籤內容 */
+#items{scroll-margin-top:0}
+.it-head{margin:0 0 32px}
+.it-head__badge{display:inline-block;font-size:12px;font-weight:600;color:var(--b-indigo);background:var(--b-indigo-50);border-radius:6px;padding:4px 10px}
+[data-theme="dark"] .it-head__badge{background:rgba(90,117,215,.16);color:#aab8f0}
+.it-head__name{font-size:30px;line-height:1.35;color:var(--b-ink);margin:12px 0 0}
+.it-head__lede{font-size:17px;line-height:1.8;color:var(--b-ink-3);margin:12px 0 0;max-width:820px}
+.it-lead{font-size:15px;color:var(--b-ink-3);margin:-4px 0 20px}
+.it-soon{font-size:15px;color:var(--b-ink-3)}
+.it-story{margin-top:48px}
+@media(max-width:640px){.it-head__name{font-size:24px}}
