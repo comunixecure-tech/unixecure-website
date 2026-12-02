@@ -79,7 +79,7 @@
   kw.value = state.q;
 
   document.getElementById('catChips').innerHTML = D.cats.map(function (c) {
-    return '<button type="button" class="cat-chip" data-cat="' + c.key + '">' + esc(c.name) + '<span class="cat-chip__n"></span></button>';
+    return '<button type="button" class="cat-chip cat-tag--' + c.key + '" data-cat="' + c.key + '"><span class="cat-chip__dot"></span>' + esc(c.name) + '<span class="cat-chip__n"></span></button>';
   }).join('');
   document.getElementById('domChips').innerHTML = D.domains.map(function (d) {
     return '<button type="button" class="cat-chip" data-dom="' + d.key + '" title="' + esc(d.line) + '"><i class="fa-solid ' + d.icon + '"></i>' + esc(d.name) + '</button>';

@@ -23,9 +23,14 @@
         : '<img class="logo-auto" src="' + esc(p.logo) + '"' + alt + ' />';
     },
     logo: function (p) { return '<div class="logo-plate">' + UXC.logoImgs(p) + '</div>'; },
-    tile: function (p) {
+    catTag: function (p) { return '<span class="cat-tag cat-tag--' + p.cat + '">' + esc(CAT[p.cat].name) + '</span>'; },
+    // compact：解決方案步驟用，名稱下面改放產品說明，讓人看得懂這一步用的是什麼
+    tile: function (p, compact) {
+      var body = compact === true
+        ? '<span class="b-tile__sub">' + esc(p.sub) + '</span>'
+        : UXC.catTag(p) + '<span class="b-tile__doms">' + UXC.domPills(p, false) + '</span>';
       return '<a class="b-tile" href="' + UXC.href(p) + '"><span class="b-tile__logo-slot">' + UXC.logoImgs(p) + '</span>' +
-        '<span class="b-tile__title">' + esc(p.name) + '</span><span class="b-tile__cat">' + esc(CAT[p.cat].name) + '</span></a>';
+        '<span class="b-tile__title">' + esc(p.name) + '</span>' + body + '</a>';
     },
     meta: function (p) { return CAT[p.cat].name; },
     domPills: function (p, linked) {

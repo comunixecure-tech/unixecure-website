@@ -179,7 +179,7 @@
     <div class="nav__links">
       <div class="nav__item">${link('about', 'about.html', '關於我們')}</div>
       <div class="nav__item nav__item--drop">
-        <a class="nav__link" href="products.html" aria-haspopup="true"${svcActive ? ' aria-current="page"' : ''}>服務項目 <i class="fa-solid fa-chevron-down nav__item-caret"></i></a>
+        <a class="nav__link" href="products.html" aria-haspopup="true"${svcActive ? ' aria-current="page"' : ''}>服務項目</a>
         <div class="nav__drop nav__drop--products">
           <a class="nav__drop-product" href="raven.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="RAVEN"><use href="#lg-raven"></use></svg><span class="nav__drop-pdesc">資安監控維運中心</span></a>
           <a class="nav__drop-product" href="heis.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="HEIS"><use href="#lg-heis"></use></svg><span class="nav__drop-pdesc">資安意識人因分析系統</span></a>
