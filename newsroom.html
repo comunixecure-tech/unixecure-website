@@ -31,37 +31,32 @@
 <body>
 <site-nav active="newsroom"></site-nav>
 
-<header class="page-hero page-hero--list cat-hero cat-hero--tint nr-hero">
-  <div class="wrap nr-hero__inner">
-    <div class="nr-hero__text">
-      <div class="page-hero__titlerow">
-        <h1 class="page-hero__title">最新<em>消息</em></h1>
-        <span class="page-hero__count" id="nrCount"></span>
-      </div>
-      <p class="page-hero__sub">新聞、成功案例、影音與報告書，依產品類別或防護領域找到你需要的資訊</p>
+<header class="page-hero page-hero--list page-hero--tabs cat-hero nr-hero">
+  <div class="wrap">
+    <div class="page-hero__titlerow">
+      <h1 class="page-hero__title">最新<em>消息</em></h1>
+      <span class="page-hero__count" id="nrCount"></span>
     </div>
-    <div class="ux-search nr-hero__search">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="text" id="nrQ" placeholder="搜尋標題、產品或關鍵字" />
+    <p class="page-hero__sub">新聞、成功案例、影音與報告書，依產品類別或防護領域找到需要的資訊</p>
+    <div class="filter-bar">
+      <div class="filter-bar__row">
+        <div class="ux-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="nrQ" placeholder="搜尋標題、產品或關鍵字" />
+        </div>
+        <button class="cat-clear" id="nrClear" type="button" hidden><i class="fa-solid fa-rotate-left"></i> 清除條件</button>
+      </div>
+      <div class="cat-filter" id="nrRowCat" hidden><span class="cat-filter__label">產品類別</span><div class="cat-chips" id="nrChipsCat"></div></div>
+      <div class="cat-filter" id="nrRowDom" hidden><span class="cat-filter__label">防護領域</span><div class="cat-chips" id="nrChipsDom"></div></div>
     </div>
   </div>
 </header>
 
 <nav class="page-tabs page-tabs--light nr-tabs" id="nrTabs" aria-label="最新消息類型"><div class="wrap"><div class="page-tabs__links" id="nrTabLinks"></div></div></nav>
 
-<section class="nr-filterband" id="nrFilterBand">
+<section class="list-main nr-list-main">
   <div class="wrap">
-    <div class="nr-filters" id="nrFilters">
-      <div class="cat-filter nr-row-filter" id="nrRowCat"><span class="cat-filter__label">產品類別</span><div class="cat-chips" id="nrChipsCat"></div></div>
-      <div class="cat-filter nr-row-filter" id="nrRowDom"><span class="cat-filter__label">防護領域</span><div class="cat-chips" id="nrChipsDom"></div></div>
-      <div id="nrExtras"></div>
-      <div class="nr-clearline" id="nrClearLine" hidden><button class="cat-clear" id="nrClear" type="button"><i class="fa-solid fa-rotate-left"></i> 清除條件</button></div>
-    </div>
-  </div>
-</section>
-
-<section class="list-main list-main--plain nr-list-main">
-  <div class="wrap">
+    <div class="nr-extras" id="nrExtras"></div>
     <div id="nrList"></div>
     <div class="c-pagination" id="nrPager"></div>
   </div>
@@ -99,8 +94,9 @@
   N.forEach(function (it, idx) {
     var prods = (it.prods || []).map(function (id) { return UXC.PROD[id]; }).filter(Boolean);
     it._prods = prods; it._i = idx;
+    // 防護領域 = 相關產品的領域，再加上手動補充的 dom（沒有產品的項目靠它）
     var doms = new Set(it.dom || []);
-    if (!it.dom) prods.forEach(function (p) { p.dom.forEach(function (k) { doms.add(k); }); });
+    prods.forEach(function (p) { p.dom.forEach(function (k) { doms.add(k); }); });
     it._doms = doms;
     it._cats = new Set(prods.map(function (p) { return p.cat; }));
     it._hay = [it.title, it.desc || '', it.ind || '', it.vtype || '', it.rtype || '', it.event ? '活動' : '', it.loc || '']
@@ -206,13 +202,18 @@
     return '<button type="button" class="cat-chip' + (attr === 'data-cat' ? ' cat-tag--' + key : '') + (on ? ' is-on' : '') + '" ' + attr + '="' + esc(key) + '">' + html + (n != null ? '<span class="cat-chip__n">' + n + '</span>' : '') + '</button>';
   }
 
+  // 每一組篩選的「全部可選項目」：整站內容裡出現過的值。少於 2 個就整組不顯示，切頁籤時也不會忽有忽無
+  function universe(getter) { var seen = new Set(); N.forEach(function (it) { getter(it).forEach(function (k) { seen.add(k); }); }); return seen; }
+  var UCATS = universe(function (it) { return Array.from(it._cats); });
+  var UDOMS = universe(function (it) { return Array.from(it._doms); });
+
   function renderFilters() {
     var type = curTab().type;
-    var catHtml = D.cats.map(function (c) {
+    var catHtml = UCATS.size < 2 ? '' : D.cats.map(function (c) {
       var n = N.filter(function (it) { return passes(it, 'cats', type) && it._cats.has(c.key); }).length;
       return (!n && !state.cats.has(c.key)) ? '' : chip('data-cat', c.key, esc(c.name), state.cats.has(c.key), n);
     }).join('');
-    var domHtml = D.domains.map(function (d) {
+    var domHtml = UDOMS.size < 2 ? '' : D.domains.map(function (d) {
       var n = N.filter(function (it) { return passes(it, 'doms', type) && it._doms.has(d.key); }).length;
       return (!n && !state.doms.has(d.key)) ? '' : chip('data-dom', d.key, '<i class="fa-solid ' + d.icon + '"></i>' + esc(d.name), state.doms.has(d.key), n);
     }).join('');
@@ -224,15 +225,16 @@
     var ex = (EXTRAS[type] || []).map(function (e) {
       var vals = [];
       N.forEach(function (it) { if (it.type === type && vals.indexOf(it[e.field]) < 0) vals.push(it[e.field]); });
+      if (vals.length < 2) return '';
       var chips = vals.map(function (v) {
         var on = state.x[e.field] && state.x[e.field].has(v);
         var n = N.filter(function (it) { return it.type === type && passes(it, 'x:' + e.field) && it[e.field] === v; }).length;
         return (!n && !on) ? '' : chip('data-x', e.field + '::' + v, esc(e.map ? e.map[v] : v), on, n);
       }).join('');
-      return chips ? '<div class="cat-filter nr-row-filter"><span class="cat-filter__label">' + e.label + '</span><div class="cat-chips">' + chips + '</div></div>' : '';
+      return chips ? '<div class="cat-filter"><span class="cat-filter__label">' + e.label + '</span><div class="cat-chips">' + chips + '</div></div>' : '';
     }).join('');
     document.getElementById('nrExtras').innerHTML = ex;
-    document.getElementById('nrClearLine').hidden = !activeFilters();
+    document.getElementById('nrClear').hidden = !activeFilters();
   }
 
   function renderList() {
@@ -284,8 +286,8 @@
       var parts = b.dataset.x.split('::'); state.x[parts[0]] = state.x[parts[0]] || new Set(); return toggle(state.x[parts[0]], parts[1]);
     }
     // 在篩選區或列表的空白處點一下就重置
-    var zone = e.target.closest('.nr-hero,#nrFilterBand,.nr-list-main');
-    if (zone && !e.target.closest('a,button,input,label,.ux-search,.lc-card,.rep-card') && !String(window.getSelection())) clearAll();
+    var zone = e.target.closest('.nr-hero,.nr-list-main');
+    if (zone && !e.target.closest('a,button,input,label,.ux-search,.lc-card,.rep-card,.cat-chip') && !String(window.getSelection())) clearAll();
   });
   document.getElementById('nrClear').addEventListener('click', clearAll);
   document.getElementById('nrQ').addEventListener('input', function (e) { state.q = e.target.value.trim(); state.page = 1; render(false); });

@@ -1,37 +1,28 @@
 /* 最新消息整併頁：頁籤＋共用篩選列＋各類型卡片 */
-/* 標題區：左邊標題、右邊搜尋，高度壓低；頁籤列、篩選區與標題區同底色，吸頂後才變成毛玻璃 */
-.nr-hero.page-hero{padding:118px 0 20px}
-.nr-hero__inner{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
-.nr-hero .page-hero__sub{margin:10px 0 0;max-width:560px}
-.nr-hero__search{flex:0 1 360px;min-width:240px;margin-bottom:2px}
-#nrTabs{background:var(--b-bg-wash);box-shadow:none;transition:background .2s,box-shadow .2s}
-[data-theme="dark"] #nrTabs{background:var(--b-bg-tint)}
+/* 版型沿用共用的內頁 hero：標題＋搜尋＋篩選都在 hero 裡，頁籤列緊貼 hero 下方（跟產品總覽同一套） */
+/* hero 下緣留白交給篩選列，頁籤列才不會貼著標籤；頁籤列沒吸頂時跟 hero 同色（白／深色基底），下方卡片區用淺藍底才看得到白卡片邊界，吸頂後換毛玻璃 */
+.nr-hero.page-hero--list .filter-bar{margin-bottom:30px}
+.nr-hero .cat-filter[hidden]{display:none}
+#nrTabs{background:var(--b-bg);box-shadow:none;transition:background .2s,box-shadow .2s}
 #nrTabs.is-stuck{background:var(--b-nav-bg);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);box-shadow:0 8px 24px -14px rgba(20,22,40,.28)}
-#nrTabs .page-tab{display:inline-flex;align-items:center;gap:6px}
+#nrTabs .page-tab{display:inline-flex;align-items:center;gap:8px;padding:16px 24px}
 .nr-n{font-family:var(--ux-font-mono);font-size:11px;font-weight:600;color:var(--b-ink-4);background:var(--b-card);border-radius:999px;padding:1px 7px;line-height:1.5}
 #nrTabs .page-tab.is-active .nr-n{color:var(--b-indigo);background:var(--b-indigo-50)}
-.nr-filterband{background:var(--b-bg-wash);padding:6px 0 26px}
-[data-theme="dark"] .nr-filterband{background:var(--b-bg-tint)}
-.nr-filters{display:flex;flex-direction:column;gap:12px}
-.nr-clearline{display:flex}
-.nr-clearline[hidden]{display:none}
-.nr-clearline .cat-clear{padding:0}
-.nr-filters .cat-chip{background:var(--b-card)}
-.nr-filters .cat-chip.is-on{background:var(--b-indigo)}
-.nr-filters .cat-chip[data-cat]{background:var(--cb)}
-.nr-filters .cat-chip[data-cat].is-on{background:var(--cc)}
-.nr-row-filter[hidden]{display:none}
-.nr-list-main.list-main{padding-top:32px}
-@media(max-width:640px){.nr-hero__search{flex-basis:100%}}
+/* 頁籤專屬篩選（產業、文件類型）放在列表上方，不會把 hero 撐高 */
+.nr-extras{display:flex;flex-direction:column;gap:12px}
+.nr-extras:not(:empty){margin-bottom:28px}
+.nr-list-main.list-main{padding-top:36px}
+@media(max-width:640px){#nrTabs .page-tab{padding:14px 16px}}
 
 /* 卡片共用 */
 .nr-logos{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
 .nr-logos .nr-logo{display:flex;align-items:center;height:24px}
 .nr-logos .nr-logo img{height:100%;width:auto;max-width:92px;object-fit:contain;display:block}
-img.logo-d{display:none}
-[data-theme="dark"] img.logo-l{display:none}
-[data-theme="dark"] img.logo-d{display:block}
-[data-theme="dark"] img.logo-auto{filter:brightness(0) invert(1)}
+/* 卡片上的產品 logo 只留一份：淺色模式用 logo-l，深色模式用 logo-d（選擇器要比上面 .nr-logo img 的 display:block 更具體） */
+.nr-logos .nr-logo img.logo-d{display:none}
+[data-theme="dark"] .nr-logos .nr-logo img.logo-l{display:none}
+[data-theme="dark"] .nr-logos .nr-logo img.logo-d{display:block}
+[data-theme="dark"] .nr-logos .nr-logo img.logo-auto{filter:brightness(0) invert(1)}
 .nr-type{position:absolute;top:12px;left:12px;z-index:2;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--b-indigo);box-shadow:0 2px 8px rgba(0,0,0,.14)}
 [data-theme="dark"] .nr-type{background:rgba(10,17,40,.82);color:#c3cdf5}
 .nr-type--case{color:#2e7d16}.nr-type--video{color:#c0392b}.nr-type--report{color:#b45a02}
