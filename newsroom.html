@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>最新消息 · uniXecure 智慧資安科技</title>
+<meta name="description" content="uniXecure 智慧資安科技的新聞、成功案例、影音、報告書與活動，可依產品類別與防護領域篩選。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://kit.fontawesome.com/fb083deec1.js" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    try {
+      var k = 'ux-theme';
+      var saved = localStorage.getItem(k);
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="ds/colors_and_type.css" />
+<link rel="stylesheet" href="bright/bright.css" />
+<link rel="stylesheet" href="bright/sections.css" />
+<link rel="stylesheet" href="bright/back-to-top.css" />
+<link rel="stylesheet" href="bright/list-page.css" />
+<link rel="stylesheet" href="bright/catalog.css" />
+<link rel="stylesheet" href="bright/newsroom.css" />
+<script src="image-slot.js"></script>
+</head>
+<body>
+<site-nav active="newsroom"></site-nav>
+
+<header class="page-hero page-hero--list cat-hero nr-hero">
+  <div class="wrap">
+    <div class="page-hero__titlerow">
+      <h1 class="page-hero__title">最新<em>消息</em></h1>
+      <span class="page-hero__count" id="nrCount"></span>
+    </div>
+    <p class="page-hero__sub">新聞、成功案例、影音、報告書與活動，依產品類別或防護領域找到你需要的資訊</p>
+    <div class="filter-bar">
+      <div class="filter-bar__row">
+        <div class="ux-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="nrQ" placeholder="搜尋標題、產品或關鍵字" />
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="page-tabs page-tabs--light" id="nrTabs" aria-label="最新消息類型"><div class="wrap"><div class="page-tabs__links" id="nrTabLinks"></div></div></nav>
+
+<section class="list-main">
+  <div class="wrap">
+    <div class="nr-filters" id="nrFilters">
+      <div class="nr-filters__bar"><span class="nr-filters__hint" id="nrHint"></span><button class="cat-clear" id="nrClear" type="button" hidden><i class="fa-solid fa-rotate-left"></i> 清除條件</button></div>
+      <div class="cat-filter nr-row-filter" id="nrRowCat"><span class="cat-filter__label">產品類別</span><div class="cat-chips" id="nrChipsCat"></div></div>
+      <div class="cat-filter nr-row-filter" id="nrRowDom"><span class="cat-filter__label">防護領域</span><div class="cat-chips" id="nrChipsDom"></div></div>
+      <div id="nrExtras"></div>
+    </div>
+    <div id="nrList"></div>
+    <div class="c-pagination" id="nrPager"></div>
+  </div>
+</section>
+
+<site-cta></site-cta>
+<site-footer></site-footer>
+
+<script src="catalog-data.js"></script>
+<script src="catalog.js"></script>
+<script src="newsroom-data.js"></script>
+<script>
+(function () {
+  var D = UXC.data, esc = UXC.esc, N = window.UX_NEWSROOM.items.slice();
+  var TABS = [
+    { key: 'all', type: null, label: '全部', per: 9 },
+    { key: 'news', type: 'news', label: '新聞', per: 6 },
+    { key: 'cases', type: 'case', label: '成功案例', per: 6 },
+    { key: 'videos', type: 'video', label: '影音', per: 6 },
+    { key: 'reports', type: 'report', label: '報告書', per: 10 },
+    { key: 'events', type: 'event', label: '活動', per: 6 }
+  ];
+  var TYPE_LABEL = { news: '新聞', 'case': '成功案例', video: '影音', report: '報告書', event: '活動' };
+  var EXTRAS = {
+    'case': [{ field: 'ind', label: '產業' }],
+    video: [{ field: 'vtype', label: '影片類型' }],
+    report: [{ field: 'rtype', label: '文件類型' }],
+    event: [{ field: 'etype', label: '活動類型' }, { field: 'status', label: '活動狀態', map: { up: '即將登場', past: '已結束' } }]
+  };
+  var PHOTOS = {
+    news: ['assets/placeholder/ph-02.avif', 'assets/placeholder/ph-08.avif', 'assets/placeholder/ph-11.avif', 'assets/placeholder/ph-06.avif'],
+    'case': ['assets/placeholder/ph-09.avif', 'assets/placeholder/ph-05.avif', 'assets/placeholder/ph-11.avif', 'assets/placeholder/ph-04.avif'],
+    video: ['assets/placeholder/ph-11.avif', 'assets/placeholder/ph-12.avif', 'assets/placeholder/ph-12.avif', 'assets/placeholder/ph-03.avif'],
+    report: ['assets/reports/rep-stock-1.jpg', 'assets/reports/rep-stock-2.jpg', 'assets/reports/rep-stock-3.jpg'],
+    event: ['assets/placeholder/ph-10.avif', 'assets/placeholder/ph-03.avif', 'assets/placeholder/ph-01.avif', 'assets/placeholder/ph-09.avif']
+  };
+
+  // 正規化：產品 → 類別、防護領域（沒有產品的項目用手動指定的 dom）
+  N.forEach(function (it, idx) {
+    var prods = (it.prods || []).map(function (id) { return UXC.PROD[id]; }).filter(Boolean);
+    it._prods = prods; it._i = idx;
+    var doms = new Set(it.dom || []);
+    if (!it.dom) prods.forEach(function (p) { p.dom.forEach(function (k) { doms.add(k); }); });
+    it._doms = doms;
+    it._cats = new Set(prods.map(function (p) { return p.cat; }));
+    it._hay = [it.title, it.desc || '', it.ind || '', it.vtype || '', it.rtype || '', it.etype || '', it.loc || '']
+      .concat(prods.map(function (p) { return p.name + ' ' + p.sub; })).join(' ').toLowerCase();
+  });
+  N.sort(function (a, b) { return b.date.localeCompare(a.date); });
+
+  var qs = new URLSearchParams(location.search);
+  var state = { tab: 'all', q: '', cats: new Set(), doms: new Set(), x: {}, page: 1 };
+  function listParam(k) { return (qs.get(k) || '').split(',').filter(Boolean); }
+  function readUrl() {
+    qs = new URLSearchParams(location.search);
+    state.tab = TABS.some(function (t) { return t.key === qs.get('tab'); }) ? qs.get('tab') : 'all';
+    state.q = qs.get('q') || '';
+    state.cats = new Set(listParam('cat').filter(function (k) { return UXC.CAT[k]; }));
+    state.doms = new Set(listParam('dom').filter(function (k) { return UXC.DOM[k]; }));
+    state.x = {};
+    (EXTRAS[curTab().type] || []).forEach(function (e) { var v = listParam(e.field); if (v.length) state.x[e.field] = new Set(v); });
+    state.page = 1;
+  }
+  function curTab() { return TABS.filter(function (t) { return t.key === state.tab; })[0]; }
+  function writeUrl(push) {
+    var q = new URLSearchParams();
+    if (state.tab !== 'all') q.set('tab', state.tab);
+    if (state.q) q.set('q', state.q);
+    if (state.cats.size) q.set('cat', Array.from(state.cats).join(','));
+    if (state.doms.size) q.set('dom', Array.from(state.doms).join(','));
+    Object.keys(state.x).forEach(function (f) { if (state.x[f].size) q.set(f, Array.from(state.x[f]).join(',')); });
+    var s = q.toString(), url = location.pathname + (s ? '?' + s : '');
+    history[push ? 'pushState' : 'replaceState'](null, '', url);
+  }
+
+  function anyIn(set, wanted) { var ok = false; wanted.forEach(function (k) { if (set.has(k)) ok = true; }); return ok; }
+  function fieldOf(it, f) { return it[f]; }
+  // skip：略過某一組條件，用來算「這一組的選項各有幾筆」
+  function passes(it, skip, tabType) {
+    if (tabType && it.type !== tabType) return false;
+    if (skip !== 'cats' && state.cats.size && !anyIn(it._cats, state.cats)) return false;
+    if (skip !== 'doms' && state.doms.size && !anyIn(it._doms, state.doms)) return false;
+    if (state.q) {
+      var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      for (var i = 0; i < terms.length; i++) if (it._hay.indexOf(terms[i]) < 0) return false;
+    }
+    var xs = Object.keys(state.x);
+    for (var j = 0; j < xs.length; j++) {
+      if (skip === 'x:' + xs[j]) continue;
+      if (state.x[xs[j]].size && !state.x[xs[j]].has(fieldOf(it, xs[j]))) return false;
+    }
+    return true;
+  }
+
+  function dateLabel(it) { return it.date.replace(/-/g, ' / '); }
+  function logos(it) {
+    if (!it._prods.length) return '';
+    return '<div class="nr-logos">' + it._prods.map(function (p) { return '<span class="nr-logo" title="' + esc(p.name) + '">' + UXC.logoImgs(p) + '</span>'; }).join('') + '</div>';
+  }
+  function photo(it, i) { var a = PHOTOS[it.type]; return a[i % a.length]; }
+  function slot(it, i, ph) { return '<image-slot id="nr-' + it.id + '" placeholder="' + ph + '" shape="rect" src="' + photo(it, i) + '"></image-slot>'; }
+
+  var CARD = {
+    news: function (it, i) {
+      return '<a class="lc-card lc-card--row" href="' + esc(it.link) + '"><div class="lc-thumb">' + slot(it, i, '新聞圖片') + '</div><div class="lc-body">' +
+        '<div class="lc-meta-row"><span class="lc-date">' + dateLabel(it) + '</span>' + logos(it) + '</div>' +
+        '<h3 class="lc-title">' + esc(it.title) + '</h3><p class="lc-desc">' + esc(it.desc) + '</p></div></a>';
+    },
+    'case': function (it, i) {
+      return '<a class="lc-card lc-card--row" href="' + esc(it.link) + '"><div class="lc-thumb">' + slot(it, i, '案例照片') + '</div><div class="lc-body">' +
+        '<div class="lc-meta-row"><span class="tag tag--indigo">' + esc(it.ind) + '</span>' + logos(it) + '</div>' +
+        '<h3 class="lc-title">' + esc(it.title) + '</h3><p class="lc-desc">' + esc(it.desc) + '</p></div></a>';
+    },
+    video: function (it, i) {
+      return '<a class="lc-card lc-card--col" href="' + esc(it.link) + '" target="_blank" rel="noopener" aria-label="' + esc(it.title) + '"><div class="lc-thumb lc-thumb--video">' + slot(it, i, '影片縮圖') +
+        '<div class="lc-playbtn"><i class="fa-solid fa-play"></i></div><span class="lc-dur">' + esc(it.dur) + '</span></div><div class="lc-body">' +
+        '<div class="lc-meta-row"><span class="tag tag--indigo">' + esc(it.vtype) + '</span>' + logos(it) + '</div>' +
+        '<h3 class="lc-title">' + esc(it.title) + '</h3></div></a>';
+    },
+    report: function (it, i) {
+      return '<a class="rep-card" href="' + esc(it.link) + '"><div class="rep-cover">' + slot(it, i, '報告封面') + '</div><div class="rep-body">' +
+        '<span class="rep-year">' + esc(it.year) + ' · ' + esc(it.rtype) + '</span><h3 class="rep-title">' + esc(it.title) + '</h3>' +
+        '<span class="rep-cta">前往了解 <i class="fa-solid fa-arrow-right"></i></span></div></a>';
+    },
+    event: function (it, i) {
+      var up = it.status === 'up';
+      return '<a class="lc-card lc-card--col" href="' + esc(it.link) + '"><div class="lc-thumb">' + slot(it, i, '活動照片') +
+        '<div class="lc-datebadge"><span class="mon">' + esc(it.mon) + '</span><span class="day">' + esc(it.day) + '</span></div></div><div class="lc-body">' +
+        '<div class="lc-toprow"><span class="lc-status ' + (up ? 'lc-status--up' : 'lc-status--past') + '">' + (up ? '即將登場' : '已結束') + '</span><div class="lc-meta"><i class="fa-solid fa-location-dot"></i>' + esc(it.loc) + '</div></div>' +
+        '<h3 class="lc-title">' + esc(it.title) + '</h3><div class="lc-meta-row"><div class="lc-tags"><span class="tag tag--indigo">' + esc(it.etype) + '</span><span class="tag tag--indigo">' + esc(it.mode) + '</span></div>' + logos(it) + '</div></div></a>';
+    }
+  };
+  // 「全部」頁籤：各類型共用同一種直向卡片，用左上角標籤區分類型
+  function allCard(it, i) {
+    var href = esc(it.link), ext = it.type === 'video' ? ' target="_blank" rel="noopener"' : '';
+    var meta = it.type === 'news' ? dateLabel(it) : it.type === 'case' ? esc(it.ind) : it.type === 'video' ? esc(it.vtype) + ' · ' + esc(it.dur) :
+      it.type === 'report' ? esc(it.year) + ' · ' + esc(it.rtype) : (it.status === 'up' ? '即將登場' : '已結束') + ' · ' + esc(it.mon) + ' ' + esc(it.day);
+    return '<a class="lc-card lc-card--col" href="' + href + '"' + ext + '><div class="lc-thumb' + (it.type === 'video' ? ' lc-thumb--video' : '') + '">' + slot(it, i, TYPE_LABEL[it.type]) +
+      '<span class="nr-type nr-type--' + it.type + '">' + TYPE_LABEL[it.type] + '</span>' + (it.type === 'video' ? '<div class="lc-playbtn"><i class="fa-solid fa-play"></i></div>' : '') + '</div>' +
+      '<div class="lc-body"><div class="lc-meta-line"><span>' + meta + '</span>' + logos(it) + '</div><h3 class="lc-title">' + esc(it.title) + '</h3></div></a>';
+  }
+
+  function activeFilters() { return !!(state.q || state.cats.size || state.doms.size || Object.keys(state.x).some(function (f) { return state.x[f].size; })); }
+
+  function renderTabs() {
+    document.getElementById('nrTabLinks').innerHTML = TABS.map(function (t) {
+      var n = N.filter(function (it) { return passes(it, 'x', t.type); }).length;
+      return '<a class="page-tab' + (t.key === state.tab ? ' is-active' : '') + '" data-tab="' + t.key + '" href="newsroom.html' + (t.key === 'all' ? '' : '?tab=' + t.key) + '">' + t.label + '<span class="nr-n">' + n + '</span></a>';
+    }).join('');
+  }
+
+  function chip(attr, key, html, on, n) {
+    return '<button type="button" class="cat-chip' + (attr === 'data-cat' ? ' cat-tag--' + key : '') + (on ? ' is-on' : '') + '" ' + attr + '="' + esc(key) + '">' + html + (n != null ? '<span class="cat-chip__n">' + n + '</span>' : '') + '</button>';
+  }
+
+  function renderFilters() {
+    var type = curTab().type;
+    var catHtml = D.cats.map(function (c) {
+      var n = N.filter(function (it) { return passes(it, 'cats', type) && it._cats.has(c.key); }).length;
+      return (!n && !state.cats.has(c.key)) ? '' : chip('data-cat', c.key, esc(c.name), state.cats.has(c.key), n);
+    }).join('');
+    var domHtml = D.domains.map(function (d) {
+      var n = N.filter(function (it) { return passes(it, 'doms', type) && it._doms.has(d.key); }).length;
+      return (!n && !state.doms.has(d.key)) ? '' : chip('data-dom', d.key, '<i class="fa-solid ' + d.icon + '"></i>' + esc(d.name), state.doms.has(d.key), n);
+    }).join('');
+    document.getElementById('nrChipsCat').innerHTML = catHtml;
+    document.getElementById('nrChipsDom').innerHTML = domHtml;
+    document.getElementById('nrRowCat').hidden = !catHtml;
+    document.getElementById('nrRowDom').hidden = !domHtml;
+
+    var ex = (EXTRAS[type] || []).map(function (e) {
+      var vals = [];
+      N.forEach(function (it) { if (it.type === type && vals.indexOf(it[e.field]) < 0) vals.push(it[e.field]); });
+      var chips = vals.map(function (v) {
+        var on = state.x[e.field] && state.x[e.field].has(v);
+        var n = N.filter(function (it) { return it.type === type && passes(it, 'x:' + e.field) && it[e.field] === v; }).length;
+        return (!n && !on) ? '' : chip('data-x', e.field + '::' + v, esc(e.map ? e.map[v] : v), on, n);
+      }).join('');
+      return chips ? '<div class="cat-filter nr-row-filter"><span class="cat-filter__label">' + e.label + '</span><div class="cat-chips">' + chips + '</div></div>' : '';
+    }).join('');
+    document.getElementById('nrExtras').innerHTML = ex;
+    document.getElementById('nrClear').hidden = !activeFilters();
+  }
+
+  function renderList() {
+    var tab = curTab(), list = N.filter(function (it) { return passes(it, null, tab.type); });
+    var box = document.getElementById('nrList'), pager = document.getElementById('nrPager');
+    document.getElementById('nrCount').textContent = (activeFilters() ? '符合 ' : '共 ') + list.length + ' 則';
+    var pages = Math.max(1, Math.ceil(list.length / tab.per));
+    if (state.page > pages) state.page = pages;
+    var slice = list.slice((state.page - 1) * tab.per, state.page * tab.per);
+    if (!slice.length) {
+      box.innerHTML = '<div class="lc-grid lc-grid--1"><div class="c-empty"><i class="fa-regular fa-folder-open"></i>找不到符合的內容，換個條件或<button type="button" class="cat-clear" data-clear>清除條件</button>試試</div></div>';
+      pager.innerHTML = ''; return;
+    }
+    var html;
+    if (tab.key === 'all') html = '<div class="lc-grid lc-grid--3 nr-cols">' + slice.map(allCard).join('') + '</div>';
+    else if (tab.type === 'news' || tab.type === 'case') html = '<div class="lc-grid lc-grid--1 nr-rows">' + slice.map(function (it, i) { return CARD[it.type](it, i); }).join('') + '</div>';
+    else if (tab.type === 'report') html = '<div class="rep-grid">' + slice.map(function (it, i) { return CARD.report(it, i); }).join('') + '</div>';
+    else html = '<div class="lc-grid lc-grid--3 nr-cols">' + slice.map(function (it, i) { return CARD[it.type](it, i); }).join('') + '</div>';
+    box.innerHTML = html;
+    if (pages <= 1) { pager.innerHTML = ''; return; }
+    var h = '<button class="c-pg" ' + (state.page === 1 ? 'disabled' : '') + ' data-page="' + (state.page - 1) + '"><i class="fa-solid fa-chevron-left"></i></button>';
+    for (var p = 1; p <= pages; p++) h += '<button class="c-pg ' + (p === state.page ? 'is-active' : '') + '" data-page="' + p + '">' + p + '</button>';
+    h += '<button class="c-pg" ' + (state.page === pages ? 'disabled' : '') + ' data-page="' + (state.page + 1) + '"><i class="fa-solid fa-chevron-right"></i></button>';
+    pager.innerHTML = h;
+  }
+
+  function render(push) {
+    document.getElementById('nrQ').value = state.q;
+    document.getElementById('nrHint').textContent = TABS.filter(function (t) { return t.key === state.tab; })[0].label === '全部' ? '各類型內容放在一起，用左上角標籤區分' : '';
+    renderTabs(); renderFilters(); renderList(); writeUrl(push);
+    var t = curTab(); document.title = (t.key === 'all' ? '最新消息' : t.label + '｜最新消息') + ' · uniXecure 智慧資安科技';
+  }
+  function clearAll() { state.q = ''; state.cats.clear(); state.doms.clear(); state.x = {}; state.page = 1; render(false); }
+  function toggle(set, key) { set.has(key) ? set.delete(key) : set.add(key); state.page = 1; render(false); }
+
+  document.addEventListener('click', function (e) {
+    var tabA = e.target.closest('[data-tab]');
+    if (tabA) {
+      if (e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      if (tabA.dataset.tab !== state.tab) { state.tab = tabA.dataset.tab; state.x = {}; state.page = 1; render(true); }
+      return;
+    }
+    var b = e.target.closest('[data-cat],[data-dom],[data-x],[data-clear],[data-page]');
+    if (b) {
+      if (b.hasAttribute('data-clear')) return clearAll();
+      if (b.dataset.page) { state.page = +b.dataset.page; renderList(); window.scrollTo({ top: document.querySelector('.list-main').offsetTop - 120, behavior: 'smooth' }); return; }
+      if (b.dataset.cat) return toggle(state.cats, b.dataset.cat);
+      if (b.dataset.dom) return toggle(state.doms, b.dataset.dom);
+      var parts = b.dataset.x.split('::'); state.x[parts[0]] = state.x[parts[0]] || new Set(); return toggle(state.x[parts[0]], parts[1]);
+    }
+    // 在篩選區或列表的空白處點一下就重置
+    var zone = e.target.closest('#nrFilters,#nrList,#nrPager');
+    if (zone && !e.target.closest('a,button,input,label') && !String(window.getSelection())) clearAll();
+  });
+  document.getElementById('nrClear').addEventListener('click', clearAll);
+  document.getElementById('nrQ').addEventListener('input', function (e) { state.q = e.target.value.trim(); state.page = 1; render(false); });
+  window.addEventListener('popstate', function () { readUrl(); render(false); });
+
+  readUrl(); render(false);
+})();
+</script>
+<site-back-to-top></site-back-to-top>
+<script src="site-chrome.js"></script>
+</body>
+</html>

@@ -113,7 +113,7 @@
     connectedCallback() {
       const active = this.getAttribute('active') || '';
       const link = (key, href, label) => `<a class="nav__link${key === active ? ' nav__link-contract' : ''}" href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
-      const newsGroup = ['news', 'cases', 'videos', 'reports', 'contract', 'events'];
+      const newsGroup = ['newsroom', 'news', 'cases', 'videos', 'reports', 'contract', 'events'];
       const newsActive = newsGroup.includes(active);
       const svcActive = ['products', 'partners'].includes(active);
       const dropLink = (key, href, label) => `<a class="nav__drop-link" href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
@@ -191,13 +191,13 @@
       </div>
       <div class="nav__item">${link('solutions', 'solutions.html', '解決方案')}</div>
       <div class="nav__item nav__item--drop">
-        <a class="nav__link" href="#" aria-haspopup="true"${newsActive ? ' aria-current="page"' : ''}>最新消息 <i class="fa-solid fa-chevron-down nav__item-caret"></i></a>
+        <a class="nav__link" href="newsroom.html" aria-haspopup="true"${newsActive ? ' aria-current="page"' : ''}>最新消息 <i class="fa-solid fa-chevron-down nav__item-caret"></i></a>
         <div class="nav__drop">
-          ${dropLink('news', 'news.html', '新聞中心')}
-          <!-- 行銷活動已併入新聞中心（以 tag 區分），待老闆確認後移除 events.html/events-detail.html -->
-          ${dropLink('cases', 'cases.html', '成功案例')}
-          ${dropLink('videos', 'videos.html', '影音專區')}
-          ${dropLink('reports', 'reports.html', '報告書專區')}
+          ${dropLink('news', 'newsroom.html?tab=news', '新聞中心')}
+          ${dropLink('cases', 'newsroom.html?tab=cases', '成功案例')}
+          ${dropLink('videos', 'newsroom.html?tab=videos', '影音專區')}
+          ${dropLink('reports', 'newsroom.html?tab=reports', '報告書專區')}
+          ${dropLink('events', 'newsroom.html?tab=events', '活動')}
           ${dropLink('contract', 'contract.html', '共同供應契約')}
         </div>
       </div>
@@ -238,11 +238,12 @@
     <a class="nav__m-link nav__m-sub" href="products.html?cat=agency">代理產品</a>
     <div class="nav__m-divider"></div>
     <a class="nav__m-link" href="solutions.html">解決方案</a>
-    <div class="nav__m-label">最新消息</div>
-    <a class="nav__m-link nav__m-sub" href="news.html">新聞中心</a>
-    <a class="nav__m-link nav__m-sub" href="cases.html">成功案例</a>
-    <a class="nav__m-link nav__m-sub" href="videos.html">影音專區</a>
-    <a class="nav__m-link nav__m-sub" href="reports.html">報告書專區</a>
+    <a class="nav__m-label" href="newsroom.html">最新消息</a>
+    <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=news">新聞中心</a>
+    <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=cases">成功案例</a>
+    <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=videos">影音專區</a>
+    <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=reports">報告書專區</a>
+    <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=events">活動</a>
     <a class="nav__m-link nav__m-sub" href="contract.html">共同供應契約</a>
     <div class="nav__m-divider"></div>
     <a class="nav__m-link" href="admin/index.html">後台（Demo）</a>
