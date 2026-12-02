@@ -60,9 +60,11 @@
     '</div></header>' +
     '<section class="cat-sec cat-sec--wash"><div class="wrap">' +
       '<div class="sf-pain"><span class="sf-pain__ic"><i class="fa-solid fa-triangle-exclamation"></i></span><div><p class="sf-label">客戶痛點</p><p class="sf-text">' + esc(s.pain) + '</p></div></div>' +
+      '<div class="sf-link sf-link--in" aria-hidden="true"></div>' +
       '<div class="sf-steps">' + s.steps.map(function (st, n) {
         return '<div class="sf-step"><span class="sf-step__no">STEP ' + (n + 1) + '</span><h2 class="sf-step__title">' + esc(st.title) + '</h2>' + st.products.map(prod).join('') + '</div>';
       }).join('') + '</div>' +
+      '<div class="sf-link sf-link--out" aria-hidden="true"></div>' +
       '<div class="sf-goal"><span class="sf-goal__ic"><i class="fa-solid fa-check"></i></span><div><p class="sf-label">達成目標</p><p class="sf-text">' + esc(s.goal) + '</p></div></div>' +
       '<p class="cat-note">實際架構會依企業環境與需求調整</p>' +
       '<nav class="sf-nav" aria-label="其他解決方案"><a href="solution.html?id=' + prev.id + '"><i class="fa-solid fa-arrow-left"></i>' + esc(prev.name) + '</a>' +

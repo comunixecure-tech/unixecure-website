@@ -126,9 +126,20 @@ a.dom-pill:hover{background:var(--b-indigo);color:#fff}
 .sf-pain .sf-label{color:var(--b-danger)}
 .sf-goal .sf-label{color:var(--b-green)}
 .sf-text{font-size:18px;font-weight:700;color:var(--b-ink);margin:0;line-height:1.6}
-.sf-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0;counter-reset:step}
-@media(max-width:960px){.sf-steps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.sf-steps{grid-template-columns:1fr}}
+.sf-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+@media(max-width:960px){.sf-steps{grid-template-columns:repeat(2,1fr);gap:16px}}
+@media(max-width:560px){.sf-steps{grid-template-columns:1fr;gap:36px}}
+
+/* 步驟之間的虛線流動：痛點接第一步、最後一步接目標；兩欄排列時步驟之間不畫線 */
+.sf-link{width:2px;height:36px;margin-left:calc((100% - 96px) / 8);background:linear-gradient(180deg,var(--b-indigo) 50%,transparent 0) 0 0/2px 8px repeat-y;opacity:.55;animation:sf-flow-v .6s linear infinite}
+.sf-link--out{margin-left:calc(100% - (100% - 96px) / 8)}
+@media(max-width:960px){.sf-link--in{margin-left:calc((100% - 16px) / 4)}.sf-link--out{margin-left:calc(100% - (100% - 16px) / 4)}}
+@media(max-width:560px){.sf-link--in,.sf-link--out{margin-left:50%}}
+@media(min-width:961px){.sf-step:not(:last-child)::after{content:'';position:absolute;top:31px;right:-32px;width:32px;height:2px;background:linear-gradient(90deg,var(--b-indigo) 50%,transparent 0) 0 0/8px 2px repeat-x;opacity:.55;animation:sf-flow-h .6s linear infinite}}
+@media(max-width:560px){.sf-step:not(:last-child)::after{content:'';position:absolute;left:50%;bottom:-36px;width:2px;height:36px;margin-left:-1px;background:linear-gradient(180deg,var(--b-indigo) 50%,transparent 0) 0 0/2px 8px repeat-y;opacity:.55;animation:sf-flow-v .6s linear infinite}}
+@keyframes sf-flow-h{to{background-position:8px 0}}
+@keyframes sf-flow-v{to{background-position:0 8px}}
+@media(prefers-reduced-motion:reduce){.sf-link,.sf-step::after{animation:none!important}}
 .sf-step{position:relative;padding:20px;border-radius:16px;background:var(--b-card);box-shadow:var(--b-shadow-sm);display:flex;flex-direction:column;gap:12px}
 .sf-step__no{font-family:'Azeret Mono',monospace;font-size:12px;font-weight:600;color:var(--b-indigo)}
 .sf-step__title{font-size:18px;font-weight:700;color:var(--b-ink);margin:-6px 0 0}
