@@ -31,34 +31,37 @@
 <body>
 <site-nav active="newsroom"></site-nav>
 
-<header class="page-hero page-hero--list cat-hero nr-hero">
-  <div class="wrap">
-    <div class="page-hero__titlerow">
-      <h1 class="page-hero__title">最新<em>消息</em></h1>
-      <span class="page-hero__count" id="nrCount"></span>
-    </div>
-    <p class="page-hero__sub">新聞、成功案例、影音與報告書，依產品類別或防護領域找到你需要的資訊</p>
-    <div class="filter-bar">
-      <div class="filter-bar__row">
-        <div class="ux-search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="nrQ" placeholder="搜尋標題、產品或關鍵字" />
-        </div>
+<header class="page-hero page-hero--list cat-hero cat-hero--tint nr-hero">
+  <div class="wrap nr-hero__inner">
+    <div class="nr-hero__text">
+      <div class="page-hero__titlerow">
+        <h1 class="page-hero__title">最新<em>消息</em></h1>
+        <span class="page-hero__count" id="nrCount"></span>
       </div>
+      <p class="page-hero__sub">新聞、成功案例、影音與報告書，依產品類別或防護領域找到你需要的資訊</p>
+    </div>
+    <div class="ux-search nr-hero__search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="nrQ" placeholder="搜尋標題、產品或關鍵字" />
     </div>
   </div>
 </header>
 
-<nav class="page-tabs page-tabs--light" id="nrTabs" aria-label="最新消息類型"><div class="wrap"><div class="page-tabs__links" id="nrTabLinks"></div></div></nav>
+<nav class="page-tabs page-tabs--light nr-tabs" id="nrTabs" aria-label="最新消息類型"><div class="wrap"><div class="page-tabs__links" id="nrTabLinks"></div></div></nav>
 
-<section class="list-main">
+<section class="nr-filterband" id="nrFilterBand">
   <div class="wrap">
     <div class="nr-filters" id="nrFilters">
-      <div class="nr-filters__bar"><span class="nr-filters__hint" id="nrHint"></span><button class="cat-clear" id="nrClear" type="button" hidden><i class="fa-solid fa-rotate-left"></i> 清除條件</button></div>
       <div class="cat-filter nr-row-filter" id="nrRowCat"><span class="cat-filter__label">產品類別</span><div class="cat-chips" id="nrChipsCat"></div></div>
       <div class="cat-filter nr-row-filter" id="nrRowDom"><span class="cat-filter__label">防護領域</span><div class="cat-chips" id="nrChipsDom"></div></div>
       <div id="nrExtras"></div>
+      <div class="nr-clearline" id="nrClearLine" hidden><button class="cat-clear" id="nrClear" type="button"><i class="fa-solid fa-rotate-left"></i> 清除條件</button></div>
     </div>
+  </div>
+</section>
+
+<section class="list-main list-main--plain nr-list-main">
+  <div class="wrap">
     <div id="nrList"></div>
     <div class="c-pagination" id="nrPager"></div>
   </div>
@@ -83,7 +86,6 @@
   var TYPE_LABEL = { news: '新聞', 'case': '成功案例', video: '影音', report: '報告書' };
   var EXTRAS = {
     'case': [{ field: 'ind', label: '產業' }],
-    video: [{ field: 'vtype', label: '影片類型' }],
     report: [{ field: 'rtype', label: '文件類型' }]
   };
   var PHOTOS = {
@@ -172,7 +174,7 @@
     video: function (it, i) {
       return '<a class="lc-card lc-card--col" href="' + esc(it.link) + '" target="_blank" rel="noopener" aria-label="' + esc(it.title) + '"><div class="lc-thumb lc-thumb--video">' + slot(it, i, '影片縮圖') +
         '<div class="lc-playbtn"><i class="fa-solid fa-play"></i></div><span class="lc-dur">' + esc(it.dur) + '</span></div><div class="lc-body">' +
-        '<div class="lc-meta-row"><span class="tag tag--indigo">' + esc(it.vtype) + '</span>' + logos(it) + '</div>' +
+        '<div class="lc-meta-row">' + logos(it) + '</div>' +
         '<h3 class="lc-title">' + esc(it.title) + '</h3></div></a>';
     },
     report: function (it, i) {
@@ -184,7 +186,7 @@
   // 「全部」頁籤：各類型共用同一種直向卡片，用左上角標籤區分類型
   function allCard(it, i) {
     var href = esc(it.link), ext = it.type === 'video' ? ' target="_blank" rel="noopener"' : '';
-    var meta = it.type === 'news' ? dateLabel(it) + (it.event ? ' · 活動' : '') : it.type === 'case' ? esc(it.ind) : it.type === 'video' ? esc(it.vtype) + ' · ' + esc(it.dur) :
+    var meta = it.type === 'news' ? dateLabel(it) + (it.event ? ' · 活動' : '') : it.type === 'case' ? esc(it.ind) : it.type === 'video' ? esc(it.dur) :
       esc(it.year) + ' · ' + esc(it.rtype);
     return '<a class="lc-card lc-card--col" href="' + href + '"' + ext + '><div class="lc-thumb' + (it.type === 'video' ? ' lc-thumb--video' : '') + '">' + slot(it, i, TYPE_LABEL[it.type]) +
       '<span class="nr-type nr-type--' + it.type + '">' + TYPE_LABEL[it.type] + '</span>' + (it.type === 'video' ? '<div class="lc-playbtn"><i class="fa-solid fa-play"></i></div>' : '') + '</div>' +
@@ -230,7 +232,7 @@
       return chips ? '<div class="cat-filter nr-row-filter"><span class="cat-filter__label">' + e.label + '</span><div class="cat-chips">' + chips + '</div></div>' : '';
     }).join('');
     document.getElementById('nrExtras').innerHTML = ex;
-    document.getElementById('nrClear').hidden = !activeFilters();
+    document.getElementById('nrClearLine').hidden = !activeFilters();
   }
 
   function renderList() {
@@ -259,7 +261,6 @@
 
   function render(push) {
     document.getElementById('nrQ').value = state.q;
-    document.getElementById('nrHint').textContent = TABS.filter(function (t) { return t.key === state.tab; })[0].label === '全部' ? '各類型內容放在一起，用左上角標籤區分' : '';
     renderTabs(); renderFilters(); renderList(); writeUrl(push);
     var t = curTab(); document.title = (t.key === 'all' ? '最新消息' : t.label + '｜最新消息') + ' · uniXecure 智慧資安科技';
   }
@@ -283,12 +284,16 @@
       var parts = b.dataset.x.split('::'); state.x[parts[0]] = state.x[parts[0]] || new Set(); return toggle(state.x[parts[0]], parts[1]);
     }
     // 在篩選區或列表的空白處點一下就重置
-    var zone = e.target.closest('#nrFilters,#nrList,#nrPager');
-    if (zone && !e.target.closest('a,button,input,label') && !String(window.getSelection())) clearAll();
+    var zone = e.target.closest('.nr-hero,#nrFilterBand,.nr-list-main');
+    if (zone && !e.target.closest('a,button,input,label,.ux-search,.lc-card,.rep-card') && !String(window.getSelection())) clearAll();
   });
   document.getElementById('nrClear').addEventListener('click', clearAll);
   document.getElementById('nrQ').addEventListener('input', function (e) { state.q = e.target.value.trim(); state.page = 1; render(false); });
   window.addEventListener('popstate', function () { readUrl(); render(false); });
+  // 頁籤列吸頂後換成半透明毛玻璃底，沒吸頂時跟標題區同色融在一起
+  var tabsNav = document.getElementById('nrTabs');
+  function stuck() { tabsNav.classList.toggle('is-stuck', tabsNav.getBoundingClientRect().top <= 73); }
+  window.addEventListener('scroll', stuck, { passive: true }); stuck();
 
   readUrl(); render(false);
 })();
