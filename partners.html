@@ -163,21 +163,21 @@
 const LOGO_FALLBACK = 'ds/unixecure-logo-black.png';
 const ASSET_V = 'v=7';
 const brands = [
-  { name:'CHELPIS', logo:'assets/agents/chelpis.png' },
-  { name:'Delinea', logo:'assets/agents/delinea.png' },
-  { name:'illumio', logo:'assets/agents/illumio.svg' },
-  { name:'Claroty', logo:'assets/agents/claroty.png' },
-  { name:'Entrust', logo:'assets/agents/entrust.png' },
-  { name:'TrendAI', logo:'assets/agents/trendai.png' },
-  { name:'Rapid7', logo:'assets/agents/rapid7.png', href:'brand-detail.html' },
-  { name:'CelloPoint', logo:'assets/agents/cellopoint.png' },
-  { name:'Invicti', logo:'assets/agents/invicti.png' },
-  { name:'Recorded Future', logo:'assets/agents/recordedfuture.svg' },
-  { name:'Tufin', logo:'assets/agents/tufin.png' },
-  { name:'OPSWAT', logo:'assets/agents/opswat.svg' },
-  { name:'NEiTHNET', logo:'assets/agents/neithnet.png' },
-  { name:'AuthenTrend', logo:'assets/agents/authentrend.png' },
-  { name:'eLock', logo:'assets/agents/elock.png' },
+  { name:'CHELPIS', id:'chelpis', logo:'assets/agents/chelpis.png' },
+  { name:'Delinea', id:'delinea', logo:'assets/agents/delinea.png' },
+  { name:'illumio', id:'illumio', logo:'assets/agents/illumio.svg' },
+  { name:'Claroty', id:'claroty', logo:'assets/agents/claroty.png' },
+  { name:'Entrust', id:'entrust', logo:'assets/agents/entrust.png' },
+  { name:'TrendAI', id:'tippingpoint', logo:'assets/agents/trendai.png' },
+  { name:'Rapid7', id:'rapid7', logo:'assets/agents/rapid7.png' },
+  { name:'CelloPoint', id:'cellopoint', logo:'assets/agents/cellopoint.png' },
+  { name:'Invicti', id:'invicti', logo:'assets/agents/invicti.png' },
+  { name:'Recorded Future', id:'recordedfuture', logo:'assets/agents/recordedfuture.svg' },
+  { name:'Tufin', id:'tufin', logo:'assets/agents/tufin.png' },
+  { name:'OPSWAT', id:'opswat', logo:'assets/agents/opswat.svg' },
+  { name:'NEiTHNET', id:'neithnet', logo:'assets/agents/neithnet.png' },
+  { name:'AuthenTrend', id:'authentrend', logo:'assets/agents/authentrend.png' },
+  { name:'eLock', id:'elock', logo:'assets/agents/elock.png' },
 ];
 const brandLogosWhite = {
   'Claroty': 'assets/agents-white/claroty-white.png',
@@ -212,7 +212,7 @@ function render() {
     return;
   }
   grid.innerHTML = items.map(b => `
-    <a class="b-tile" href="${b.href || '#'}">
+    <a class="b-tile" href="product.html?id=${b.id}">
       <span class="b-tile__logo-slot">${logoMarkup(b)}</span>
       <span class="b-tile__name">${b.name}</span>
       <span class="b-tile__cue">查看合作方案 <i class="fa-solid fa-arrow-right"></i></span>

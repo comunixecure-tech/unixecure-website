@@ -16,7 +16,13 @@
   window.UXC = {
     data: D, CAT: CAT, DOM: DOM, PROD: PROD, esc: esc,
     href: function (p) { return p.href || ('product.html?id=' + encodeURIComponent(p.id)); },
-    logo: function (p) { return '<div class="logo-plate"><img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '" loading="lazy" /></div>'; },
+    logo: function (p) {
+      var alt = ' alt="' + esc(p.name) + '" loading="lazy"';
+      var imgs = p.logoDark
+        ? '<img class="logo-l" src="' + esc(p.logo) + '"' + alt + ' /><img class="logo-d" src="' + esc(p.logoDark) + '"' + alt + ' />'
+        : '<img class="logo-auto" src="' + esc(p.logo) + '"' + alt + ' />';
+      return '<div class="logo-plate">' + imgs + '</div>';
+    },
     meta: function (p) { return CAT[p.cat].name; },
     domPills: function (p, linked) {
       return p.dom.map(function (k) {

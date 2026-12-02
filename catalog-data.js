@@ -111,7 +111,8 @@ window.UX_CATALOG = {
      "label": "ATKey.Card 無密碼",
      "url": "https://www.youtube.com/watch?v=mBZ9W_y6L8Y"
     }
-   ]
+   ],
+   "logoDark": "assets/agents-white/authentrend-white.png"
   },
   {
    "id": "cellopoint",
@@ -151,7 +152,8 @@ window.UX_CATALOG = {
      "label": "郵件統一威脅管理",
      "url": "https://www.youtube.com/watch?v=ymAyX8mdz_Y"
     }
-   ]
+   ],
+   "logoDark": "assets/agents-white/cellopoint-white.png"
   },
   {
    "id": "claroty",
@@ -191,7 +193,8 @@ window.UX_CATALOG = {
      "label": "xDome Overview",
      "url": "https://www.youtube.com/watch?v=eGvoMWONyCU"
     }
-   ]
+   ],
+   "logoDark": "assets/agents-white/claroty-white.png"
   },
   {
    "id": "delinea",
@@ -232,7 +235,8 @@ window.UX_CATALOG = {
      "label": "零常駐特權 JIT",
      "url": "https://www.youtube.com/watch?v=LJQ3fgA3WFY"
     }
-   ]
+   ],
+   "logoDark": "assets/agents-white/delinea-white.png"
   },
   {
    "id": "elock",
@@ -300,7 +304,8 @@ window.UX_CATALOG = {
      "url": "https://nshielddocs.entrust.com/interops-docs/entrust-pki-hub/intro.html"
     }
    ],
-   "shot": "assets/catalog/shots/entrust.jpg"
+   "shot": "assets/catalog/shots/entrust.jpg",
+   "logoDark": "assets/agents-white/entrust-white.png"
   },
   {
    "id": "illumio",
@@ -341,7 +346,8 @@ window.UX_CATALOG = {
      "url": "https://www.youtube.com/watch?v=Y5Z2fH7HkEM"
     }
    ],
-   "shot": "assets/catalog/shots/illumio_map.jpg"
+   "shot": "assets/catalog/shots/illumio_map.jpg",
+   "logoDark": "assets/agents-white/illumio-white.svg"
   },
   {
    "id": "invicti",
@@ -381,7 +387,8 @@ window.UX_CATALOG = {
      "label": "60 秒完成掃描設定",
      "url": "https://www.youtube.com/shorts/OJ6yKfYzjCQ"
     }
-   ]
+   ],
+   "logoDark": "assets/agents-white/invicti-white.png"
   },
   {
    "id": "neithnet",
@@ -492,6 +499,40 @@ window.UX_CATALOG = {
      "type": "video",
      "label": "Exposure Command",
      "url": "https://www.youtube.com/watch?v=LbHH7_QcB5o"
+    }
+   ],
+   "logoDark": "assets/agents-white/rapid7-white.png",
+   "items": [
+    {
+     "name": "InsightAppSec",
+     "sub": "網站應用程式安全防護",
+     "tag": "Cybersecurity 資安"
+    },
+    {
+     "name": "InsightCloudSec",
+     "sub": "雲端資安解決方案",
+     "tag": "雲端安全"
+    },
+    {
+     "name": "InsightIDR",
+     "sub": "XDR + SIEM 解決方案",
+     "tag": "Cybersecurity 資安",
+     "href": "brand-product-detail.html"
+    },
+    {
+     "name": "Threat Command",
+     "sub": "外部威脅情資解決方案",
+     "tag": "Cybersecurity 資安"
+    },
+    {
+     "name": "Metasploit Pro",
+     "sub": "滲透測試工具",
+     "tag": "滲透測試"
+    },
+    {
+     "name": "Nexpose",
+     "sub": "弱點掃描管理系統",
+     "tag": "弱點管理"
     }
    ]
   },
@@ -707,7 +748,8 @@ window.UX_CATALOG = {
      "url": "https://www.youtube.com/watch?v=ddwtuyJESQI"
     }
    ],
-   "shot": "assets/catalog/shots/zscaler.jpg"
+   "shot": "assets/catalog/shots/zscaler.jpg",
+   "logoDark": "assets/catalog/logos/zscaler-white.png"
   },
   {
    "id": "vulcan",
@@ -748,7 +790,8 @@ window.UX_CATALOG = {
      "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=13&id=735952"
     }
    ],
-   "shot": "assets/catalog/shots/vulcan.webp"
+   "shot": "assets/catalog/shots/vulcan.webp",
+   "logoDark": "assets/catalog/logos/vulcan-white.png"
   },
   {
    "id": "tippingpoint",
@@ -819,7 +862,8 @@ window.UX_CATALOG = {
      "url": "https://www.ctee.com.tw/news/20260429701998-430502"
     }
    ],
-   "shot": "assets/catalog/shots/pqscan.jpg"
+   "shot": "assets/catalog/shots/pqscan.jpg",
+   "logoDark": "assets/agents/chelpis-white.png"
   },
   {
    "id": "janus",
@@ -903,7 +947,8 @@ window.UX_CATALOG = {
     }
    ],
    "shot": "assets/products/heis-dashboard-shot.png",
-   "href": "heis.html"
+   "href": "heis.html",
+   "logoDark": "assets/products/HEIS-white.svg"
   },
   {
    "id": "sesc",
@@ -954,7 +999,8 @@ window.UX_CATALOG = {
      "url": "",
      "soon": true
     }
-   ]
+   ],
+   "logoDark": "assets/products/LUCAS-white.svg"
   },
   {
    "id": "raven",
@@ -983,7 +1029,8 @@ window.UX_CATALOG = {
     }
    ],
    "shot": "assets/products/raven-dashboard.png",
-   "href": "raven.html"
+   "href": "raven.html",
+   "logoDark": "assets/products/RAVEN-white.svg"
   },
   {
    "id": "srmas",
@@ -1008,7 +1055,8 @@ window.UX_CATALOG = {
      "label": "CIO Taiwan：MOC 四大主力產品",
      "url": "https://www.cio.com.tw/?p=61289"
     }
-   ]
+   ],
+   "logoDark": "assets/products/SRMAS-white.svg"
   },
   {
    "id": "uberagent",
@@ -1018,7 +1066,7 @@ window.UX_CATALOG = {
    "dom": [
     "soc"
    ],
-   "logo": "assets/catalog/logos/uberagent.jpg",
+   "logo": "assets/catalog/logos/uberagent.png",
    "tag": "端點體驗與安全，一個代理看兩面。",
    "desc": "蒐集裝置效能、使用者體驗、應用程式與端點活動等遙測資料，提供 70+ 儀表板與端點安全分析（ESA）威脅偵測引擎，支援 IT 問題分析與資安調查，可與既有 EDR 互補。",
    "caps": [
@@ -1162,7 +1210,8 @@ window.UX_CATALOG = {
      "label": "精誠 × 台灣大「資安心」",
      "url": "https://uanalyze.com.tw/articles/6549334352"
     }
-   ]
+   ],
+   "logoDark": "ds/unixecure-logo-white.png"
   },
   {
    "id": "health",
@@ -1187,7 +1236,8 @@ window.UX_CATALOG = {
      "label": "精誠 × 台灣大「資安心」",
      "url": "https://uanalyze.com.tw/articles/6549334352"
     }
-   ]
+   ],
+   "logoDark": "ds/unixecure-logo-white.png"
   },
   {
    "id": "pentest",
@@ -1212,7 +1262,8 @@ window.UX_CATALOG = {
      "label": "CIO Taiwan：智慧資安",
      "url": "https://www.cio.com.tw/tag/unixecure/"
     }
-   ]
+   ],
+   "logoDark": "ds/unixecure-logo-white.png"
   }
  ],
  "scenarios": [

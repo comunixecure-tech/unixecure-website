@@ -61,6 +61,7 @@
   }).join('');
 
   var scen = UXC.scenariosOf(p.id);
+  var items = p.items || [];
   var related = UXC.data.products.filter(function (x) {
     return x.id !== p.id && x.dom.some(function (k) { return p.dom.indexOf(k) > -1; });
   }).slice(0, 6);
@@ -83,14 +84,21 @@
     '</div>' +
     (res ? '<aside><h3 class="pd-h3">相關資源</h3><div class="pd-res">' + res + '</div></aside>' : '') +
     '</div></section>' +
-    (scen.length ? '<section class="cat-sec"><div class="wrap"><h2 class="cat-sec__title">搭配這項產品的解決方案</h2><div class="sc-grid">' +
+    (items.length ? '<section class="cat-sec"><div class="wrap"><h2 class="cat-sec__title">' + esc(p.name) + ' 旗下產品</h2><div class="pc-grid">' +
+      items.map(function (it) {
+        var tag = it.href ? 'a' : 'div';
+        return '<' + tag + ' class="pc-card' + (it.href ? '' : ' pc-card--static') + '"' + (it.href ? ' href="' + esc(it.href) + '"' : '') + '>' +
+          '<div class="pc-card__meta">' + esc(p.name) + '</div><h3 class="pc-card__name">' + esc(it.name) + '</h3>' +
+          '<p class="pc-card__sub">' + esc(it.sub) + '</p><div class="pc-card__doms"><span class="dom-pill">' + esc(it.tag) + '</span></div></' + tag + '>';
+      }).join('') + '</div></div></section>' : '') +
+    (scen.length ? '<section class="cat-sec' + (items.length ? ' cat-sec--wash' : '') + '"><div class="wrap"><h2 class="cat-sec__title">搭配這項產品的解決方案</h2><div class="sc-grid">' +
       scen.map(function (s) {
         var st = s.steps.filter(function (x) { return x.products.indexOf(p.id) > -1; })[0];
         return '<a class="sc-card" href="solution.html?id=' + s.id + '"><div class="sc-card__ic"><i class="fa-solid ' + s.icon + '"></i></div>' +
           '<h3 class="sc-card__name">' + esc(s.name) + '</h3><p class="sc-card__pain">' + esc(s.pain) + '</p>' +
           '<div class="sc-card__steps">在這個方案負責：<b>' + esc(st.title) + '</b></div></a>';
       }).join('') + '</div></div></section>' : '') +
-    (related.length ? '<section class="cat-sec cat-sec--wash"><div class="wrap"><h2 class="cat-sec__title">同領域的其他產品</h2><div class="pc-grid">' +
+    (related.length ? '<section class="cat-sec' + ((items.length ? 1 : 0) + (scen.length ? 1 : 0) === 1 ? ' cat-sec--wash' : '') + '"><div class="wrap"><h2 class="cat-sec__title">同領域的其他產品</h2><div class="pc-grid">' +
       related.map(function (x) {
         return '<a class="pc-card" href="' + UXC.href(x) + '">' + UXC.logo(x) + '<div class="pc-card__meta">' + esc(UXC.meta(x)) + '</div>' +
           '<h3 class="pc-card__name">' + esc(x.name) + '</h3><p class="pc-card__sub">' + esc(x.sub) + '</p><p class="pc-card__tag">' + esc(x.tag) + '</p></a>';

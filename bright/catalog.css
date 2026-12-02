@@ -21,10 +21,14 @@
 .cat-clear[hidden]{display:none}
 @media(max-width:640px){.cat-filter{flex-direction:column;gap:6px}.cat-filter__label{line-height:1.4;flex:none}}
 
-/* logo 底板：深色模式也維持白底，品牌 logo 才看得清楚 */
-.logo-plate{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;border:1px solid var(--b-line)}
-[data-theme="dark"] .logo-plate{border-color:transparent}
+/* logo 區：深色模式比照代理產品頁，有白色版就換白色版，沒有就轉成白色 */
+.logo-plate{display:flex;align-items:center;justify-content:center;background:var(--b-card);border-radius:10px;border:1px solid var(--b-line)}
+[data-theme="dark"] .logo-plate{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08)}
 .logo-plate img{max-width:78%;max-height:64%;object-fit:contain;display:block}
+.logo-plate .logo-d{display:none}
+[data-theme="dark"] .logo-plate .logo-l{display:none}
+[data-theme="dark"] .logo-plate .logo-d{display:block}
+[data-theme="dark"] .logo-plate .logo-auto{filter:brightness(0) invert(1)}
 
 /* 產品卡 */
 .pc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -32,6 +36,7 @@
 @media(max-width:600px){.pc-grid{grid-template-columns:1fr}}
 .pc-card{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:16px;background:var(--b-card);box-shadow:var(--b-shadow-sm);color:inherit;text-decoration:none;transition:transform .25s var(--b-ease),box-shadow .25s var(--b-ease)}
 .pc-card:hover{transform:translateY(-3px);box-shadow:var(--b-shadow)}
+.pc-card--static:hover{transform:none;box-shadow:var(--b-shadow-sm)}
 .pc-card .logo-plate{height:72px}
 .pc-card__meta{font-size:12px;font-weight:600;color:var(--b-indigo)}
 .pc-card__name{font-size:18px;font-weight:700;color:var(--b-ink);margin:0;line-height:1.4}

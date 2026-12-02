@@ -186,9 +186,7 @@
           <a class="nav__drop-product" href="#"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="SRMAS"><use href="#lg-srmas"></use></svg><span class="nav__drop-pdesc">系統資源監控暨告警系統</span></a>
           <a class="nav__drop-product" href="#"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="LUCAS"><use href="#lg-lucas"></use></svg><span class="nav__drop-pdesc">跡證保存系統</span></a>
           <div class="nav__drop-divider"></div>
-          <a class="nav__drop-link" href="#">資安健診</a>
           <a class="nav__drop-link" href="products.html?cat=agency">代理產品</a>
-          ${dropLink('products', 'products.html', '所有產品與服務')}
         </div>
       </div>
       <div class="nav__item">${link('solutions', 'solutions.html', '解決方案')}</div>
@@ -232,14 +230,12 @@
 <div class="nav__mobile" id="navMobile" aria-hidden="true">
   <div class="nav__mobile-body">
     <a class="nav__m-link" href="about.html">關於我們</a>
-    <div class="nav__m-label">服務項目</div>
+    <a class="nav__m-label" href="products.html">服務項目</a>
     <a class="nav__m-link nav__m-sub" href="raven.html">RAVEN 資安監控維運中心</a>
     <a class="nav__m-link nav__m-sub" href="#">HEIS 資安意識人因分析系統</a>
     <a class="nav__m-link nav__m-sub" href="#">SRMAS 系統資源監控暨告警系統</a>
     <a class="nav__m-link nav__m-sub" href="#">LUCAS 跡證保存系統</a>
-    <a class="nav__m-link nav__m-sub" href="#">資安健診</a>
     <a class="nav__m-link nav__m-sub" href="products.html?cat=agency">代理產品</a>
-    <a class="nav__m-link nav__m-sub" href="products.html">所有產品與服務</a>
     <div class="nav__m-divider"></div>
     <a class="nav__m-link" href="solutions.html">解決方案</a>
     <div class="nav__m-label">最新消息</div>
