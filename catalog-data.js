@@ -506,33 +506,116 @@ window.UX_CATALOG = {
     {
      "name": "InsightAppSec",
      "sub": "網站應用程式安全防護",
-     "tag": "Cybersecurity 資安"
+     "tag": "Cybersecurity 資安",
+     "group": "cyber"
     },
     {
      "name": "InsightCloudSec",
      "sub": "雲端資安解決方案",
-     "tag": "雲端安全"
+     "tag": "雲端安全",
+     "group": "cloud"
     },
     {
      "name": "InsightIDR",
      "sub": "XDR + SIEM 解決方案",
      "tag": "Cybersecurity 資安",
-     "href": "brand-product-detail.html"
+     "href": "brand-product-detail.html",
+     "group": "cyber"
     },
     {
      "name": "Threat Command",
      "sub": "外部威脅情資解決方案",
-     "tag": "Cybersecurity 資安"
+     "tag": "Cybersecurity 資安",
+     "group": "cyber"
     },
     {
      "name": "Metasploit Pro",
      "sub": "滲透測試工具",
-     "tag": "滲透測試"
+     "tag": "滲透測試",
+     "group": "vuln"
     },
     {
      "name": "Nexpose",
      "sub": "弱點掃描管理系統",
-     "tag": "弱點管理"
+     "tag": "弱點管理",
+     "group": "vuln"
+    }
+   ],
+   "slogan": "The world's only practitioner-first security solutions are here",
+   "itemGroups": [
+    {
+     "key": "cyber",
+     "name": "Cybersecurity 資安"
+    },
+    {
+     "key": "cloud",
+     "name": "雲端安全"
+    },
+    {
+     "key": "vuln",
+     "name": "弱點與滲透測試"
+    }
+   ],
+   "related": [
+    {
+     "type": "case",
+     "title": "某金融業者導入 Rapid7 InsightIDR，強化跨環境威脅偵測與應變效率",
+     "date": "",
+     "thumb": "assets/placeholder-case-pic-1.png"
+    },
+    {
+     "type": "video",
+     "title": "Rapid7 InsightAppSec 產品介紹",
+     "date": "",
+     "thumb": "assets/placeholder-video-thumb-2.png"
+    },
+    {
+     "type": "event",
+     "title": "滲透測試實務工作坊",
+     "date": "2026 / 10 / 02",
+     "thumb": "assets/placeholder/ph-07.avif"
+    },
+    {
+     "type": "event",
+     "title": "Rapid7 資安趨勢論壇：從偵測到應變",
+     "date": "2026 / 09 / 10",
+     "thumb": "assets/placeholder/ph-13.avif"
+    },
+    {
+     "type": "news",
+     "title": "Rapid7 發布年度威脅情資報告，揭露常見攻擊路徑",
+     "date": "2026 / 06 / 12",
+     "thumb": "assets/placeholder/ph-06.avif"
+    },
+    {
+     "type": "case",
+     "title": "某製造業者以 Nexpose 建立全廠區資產弱點盤點與修補流程",
+     "date": "",
+     "thumb": "assets/placeholder-case-pic-2.png"
+    },
+    {
+     "type": "video",
+     "title": "雲端資安治理實務分享",
+     "date": "",
+     "thumb": "assets/placeholder-video-thumb.png"
+    },
+    {
+     "type": "video",
+     "title": "滲透測試導入案例解析",
+     "date": "",
+     "thumb": "assets/placeholder-video-thumb-3.png"
+    },
+    {
+     "type": "news",
+     "title": "uniXecure 攜手 Rapid7 舉辦雲端安全實戰工作坊",
+     "date": "2026 / 05 / 03",
+     "thumb": "assets/placeholder/ph-01.avif"
+    },
+    {
+     "type": "news",
+     "title": "InsightCloudSec 新增多雲態勢管理功能",
+     "date": "2026 / 03 / 21",
+     "thumb": "assets/placeholder/ph-04.avif"
     }
    ]
   },

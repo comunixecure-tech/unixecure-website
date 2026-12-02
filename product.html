@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="bright/bright.css" />
 <link rel="stylesheet" href="bright/sections.css" />
 <link rel="stylesheet" href="bright/back-to-top.css" />
+<link rel="stylesheet" href="bright/product.css?v=2" />
 <link rel="stylesheet" href="bright/catalog.css" />
 </head>
 <body>
@@ -66,6 +67,48 @@
     return x.id !== p.id && x.dom.some(function (k) { return p.dom.indexOf(k) > -1; });
   }).slice(0, 6);
 
+  var info = p.related || [];
+  var TAGS = { news: '新聞', event: '活動', video: '影片', case: '成功案例', link: '相關連結' };
+
+  function itemCard(it) {
+    var tag = it.href ? 'a' : 'div';
+    return '<' + tag + ' class="pc-card' + (it.href ? '' : ' pc-card--static') + '" data-group="' + esc(it.group || '') + '"' + (it.href ? ' href="' + esc(it.href) + '"' : '') + '>' +
+      '<div class="pc-card__meta">' + esc(p.name) + '</div><h3 class="pc-card__name">' + esc(it.name) + '</h3>' +
+      '<p class="pc-card__sub">' + esc(it.sub) + '</p><div class="pc-card__doms"><span class="dom-pill">' + esc(it.tag) + '</span></div></' + tag + '>';
+  }
+  function groupTabs() {
+    var gs = p.itemGroups || [];
+    if (gs.length < 2) return '';
+    return '<div class="cat-chips" id="itemTabs" style="margin-bottom:24px"><button type="button" class="cat-chip is-on" data-g="">全部<span class="cat-chip__n">' + items.length + '</span></button>' +
+      gs.map(function (g) {
+        var n = items.filter(function (it) { return it.group === g.key; }).length;
+        return '<button type="button" class="cat-chip" data-g="' + esc(g.key) + '">' + esc(g.name) + '<span class="cat-chip__n">' + n + '</span></button>';
+      }).join('') + '</div>';
+  }
+
+  var sections = [];
+  if (items.length) sections.push('<h2 class="cat-sec__title">' + esc(p.name) + ' 旗下產品</h2>' + groupTabs() + '<div class="pc-grid" id="itemGrid">' + items.map(itemCard).join('') + '</div>');
+  if (scen.length) sections.push('<h2 class="cat-sec__title">搭配這項產品的解決方案</h2><div class="sc-grid">' +
+    scen.map(function (s) {
+      var st = s.steps.filter(function (x) { return x.products.indexOf(p.id) > -1; })[0];
+      return '<a class="sc-card" href="solution.html?id=' + s.id + '"><div class="sc-card__ic"><i class="fa-solid ' + s.icon + '"></i></div>' +
+        '<h3 class="sc-card__name">' + esc(s.name) + '</h3><p class="sc-card__pain">' + esc(s.pain) + '</p>' +
+        '<div class="sc-card__steps">在這個方案負責：<b>' + esc(st.title) + '</b></div></a>';
+    }).join('') + '</div>');
+  if (related.length) sections.push('<h2 class="cat-sec__title">同領域的其他產品</h2><div class="pc-grid">' +
+    related.map(function (x) {
+      return '<a class="pc-card" href="' + UXC.href(x) + '">' + UXC.logo(x) + '<div class="pc-card__meta">' + esc(UXC.meta(x)) + '</div>' +
+        '<h3 class="pc-card__name">' + esc(x.name) + '</h3><p class="pc-card__sub">' + esc(x.sub) + '</p><p class="pc-card__tag">' + esc(x.tag) + '</p></a>';
+    }).join('') + '</div>');
+  if (info.length) sections.push('<div class="prod-related__head"><h2 class="cat-sec__title" style="margin:0">相關資訊</h2></div><div class="prod-related__grid" id="relatedGrid">' +
+    info.map(function (r, n) {
+      return '<a class="prod-related__card card-hover' + (n >= 4 ? ' is-hidden' : '') + '" href="#">' +
+        '<div class="prod-related__thumb"><img src="' + esc(r.thumb) + '" alt="" loading="lazy" /></div>' +
+        '<div class="prod-related__body"><span class="prod-related__tag prod-related__tag--' + esc(r.type) + '">' + esc(TAGS[r.type] || '') + '</span>' +
+        '<h3 class="prod-related__title">' + esc(r.title) + '</h3><span class="prod-related__date">' + esc(r.date) + '</span></div></a>';
+    }).join('') + '</div>' +
+    (info.length > 4 ? '<div class="prod-related__foot"><button class="btn btn--ghost prod-related__more" type="button" id="relatedMore">查看更多 <i class="fa-solid fa-chevron-down"></i></button></div>' : ''));
+
   page.innerHTML =
     '<header class="cat-detail-hero"><div class="wrap">' +
       '<nav class="breadcrumb" aria-label="麵包屑"><a href="index.html">首頁</a><span class="breadcrumb__sep">/</span><a href="products.html">產品總覽</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">' + esc(p.name) + '</span></nav>' +
@@ -73,6 +116,7 @@
         '<p class="pd-head__meta">' + esc(UXC.meta(p)) + '</p>' +
         '<h1 class="pd-head__name">' + esc(p.name) + '</h1>' +
         '<p class="pd-head__sub">' + esc(p.sub) + '</p>' +
+        (p.slogan ? '<p class="pd-head__slogan">' + esc(p.slogan) + '</p>' : '') +
         '<p class="pd-head__tag">' + esc(p.tag) + '</p>' +
         '<div class="pc-card__doms" style="margin-top:16px">' + UXC.domPills(p, true) + '</div>' +
       '</div></div>' +
@@ -84,25 +128,26 @@
     '</div>' +
     (res ? '<aside><h3 class="pd-h3">相關資源</h3><div class="pd-res">' + res + '</div></aside>' : '') +
     '</div></section>' +
-    (items.length ? '<section class="cat-sec"><div class="wrap"><h2 class="cat-sec__title">' + esc(p.name) + ' 旗下產品</h2><div class="pc-grid">' +
-      items.map(function (it) {
-        var tag = it.href ? 'a' : 'div';
-        return '<' + tag + ' class="pc-card' + (it.href ? '' : ' pc-card--static') + '"' + (it.href ? ' href="' + esc(it.href) + '"' : '') + '>' +
-          '<div class="pc-card__meta">' + esc(p.name) + '</div><h3 class="pc-card__name">' + esc(it.name) + '</h3>' +
-          '<p class="pc-card__sub">' + esc(it.sub) + '</p><div class="pc-card__doms"><span class="dom-pill">' + esc(it.tag) + '</span></div></' + tag + '>';
-      }).join('') + '</div></div></section>' : '') +
-    (scen.length ? '<section class="cat-sec' + (items.length ? ' cat-sec--wash' : '') + '"><div class="wrap"><h2 class="cat-sec__title">搭配這項產品的解決方案</h2><div class="sc-grid">' +
-      scen.map(function (s) {
-        var st = s.steps.filter(function (x) { return x.products.indexOf(p.id) > -1; })[0];
-        return '<a class="sc-card" href="solution.html?id=' + s.id + '"><div class="sc-card__ic"><i class="fa-solid ' + s.icon + '"></i></div>' +
-          '<h3 class="sc-card__name">' + esc(s.name) + '</h3><p class="sc-card__pain">' + esc(s.pain) + '</p>' +
-          '<div class="sc-card__steps">在這個方案負責：<b>' + esc(st.title) + '</b></div></a>';
-      }).join('') + '</div></div></section>' : '') +
-    (related.length ? '<section class="cat-sec' + ((items.length ? 1 : 0) + (scen.length ? 1 : 0) === 1 ? ' cat-sec--wash' : '') + '"><div class="wrap"><h2 class="cat-sec__title">同領域的其他產品</h2><div class="pc-grid">' +
-      related.map(function (x) {
-        return '<a class="pc-card" href="' + UXC.href(x) + '">' + UXC.logo(x) + '<div class="pc-card__meta">' + esc(UXC.meta(x)) + '</div>' +
-          '<h3 class="pc-card__name">' + esc(x.name) + '</h3><p class="pc-card__sub">' + esc(x.sub) + '</p><p class="pc-card__tag">' + esc(x.tag) + '</p></a>';
-      }).join('') + '</div></div></section>' : '');
+    sections.map(function (html, n) {
+      return '<section class="cat-sec' + (n % 2 ? ' cat-sec--wash' : '') + '"><div class="wrap">' + html + '</div></section>';
+    }).join('');
+
+  var tabs = document.getElementById('itemTabs');
+  if (tabs) tabs.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-g]');
+    if (!b) return;
+    tabs.querySelectorAll('[data-g]').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+    document.querySelectorAll('#itemGrid [data-group]').forEach(function (c) {
+      c.style.display = !b.dataset.g || c.dataset.group === b.dataset.g ? '' : 'none';
+    });
+  });
+  var more = document.getElementById('relatedMore');
+  if (more) more.addEventListener('click', function () {
+    var open = more.dataset.open !== '1';
+    more.dataset.open = open ? '1' : '';
+    document.querySelectorAll('#relatedGrid .prod-related__card').forEach(function (c, n) { if (n >= 4) c.classList.toggle('is-hidden', !open); });
+    more.innerHTML = open ? '收起 <i class="fa-solid fa-chevron-up"></i>' : '查看更多 <i class="fa-solid fa-chevron-down"></i>';
+  });
 })();
 </script>
 <site-back-to-top></site-back-to-top>
