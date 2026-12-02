@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="bright/content-cards.css" />
 <link rel="stylesheet" href="bright/list-page.css" />
 <link rel="stylesheet" href="bright/hero-art.css" />
+<link rel="stylesheet" href="bright/hero-orbit.css" />
 <script src="image-slot.js"></script>
   <style>
     /* CTA 漸層由 bright/sections.css .cases-sec + .cta 統一管理 */
@@ -96,57 +97,19 @@
 
         <!-- right: bespoke abstract art piece — a faceted gem drifting amid orbit rings and light-trails -->
         <div class="hero__visual reveal">
-          <div class="hero-art hero-art--home" aria-hidden="true">
+          <div class="hero-art hero-art--home hero-orbit" role="group" aria-label="八大防護領域">
             <div class="hero-art__stage">
               <div class="hero-art__grid"></div>
               <div class="hero-art__glow hero-art__glow--indigo"></div>
               <div class="hero-art__glow hero-art__glow--amber"></div>
               <div class="hero-art__glow hero-art__glow--magenta"></div>
-
-              <div class="hn__pane hn__pane--a"></div>
-              <div class="hn__pane hn__pane--b"></div>
-
-              <svg class="hn__comet" viewBox="0 0 500 510" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="hnComet1" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#7997e1" stop-opacity="0" />
-                    <stop offset="55%" stop-color="#c9d5f4" stop-opacity=".65" />
-                    <stop offset="100%" stop-color="#7997e1" stop-opacity="0" />
-                  </linearGradient>
-                  <linearGradient id="hnComet2" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#ffb415" stop-opacity="0" />
-                    <stop offset="50%" stop-color="#ffe288" stop-opacity=".6" />
-                    <stop offset="100%" stop-color="#ffb415" stop-opacity="0" />
-                  </linearGradient>
-                </defs>
-                <path class="hn__comet-path" d="M-30,120 C120,40 260,90 540,10" stroke="url(#hnComet1)" stroke-width="2" fill="none" stroke-linecap="round"></path>
-                <path class="hn__comet-path hn__comet-path--2" d="M-30,430 C160,470 300,400 540,460" stroke="url(#hnComet2)" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+              <svg class="ho__rings" id="hoRings" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ho__ring ho__ring--dash" cx="50" cy="50" r="22" />
+                <circle class="ho__ring" cx="50" cy="50" r="36" />
+                <circle class="ho__ring ho__ring--dash ho__ring--rev" cx="50" cy="50" r="46" />
               </svg>
-
-              <div class="hn__orbit hn__orbit--a">
-                <span class="hn__orbit-dot"></span>
-              </div>
-              <div class="hn__orbit hn__orbit--b">
-                <div class="hn__orbit-spin">
-                  <span class="hn__orbit-dot hn__orbit-dot--amber"></span>
-                </div>
-              </div>
-
-              <div class="hn__core-wrap">
-                <span class="hn__core-glow"></span>
-                <div class="hn__facet hn__facet--1"></div>
-                <div class="hn__facet hn__facet--2"></div>
-                <div class="hn__facet hn__facet--3"></div>
-              </div>
-
-              <span class="hero-art__node hero-art__node--1"></span>
-              <span class="hero-art__node hero-art__node--2"></span>
-              <span class="hero-art__node hero-art__node--3"></span>
-              <span class="hero-art__node hero-art__node--4"></span>
-              <span class="hn__star hn__star--1"></span>
-              <span class="hn__star hn__star--2"></span>
-              <span class="hn__star hn__star--3"></span>
-              <span class="hn__star hn__star--4"></span>
+              <div class="ho__core"><span class="ho__hex"></span><img src="ds/unixecure-logo-white.png" alt="uniXecure 智慧資安科技" /></div>
+              <div class="ho__nodes" id="hoNodes"></div>
             </div>
           </div>
         </div>
@@ -636,6 +599,40 @@
 
     // ── hamburger menu ─────────────────────────────────────────
       </script>
+<script src="catalog-data.js"></script>
+<script>
+(function () {
+  var D = window.UX_CATALOG, rings = document.getElementById('hoRings'), box = document.getElementById('hoNodes');
+  if (!D || !rings || !box) return;
+  var R = 36, ns = 'http://www.w3.org/2000/svg', nodes = [], flows = [];
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  D.domains.forEach(function (d, i) {
+    var a = -Math.PI / 2 + i * 2 * Math.PI / D.domains.length, x = 50 + R * Math.cos(a), y = 50 + R * Math.sin(a);
+    var n = D.products.filter(function (p) { return p.dom.indexOf(d.key) > -1; }).length;
+    function line(cls) {
+      var l = document.createElementNS(ns, 'line');
+      l.setAttribute('class', cls); l.setAttribute('x1', 50); l.setAttribute('y1', 50); l.setAttribute('x2', x.toFixed(2)); l.setAttribute('y2', y.toFixed(2));
+      rings.appendChild(l); return l;
+    }
+    line('ho__spoke');
+    var f = line('ho__flow'); f.style.setProperty('--d', (i * 0.18).toFixed(2) + 's'); flows.push(f);
+    var el = document.createElement('a');
+    el.className = 'ho__node'; el.href = 'products.html?dom=' + d.key; el.title = d.line;
+    el.style.setProperty('--x', x.toFixed(2) + '%'); el.style.setProperty('--y', y.toFixed(2) + '%');
+    el.innerHTML = '<span class="ho__ic"><i class="fa-solid ' + d.icon + '"></i></span><span class="ho__name">' + esc(d.name) + '<span class="ho__n">' + n + ' 項</span></span>';
+    box.appendChild(el); nodes.push(el);
+  });
+  var cur = 0, paused = false;
+  function light() {
+    nodes.forEach(function (n, i) { n.classList.toggle('is-lit', i === cur); flows[i].classList.toggle('is-lit', i === cur); });
+    cur = (cur + 1) % nodes.length;
+  }
+  box.addEventListener('mouseover', function (e) { var n = e.target.closest('.ho__node'); if (!n) return; paused = true; cur = nodes.indexOf(n); light(); cur = (cur + 1) % nodes.length; });
+  box.addEventListener('mouseleave', function () { paused = false; });
+  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { if (!paused) light(); }, 1800);
+  light();
+})();
+</script>
 <site-back-to-top></site-back-to-top>  <script src="site-chrome.js"></script>
 </body>
 </html>
