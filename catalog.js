@@ -25,12 +25,15 @@
     logo: function (p) { return '<div class="logo-plate">' + UXC.logoImgs(p) + '</div>'; },
     catTag: function (p) { return '<span class="cat-tag cat-tag--' + p.cat + '">' + esc(CAT[p.cat].name) + '</span>'; },
     // compact：解決方案步驟用，名稱下面改放產品說明，讓人看得懂這一步用的是什麼
+    // 卡片頂端色條與漸層用類別色；compact 給解決方案步驟用，不放類別與領域
     tile: function (p, compact) {
-      var body = compact === true
-        ? '<span class="b-tile__sub">' + esc(p.sub) + '</span>'
-        : UXC.catTag(p) + '<span class="b-tile__doms">' + UXC.domPills(p, false) + '</span>';
-      return '<a class="b-tile" href="' + UXC.href(p) + '"><span class="b-tile__logo-slot">' + UXC.logoImgs(p) + '</span>' +
-        '<span class="b-tile__title">' + esc(p.name) + '</span>' + body + '</a>';
+      var full = compact !== true;
+      var doms = p.dom.map(function (k) { return '<span><i class="fa-solid ' + DOM[k].icon + '"></i>' + esc(DOM[k].name) + '</span>'; }).join('');
+      return '<a class="b-tile pt cat-tag--' + p.cat + '" href="' + UXC.href(p) + '">' +
+        (full ? '<span class="cat-tag cat-tag--' + p.cat + ' pt__cat">' + esc(CAT[p.cat].name) + '</span>' : '') +
+        '<span class="b-tile__logo-slot">' + UXC.logoImgs(p) + '</span>' +
+        '<span class="pt__name">' + esc(p.name) + '<span class="pt__sub">' + esc(p.sub) + '</span></span>' +
+        (full ? '<span class="pt__doms">' + doms + '</span>' : '') + '</a>';
     },
     meta: function (p) { return CAT[p.cat].name; },
     domPills: function (p, linked) {

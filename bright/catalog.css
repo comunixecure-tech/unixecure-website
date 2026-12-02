@@ -43,8 +43,7 @@ img.logo-d{display:none}
 [data-theme="dark"] .cat-tag--agency{--cc:#FFC766;--cb:rgba(255,180,21,.16)}
 [data-theme="dark"] .cat-tag--third{--cc:#CDA8EA;--cb:rgba(132,73,174,.22)}
 [data-theme="dark"] .cat-tag--invest{--cc:#F39CC2;--cb:rgba(219,72,137,.2)}
-.cat-chip__dot{width:8px;height:8px;border-radius:50%;background:var(--cc)}
-.cat-chip.is-on .cat-chip__dot{background:#fff}
+
 
 /* 產品卡：沿用代理產品頁的 logo 磚格式 */
 .b-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
@@ -54,12 +53,15 @@ img.logo-d{display:none}
 [data-theme="dark"] .b-tile:hover{box-shadow:0 8px 32px -4px rgba(0,0,0,.4)}
 .b-tile__logo-slot{width:160px;height:54px;margin:0 auto;display:flex;align-items:center;justify-content:center}
 .b-tile__logo-slot img{width:100%;height:100%;object-fit:contain}
-.b-grid .b-tile{aspect-ratio:auto;min-height:180px;padding:20px 14px 18px;gap:8px}
-.b-tile__logo-slot{margin-bottom:6px}
-.b-tile__title{font-size:15px;font-weight:700;color:var(--b-ink);text-align:center;line-height:1.4}
-.b-tile__doms{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:2px}
-.b-tile__doms .dom-pill{font-size:11px;padding:2px 7px}
-.b-tile__sub{font-size:12px;color:var(--b-ink-3);text-align:center;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.b-tile.pt{--cc:var(--b-indigo);--cb:var(--b-indigo-50);aspect-ratio:auto;min-height:220px;padding:52px 16px 0;gap:0;justify-content:flex-start;border-top:4px solid var(--cc);background:linear-gradient(180deg,var(--cb) 0,var(--b-card) 96px)}
+[data-theme="dark"] .b-tile.pt{background:linear-gradient(180deg,var(--cb) 0,rgba(24,26,44,.9) 96px)}
+.pt .pt__cat{position:absolute;top:12px;left:12px}
+.pt .b-tile__logo-slot{margin-bottom:14px}
+.pt__name{font-size:15px;font-weight:700;color:var(--b-ink);text-align:center;line-height:1.45;margin-bottom:16px}
+.pt__sub{display:block;font-size:13px;font-weight:400;color:var(--b-ink-2);margin-top:2px}
+.pt__doms{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:auto;width:100%;padding:12px 0 14px;border-top:1px solid var(--b-line);font-size:12px;color:var(--b-ink-4)}
+[data-theme="dark"] .pt__doms{border-color:rgba(255,255,255,.08)}
+.pt__doms i{margin-right:4px;font-size:11px}
 
 /* 品牌旗下產品卡：沿用舊品牌頁格式 */
 .bp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -143,26 +145,53 @@ a.dom-pill:hover{background:var(--b-indigo);color:#fff}
 .sf-pain .sf-label{color:var(--b-danger)}
 .sf-goal .sf-label{color:var(--b-green)}
 .sf-text{font-size:18px;font-weight:700;color:var(--b-ink);margin:0;line-height:1.6}
-.sf-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.sf-steps{display:grid;grid-template-columns:1fr 64px 1fr 64px 1fr 64px 1fr;align-items:stretch}
 @media(max-width:960px){.sf-steps{grid-template-columns:repeat(2,1fr);gap:16px}}
-@media(max-width:560px){.sf-steps{grid-template-columns:1fr;gap:36px}}
+@media(max-width:560px){.sf-steps{grid-template-columns:1fr;gap:0}}
 
-/* 步驟之間的虛線流動：痛點接第一步、最後一步接目標；兩欄排列時步驟之間不畫線 */
-.sf-link{width:2px;height:36px;margin-left:calc((100% - 96px) / 8);background:linear-gradient(180deg,var(--b-indigo) 50%,transparent 0) 0 0/2px 8px repeat-y;opacity:.55;animation:sf-flow-v .6s linear infinite}
-.sf-link--out{margin-left:calc(100% - (100% - 96px) / 8)}
-@media(max-width:960px){.sf-link--in{margin-left:calc((100% - 16px) / 4)}.sf-link--out{margin-left:calc(100% - (100% - 16px) / 4)}}
-@media(max-width:560px){.sf-link--in,.sf-link--out{margin-left:50%}}
-@media(min-width:961px){.sf-step:not(:last-child)::after{content:'';position:absolute;top:31px;right:-32px;width:32px;height:2px;background:linear-gradient(90deg,var(--b-indigo) 50%,transparent 0) 0 0/8px 2px repeat-x;opacity:.55;animation:sf-flow-h .6s linear infinite}}
-@media(max-width:560px){.sf-step:not(:last-child)::after{content:'';position:absolute;left:50%;bottom:-36px;width:2px;height:36px;margin-left:-1px;background:linear-gradient(180deg,var(--b-indigo) 50%,transparent 0) 0 0/2px 8px repeat-y;opacity:.55;animation:sf-flow-v .6s linear infinite}}
-@keyframes sf-flow-h{to{background-position:8px 0}}
-@keyframes sf-flow-v{to{background-position:0 8px}}
-@media(prefers-reduced-motion:reduce){.sf-link,.sf-step::after{animation:none!important}}
+/* 步驟連線：比照首頁三層架構圖（淡底線＋流動虛線＋箭頭圓點） */
+.sf-conn{position:relative;display:flex;align-items:center;justify-content:center}
+.sf-conn svg{position:absolute;overflow:visible}
+.sf-conn__h{left:0;top:50%;margin-top:-6px}
+.sf-conn__v{top:0;left:50%;margin-left:-6px;display:none}
+.sf-base{fill:none;stroke:rgba(60,73,186,.13);stroke-width:1.4}
+.sf-dash{fill:none;stroke:var(--b-indigo);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:5 15;animation:sf-flowdash 1.1s linear infinite}
+[data-theme="dark"] .sf-base{stroke:rgba(147,168,244,.2)}
+[data-theme="dark"] .sf-dash{stroke:#93a8f4}
+@keyframes sf-flowdash{to{stroke-dashoffset:-20}}
+.sf-cue{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;background:var(--b-card);border:1px solid var(--b-indigo-100);box-shadow:0 4px 14px -4px rgba(60,73,186,.4);display:grid;place-items:center;color:var(--b-indigo);font-size:13px}
+[data-theme="dark"] .sf-cue{border-color:rgba(147,168,244,.3);color:#93a8f4}
+.sf-cue i{animation:sf-bob-h 2s var(--b-ease-out) infinite}
+.sf-cue .sf-cue__v{display:none;animation-name:sf-bob-v}
+@keyframes sf-bob-h{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(1.5px)}}
+@keyframes sf-bob-v{0%,100%{transform:translateY(-1.5px)}50%{transform:translateY(1.5px)}}
+.sf-vrow{position:relative;height:64px}
+.sf-vrow .sf-conn{position:absolute;top:0;bottom:0;width:32px;transform:translateX(-50%)}
+.sf-vrow--in .sf-conn{left:calc((100% - 192px) / 8)}
+.sf-vrow--out .sf-conn{left:calc(100% - (100% - 192px) / 8)}
+.sf-conn--v .sf-conn__h,.sf-conn--v .sf-cue__h{display:none}
+.sf-conn--v .sf-conn__v{display:block}
+.sf-conn--v .sf-cue .sf-cue__v{display:inline-block}
+@media(max-width:960px){
+  .sf-conn--step{display:none}
+  .sf-vrow--in .sf-conn{left:calc((100% - 16px) / 4)}
+  .sf-vrow--out .sf-conn{left:calc(100% - (100% - 16px) / 4)}
+}
+@media(max-width:560px){
+  .sf-conn--step{display:flex;height:56px}
+  .sf-conn--step .sf-conn__h,.sf-conn--step .sf-cue__h{display:none}
+  .sf-conn--step .sf-conn__v{display:block}
+  .sf-conn--step .sf-cue .sf-cue__v{display:inline-block}
+  .sf-vrow--in .sf-conn,.sf-vrow--out .sf-conn{left:50%}
+}
+@media(prefers-reduced-motion:reduce){.sf-dash,.sf-cue i{animation:none!important}}
 .sf-step{position:relative;padding:20px;border-radius:16px;background:var(--b-card);box-shadow:var(--b-shadow-sm);display:flex;flex-direction:column;gap:12px}
 .sf-step__no{font-family:'Azeret Mono',monospace;font-size:12px;font-weight:600;color:var(--b-indigo)}
 .sf-step__title{font-size:18px;font-weight:700;color:var(--b-ink);margin:-6px 0 0}
-.sf-step .b-tile{aspect-ratio:auto;min-height:150px;padding:20px 12px 16px;gap:6px;box-shadow:none;border:1px solid var(--b-line)}
+
 [data-theme="dark"] .sf-step .b-tile{border-color:rgba(255,255,255,.08)}
-.sf-step .b-tile__logo-slot{width:130px;height:44px}
+.sf-step .b-tile.pt{min-height:0;padding:20px 12px 4px;background:var(--b-card);box-shadow:none;border:1px solid var(--b-line);border-top:3px solid var(--cc)}
+.sf-step .b-tile__logo-slot{width:130px;height:44px;margin-bottom:10px}
 .sf-step .b-tile:hover{transform:none;box-shadow:var(--b-shadow-sm)}
 .sf-nav{display:flex;justify-content:space-between;gap:12px;margin-top:40px}
 .sf-nav a{display:inline-flex;align-items:center;gap:8px;color:var(--b-indigo);font-weight:600;text-decoration:none;font-size:15px}
@@ -188,3 +217,9 @@ a.dom-pill:hover{background:var(--b-indigo);color:#fff}
 .it-soon{font-size:15px;color:var(--b-ink-3)}
 .it-story{margin-top:48px}
 @media(max-width:640px){.it-head__name{font-size:24px}}
+
+/* 類別篩選選項整顆套用類別色 */
+.cat-chip[data-cat]{color:var(--cc);background:var(--cb);border-color:transparent;font-weight:600}
+.cat-chip[data-cat]:hover{border-color:var(--cc);color:var(--cc)}
+.cat-chip[data-cat].is-on{background:var(--cc);border-color:var(--cc);color:#fff}
+[data-theme="dark"] .cat-chip[data-cat].is-on{color:#11131c}
