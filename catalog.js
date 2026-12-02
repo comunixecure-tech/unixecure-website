@@ -28,11 +28,11 @@
     // 卡片頂端色條與漸層用類別色；compact 給解決方案步驟用，不放類別與領域
     tile: function (p, compact) {
       var full = compact !== true;
-      var doms = p.dom.map(function (k) { return '<span><i class="fa-solid ' + DOM[k].icon + '"></i>' + esc(DOM[k].name) + '</span>'; }).join('');
+      var doms = p.dom.map(function (k) { return esc(DOM[k].name); }).join('、');
       return '<a class="b-tile pt cat-tag--' + p.cat + '" href="' + UXC.href(p) + '">' +
-        (full ? '<span class="cat-tag cat-tag--' + p.cat + ' pt__cat">' + esc(CAT[p.cat].name) + '</span>' : '') +
+        (full ? '<span class="pt__cat">' + esc(CAT[p.cat].name) + '</span>' : '') +
         '<span class="b-tile__logo-slot">' + UXC.logoImgs(p) + '</span>' +
-        '<span class="pt__name">' + esc(p.name) + '<span class="pt__sub">' + esc(p.sub) + '</span></span>' +
+        '<span class="pt__name">' + esc(p.name) + '</span><span class="pt__sub">' + esc(p.sub) + '</span>' +
         (full ? '<span class="pt__doms">' + doms + '</span>' : '') + '</a>';
     },
     meta: function (p) { return CAT[p.cat].name; },
