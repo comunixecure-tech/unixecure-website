@@ -238,3 +238,7 @@ a.dom-pill:hover{background:var(--b-indigo);color:#fff}
 @media(hover:hover) and (pointer:fine){
   #itemTabs.has-left .pt-arrow--l,#itemTabs.has-right .pt-arrow--r{display:inline-flex}
 }
+
+/* 產品總覽：卡片顏色多，卡片區改用中性底（淺色純白、深色基底），避免畫面太花 */
+.list-main.list-main--plain,[data-theme="dark"] .list-main.list-main--plain{background:var(--b-bg);border-top:1px solid var(--b-line)}
+.list-main--plain + .cta,[data-theme="dark"] .list-main--plain + .cta{--cta-top:var(--b-bg)}
