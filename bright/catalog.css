@@ -240,5 +240,7 @@ a.dom-pill:hover{background:var(--b-indigo);color:#fff}
 }
 
 /* 產品總覽：卡片顏色多，卡片區改用中性底（淺色純白、深色基底），避免畫面太花 */
-.list-main.list-main--plain,[data-theme="dark"] .list-main.list-main--plain{background:var(--b-bg);border-top:1px solid var(--b-line)}
+.list-main.list-main--plain,[data-theme="dark"] .list-main.list-main--plain{background:var(--b-bg)}
+.cat-hero.cat-hero--tint{background:var(--b-bg-wash)}
+[data-theme="dark"] .cat-hero.cat-hero--tint{background:var(--b-bg-tint)}
 .list-main--plain + .cta,[data-theme="dark"] .list-main--plain + .cta{--cta-top:var(--b-bg)}
