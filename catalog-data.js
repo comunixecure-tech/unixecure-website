@@ -891,6 +891,12 @@ window.UX_CATALOG = {
    ],
    "links": [
     {
+     "type": "video",
+     "label": "HEIS 年底公司資安展",
+     "url": "",
+     "soon": true
+    },
+    {
      "type": "media",
      "label": "智慧資安「資安心」方案報導",
      "url": "https://uanalyze.com.tw/articles/6549334352"
@@ -935,7 +941,20 @@ window.UX_CATALOG = {
     "關聯查詢",
     "事件追溯"
    ],
-   "links": []
+   "links": [
+    {
+     "type": "video",
+     "label": "LUCAS 2026 資安展",
+     "url": "",
+     "soon": true
+    },
+    {
+     "type": "video",
+     "label": "LUCAS × uberAgent 聯防",
+     "url": "",
+     "soon": true
+    }
+   ]
   },
   {
    "id": "raven",
@@ -955,7 +974,14 @@ window.UX_CATALOG = {
     "CVSS／KEV 分級",
     "智能助理排序"
    ],
-   "links": [],
+   "links": [
+    {
+     "type": "video",
+     "label": "RAVEN 年底公司資安展",
+     "url": "",
+     "soon": true
+    }
+   ],
    "shot": "assets/products/raven-dashboard.png",
    "href": "raven.html"
   },
@@ -1002,6 +1028,18 @@ window.UX_CATALOG = {
     "Splunk 整合"
    ],
    "links": [
+    {
+     "type": "video",
+     "label": "uberAgent 2026 資安展",
+     "url": "",
+     "soon": true
+    },
+    {
+     "type": "video",
+     "label": "LUCAS × uberAgent 聯防",
+     "url": "",
+     "soon": true
+    },
     {
      "type": "site",
      "label": "Citrix 官方文件",
@@ -1108,6 +1146,12 @@ window.UX_CATALOG = {
     "分級通報"
    ],
    "links": [
+    {
+     "type": "video",
+     "label": "SOC 監控服務",
+     "url": "",
+     "soon": true
+    },
     {
      "type": "media",
      "label": "CIO Taiwan：智慧資安",

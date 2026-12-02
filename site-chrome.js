@@ -115,6 +115,7 @@
       const link = (key, href, label) => `<a class="nav__link${key === active ? ' nav__link-contract' : ''}" href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
       const newsGroup = ['news', 'cases', 'videos', 'reports', 'contract', 'events'];
       const newsActive = newsGroup.includes(active);
+      const svcActive = ['products', 'partners'].includes(active);
       const dropLink = (key, href, label) => `<a class="nav__drop-link" href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
       this.outerHTML = `
 <svg class="logo-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -178,7 +179,7 @@
     <div class="nav__links">
       <div class="nav__item">${link('about', 'about.html', '關於我們')}</div>
       <div class="nav__item nav__item--drop">
-        <a class="nav__link" href="#" aria-haspopup="true">服務項目 <i class="fa-solid fa-chevron-down nav__item-caret"></i></a>
+        <a class="nav__link" href="products.html" aria-haspopup="true"${svcActive ? ' aria-current="page"' : ''}>服務項目 <i class="fa-solid fa-chevron-down nav__item-caret"></i></a>
         <div class="nav__drop nav__drop--products">
           <a class="nav__drop-product" href="raven.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="RAVEN"><use href="#lg-raven"></use></svg><span class="nav__drop-pdesc">資安監控維運中心</span></a>
           <a class="nav__drop-product" href="heis.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="HEIS"><use href="#lg-heis"></use></svg><span class="nav__drop-pdesc">資安意識人因分析系統</span></a>
@@ -186,11 +187,11 @@
           <a class="nav__drop-product" href="#"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="LUCAS"><use href="#lg-lucas"></use></svg><span class="nav__drop-pdesc">跡證保存系統</span></a>
           <div class="nav__drop-divider"></div>
           <a class="nav__drop-link" href="#">資安健診</a>
+          <a class="nav__drop-link" href="products.html?cat=agency">代理產品</a>
           ${dropLink('products', 'products.html', '所有產品與服務')}
         </div>
       </div>
       <div class="nav__item">${link('solutions', 'solutions.html', '解決方案')}</div>
-      <div class="nav__item">${link('partners', 'partners.html', '代理產品')}</div>
       <div class="nav__item nav__item--drop">
         <a class="nav__link" href="#" aria-haspopup="true"${newsActive ? ' aria-current="page"' : ''}>最新消息 <i class="fa-solid fa-chevron-down nav__item-caret"></i></a>
         <div class="nav__drop">
@@ -237,10 +238,10 @@
     <a class="nav__m-link nav__m-sub" href="#">SRMAS 系統資源監控暨告警系統</a>
     <a class="nav__m-link nav__m-sub" href="#">LUCAS 跡證保存系統</a>
     <a class="nav__m-link nav__m-sub" href="#">資安健診</a>
+    <a class="nav__m-link nav__m-sub" href="products.html?cat=agency">代理產品</a>
     <a class="nav__m-link nav__m-sub" href="products.html">所有產品與服務</a>
     <div class="nav__m-divider"></div>
     <a class="nav__m-link" href="solutions.html">解決方案</a>
-    <a class="nav__m-link" href="partners.html">代理產品</a>
     <div class="nav__m-label">最新消息</div>
     <a class="nav__m-link nav__m-sub" href="news.html">新聞中心</a>
     <a class="nav__m-link nav__m-sub" href="cases.html">成功案例</a>

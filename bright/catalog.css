@@ -76,6 +76,9 @@ a.dom-pill:hover{background:var(--b-indigo);color:#fff}
 .pd-link__text{flex:1;min-width:0}
 .pd-link__host{display:block;font-size:12px;color:var(--b-ink-4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pd-link > .fa-arrow-up-right-from-square{color:var(--b-ink-4);font-size:12px}
+.pd-link--soon{background:transparent;box-shadow:none;border:1px dashed var(--b-line-2);color:var(--b-ink-3);cursor:default}
+.pd-link--soon:hover{box-shadow:none;transform:none}
+.pd-link--soon .pd-link__ic{background:var(--b-line);color:var(--b-ink-4)}
 
 /* 解決方案卡 */
 .sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}

@@ -51,6 +51,8 @@
     var ls = p.links.filter(function (l) { return l.type === g[0]; });
     if (!ls.length) return '';
     return '<div class="pd-res__group"><h4>' + g[1] + '</h4><div class="pd-res__list">' + ls.map(function (l) {
+      if (l.soon) return '<div class="pd-link pd-link--soon"><span class="pd-link__ic"><i class="fa-solid ' + g[2] + '"></i></span>' +
+        '<span class="pd-link__text">' + esc(l.label) + '<span class="pd-link__host">影片準備中，即將上架</span></span></div>';
       return '<a class="pd-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
         '<span class="pd-link__ic pd-link__ic--' + g[0] + '"><i class="fa-solid ' + g[2] + '"></i></span>' +
         '<span class="pd-link__text">' + esc(l.label) + '<span class="pd-link__host">' + esc(host(l.url)) + '</span></span>' +
