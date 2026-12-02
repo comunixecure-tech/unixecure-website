@@ -191,13 +191,12 @@
       </div>
       <div class="nav__item">${link('solutions', 'solutions.html', '解決方案')}</div>
       <div class="nav__item nav__item--drop">
-        <a class="nav__link" href="newsroom.html" aria-haspopup="true"${newsActive ? ' aria-current="page"' : ''}>最新消息 <i class="fa-solid fa-chevron-down nav__item-caret"></i></a>
+        <a class="nav__link" href="newsroom.html" aria-haspopup="true"${newsActive ? ' aria-current="page"' : ''}>最新消息</a>
         <div class="nav__drop">
           ${dropLink('news', 'newsroom.html?tab=news', '新聞中心')}
           ${dropLink('cases', 'newsroom.html?tab=cases', '成功案例')}
           ${dropLink('videos', 'newsroom.html?tab=videos', '影音專區')}
           ${dropLink('reports', 'newsroom.html?tab=reports', '報告書專區')}
-          ${dropLink('events', 'newsroom.html?tab=events', '活動')}
           ${dropLink('contract', 'contract.html', '共同供應契約')}
         </div>
       </div>
@@ -243,7 +242,6 @@
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=cases">成功案例</a>
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=videos">影音專區</a>
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=reports">報告書專區</a>
-    <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=events">活動</a>
     <a class="nav__m-link nav__m-sub" href="contract.html">共同供應契約</a>
     <div class="nav__m-divider"></div>
     <a class="nav__m-link" href="admin/index.html">後台（Demo）</a>

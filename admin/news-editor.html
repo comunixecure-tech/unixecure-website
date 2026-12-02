@@ -79,6 +79,11 @@
         <div id="tagPicker"></div>
       </div>
 
+      <div class="form-field" id="domainField">
+        <label>防護領域 <span class="hint">可複選，前台「最新消息」依這個欄位篩選</span></label>
+        <div id="domainPicker"></div>
+      </div>
+
       <div class="form-field">
         <label>頁尾 CTA 按鈕 <span class="hint">都填才會顯示</span></label>
         <div class="form-row">
@@ -149,6 +154,7 @@
   </div>
 </div>
 
+<script src="../catalog-data.js"></script>
 <script src="app.js"></script>
 <script>
 const params = new URLSearchParams(location.search);
@@ -156,6 +162,7 @@ const editId = params.get('id');
 const existing = editId ? getNewsById(editId) : null;
 let slugTouched = !!existing;
 const tagPicker = createTagPicker(document.getElementById('tagPicker'), existing ? existing.tags : [], () => renderPreview());
+const domainPicker = createDomainPicker(document.getElementById('domainPicker'), existing ? existing.domains : []);
 
 /* 編輯模式帶入既有資料 */
 if (existing) {
@@ -255,6 +262,7 @@ function currentData() {
     ctaText: document.getElementById('f_ctaText').value.trim(),
     ctaUrl: document.getElementById('f_ctaUrl').value.trim(),
     tags: tagPicker.getTags(),
+    domains: domainPicker.getDomains(),
     slug: document.getElementById('f_slug').value.trim(),
     seoTitle: document.getElementById('f_seoTitle').value.trim(),
     seoDesc: document.getElementById('f_seoDesc').value.trim(),

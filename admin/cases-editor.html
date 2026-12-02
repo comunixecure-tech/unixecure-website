@@ -123,6 +123,11 @@
         <div id="tagPicker"></div>
       </div>
 
+      <div class="form-field" id="domainField">
+        <label>防護領域 <span class="hint">可複選，前台「最新消息」依這個欄位篩選，不分語言</span></label>
+        <div id="domainPicker"></div>
+      </div>
+
       <div class="form-field">
         <label>頁尾 CTA 按鈕 <span class="hint">都填才會顯示，文字可翻譯、連結不分語言</span></label>
         <div class="form-row">
@@ -193,6 +198,7 @@
   </div>
 </div>
 
+<script src="../catalog-data.js"></script>
 <script src="app.js"></script>
 <script>
 const casesStore = createContentStore('ux_admin_cases_v1', SEED_CASES, 'c');
@@ -206,6 +212,7 @@ const editId = params.get('id');
 const existing = editId ? casesStore.getById(editId) : null;
 let slugTouched = !!existing;
 const tagPicker = createTagPicker(document.getElementById('tagPicker'), existing ? existing.tags : [], () => renderPreview());
+const domainPicker = createDomainPicker(document.getElementById('domainPicker'), existing ? existing.domains : []);
 
 /* 導入方案:可新增/刪除多筆,不分語言(產品名稱翻譯走 app.js 的字典) */
 let solutions = (existing && existing.solutions && existing.solutions.length)
@@ -285,7 +292,7 @@ const TRANSLATABLE_FIELDS = [
 ];
 /* 不分語言的欄位(含網址代稱:同一篇文章各語言網址只差語系代碼,slug 本身不翻譯):
    切到 en/ja 分頁時直接隱藏整個欄位,不用文字說明,UI 本身就是引導。 */
-const LANG_LOCKED_FIELDS = ['industryField', 'publishAtField', 'coverField', 'tagPickerField', 'solutionsField', 'ctaUrlField', 'slugField'];
+const LANG_LOCKED_FIELDS = ['industryField', 'publishAtField', 'coverField', 'tagPickerField', 'domainField', 'solutionsField', 'ctaUrlField', 'slugField'];
 const SLUG_LANG_PREFIX = { zh: 'tw', en: 'en', ja: 'jp' };
 
 function getAtPath(obj, path) { return path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj); }
@@ -466,6 +473,7 @@ function buildItemData() {
     ctaText: content.zh.ctaText.trim(),
     ctaUrl: document.getElementById('f_ctaUrl').value.trim(),
     tags: tagPicker.getTags(),
+    domains: domainPicker.getDomains(),
     slug: document.getElementById('f_slug').value.trim(),
     seoTitle: content.zh.seoTitle.trim(),
     seoDesc: content.zh.seoDesc.trim(),

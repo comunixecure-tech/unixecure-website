@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>最新消息 · uniXecure 智慧資安科技</title>
-<meta name="description" content="uniXecure 智慧資安科技的新聞、成功案例、影音、報告書與活動，可依產品類別與防護領域篩選。" />
+<meta name="description" content="uniXecure 智慧資安科技的新聞、成功案例、影音與報告書，可依產品類別與防護領域篩選。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -37,7 +37,7 @@
       <h1 class="page-hero__title">最新<em>消息</em></h1>
       <span class="page-hero__count" id="nrCount"></span>
     </div>
-    <p class="page-hero__sub">新聞、成功案例、影音、報告書與活動，依產品類別或防護領域找到你需要的資訊</p>
+    <p class="page-hero__sub">新聞、成功案例、影音與報告書，依產品類別或防護領域找到你需要的資訊</p>
     <div class="filter-bar">
       <div class="filter-bar__row">
         <div class="ux-search">
@@ -78,22 +78,19 @@
     { key: 'news', type: 'news', label: '新聞', per: 6 },
     { key: 'cases', type: 'case', label: '成功案例', per: 6 },
     { key: 'videos', type: 'video', label: '影音', per: 6 },
-    { key: 'reports', type: 'report', label: '報告書', per: 10 },
-    { key: 'events', type: 'event', label: '活動', per: 6 }
+    { key: 'reports', type: 'report', label: '報告書', per: 10 }
   ];
-  var TYPE_LABEL = { news: '新聞', 'case': '成功案例', video: '影音', report: '報告書', event: '活動' };
+  var TYPE_LABEL = { news: '新聞', 'case': '成功案例', video: '影音', report: '報告書' };
   var EXTRAS = {
     'case': [{ field: 'ind', label: '產業' }],
     video: [{ field: 'vtype', label: '影片類型' }],
-    report: [{ field: 'rtype', label: '文件類型' }],
-    event: [{ field: 'etype', label: '活動類型' }, { field: 'status', label: '活動狀態', map: { up: '即將登場', past: '已結束' } }]
+    report: [{ field: 'rtype', label: '文件類型' }]
   };
   var PHOTOS = {
     news: ['assets/placeholder/ph-02.avif', 'assets/placeholder/ph-08.avif', 'assets/placeholder/ph-11.avif', 'assets/placeholder/ph-06.avif'],
     'case': ['assets/placeholder/ph-09.avif', 'assets/placeholder/ph-05.avif', 'assets/placeholder/ph-11.avif', 'assets/placeholder/ph-04.avif'],
     video: ['assets/placeholder/ph-11.avif', 'assets/placeholder/ph-12.avif', 'assets/placeholder/ph-12.avif', 'assets/placeholder/ph-03.avif'],
-    report: ['assets/reports/rep-stock-1.jpg', 'assets/reports/rep-stock-2.jpg', 'assets/reports/rep-stock-3.jpg'],
-    event: ['assets/placeholder/ph-10.avif', 'assets/placeholder/ph-03.avif', 'assets/placeholder/ph-01.avif', 'assets/placeholder/ph-09.avif']
+    report: ['assets/reports/rep-stock-1.jpg', 'assets/reports/rep-stock-2.jpg', 'assets/reports/rep-stock-3.jpg']
   };
 
   // 正規化：產品 → 類別、防護領域（沒有產品的項目用手動指定的 dom）
@@ -104,7 +101,7 @@
     if (!it.dom) prods.forEach(function (p) { p.dom.forEach(function (k) { doms.add(k); }); });
     it._doms = doms;
     it._cats = new Set(prods.map(function (p) { return p.cat; }));
-    it._hay = [it.title, it.desc || '', it.ind || '', it.vtype || '', it.rtype || '', it.etype || '', it.loc || '']
+    it._hay = [it.title, it.desc || '', it.ind || '', it.vtype || '', it.rtype || '', it.event ? '活動' : '', it.loc || '']
       .concat(prods.map(function (p) { return p.name + ' ' + p.sub; })).join(' ').toLowerCase();
   });
   N.sort(function (a, b) { return b.date.localeCompare(a.date); });
@@ -164,7 +161,7 @@
   var CARD = {
     news: function (it, i) {
       return '<a class="lc-card lc-card--row" href="' + esc(it.link) + '"><div class="lc-thumb">' + slot(it, i, '新聞圖片') + '</div><div class="lc-body">' +
-        '<div class="lc-meta-row"><span class="lc-date">' + dateLabel(it) + '</span>' + logos(it) + '</div>' +
+        '<div class="lc-meta-row"><span class="lc-date">' + (it.event ? '<span class="tag tag--indigo" style="margin-right:8px">活動</span>' : '') + dateLabel(it) + '</span>' + logos(it) + '</div>' +
         '<h3 class="lc-title">' + esc(it.title) + '</h3><p class="lc-desc">' + esc(it.desc) + '</p></div></a>';
     },
     'case': function (it, i) {
@@ -183,19 +180,12 @@
         '<span class="rep-year">' + esc(it.year) + ' · ' + esc(it.rtype) + '</span><h3 class="rep-title">' + esc(it.title) + '</h3>' +
         '<span class="rep-cta">前往了解 <i class="fa-solid fa-arrow-right"></i></span></div></a>';
     },
-    event: function (it, i) {
-      var up = it.status === 'up';
-      return '<a class="lc-card lc-card--col" href="' + esc(it.link) + '"><div class="lc-thumb">' + slot(it, i, '活動照片') +
-        '<div class="lc-datebadge"><span class="mon">' + esc(it.mon) + '</span><span class="day">' + esc(it.day) + '</span></div></div><div class="lc-body">' +
-        '<div class="lc-toprow"><span class="lc-status ' + (up ? 'lc-status--up' : 'lc-status--past') + '">' + (up ? '即將登場' : '已結束') + '</span><div class="lc-meta"><i class="fa-solid fa-location-dot"></i>' + esc(it.loc) + '</div></div>' +
-        '<h3 class="lc-title">' + esc(it.title) + '</h3><div class="lc-meta-row"><div class="lc-tags"><span class="tag tag--indigo">' + esc(it.etype) + '</span><span class="tag tag--indigo">' + esc(it.mode) + '</span></div>' + logos(it) + '</div></div></a>';
-    }
   };
   // 「全部」頁籤：各類型共用同一種直向卡片，用左上角標籤區分類型
   function allCard(it, i) {
     var href = esc(it.link), ext = it.type === 'video' ? ' target="_blank" rel="noopener"' : '';
-    var meta = it.type === 'news' ? dateLabel(it) : it.type === 'case' ? esc(it.ind) : it.type === 'video' ? esc(it.vtype) + ' · ' + esc(it.dur) :
-      it.type === 'report' ? esc(it.year) + ' · ' + esc(it.rtype) : (it.status === 'up' ? '即將登場' : '已結束') + ' · ' + esc(it.mon) + ' ' + esc(it.day);
+    var meta = it.type === 'news' ? dateLabel(it) + (it.event ? ' · 活動' : '') : it.type === 'case' ? esc(it.ind) : it.type === 'video' ? esc(it.vtype) + ' · ' + esc(it.dur) :
+      esc(it.year) + ' · ' + esc(it.rtype);
     return '<a class="lc-card lc-card--col" href="' + href + '"' + ext + '><div class="lc-thumb' + (it.type === 'video' ? ' lc-thumb--video' : '') + '">' + slot(it, i, TYPE_LABEL[it.type]) +
       '<span class="nr-type nr-type--' + it.type + '">' + TYPE_LABEL[it.type] + '</span>' + (it.type === 'video' ? '<div class="lc-playbtn"><i class="fa-solid fa-play"></i></div>' : '') + '</div>' +
       '<div class="lc-body"><div class="lc-meta-line"><span>' + meta + '</span>' + logos(it) + '</div><h3 class="lc-title">' + esc(it.title) + '</h3></div></a>';

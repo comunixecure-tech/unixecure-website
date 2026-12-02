@@ -73,6 +73,7 @@ const SEED_NEWS = [
     desc: '強化跨部會威脅情資聯防能力，打造一體化資安韌性，並與行政院資安處協同建置跨部會事件通報機制。',
     cover: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80',
     tags: ['RAVEN', '公部門', 'SOC'],
+    domains: ['app', 'soc'],
     body: '隨著跨機關資安威脅日益複雜，單一機關獨立應變已難以因應大規模、跨系統的攻擊行動。uniXecure 攜手主管機關，協同建置跨部會事件通報機制。\n\n本次升級重點如下:\n- 自動化派工與分級應變流程\n  - 依事件嚴重度自動指派處理單位\n  - 支援跨機關協作案件追蹤\n- 定期產出**合規報告**供主管機關查核\n- 詳細架構請參考 [RAVEN 產品介紹](raven.html)\n\n大幅縮短從事件發現到跨機關協處完成的整體時間。',
     seoTitle: '', seoDesc: '', status: 'published',
     createdAt: '2026-05-10T10:00', updatedAt: '2026-05-12T09:00',
@@ -84,6 +85,7 @@ const SEED_NEWS = [
     desc: '成為國內少數同時取得 ISO 27001 與 27701 雙證的資安維運廠商，強化個資保護與安全管理雙軌並行。',
     cover: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80',
     tags: ['RAVEN', '合規認證'],
+    domains: ['app', 'soc'],
     body: 'uniXecure 資安監控維運中心正式通過 ISO 27701 隱私資訊管理系統驗證，成為國內少數同時具備 ISO 27001 與 27701 雙證的資安維運廠商。\n\n此次驗證涵蓋客戶個資蒐集、處理、傳輸與刪除全流程，確保監控維運服務在資安防護之外，也符合國際隱私保護標準。',
     seoTitle: '', seoDesc: '', status: 'published',
     createdAt: '2026-04-25T10:00', updatedAt: '2026-04-28T09:00',
@@ -95,6 +97,7 @@ const SEED_NEWS = [
     desc: '以行為訊號量化員工資安意識，識別準確率提升 47%，並支援多語系報表輸出與主管儀表板整合。',
     cover: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80',
     tags: ['HEIS', 'AI', '產品更新'],
+    domains: ['mail'],
     body: 'HEIS 資安意識人因分析系統推出全新 AI 行為意識分析引擎，透過量化員工日常行為訊號，識別高風險使用者的準確率較前一版本提升 **47%**。\n\n新版本同步支援:\n- 跨語系情境模擬\n- 主管儀表板整合\n- 自動化週報輸出\n\n協助企業更直觀掌握全員資安意識現況。',
     seoTitle: '', seoDesc: '', status: 'published',
     createdAt: '2026-03-12T10:00', updatedAt: '2026-03-15T09:00',
@@ -106,6 +109,7 @@ const SEED_NEWS = [
     desc: '即時偵測雲端主機資源異常波動，結合告警規則引擎，降低誤報並縮短事件應變時間。',
     cover: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
     tags: ['SRMAS', '雲端監控'],
+    domains: ['soc'],
     body: 'SRMAS 系統資源監控暨告警系統推出雲端資源異常告警模組，可即時偵測雲端主機 CPU、記憶體與網路流量的異常波動。\n\n結合可調校的告警規則引擎，協助維運團隊降低誤報干擾，將人力聚焦在真正需要處理的異常事件上。',
     seoTitle: '', seoDesc: '', status: 'published',
     createdAt: '2026-02-18T10:00', updatedAt: '2026-02-20T09:00',
@@ -117,6 +121,7 @@ const SEED_NEWS = [
     desc: '完成第三方鑑識工具相容性驗證，確保跡證保存鏈完整可供法遵佐證。',
     cover: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80',
     tags: ['LUCAS', '法遵鑑識'],
+    domains: ['soc'],
     body: 'LUCAS 跡證保存系統完成與主流第三方司法鑑識工具的相容性驗證測試，確保系統輸出的日誌與跡證資料能無縫銜接既有鑑識流程。\n\n此次驗證強化了跡證保存鏈的完整性與可信度，協助企業在面對法規稽核或司法程序時，能提供具公信力的佐證資料。',
     seoTitle: '', seoDesc: '', status: 'published',
     createdAt: '2025-12-05T10:00', updatedAt: '2025-12-09T09:00',
@@ -128,6 +133,7 @@ const SEED_NEWS = [
     desc: '服務管理制度持續優化，維運 SLA 達成率連續三年超過 99.5%。',
     cover: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80',
     tags: ['RAVEN', '合規認證'],
+    domains: ['app', 'soc'],
     body: 'uniXecure 資安監控維運中心通過 ISO 20000 資訊服務管理系統續驗，顯示公司服務管理制度持續優化並穩定運作。\n\n過去三年，維運中心的 SLA 達成率皆維持在 99.5% 以上，展現高可用性與服務穩定度。',
     seoTitle: '', seoDesc: '', status: 'published',
     createdAt: '2025-10-28T10:00', updatedAt: '2025-10-30T09:00',
@@ -139,6 +145,7 @@ const SEED_NEWS = [
     desc: '這則新聞的發布時間設定在未來，用來示範「排程發布」功能——時間到之前會顯示「已排程」。',
     cover: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80',
     tags: ['RAVEN', 'HEIS', '活動預告'],
+    domains: ['app', 'soc', 'mail'],
     body: '這是一則示範用的新聞，發布日期設定在未來時間。\n\n在發布時間到達之前，列表會顯示**已排程**狀態;時間一到，系統會自動視為已發布，不需要手動切換。',
     seoTitle: '', seoDesc: '', status: 'published',
     createdAt: '2026-07-28T10:00', updatedAt: '2026-07-28T10:00',
@@ -150,6 +157,7 @@ const SEED_NEWS = [
     desc: '這是一篇草稿示範——內容還在編輯中，不會出現在官網上，直到按下「發布」為止。',
     cover: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
     tags: ['LUCAS', '草稿示範'],
+    domains: ['soc'],
     body: '內容尚在撰寫中……',
     seoTitle: '', seoDesc: '', status: 'draft',
     createdAt: '2026-07-29T15:00', updatedAt: '2026-07-29T15:00',
@@ -425,6 +433,7 @@ const SEED_CASES = [
     title: '某政府機關導入 RAVEN 強化跨部會聯防監控',
     industry: '政府/教育',
     tags: ['RAVEN', '跨機關聯防'],
+    domains: ['app', 'soc'],
     publishAt: '2026-05-20T09:00',
     desc: '透過 24 小時資安監控維運，整合跨部會威脅情資，事件平均應變時間縮短逾 60%。',
     cover: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80',
@@ -464,6 +473,7 @@ const SEED_CASES = [
     title: '某金融業者以 HEIS 提升員工資安意識',
     industry: '金融',
     tags: ['HEIS'],
+    domains: ['mail'],
     publishAt: '2026-04-10T09:00',
     desc: '導入行為分析與模擬釣魚演練，員工資安意識識別準確率大幅提升，降低社交工程風險。',
     cover: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80',
@@ -482,6 +492,7 @@ const SEED_CASES = [
     title: '某製造業大廠以 SRMAS 監控雲端與地端資源',
     industry: '一般製造',
     tags: ['SRMAS'],
+    domains: ['soc'],
     publishAt: '2026-02-25T09:00',
     desc: '整合多雲與地端維運視角，即時告警機制降低系統異常導致的產線中斷風險。',
     cover: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
@@ -500,6 +511,7 @@ const SEED_CASES = [
     title: '某金融機構以 LUCAS 完善跡證保存鏈',
     industry: '金融',
     tags: ['LUCAS'],
+    domains: ['soc'],
     publishAt: '2025-12-15T09:00',
     desc: '建立符合法遵要求的日誌保存架構，協助內部稽核與法律訴訟佐證需求。',
     cover: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80',
@@ -518,6 +530,7 @@ const SEED_CASES = [
     title: '某醫療機構委託 RAVEN 進行全院資安監控',
     industry: '醫療',
     tags: ['RAVEN'],
+    domains: ['app', 'soc'],
     publishAt: '2025-10-08T09:00',
     desc: '因應病歷資料保護法規要求，建置全天候資安監控機制並定期產出合規報告。',
     cover: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80',
@@ -536,6 +549,7 @@ const SEED_CASES = [
     title: '某政府機關以 HEIS 執行全員資安教育訓練',
     industry: '政府/教育',
     tags: ['HEIS'],
+    domains: ['mail'],
     publishAt: '2025-08-12T09:00',
     desc: '涵蓋逾千名公務人員的模擬演練與教育訓練，有效提升整體資安意識水準。',
     cover: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80',
@@ -608,6 +622,39 @@ function tagChipsHtml(tags, max, cls, emptyHtml = '') {
   if (!list.length) return emptyHtml;
   const shown = list.slice(0, max).map(t => `<span class="${cls}">${escapeHtml(t)}</span>`).join(' ');
   return shown + (list.length > max ? ` <span class="${cls} tag-more">+${list.length - max}</span>` : '');
+}
+
+/* ── 防護領域（前台「最新消息」的篩選維度）──────────────────
+   選項來自 ../catalog-data.js 的 domains；頁面沒載入那支檔案時選項會是空的。 */
+function getProtectionDomains() { return (window.UX_CATALOG && window.UX_CATALOG.domains) || []; }
+function domainLabel(key) { const d = getProtectionDomains().find(x => x.key === key); return d ? d.name : key; }
+
+/* 列表用:純文字版,最多顯示 max 個,其餘收成 +N */
+function domainChipsHtml(keys, max, cls, emptyHtml = '') {
+  const list = keys || [];
+  if (!list.length) return emptyHtml;
+  const shown = list.slice(0, max).map(k => `<span class="${cls}">${escapeHtml(domainLabel(k))}</span>`).join(' ');
+  return shown + (list.length > max ? ` <span class="${cls} tag-more">+${list.length - max}</span>` : '');
+}
+
+/* 編輯頁用:可複選的領域按鈕 */
+function createDomainPicker(root, initial, onChange) {
+  let selected = (initial || []).filter(k => getProtectionDomains().some(d => d.key === k));
+  root.classList.add('tag-picker');
+  function render() {
+    root.innerHTML = `<div class="chip-select">${getProtectionDomains().map(d =>
+      `<button type="button" class="chip-toggle ${selected.includes(d.key) ? 'is-active' : ''}" data-domain="${d.key}" title="${escapeHtml(d.line)}"><i class="fa-solid ${d.icon}" style="margin-right:6px"></i>${escapeHtml(d.name)}</button>`).join('')}</div>`;
+  }
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-domain]');
+    if (!b) return;
+    const k = b.dataset.domain;
+    selected = selected.includes(k) ? selected.filter(x => x !== k) : [...selected, k];
+    render(); onChange && onChange(selected);
+  });
+  render();
+  const order = () => getProtectionDomains().map(d => d.key).filter(k => selected.includes(k));
+  return { getDomains: order };
 }
 
 /* 「導入方案」列表欄用:純文字版(不帶 logo),最多顯示 max 個,其餘收成 +N */

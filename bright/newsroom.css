@@ -23,8 +23,8 @@ img.logo-d{display:none}
 [data-theme="dark"] img.logo-auto{filter:brightness(0) invert(1)}
 .nr-type{position:absolute;top:12px;left:12px;z-index:2;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--b-indigo);box-shadow:0 2px 8px rgba(0,0,0,.14)}
 [data-theme="dark"] .nr-type{background:rgba(10,17,40,.82);color:#c3cdf5}
-.nr-type--case{color:#2e7d16}.nr-type--video{color:#c0392b}.nr-type--report{color:#b45a02}.nr-type--event{color:#a8327a}
-[data-theme="dark"] .nr-type--case{color:#8fd474}[data-theme="dark"] .nr-type--video{color:#ff8a7a}[data-theme="dark"] .nr-type--report{color:#ffc766}[data-theme="dark"] .nr-type--event{color:#f39cc2}
+.nr-type--case{color:#2e7d16}.nr-type--video{color:#c0392b}.nr-type--report{color:#b45a02}
+[data-theme="dark"] .nr-type--case{color:#8fd474}[data-theme="dark"] .nr-type--video{color:#ff8a7a}[data-theme="dark"] .nr-type--report{color:#ffc766}
 
 /* 新聞、案例：橫向卡片 */
 .nr-rows .lc-thumb{width:260px;flex-shrink:0}
@@ -43,17 +43,7 @@ img.logo-d{display:none}
 .lc-playbtn i{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;padding-left:3px;transition:background .2s,transform .2s}
 .lc-card:hover .lc-playbtn i{background:var(--b-indigo);transform:scale(1.1)}
 .lc-dur{position:absolute;bottom:10px;right:12px;z-index:3;font-family:var(--ux-font-mono);font-size:12px;font-weight:600;color:#fff;background:rgba(0,0,0,.62);padding:2px 8px;border-radius:4px}
-.lc-datebadge{position:absolute;top:12px;left:12px;z-index:2;background:var(--b-amber,#ffb415);border-radius:10px;padding:6px 12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.18);min-width:46px}
-.lc-datebadge .mon{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:oklch(22% .06 75)}
-.lc-datebadge .day{display:block;font-size:18px;font-weight:700;color:oklch(15% .06 75);line-height:1.1}
-.lc-toprow{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.lc-status{font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px;width:fit-content;letter-spacing:.02em}
-.lc-status--up{background:rgba(60,73,186,.1);color:var(--b-indigo)}
-.lc-status--past{background:rgba(0,0,0,.06);color:var(--b-ink-3)}
-[data-theme="dark"] .lc-status--past{background:rgba(255,255,255,.08)}
-.lc-meta{font-size:14px;color:var(--b-ink-3);display:flex;align-items:center;gap:6px}
-.lc-meta i{color:var(--b-indigo);opacity:.7;font-size:12px}
-
+[data-theme="dark"] 
 /* 報告書：封面卡 */
 .rep-grid{display:grid;grid-template-columns:repeat(5,1fr);align-items:start;gap:22px}
 @media(max-width:900px){.rep-grid{grid-template-columns:repeat(3,1fr)}}

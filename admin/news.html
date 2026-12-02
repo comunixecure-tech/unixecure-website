@@ -62,6 +62,7 @@
   </div>
 </div>
 
+<script src="../catalog-data.js"></script>
 <script src="app.js"></script>
 <script>
 let showTrash = false;
@@ -71,6 +72,7 @@ const NEWS_COLUMNS = [
   { key: 'cover', label: '封面', width: '64px' },
   { key: 'title', label: '標題', width: 'minmax(220px,1fr)', locked: true },
   { key: 'tags', label: '標籤', width: '110px' },
+  { key: 'domains', label: '防護領域', width: '140px' },
   { key: 'status', label: '狀態', width: '100px' },
   { key: 'date', label: '日期', width: '90px' },
   { key: 'actions', label: '操作', width: '160px', align: 'right', locked: true },
@@ -81,6 +83,7 @@ function newsCell(key, n) {
     case 'cover': return `<img class="data-thumb" src="${n.cover || ''}" alt="" onerror="this.style.visibility='hidden'" />`;
     case 'title': return `<div><div class="data-title">${escapeHtml(n.title)}</div><div class="data-sub">/${n.slug || ''}</div></div>`;
     case 'tags': return `<div style="display:flex;flex-wrap:wrap;gap:4px">${tagChipsHtml(n.tags, 3, 'data-tag', '<span class="data-sub">—</span>')}</div>`;
+    case 'domains': return `<div style="display:flex;flex-wrap:wrap;gap:4px">${domainChipsHtml(n.domains, 2, 'data-tag', '<span class="data-sub">—</span>')}</div>`;
     case 'status': { const s = getStatus(n); return `<span class="status-badge status-badge--${s}">${STATUS_LABEL[s]}</span>`; }
     case 'date': return `<div class="data-date">${dateTimeCellHtml(n.publishAt)}</div>`;
     case 'actions': return `<div class="data-actions"><a class="btn btn-sm" href="news-editor.html?id=${n.id}">編輯</a><button class="btn btn-sm btn-danger" onclick="trashItem('${n.id}')">移到垃圾桶</button></div>`;
@@ -91,6 +94,7 @@ let visibleCols = NEWS_COLUMNS;
 const STATUS_ORDER = ['published', 'scheduled', 'draft'];
 const statusFilterSel = new Set();
 const tagFilterSel = new Set();
+const domainFilterSel = new Set();
 
 const pagination = createPagination(
   document.getElementById('pageSizePicker'),
@@ -113,6 +117,10 @@ function headerCell(c) {
     return headerFilter.headerCell('tags', c.label, '標籤篩選',
       () => sortTags([...PRODUCT_TAGS, ...getCommonTags()]).map(v => ({ value: v, label: v })), tagFilterSel);
   }
+  if (c.key === 'domains') {
+    return headerFilter.headerCell('domains', c.label, '防護領域篩選',
+      () => getProtectionDomains().map(d => ({ value: d.key, label: d.name })), domainFilterSel);
+  }
   return `<div${c.align === 'right' ? ' style="text-align:right"' : ''}>${c.label}</div>`;
 }
 
@@ -127,6 +135,7 @@ function render() {
   let list = loadActiveNews().filter(n => !kw || n.title.toLowerCase().includes(kw));
   if (statusFilterSel.size) list = list.filter(n => statusFilterSel.has(getStatus(n)));
   if (tagFilterSel.size) list = list.filter(n => (n.tags || []).some(t => tagFilterSel.has(t)));
+  if (domainFilterSel.size) list = list.filter(n => (n.domains || []).some(d => domainFilterSel.has(d)));
 
   const { pageList, total, totalPages } = pagination.paginate(list);
 
