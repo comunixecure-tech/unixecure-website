@@ -104,7 +104,9 @@
     '<nav class="page-tabs page-tabs--light" id="itemTabs" aria-label="' + esc(p.name) + ' 旗下產品"><div class="wrap"><div class="page-tabs__links">' +
       '<a class="page-tab" data-item="" href="' + itemUrl() + '">全部產品</a>' +
       items.map(function (it) { return '<a class="page-tab" data-item="' + esc(it.id) + '" href="' + itemUrl(it) + '">' + esc(it.name) + '</a>'; }).join('') +
-      '</div></div></nav>' +
+      '</div></div>' +
+      '<button type="button" class="pt-arrow pt-arrow--l" aria-label="向左捲動頁籤"><i class="fa-solid fa-chevron-left"></i></button>' +
+      '<button type="button" class="pt-arrow pt-arrow--r" aria-label="向右捲動頁籤"><i class="fa-solid fa-chevron-right"></i></button></nav>' +
     '<section class="cat-sec" id="items"><div class="wrap" id="itemPanel"></div></section>' : '';
 
   var sections = [];
@@ -164,7 +166,27 @@
       groups.querySelectorAll('[data-g]').forEach(function (x) { x.classList.toggle('is-on', x === b); });
       panel.querySelectorAll('[data-group]').forEach(function (c) { c.style.display = !b.dataset.g || c.dataset.group === b.dataset.g ? '' : 'none'; });
     });
+    centerActiveTab(!!scroll);
     if (scroll) window.scrollTo({ top: document.getElementById('items').offsetTop - 72 - tabsNav.offsetHeight, behavior: 'smooth' });
+  }
+  // 頁籤很多時：選中的頁籤捲到畫面中間，左右有更多內容就顯示淡出與箭頭
+  var tabsScroller = tabsNav && tabsNav.querySelector('.wrap');
+  function updateTabEdges() {
+    if (!tabsScroller) return;
+    tabsNav.classList.toggle('has-left', tabsScroller.scrollLeft > 2);
+    tabsNav.classList.toggle('has-right', tabsScroller.scrollLeft + tabsScroller.clientWidth < tabsScroller.scrollWidth - 2);
+  }
+  function centerActiveTab(smooth) {
+    var a = tabsNav && tabsNav.querySelector('.page-tab.is-active');
+    if (!a || !tabsScroller) return;
+    var delta = a.getBoundingClientRect().left - tabsScroller.getBoundingClientRect().left;
+    tabsScroller.scrollTo({ left: tabsScroller.scrollLeft + delta - (tabsScroller.clientWidth - a.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+  }
+  if (tabsNav) {
+    tabsScroller.addEventListener('scroll', updateTabEdges, { passive: true });
+    window.addEventListener('resize', updateTabEdges);
+    tabsNav.querySelector('.pt-arrow--l').addEventListener('click', function () { tabsScroller.scrollBy({ left: -tabsScroller.clientWidth * 0.6, behavior: 'smooth' }); });
+    tabsNav.querySelector('.pt-arrow--r').addEventListener('click', function () { tabsScroller.scrollBy({ left: tabsScroller.clientWidth * 0.6, behavior: 'smooth' }); });
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-item]');
@@ -177,7 +199,11 @@
   if (tabsNav) {
     var startItem = UXC.param('item') || '';
     openItem(startItem, false);
+    updateTabEdges();
     if (startItem) requestAnimationFrame(function () { openItem(startItem, true); });
+    var settle = function () { centerActiveTab(false); updateTabEdges(); };
+    window.addEventListener('load', settle);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
   }
   var more = document.getElementById('relatedMore');
   if (more) more.addEventListener('click', function () {

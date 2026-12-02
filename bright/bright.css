@@ -877,10 +877,12 @@ body { transition: background-color .4s var(--b-ease), color .4s var(--b-ease); 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --b-bg:        #0b0d14;
-  --b-bg-tint:   #11141e;
-  --b-bg-wash:   #131726;
-  --b-card:      #161a26;
+  /* 兩層底色交替（對應淺色模式的白／淺藍），卡片比兩層都亮 */
+  --b-bg:        #0a1128;
+  --b-bg-tint:   #152140;
+  --b-bg-wash:   #182646;
+  --b-card:      #202e50;
+  --b-bg-deep:   #060b1c;   /* 深色展示區（portal、影片區）專用，比基底更深 */
 
   --b-ink:       #f2f4fb;
   --b-ink-2:     #c4c9d8;
@@ -909,11 +911,11 @@ body { transition: background-color .4s var(--b-ease), color .4s var(--b-ease); 
   --b-shadow-lg: 0 10px 30px -10px rgba(0,0,0,0.6), 0 40px 80px -30px rgba(0,0,0,0.72);
   --b-shadow-indigo: 0 10px 30px -8px rgba(82,125,240,0.5);
 
-  --b-nav-bg:    rgba(12,15,23,0.74);
+  --b-nav-bg:    rgba(10,17,40,0.8);
 }
 
 /* dark-mode section transition colour fixes */
-:root[data-theme="dark"] .arch::after { background: #0d1120; }
+:root[data-theme="dark"] .arch::after { background: var(--b-bg-deep); }
 :root[data-theme="dark"] .portal::after { background: var(--b-bg); }
 :root[data-theme="dark"] .certs::before {
   background: radial-gradient(ellipse 80% 60% at 0% 50%, rgba(90,117,215,0.14), transparent 70%);

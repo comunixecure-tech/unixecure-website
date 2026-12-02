@@ -262,7 +262,8 @@ window.UX_CATALOG = {
      "label": "官網",
      "url": "https://elock.com/"
     }
-   ]
+   ],
+   "logoDark": "assets/catalog/logos-dark/elock.png"
   },
   {
    "id": "entrust",
@@ -423,7 +424,8 @@ window.UX_CATALOG = {
      "label": "NEITHViewer 流量分析",
      "url": "https://cybersec.ithome.com.tw/2024/en/product-page/3024"
     }
-   ]
+   ],
+   "logoDark": "assets/catalog/logos-dark/neithnet.png"
   },
   {
    "id": "opswat",
@@ -730,7 +732,8 @@ window.UX_CATALOG = {
      "label": "SecureTrack 總覽",
      "url": "https://www.wwt.com/video/tufin-securetrack-overview"
     }
-   ]
+   ],
+   "logoDark": "assets/catalog/logos-dark/tufin.png"
   },
   {
    "id": "upas",
@@ -761,7 +764,8 @@ window.UX_CATALOG = {
      "label": "CYBERSEC 參展頁",
      "url": "https://cybersec.ithome.com.tw/2025/exhibition-page/2639"
     }
-   ]
+   ],
+   "logoDark": "assets/catalog/logos-dark/upas.png"
   },
   {
    "id": "keypasco",
@@ -791,7 +795,8 @@ window.UX_CATALOG = {
      "label": "CIO Taiwan 報導",
      "url": "https://www.cio.com.tw/?p=87959"
     }
-   ]
+   ],
+   "logoDark": "assets/catalog/logos-dark/keypasco.png"
   },
   {
    "id": "rapixus",
@@ -826,7 +831,8 @@ window.UX_CATALOG = {
      "label": "工商時報報導",
      "url": "https://www.ctee.com.tw/news/20240829700807-431202"
     }
-   ]
+   ],
+   "logoDark": "assets/catalog/logos-dark/rapixus.png"
   },
   {
    "id": "zscaler",
@@ -947,7 +953,8 @@ window.UX_CATALOG = {
      "label": "Digital Vaccine",
      "url": "https://www.youtube.com/watch?v=r-j48rVNMrk"
     }
-   ]
+   ],
+   "logoDark": "assets/catalog/logos-dark/tippingpoint.png"
   },
   {
    "id": "chelpis",
@@ -1009,7 +1016,8 @@ window.UX_CATALOG = {
      "label": "Taiwan News 報導",
      "url": "https://www.taiwannews.com.tw/news/6032579"
     }
-   ]
+   ],
+   "logoDark": "assets/catalog/logos-dark/janus.png"
   },
   {
    "id": "qatlas",
@@ -1035,7 +1043,8 @@ window.UX_CATALOG = {
      "url": "https://www.ctee.com.tw/news/20260429701998-430502"
     }
    ],
-   "shot": "assets/catalog/shots/pqc_map.jpg"
+   "shot": "assets/catalog/shots/pqc_map.jpg",
+   "logoDark": "assets/catalog/logos-dark/qatlas.png"
   },
   {
    "id": "heis",
@@ -1088,7 +1097,8 @@ window.UX_CATALOG = {
     "惡意附件偵測",
     "帳號濫用告警"
    ],
-   "links": []
+   "links": [],
+   "logoDark": "assets/catalog/logos-dark/sesc.png"
   },
   {
    "id": "lucas",
@@ -1219,7 +1229,8 @@ window.UX_CATALOG = {
      "label": "Splunkbase：uberAgent ESA",
      "url": "https://splunkbase.splunk.com/app/5357"
     }
-   ]
+   ],
+   "logoDark": "assets/catalog/logos-dark/uberagent.png"
   },
   {
    "id": "cortex",
@@ -1260,7 +1271,8 @@ window.UX_CATALOG = {
      "url": "https://cortex-docs.paloaltonetworks.com/"
     }
    ],
-   "shot": "assets/catalog/shots/xsiam.gif"
+   "shot": "assets/catalog/shots/xsiam.gif",
+   "logoDark": "assets/catalog/logos-dark/paloalto.png"
   },
   {
    "id": "xsoar",
@@ -1295,7 +1307,8 @@ window.UX_CATALOG = {
      "label": "釣魚調查自動化",
      "url": "https://www.youtube.com/watch?v=SY-3L348PoY"
     }
-   ]
+   ],
+   "logoDark": "assets/catalog/logos-dark/paloalto.png"
   },
   {
    "id": "socmdr",

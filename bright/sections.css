@@ -305,9 +305,9 @@
   background:
     radial-gradient(ellipse 600px 500px at 88% 55%, rgba(255,180,21,0.1), transparent),
     radial-gradient(ellipse 500px 600px at 5% 40%, rgba(60,73,186,0.18), transparent),
-    oklch(11.5% 0.09 266);
+    var(--b-bg);
 }
-[data-theme="dark"] .portal::after { background: oklch(11.5% 0.09 266); }
+[data-theme="dark"] .portal::after { background: var(--b-bg); }
 
 /* ════════════════════════════════════════════════════════════
    DARK MODE — section depth rhythm + stronger orbs
@@ -317,49 +317,49 @@
   background:
     radial-gradient(ellipse 700px 600px at 94% 90%, rgba(255,180,21,0.12), transparent),
     radial-gradient(ellipse 500px 500px at -5% 25%, rgba(60,73,186,0.22), transparent),
-    #060710;
+    var(--b-bg);
 }
 :root[data-theme="dark"] .intro {
   background:
     radial-gradient(ellipse 600px 500px at -5% 90%, rgba(60,73,186,0.16), transparent),
-    #0f1220;
+    var(--b-bg-tint);
 }
 :root[data-theme="dark"] .arch {
   background:
     radial-gradient(ellipse 80% 70% at 50% 0%, rgba(60,73,186,0.24), transparent 70%),
     radial-gradient(ellipse 40% 50% at 90% 90%, rgba(255,180,21,0.07), transparent),
-    #1a1e30;
+    var(--b-bg-tint);
 }
-:root[data-theme="dark"] .arch::after { background: #0a0c18; }
+:root[data-theme="dark"] .arch::after { background: var(--b-bg-deep); }
 :root[data-theme="dark"] .portal {
   background:
     radial-gradient(ellipse 700px 600px at 8% 55%, rgba(60,73,186,0.28), transparent),
     radial-gradient(ellipse 400px 600px at 92% 20%, rgba(90,117,215,0.18), transparent),
-    #0a0c18;
+    var(--b-bg-deep);
 }
 :root[data-theme="dark"] .videos-sec {
   background:
     radial-gradient(ellipse 400px 500px at 5% 65%, rgba(60,73,186,0.3), transparent),
     radial-gradient(ellipse 350px 400px at 92% 15%, rgba(225,37,27,0.18), transparent),
-    #08090f;
+    var(--b-bg-deep);
 }
 :root[data-theme="dark"] .news-sec {
   background:
     radial-gradient(ellipse 500px 400px at 85% 30%, rgba(60,73,186,0.18), transparent),
     radial-gradient(ellipse 300px 500px at 5% 70%, rgba(255,180,21,0.07), transparent),
-    #1a1e30;
+    var(--b-bg-tint);
 }
 :root[data-theme="dark"] .events-sec {
   background:
     radial-gradient(ellipse 500px 600px at 88% 35%, rgba(255,180,21,0.22), transparent),
     radial-gradient(ellipse 300px 500px at 5% 70%, rgba(60,73,186,0.2), transparent),
-    #0f1220;
+    var(--b-bg-tint);
 }
 :root[data-theme="dark"] .cases-sec {
   background:
     radial-gradient(ellipse 500px 400px at 88% 80%, rgba(255,180,21,0.15), transparent),
     radial-gradient(ellipse 300px 400px at 5% 20%, rgba(60,73,186,0.15), transparent),
-    #1a1e30;
+    var(--b-bg-tint);
 }
 .news-sec__head { margin-bottom: 40px; }
 .news-sec__more { margin-top: 40px; }
@@ -521,11 +521,16 @@
 .cases-sec + .cta { --cta-top: oklch(96% 0.018 255); }
 
 [data-theme="dark"] .cta { --cta-top: var(--b-bg); --cta-base: var(--b-bg); }
-[data-theme="dark"] .page-section--tint + .cta { --cta-top: var(--b-bg-tint); }
+[data-theme="dark"] .page-section--tint + .cta,
+[data-theme="dark"] .cat-sec--wash + .cta,
+[data-theme="dark"] .list-main + .cta,
+[data-theme="dark"] .news-sec + .cta,
+[data-theme="dark"] .cases-sec + .cta { --cta-top: var(--b-bg-tint); }
+[data-theme="dark"] .trust { background: var(--b-bg); }
 [data-theme="dark"] .contract-main + .cta,
 [data-theme="dark"] .raven-news + .cta,
 [data-theme="dark"] .raven-arch + .cta { --cta-top: var(--b-bg-wash); }
-[data-theme="dark"] .raven-related + .cta { --cta-top: oklch(13% 0.04 266); }
+[data-theme="dark"] .raven-related + .cta { --cta-top: var(--b-bg-tint); }
 .cta__card {
   position: relative;
   border-radius: 16px;
@@ -676,7 +681,7 @@
 .page-tab:hover { color: #fff; }
 .page-tab.is-active { color: #fff; border-bottom-color: #93a8f4; }
 .page-tabs--light { background: oklch(97% 0.015 266); }
-[data-theme="dark"] .page-tabs--light { background: oklch(14% 0.05 266); }
+[data-theme="dark"] .page-tabs--light { background: var(--b-bg); box-shadow: 0 1px 0 var(--b-line), 0 8px 20px -12px rgba(0,0,0,.5); }
 [data-theme="dark"] .page-tabs--light .page-tab { color: rgba(255,255,255,.55); }
 [data-theme="dark"] .page-tabs--light .page-tab:hover { color: #fff; }
 [data-theme="dark"] .page-tabs--light .page-tab.is-active { color: #fff; border-bottom-color: #93a8f4; }
@@ -706,8 +711,8 @@ section[id] { scroll-margin-top: 128px; }
 .page-section--dark h2 { color: #fff; }
 .page-section--dark h2 .ink-indigo { color: #93a8f4; }
 .page-section--dark p  { color: rgba(255,255,255,0.65); }
-[data-theme="dark"] .page-section--tint  { background: #12142a; }
-[data-theme="dark"] .page-section--white { background: #191c30; }
+[data-theme="dark"] .page-section--tint  { background: var(--b-bg-tint); }
+[data-theme="dark"] .page-section--white { background: var(--b-bg); }
 /* CMS 情境下中間區塊可能被隱藏（如：無相關案例），相鄰同底色 section 不加分隔線，維持無邊框原則 */
 
 /* ════ 共用麵包屑 ═══════════════════════════════════════ */

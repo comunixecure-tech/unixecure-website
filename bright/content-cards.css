@@ -105,7 +105,7 @@
   padding: 32px; display: flex; flex-direction: column; gap: 12px;
   transition: border-color .2s, box-shadow .2s, transform .2s var(--b-ease);
 }
-[data-theme="dark"] .ux-case-card { border-color: rgba(255,255,255,.08); background: rgba(24,26,44,.6); }
+[data-theme="dark"] .ux-case-card { border-color: rgba(255,255,255,.08); background: var(--b-card); }
 .ux-case-card:hover {
   border-color: var(--b-indigo);
   box-shadow: var(--b-shadow-sm);
@@ -161,7 +161,7 @@
   background: #fff;
   transition: background .15s;
 }
-[data-theme="dark"] .ux-news-card { background: rgba(24,26,44,.5); border-color: rgba(255,255,255,.07); }
+[data-theme="dark"] .ux-news-card { background: var(--b-card); border-color: rgba(255,255,255,.07); }
 .ux-news-card:last-child { border-bottom: none; }
 .ux-news-card:hover { background: oklch(97% 0.015 266); }
 [data-theme="dark"] .ux-news-card:hover { background: rgba(60,73,186,.08); }
@@ -197,7 +197,7 @@
   padding: 24px 28px; text-decoration: none; color: inherit;
   transition: border-color .2s, box-shadow .2s, transform .2s var(--b-ease);
 }
-[data-theme="dark"] .ux-event-card { border-color: rgba(255,255,255,.08); background: rgba(24,26,44,.4); }
+[data-theme="dark"] .ux-event-card { border-color: rgba(255,255,255,.08); background: var(--b-card); }
 .ux-event-card:hover {
   border-color: var(--b-indigo);
   box-shadow: var(--b-shadow-sm);
@@ -261,7 +261,7 @@
   background: var(--b-card);
   transition: border-color .2s, box-shadow .2s, transform .2s var(--b-ease);
 }
-[data-theme="dark"] .ux-case-card { border-color: rgba(255,255,255,.08); background: rgba(24,26,44,.6); }
+[data-theme="dark"] .ux-case-card { border-color: rgba(255,255,255,.08); background: var(--b-card); }
 .ux-case-card:hover {
   border-color: var(--b-indigo);
   box-shadow: var(--b-shadow-sm);
@@ -315,7 +315,7 @@
   display:flex; flex-direction:column;
   transition:transform .25s var(--b-ease),box-shadow .25s,border-color .25s;
 }
-[data-theme=dark] .cc-news-card { background:rgba(24,26,44,.6); border-color:transparent; box-shadow:none; }
+[data-theme=dark] .cc-news-card { background:var(--b-card); border-color:transparent; box-shadow:none; }
 .cc-news-card:hover { transform:translateY(-4px); box-shadow:0 8px 32px -4px rgba(60,73,186,.18); border-color:rgba(60,73,186,.35); }
 .cc-news-card__thumb { position:relative; height:136px; overflow:hidden; flex-shrink:0; }
 .cc-news-card__thumb image-slot { position:absolute; inset:0; width:100%; height:100%; }

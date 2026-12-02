@@ -18,7 +18,7 @@
   overflow: hidden;
 }
 [data-theme="dark"] .raven-hero {
-  background: oklch(14% 0.05 266);
+  background: var(--b-bg);
 }
 
 /* 動態六角網格背景 */
@@ -332,7 +332,7 @@
   transform: translateY(-3px);
   box-shadow: 0 10px 24px rgba(60,73,186,.18);
 }
-[data-theme="dark"] .raven-arch__card { background: rgba(24,26,44,.9); }
+[data-theme="dark"] .raven-arch__card { background: var(--b-card); }
 .raven-arch__card-name { font-size: 16px; font-weight: 700; color: var(--ac, var(--b-indigo)); }
 .raven-arch__card-sub { font-size: 12px; color: var(--b-ink-3); margin-top: 4px; }
 

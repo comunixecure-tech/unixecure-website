@@ -1,6 +1,6 @@
 /* 產品總覽、產品介紹、解決方案共用樣式 */
 .cat-hero{background:var(--b-bg)}
-[data-theme="dark"] .cat-hero{background:var(--ux-primary-950)}
+[data-theme="dark"] .cat-hero{background:var(--b-bg)}
 .cat-hero::before{background-image:radial-gradient(rgba(60,73,186,.09) 1px, transparent 1px)}
 [data-theme="dark"] .cat-hero::before{background-image:radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px)}
 .cat-hero .page-hero__title{color:var(--b-indigo-2)}
@@ -48,13 +48,13 @@ img.logo-d{display:none}
 /* 產品卡：沿用代理產品頁的 logo 磚格式 */
 .b-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
 .b-tile{position:relative;background:#fff;border:none;border-radius:16px;aspect-ratio:16/11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:var(--b-shadow-sm);padding:10px 10px 8px;text-decoration:none;color:inherit;overflow:hidden;transition:transform .28s var(--b-ease),box-shadow .28s var(--b-ease),background .28s}
-[data-theme="dark"] .b-tile{background:rgba(24,26,44,.9)}
+[data-theme="dark"] .b-tile{background:var(--b-card)}
 .b-tile:hover{transform:translateY(-4px);box-shadow:0 8px 32px -4px rgba(60,73,186,.18)}
 [data-theme="dark"] .b-tile:hover{box-shadow:0 8px 32px -4px rgba(0,0,0,.4)}
 .b-tile__logo-slot{width:160px;height:54px;margin:0 auto;display:flex;align-items:center;justify-content:center}
 .b-tile__logo-slot img{width:100%;height:100%;object-fit:contain}
 .b-tile.pt{aspect-ratio:auto;padding:52px 22px 22px;gap:0;align-items:flex-start;justify-content:flex-start;text-align:left;background:linear-gradient(155deg,color-mix(in srgb,var(--cb,var(--b-indigo-50)) 45%,var(--b-card)) 0,var(--b-card) 72%)}
-[data-theme="dark"] .b-tile.pt{background:linear-gradient(155deg,var(--cb,rgba(90,117,215,.18)) 0,rgba(24,26,44,.9) 72%)}
+[data-theme="dark"] .b-tile.pt{background:linear-gradient(155deg,var(--cb,rgba(90,117,215,.18)) 0,var(--b-card) 72%)}
 .pt .pt__cat{position:absolute;top:20px;left:22px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--cc,var(--b-indigo))}
 .pt .b-tile__logo-slot{width:100%;max-width:170px;height:54px;margin:0 0 20px;justify-content:flex-start}
 .pt .b-tile__logo-slot img{object-position:left center}
@@ -66,7 +66,7 @@ img.logo-d{display:none}
 .bp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 @media(max-width:640px){.bp-grid{grid-template-columns:1fr}}
 .bp-card{display:flex;flex-direction:column;gap:12px;padding:24px;background:#fff;border:1px solid var(--b-line);border-radius:14px;text-decoration:none;color:inherit}
-[data-theme="dark"] .bp-card{background:var(--b-bg-tint)}
+[data-theme="dark"] .bp-card{background:var(--b-card)}
 .bp-card__brand{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--b-ink-4)}
 .bp-card__name{font-size:16.5px;font-weight:700;color:var(--b-indigo);margin:0;line-height:1.4}
 .bp-card__foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
@@ -224,3 +224,17 @@ a.dom-pill:hover{background:var(--b-indigo);color:#fff}
 .cat-chip[data-cat]:hover{border-color:var(--cc);color:var(--cc)}
 .cat-chip[data-cat].is-on{background:var(--cc);border-color:var(--cc);color:#fff}
 [data-theme="dark"] .cat-chip[data-cat].is-on{color:#11131c}
+
+/* 品牌旗下產品頁籤列：太多時左右淡出提示、桌機顯示箭頭 */
+#itemTabs{--tabs-bg:oklch(97% 0.015 266)}
+[data-theme="dark"] #itemTabs{--tabs-bg:var(--b-bg)}
+#itemTabs::before,#itemTabs::after{content:"";position:absolute;top:0;bottom:0;width:56px;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}
+#itemTabs::before{left:0;background:linear-gradient(90deg,var(--tabs-bg) 30%,transparent)}
+#itemTabs::after{right:0;background:linear-gradient(270deg,var(--tabs-bg) 30%,transparent)}
+#itemTabs.has-left::before,#itemTabs.has-right::after{opacity:1}
+.pt-arrow{display:none;position:absolute;top:50%;z-index:3;width:30px;height:30px;margin-top:-15px;border-radius:50%;border:1px solid var(--b-line);background:var(--b-card);color:var(--b-ink-2);font-size:12px;cursor:pointer;align-items:center;justify-content:center;box-shadow:var(--b-shadow-sm)}
+.pt-arrow--l{left:8px}.pt-arrow--r{right:8px}
+.pt-arrow:hover{color:var(--b-indigo);border-color:var(--b-indigo)}
+@media(hover:hover) and (pointer:fine){
+  #itemTabs.has-left .pt-arrow--l,#itemTabs.has-right .pt-arrow--r{display:inline-flex}
+}

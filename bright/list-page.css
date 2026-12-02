@@ -2,7 +2,7 @@
    uniXecure — 清單頁共用樣式（共同供應契約 / 新聞 / 活動 / 案例 / 影音 / 報告書）
    ════════════════════════════════════════════════════════════ */
 .list-main{background:var(--b-bg-wash);padding:52px 0 96px}
-[data-theme="dark"] .list-main{background:oklch(12% 0.04 266)}
+[data-theme="dark"] .list-main{background:var(--b-bg-tint)}
 
 /* ── Detail 頁通用骨架（news/events/cases/reports detail 共用）── */
 .detail-page .nav.is-scrolled{box-shadow:none}
@@ -64,7 +64,7 @@
 /* ── Card shell (glass) ─────────────────────────── */
 .lc-card{background:rgba(255,255,255,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:none;border:none;border-radius:10px;text-decoration:none;color:inherit;transition:transform .28s var(--b-ease),box-shadow .28s var(--b-ease);overflow:hidden;display:flex}
 .lc-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px -4px rgba(60,73,186,.18);background:rgba(255,255,255,.98)}
-[data-theme="dark"] .lc-card{background:rgba(24,26,44,.9)}
+[data-theme="dark"] .lc-card{background:var(--b-card)}
 .lc-card--row{min-height:148px}
 .lc-card--col{flex-direction:column}
 @media(max-width:640px){.lc-card--row{flex-direction:column}}
