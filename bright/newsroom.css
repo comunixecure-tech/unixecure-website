@@ -44,8 +44,6 @@
 .lc-card:hover .lc-playbtn{background:rgba(0,0,0,.28)}
 .lc-playbtn i{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;padding-left:3px;transition:background .2s,transform .2s}
 .lc-card:hover .lc-playbtn i{background:var(--b-indigo);transform:scale(1.1)}
-.lc-dur{position:absolute;bottom:10px;right:12px;z-index:3;font-family:var(--ux-font-mono);font-size:12px;font-weight:600;color:#fff;background:rgba(0,0,0,.62);padding:2px 8px;border-radius:4px}
-[data-theme="dark"] 
 /* 報告書：封面卡 */
 .rep-grid{display:grid;grid-template-columns:repeat(5,1fr);align-items:start;gap:22px}
 @media(max-width:900px){.rep-grid{grid-template-columns:repeat(3,1fr)}}

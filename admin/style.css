@@ -383,7 +383,6 @@ body.has-action-bar{padding-bottom:76px}
 .mock-video__thumb{position:relative;aspect-ratio:16/9;background:#14183a}
 .mock-video__thumb img,.mock-report__cover img{width:100%;height:100%;object-fit:cover;display:block}
 .mock-video__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.24);color:#fff;display:flex;align-items:center;justify-content:center}
-.mock-video__dur{position:absolute;right:10px;bottom:8px;font-size:12px;color:#fff;background:rgba(0,0,0,.62);padding:1px 8px;border-radius:4px}
 .mock-video__body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
 .mock-video__prods{display:flex;gap:4px;flex-wrap:wrap}
 .mock-report{width:170px}

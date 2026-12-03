@@ -170,7 +170,7 @@
     },
     video: function (it, i) {
       return '<a class="lc-card lc-card--col" href="' + esc(it.link) + '" target="_blank" rel="noopener" aria-label="' + esc(it.title) + '"><div class="lc-thumb lc-thumb--video">' + slot(it, i, '影片縮圖') +
-        '<div class="lc-playbtn"><i class="fa-solid fa-play"></i></div><span class="lc-dur">' + esc(it.dur) + '</span></div><div class="lc-body">' +
+        '<div class="lc-playbtn"><i class="fa-solid fa-play"></i></div></div><div class="lc-body">' +
         '<div class="lc-meta-row">' + logos(it) + '</div>' +
         '<h3 class="lc-title">' + esc(it.title) + '</h3></div></a>';
     },
@@ -183,7 +183,7 @@
   // 「全部」頁籤：各類型共用同一種直向卡片，用左上角標籤區分類型
   function allCard(it, i) {
     var href = esc(it.link), ext = it.type === 'video' ? ' target="_blank" rel="noopener"' : '';
-    var meta = it.type === 'news' ? dateLabel(it) + (it.event ? ' · 活動' : '') : it.type === 'case' ? esc(it.ind) : it.type === 'video' ? esc(it.dur) :
+    var meta = it.type === 'news' ? dateLabel(it) + (it.event ? ' · 活動' : '') : it.type === 'case' ? esc(it.ind) : it.type === 'video' ? '' :
       esc(it.year) + ' · ' + esc(it.rtype);
     return '<a class="lc-card lc-card--col" href="' + href + '"' + ext + '><div class="lc-thumb' + (it.type === 'video' ? ' lc-thumb--video' : '') + '">' + slot(it, i, TYPE_LABEL[it.type]) +
       '<span class="nr-type nr-type--' + it.type + '">' + TYPE_LABEL[it.type] + '</span>' + (it.type === 'video' ? '<div class="lc-playbtn"><i class="fa-solid fa-play"></i></div>' : '') + '</div>' +

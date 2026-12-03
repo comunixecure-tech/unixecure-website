@@ -17,7 +17,7 @@ function newsroomSeed(type) {
       id: i.id, title: i.title, publishAt: i.date + 'T09:00', productIds: i.prods || [], domains: i.dom || [],
       cover: '', status: 'published', createdAt: i.date + 'T09:00', updatedAt: i.date + 'T09:00',
     };
-    if (type === 'video') return { ...base, videoUrl: '', duration: i.dur || '' };
+    if (type === 'video') { const { publishAt, ...rest } = base; return { ...rest, videoUrl: '' }; }
     const first = i.id === 'r1';
     return {
       ...base, slug: i.id, reportType: i.rtype, year: i.year, fileUrl: '', seoTitle: '', seoDesc: '',
@@ -31,10 +31,11 @@ function newsroomSeed(type) {
 const MEDIA = {
   videos: {
     name: '影音專區', unit: '影片', idPrefix: 'v', storageKey: 'ux_admin_videos_v1', seedType: 'video',
-    columns: [{ key: 'duration', label: '長度', width: '70px' }],
-    cell: (key, d) => key === 'duration' ? `<div class="data-date">${escapeHtml(d.duration) || '—'}</div>` : '',
+    noDate: true, /* 影片不填發布時間，只有草稿／已發布，列表依建立順序排 */
+    columns: [],
+    cell: () => '',
     sub: d => d.videoUrl ? escapeHtml(d.videoUrl) : '尚未填影片網址',
-    fields: ['title', 'publishAt', 'videoUrl', 'duration', 'cover'],
+    fields: ['title', 'videoUrl', 'cover'],
   },
   reports: {
     name: '報告書專區', unit: '報告書', idPrefix: 'r', storageKey: 'ux_admin_reports_v1', seedType: 'report',
@@ -44,6 +45,7 @@ const MEDIA = {
     fields: ['title', 'publishAt', 'year', 'reportType', 'desc', 'highlights', 'cover', 'fileUrl', 'slug', 'seoTitle', 'seoDesc'],
   },
 };
+function mediaStatus(type, d) { return MEDIA[type].noDate ? (d.status === 'draft' ? 'draft' : 'published') : getStatus(d); }
 function mediaStore(type) { const m = MEDIA[type]; return createContentStore(m.storageKey, newsroomSeed(m.seedType), m.idPrefix); }
 
 /* ── 列表頁 ───────────────────────────────── */
@@ -58,11 +60,11 @@ function initMediaList(type) {
     { key: 'products', label: '相關產品', width: '140px' },
     { key: 'domains', label: '防護領域', width: '140px' },
     { key: 'status', label: '狀態', width: '100px' },
-    { key: 'date', label: '日期', width: '90px' },
+    ...(m.noDate ? [] : [{ key: 'date', label: '日期', width: '90px' }]),
     { key: 'actions', label: '操作', width: '160px', align: 'right', locked: true },
   ];
   const sel = { status: new Set(), products: new Set(), domains: new Set(), reportType: new Set() };
-  const STATUS_ORDER = ['published', 'scheduled', 'draft'];
+  const STATUS_ORDER = m.noDate ? ['published', 'draft'] : ['published', 'scheduled', 'draft'];
   const options = {
     status: ['狀態篩選', () => STATUS_ORDER.map(v => ({ value: v, label: STATUS_LABEL[v] }))],
     products: ['相關產品篩選', () => getCatalogProducts().map(p => ({ value: p.id, label: p.name }))],
@@ -78,7 +80,7 @@ function initMediaList(type) {
       case 'title': return `<div><div class="data-title">${escapeHtml(d.title)}</div><div class="data-sub">${m.sub(d)}</div></div>`;
       case 'products': return chips(productChipsHtml(d.productIds, 2, 'data-tag', dash));
       case 'domains': return chips(domainChipsHtml(effectiveDomains(d), 2, 'data-tag', dash));
-      case 'status': { const s = getStatus(d); return `<span class="status-badge status-badge--${s}">${STATUS_LABEL[s]}</span>`; }
+      case 'status': { const s = mediaStatus(type, d); return `<span class="status-badge status-badge--${s}">${STATUS_LABEL[s]}</span>`; }
       case 'date': return `<div class="data-date">${dateTimeCellHtml(d.publishAt)}</div>`;
       case 'actions': return `<div class="data-actions"><a class="btn btn-sm" href="${editor}?id=${d.id}">編輯</a><button type="button" class="btn btn-sm btn-danger" data-act="trash" data-id="${d.id}">移到垃圾桶</button></div>`;
       default: return m.cell(key, d);
@@ -94,8 +96,8 @@ function initMediaList(type) {
   function render() {
     const kw = $('kw').value.trim().toLowerCase();
     let list = store.loadActive().filter(d => !kw || d.title.toLowerCase().includes(kw))
-      .sort((a, b) => (b.publishAt || '').localeCompare(a.publishAt || ''));
-    if (sel.status.size) list = list.filter(d => sel.status.has(getStatus(d)));
+      .sort((a, b) => ((m.noDate ? b.createdAt : b.publishAt) || '').localeCompare((m.noDate ? a.createdAt : a.publishAt) || ''));
+    if (sel.status.size) list = list.filter(d => sel.status.has(mediaStatus(type, d)));
     if (sel.products.size) list = list.filter(d => (d.productIds || []).some(id => sel.products.has(id)));
     if (sel.domains.size) list = list.filter(d => effectiveDomains(d).some(k => sel.domains.has(k)));
     if (sel.reportType.size) list = list.filter(d => sel.reportType.has(d.reportType));
@@ -158,7 +160,7 @@ function initMediaEditor(type) {
     document.title = `uniXecure 後台｜編輯${m.unit}`;
     $('formTitle').textContent = $('crumbCurrent').textContent = `編輯${m.unit}`;
     m.fields.forEach(f => { $('f_' + f).value = existing[f] || ''; });
-    if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${formatDateTime(existing.updatedAt.slice(0, 16))}，目前狀態：${STATUS_LABEL[getStatus(existing)]}`;
+    if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${formatDateTime(existing.updatedAt.slice(0, 16))}，目前狀態：${STATUS_LABEL[mediaStatus(type, existing)]}`;
   }
 
   function currentData() {
@@ -171,7 +173,7 @@ function initMediaEditor(type) {
 
   function renderPreview() {
     const d = currentData(), img = mediaThumb(type, d);
-    const scheduled = d.publishAt && new Date(d.publishAt).getTime() > Date.now();
+    const scheduled = !m.noDate && d.publishAt && new Date(d.publishAt).getTime() > Date.now();
     const badge = scheduled ? '<div class="status-badge status-badge--scheduled" style="margin-bottom:10px">已排程</div>' : '';
     const cover = $('coverPreview');
     if (img) { cover.src = img; cover.style.display = 'block'; } else cover.style.display = 'none';
@@ -180,7 +182,7 @@ function initMediaEditor(type) {
     const title = escapeHtml(d.title) || '(尚未輸入標題)';
     const domText = effectiveDomains(d).map(domainLabel).join('、') || '尚未帶入';
     if (type === 'videos') {
-      $('cardPreview').innerHTML = `${badge}<div class="mock-video"><div class="mock-video__thumb">${picture}<span class="mock-video__play"><i class="fa-solid fa-play"></i></span>${d.duration ? `<span class="mock-video__dur">${escapeHtml(d.duration)}</span>` : ''}</div>
+      $('cardPreview').innerHTML = `${badge}<div class="mock-video"><div class="mock-video__thumb">${picture}<span class="mock-video__play"><i class="fa-solid fa-play"></i></span></div>
         <div class="mock-video__body"><div class="mock-video__prods">${prods}</div><p class="mock-card__title">${title}</p></div></div>
         <p class="mock-note">防護領域：${escapeHtml(domText)}</p>`;
       return;
@@ -212,16 +214,18 @@ function initMediaEditor(type) {
   }
 
   function updatePublishBtn() {
+    if (m.noDate) return;
     const v = $('f_publishAt').value;
     $('publishBtn').textContent = v && new Date(v).getTime() > Date.now() ? '排程發布' : '立即發布';
   }
-  $('f_publishAt').addEventListener('input', updatePublishBtn);
+  if (!m.noDate) $('f_publishAt').addEventListener('input', updatePublishBtn);
   m.fields.forEach(f => $('f_' + f).addEventListener('input', renderPreview));
 
   function save(status) {
     const d = currentData();
     if (!d.title) { alert('請至少輸入標題再儲存'); return; }
-    if (status === 'published' && !d.publishAt) d.publishAt = nowLocalInputValue();
+    if (m.noDate) delete d.publishAt;
+    else if (status === 'published' && !d.publishAt) d.publishAt = nowLocalInputValue();
     if (type === 'reports') {
       if (!d.year) d.year = (d.publishAt || nowLocalInputValue()).slice(0, 4);
       if (!d.slug) d.slug = 'r' + Date.now();

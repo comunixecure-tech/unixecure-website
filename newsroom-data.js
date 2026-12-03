@@ -196,7 +196,6 @@ window.UX_NEWSROOM = {
     "raven"
    ],
    "vtype": "產品介紹",
-   "dur": "04:20",
    "link": "https://www.youtube.com/@unixecure3203"
   },
   {
@@ -208,7 +207,6 @@ window.UX_NEWSROOM = {
     "raven"
    ],
    "vtype": "維運直擊",
-   "dur": "07:18",
    "link": "https://www.youtube.com/@unixecure3203"
   },
   {
@@ -220,7 +218,6 @@ window.UX_NEWSROOM = {
     "raven"
    ],
    "vtype": "趨勢分析",
-   "dur": "12:05",
    "link": "https://www.youtube.com/@unixecure3203"
   },
   {
@@ -232,7 +229,6 @@ window.UX_NEWSROOM = {
     "heis"
    ],
    "vtype": "產品介紹",
-   "dur": "05:42",
    "link": "https://www.youtube.com/@unixecure3203"
   },
   {
@@ -244,7 +240,6 @@ window.UX_NEWSROOM = {
     "srmas"
    ],
    "vtype": "產品介紹",
-   "dur": "06:10",
    "link": "https://www.youtube.com/@unixecure3203"
   },
   {
@@ -256,7 +251,6 @@ window.UX_NEWSROOM = {
     "lucas"
    ],
    "vtype": "產品介紹",
-   "dur": "05:03",
    "link": "https://www.youtube.com/@unixecure3203"
   },
   {
@@ -268,7 +262,6 @@ window.UX_NEWSROOM = {
     "heis"
    ],
    "vtype": "趨勢分析",
-   "dur": "09:37",
    "link": "https://www.youtube.com/@unixecure3203"
   },
   {
@@ -280,7 +273,6 @@ window.UX_NEWSROOM = {
     "lucas"
    ],
    "vtype": "維運直擊",
-   "dur": "08:12",
    "link": "https://www.youtube.com/@unixecure3203"
   },
   {
@@ -292,7 +284,6 @@ window.UX_NEWSROOM = {
     "srmas"
    ],
    "vtype": "趨勢分析",
-   "dur": "10:24",
    "link": "https://www.youtube.com/@unixecure3203"
   },
   {
