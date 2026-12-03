@@ -132,7 +132,8 @@
   function anyIn(set, wanted) { var ok = false; wanted.forEach(function (k) { if (set.has(k)) ok = true; }); return ok; }
   function fieldOf(it, f) { return it[f]; }
   // skip：略過某一組條件，用來算「這一組的選項各有幾筆」
-  function passes(it, skip, tabType) {
+  // upper：算上層（頁籤、hero 篩選）的數字時用，頁籤專屬篩選（產業、文件類型）只影響自己那一頁的列表，不往上篩
+  function passes(it, skip, tabType, upper) {
     if (tabType && it.type !== tabType) return false;
     if (skip !== 'cats' && state.cats.size && !anyIn(it._cats, state.cats)) return false;
     if (skip !== 'doms' && state.doms.size && !anyIn(it._doms, state.doms)) return false;
@@ -140,7 +141,7 @@
       var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
       for (var i = 0; i < terms.length; i++) if (it._hay.indexOf(terms[i]) < 0) return false;
     }
-    var xs = Object.keys(state.x);
+    var xs = upper ? [] : Object.keys(state.x);
     for (var j = 0; j < xs.length; j++) {
       if (skip === 'x:' + xs[j]) continue;
       if (state.x[xs[j]].size && !state.x[xs[j]].has(fieldOf(it, xs[j]))) return false;
@@ -193,7 +194,7 @@
 
   function renderTabs() {
     document.getElementById('nrTabLinks').innerHTML = TABS.map(function (t) {
-      var n = N.filter(function (it) { return passes(it, 'x', t.type); }).length;
+      var n = N.filter(function (it) { return passes(it, null, t.type, true); }).length;
       return '<a class="page-tab' + (t.key === state.tab ? ' is-active' : '') + '" data-tab="' + t.key + '" href="newsroom.html' + (t.key === 'all' ? '' : '?tab=' + t.key) + '">' + t.label + '<span class="nr-n">' + n + '</span></a>';
     }).join('');
   }
@@ -210,11 +211,11 @@
   function renderFilters() {
     var type = curTab().type;
     var catHtml = UCATS.size < 2 ? '' : D.cats.map(function (c) {
-      var n = N.filter(function (it) { return passes(it, 'cats', type) && it._cats.has(c.key); }).length;
+      var n = N.filter(function (it) { return passes(it, 'cats', type, true) && it._cats.has(c.key); }).length;
       return (!n && !state.cats.has(c.key)) ? '' : chip('data-cat', c.key, esc(c.name), state.cats.has(c.key), n);
     }).join('');
     var domHtml = UDOMS.size < 2 ? '' : D.domains.map(function (d) {
-      var n = N.filter(function (it) { return passes(it, 'doms', type) && it._doms.has(d.key); }).length;
+      var n = N.filter(function (it) { return passes(it, 'doms', type, true) && it._doms.has(d.key); }).length;
       return (!n && !state.doms.has(d.key)) ? '' : chip('data-dom', d.key, '<i class="fa-solid ' + d.icon + '"></i>' + esc(d.name), state.doms.has(d.key), n);
     }).join('');
     document.getElementById('nrChipsCat').innerHTML = catHtml;
