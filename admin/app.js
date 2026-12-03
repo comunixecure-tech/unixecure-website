@@ -676,47 +676,58 @@ function productChipsHtml(ids, max, cls, emptyHtml = '') {
   return shown + (list.length > max ? ` <span class="${cls} tag-more">+${list.length - max}</span>` : '');
 }
 
-/* 編輯頁用:相關產品(依產品類別分組、可搜尋)，下方顯示自動帶入的產品類別 */
+/* 編輯頁用:相關產品。設計系統的多選欄位:選好的產品以 tag 排在框內，下拉依產品類別分組打勾，可搜尋；
+   下方灰字顯示自動帶入的產品類別 */
 function createProductPicker(root, initial, onChange) {
   let selected = (initial || []).filter(id => productById(id));
   root.classList.add('prod-picker');
   root.innerHTML = `
-    <div class="prod-picker__selected"></div>
-    <input class="prod-picker__search" type="text" placeholder="搜尋產品或品牌" aria-label="搜尋產品" />
-    <div class="prod-picker__list"></div>
-    <div class="prod-picker__auto"></div>`;
-  const search = root.querySelector('.prod-picker__search');
-  function renderList() {
+    <div class="tag-field">
+      <span class="prod-picker__tags"></span>
+      <input type="text" placeholder="搜尋產品或品牌" aria-label="搜尋產品" />
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+    <div class="dropdown prod-picker__menu"></div>
+    <p class="help prod-picker__auto"></p>`;
+  const search = root.querySelector('input');
+  const menu = root.querySelector('.prod-picker__menu');
+  function renderMenu() {
     const kw = search.value.trim().toLowerCase();
-    root.querySelector('.prod-picker__list').innerHTML = getCatalogCats().map(c => {
+    menu.innerHTML = getCatalogCats().map(c => {
       const list = getCatalogProducts().filter(p => p.cat === c.key && (!kw || (p.name + ' ' + p.sub).toLowerCase().includes(kw)));
       if (!list.length) return '';
-      return `<div class="prod-picker__cat">${escapeHtml(c.name)}</div><div class="chip-select">${list.map(p =>
-        `<button type="button" class="chip-toggle ${selected.includes(p.id) ? 'is-active' : ''}" data-product="${p.id}" title="${escapeHtml(p.sub)}">${escapeHtml(p.name)}</button>`).join('')}</div>`;
-    }).join('') || '<div class="prod-picker__empty">找不到符合的產品</div>';
+      return `<div class="dropdown-hint">${escapeHtml(c.name)}</div>` + list.map(p =>
+        `<label class="dropdown-option"><input type="checkbox" data-product="${p.id}" ${selected.includes(p.id) ? 'checked' : ''} />${escapeHtml(p.name)}</label>`).join('');
+    }).join('') || '<div class="dropdown-hint">找不到符合的產品</div>';
   }
   function render() {
-    root.querySelector('.prod-picker__selected').innerHTML = selected.map(id => `
-      <span class="tag-chip tag-chip--prod">${escapeHtml(productName(id))}<button type="button" data-product-remove="${id}" aria-label="移除 ${escapeHtml(productName(id))}">×</button></span>`).join('')
-      || '<span class="prod-picker__empty">尚未選擇產品</span>';
+    root.querySelector('.prod-picker__tags').innerHTML = selected.map(id =>
+      `<span class="tag tag-gray" data-product-remove="${id}">${escapeHtml(productName(id))} <i class="fa-solid fa-circle-xmark"></i></span>`).join('');
+    search.placeholder = selected.length ? '' : '搜尋產品或品牌';
     const cats = getCatalogCats().filter(c => selected.some(id => productById(id).cat === c.key)).map(c => c.name);
-    root.querySelector('.prod-picker__auto').innerHTML = `自動帶入的產品類別：<b>${cats.length ? escapeHtml(cats.join('、')) : '無（不會出現在產品類別篩選）'}</b>`;
-    renderList();
+    root.querySelector('.prod-picker__auto').textContent = `自動帶入的產品類別：${cats.length ? cats.join('、') : '無（不會出現在產品類別篩選）'}`;
+    renderMenu();
   }
   function change() { render(); onChange && onChange(selected); }
-  root.addEventListener('click', e => {
-    const t = e.target.closest('[data-product]');
-    const r = e.target.closest('[data-product-remove]');
-    if (t) {
-      const id = t.dataset.product;
-      selected = selected.includes(id) ? selected.filter(x => x !== id) : [...selected, id];
-      change();
-    } else if (r) {
-      selected = selected.filter(x => x !== r.dataset.productRemove);
-      change();
-    }
+  root.addEventListener('change', e => {
+    const cb = e.target.closest('[data-product]');
+    if (!cb) return;
+    const id = cb.dataset.product;
+    selected = cb.checked ? [...selected, id] : selected.filter(x => x !== id);
+    change();
   });
-  search.addEventListener('input', renderList);
+  root.addEventListener('click', e => {
+    const rm = e.target.closest('[data-product-remove]');
+    if (rm && (e.target.closest('svg') || e.target.tagName === 'I')) {
+      selected = selected.filter(x => x !== rm.dataset.productRemove);
+      change();
+      return;
+    }
+    if (e.target.closest('.tag-field')) { root.classList.add('open'); search.focus(); }
+  });
+  search.addEventListener('focus', () => root.classList.add('open'));
+  search.addEventListener('input', () => { root.classList.add('open'); renderMenu(); });
+  document.addEventListener('click', e => { if (!root.contains(e.target)) root.classList.remove('open'); });
   render();
   return {
     getProducts: () => selected,
@@ -732,23 +743,23 @@ function domainChipsHtml(keys, max, cls, emptyHtml = '') {
   return shown + (list.length > max ? ` <span class="${cls} tag-more">+${list.length - max}</span>` : '');
 }
 
-/* 編輯頁用:防護領域。產品帶入的領域鎖定顯示，其餘可手動補選；getDomains 只回傳手動補選的部分 */
+/* 編輯頁用:防護領域。設計系統的 checkbox 群:產品帶入的領域是「鎖定已選」(灰底灰勾、不能點)，其餘可手動補選；
+   getDomains 只回傳手動補選的部分 */
 function createDomainPicker(root, initial, onChange) {
   let selected = (initial || []).filter(k => getProtectionDomains().some(d => d.key === k));
   let derived = [];
-  root.classList.add('tag-picker');
   function render() {
-    root.innerHTML = `<div class="chip-select">${getProtectionDomains().map(d => {
+    root.innerHTML = `<div class="choice-group">${getProtectionDomains().map(d => {
       const auto = derived.includes(d.key);
-      return `<button type="button" class="chip-toggle ${auto ? 'is-locked' : selected.includes(d.key) ? 'is-active' : ''}" ${auto ? 'disabled' : ''} data-domain="${d.key}" title="${escapeHtml(auto ? '由相關產品帶入' : d.line)}"><i class="fa-solid ${auto ? 'fa-lock' : d.icon}" style="margin-right:6px"></i>${escapeHtml(d.name)}</button>`;
+      return `<label class="checkbox-row"${auto ? ' title="由相關產品帶入"' : ''}><input type="checkbox" data-domain="${d.key}" ${auto || selected.includes(d.key) ? 'checked' : ''} ${auto ? 'disabled' : ''} />${escapeHtml(d.name)}</label>`;
     }).join('')}</div>`;
   }
-  root.addEventListener('click', e => {
-    const b = e.target.closest('[data-domain]');
-    if (!b || b.disabled) return;
-    const k = b.dataset.domain;
-    selected = selected.includes(k) ? selected.filter(x => x !== k) : [...selected, k];
-    render(); onChange && onChange(selected);
+  root.addEventListener('change', e => {
+    const cb = e.target.closest('[data-domain]');
+    if (!cb) return;
+    const k = cb.dataset.domain;
+    selected = cb.checked ? [...selected, k] : selected.filter(x => x !== k);
+    onChange && onChange(selected);
   });
   render();
   return {
@@ -765,27 +776,25 @@ function solutionsChipsHtml(solutions, max, cls, emptyHtml = '') {
   return shown + (list.length > max ? ` <span class="${cls} tag-more">+${list.length - max}</span>` : '');
 }
 
-/* 標籤選擇元件:已選標籤 + 輸入新增 + 可點選的產品 / 常用標籤 */
+/* 標籤選擇元件:設計系統的多選欄位(已選標籤排在框內、輸入後按 Enter 新增)，下方列出還沒選的常用標籤，點一下加入 */
 function createTagPicker(root, initial, onChange) {
   let selected = sortTags(initial);
   root.classList.add('tag-picker');
   root.innerHTML = `
-    <div class="tag-picker__box">
-      <span class="tag-picker__selected"></span>
-      <input class="tag-picker__input" type="text" placeholder="按 Enter 新增" />
+    <div class="tag-field">
+      <span class="tag-picker__tags"></span>
+      <input type="text" placeholder="輸入後按 Enter 新增" aria-label="新增標籤" />
     </div>
-    <div class="tag-picker__group" data-wrap="common"><span class="tag-picker__label">常用標籤</span><div class="chip-select" data-group="common"></div></div>`;
-  const box = root.querySelector('.tag-picker__box');
-  const input = root.querySelector('.tag-picker__input');
-
-  const toggleBtn = t => `<button type="button" class="chip-toggle ${selected.includes(t) ? 'is-active' : ''}" data-toggle="${escapeHtml(t)}">${escapeHtml(t)}</button>`;
+    <div class="tag-picker__suggest"></div>`;
+  const input = root.querySelector('input');
 
   function render() {
-    root.querySelector('.tag-picker__selected').innerHTML = selected.map(t => `
-      <span class="tag-chip ${PRODUCT_TAGS.includes(t) ? 'tag-chip--prod' : ''}">${escapeHtml(t)}<button type="button" data-remove="${escapeHtml(t)}" aria-label="移除 ${escapeHtml(t)}">×</button></span>`).join('');
-    const common = getCommonTags().slice(0, 5);
-    root.querySelector('[data-group=common]').innerHTML = common.map(toggleBtn).join('');
-    root.querySelector('[data-wrap=common]').style.display = common.length ? '' : 'none';
+    root.querySelector('.tag-picker__tags').innerHTML = selected.map(t =>
+      `<span class="tag tag-gray" data-remove="${escapeHtml(t)}">${escapeHtml(t)} <i class="fa-solid fa-circle-xmark"></i></span>`).join('');
+    const common = getCommonTags().filter(t => !selected.includes(t)).slice(0, 6);
+    root.querySelector('.tag-picker__suggest').innerHTML = common.length
+      ? `<span class="tag-picker__label">常用標籤</span>${common.map(t => `<span class="tag tag-gray tag-pick" data-toggle="${escapeHtml(t)}"><i class="fa-solid fa-plus"></i>${escapeHtml(t)}</span>`).join('')}`
+      : '';
   }
   function change() { render(); onChange && onChange(selected); }
   function add(raw) {
@@ -796,16 +805,14 @@ function createTagPicker(root, initial, onChange) {
   root.addEventListener('click', e => {
     const tg = e.target.closest('[data-toggle]');
     const rm = e.target.closest('[data-remove]');
-    if (tg) {
-      const t = tg.dataset.toggle;
-      selected = selected.includes(t) ? selected.filter(x => x !== t) : sortTags([...selected, t]);
-      change();
-    } else if (rm) {
+    if (tg) { add(tg.dataset.toggle); return; }
+    if (rm && (e.target.closest('svg') || e.target.tagName === 'I')) {
       selected = selected.filter(x => x !== rm.dataset.remove);
       change();
+      return;
     }
+    if (e.target.closest('.tag-field')) input.focus();
   });
-  box.addEventListener('click', () => input.focus());
   input.addEventListener('keydown', e => {
     if (e.isComposing || e.keyCode === 229) return;
     if (e.key === 'Enter' || e.key === ',') {
@@ -826,163 +833,360 @@ function createTagPicker(root, initial, onChange) {
   return { getTags: () => selected, addTag: add };
 }
 
-/* ── 分頁元件(共用)────────────────────────────────────────
-   建立一次,回傳的物件負責記住目前頁碼／每頁筆數(存在 localStorage,依 storageKey 各列表分開記)。
-   呼叫端流程:render() 裡呼叫 pagination.paginate(filteredList) 拿到這一頁要顯示的資料,
-   畫完列表後呼叫 pagination.renderControls(total, totalPages) 把每頁筆數選單／頁碼畫出來。
-   搜尋或篩選條件改變時呼叫 pagination.resetPage(),讓使用者回到第 1 頁。──────────────── */
-function createPagination(sizeBoxEl, pagesBoxEl, storageKey, onChange) {
-  const SIZE_OPTIONS = [10, 20, 50];
-  let pageSize = Number(localStorage.getItem(storageKey)) || 10;
-  let currentPage = 1;
+/* ── 設計系統元件的小工具 ──────────────────────────────── */
+/* 狀態:灰底 tag ＋ 尾端色點(已發布綠、已排程黃、草稿灰) */
+const STATUS_DOT = { published: 'success', scheduled: 'warning', draft: 'off' };
+/* 列表的日期時間:一行顯示 2026/12/03 09:00 */
+function listDate(v) { return v ? v.replace('T', ' ').replaceAll('-', '/') : ''; }
+function statusTagHtml(s) { return `<span class="tag tag-gray">${STATUS_LABEL[s]}<span class="tag-dot ${STATUS_DOT[s]}"></span></span>`; }
+/* 列表用 S 尺寸灰色 tag，最多顯示 max 個 */
+const LIST_TAG = 'tag tag-gray';
+const LIST_DASH = '<span class="cell-dash">—</span>';
+function cellTags(html) { return `<span class="cell-tags">${html}</span>`; }
+function listThumbHtml(src) { return src ? `<img class="list-thumb" src="${escapeHtml(src)}" alt="" onerror="this.style.visibility='hidden'" />` : '<span class="list-thumb"></span>'; }
 
-  sizeBoxEl.addEventListener('change', e => {
-    if (!e.target.matches('select')) return;
-    pageSize = Number(e.target.value);
-    localStorage.setItem(storageKey, String(pageSize));
-    currentPage = 1;
-    onChange();
+/* 確認框(設計系統的 modal-confirm):破壞性操作標題轉紅、主要按鈕用 Danger。回傳 Promise<boolean> */
+function kitConfirm({ title, desc = '', okText = '確定', danger = false }) {
+  return new Promise(resolve => {
+    const ov = document.createElement('div');
+    ov.className = 'overlay open';
+    ov.innerHTML = `<div class="modal modal-confirm" role="dialog" aria-modal="true">
+      <div class="modal-body"><p class="confirm-title${danger ? ' is-danger' : ''}">${escapeHtml(title)}</p>${desc ? `<p>${escapeHtml(desc)}</p>` : ''}</div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-ans="0">取消</button><button type="button" class="btn ${danger ? 'btn-danger' : 'btn-primary'}" data-ans="1">${escapeHtml(okText)}</button></div>
+    </div>`;
+    function done(v) { ov.remove(); document.removeEventListener('keydown', onKey); resolve(v); }
+    function onKey(e) { if (e.key === 'Escape') done(false); }
+    ov.addEventListener('click', e => {
+      const b = e.target.closest('[data-ans]');
+      if (b) done(b.dataset.ans === '1');
+      else if (e.target === ov) done(false);
+    });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(ov);
+    ov.querySelector('[data-ans="1"]').focus();
   });
-  pagesBoxEl.addEventListener('click', e => {
-    const btn = e.target.closest('button[data-page]');
-    if (!btn || btn.disabled) return;
-    currentPage = Number(btn.dataset.page);
-    onChange();
-  });
-
-  return {
-    resetPage() { currentPage = 1; },
-    paginate(list) {
-      const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
-      if (currentPage > totalPages) currentPage = totalPages;
-      return {
-        pageList: list.slice((currentPage - 1) * pageSize, currentPage * pageSize),
-        total: list.length,
-        totalPages,
-      };
-    },
-    renderControls(total, totalPages) {
-      sizeBoxEl.innerHTML = `<label class="pagination__size">每頁顯示
-        <select>${SIZE_OPTIONS.map(n => `<option value="${n}" ${n === pageSize ? 'selected' : ''}>${n}</option>`).join('')}</select>
-        筆，共 ${total} 筆</label>`;
-      if (totalPages <= 1) { pagesBoxEl.innerHTML = ''; return; }
-      pagesBoxEl.innerHTML = `
-        <button type="button" class="btn btn-sm" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}>上一頁</button>
-        ${Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `<button type="button" class="btn btn-sm ${p === currentPage ? 'btn-primary' : ''}" data-page="${p}">${p}</button>`).join('')}
-        <button type="button" class="btn btn-sm" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}>下一頁</button>`;
-    },
-  };
 }
 
-/* ── 表頭篩選元件(共用):狀態、標籤這類「依值篩選欄位」都能用 ──────────
-   建立一次;組表頭 HTML 時呼叫 filter.headerCell(key, 顯示文字, 面板標題, 取得選項的函式, 目前已選的 Set)
-   換到那顆篩選鈕(選項函式延遲呼叫,每次開面板才重算,標籤這種會變動的清單才會即時)。
-   render() 尾端呼叫 filter.syncPanel(),讓面板內容跟著資料同步(不會自己重新定位)。
-   面板浮在 body 上、fixed 定位,不受表格橫向捲動裁切。──────────────────────────── */
-function createHeaderFilter(panelEl, tableWrapEl, onChange) {
-  const columns = {};
-  let openKey = null;
+/* ── 列表頁(共用):設計系統「列表頁」範式 ──────────────────────
+   頁籤(內容｜垃圾桶) → 工具列(搜尋框、每頁顯示 chip、共 N 筆｜新增、欄位設定) → 表格 → 分頁。
+   表格每個資料欄都有排序與篩選 icon；欄寬加總超過內容區才左右捲動，捲動時名稱欄(含左邊的封面)與操作欄固定。
+   columns 每欄:{ key, label, width(px，不給＝彈性欄), locked, hidden(預設隱藏), sticky:'l'|'r',
+     cell(item) → html, sort(item) → 排序值, filter:'enum'|'kw', options() → [{value,label}], values(item) → [值], text(item) → 關鍵字比對文字 }
+   cfg:{ mount, key, unit, newHref, newLabel, columns, loadActive, loadTrashed, onTrash, onRestore, onPurge, trashDesc } */
+const NONE_VALUE = '__none__';
+function createAdminList(cfg) {
+  const PAGE_SIZES = [10, 20, 50, 100];
+  const store = k => `ux_admin_${cfg.key}_${k}`;
+  let pageSize = Number(localStorage.getItem(store('pagesize_v2'))) || 10;
+  if (!PAGE_SIZES.includes(pageSize)) pageSize = 10;
+  let page = 1, tab = 'active', kw = '', sort = null, openMenu = null;
+  const filters = {}; /* enum:Set(取消勾選的值)；kw:字串 */
+  cfg.columns.forEach(c => { if (c.filter === 'enum') filters[c.key] = new Set(); if (c.filter === 'kw') filters[c.key] = ''; });
 
-  function renderPanel() {
-    if (!openKey) { panelEl.hidden = true; return; }
-    const col = columns[openKey];
-    const opts = col.getOptions();
-    panelEl.innerHTML = `
-      <div class="th-filter__head">${escapeHtml(col.title)}${col.selected.size ? `<button type="button" class="th-filter__clear" data-clear>清除</button>` : ''}</div>
-      <div class="th-filter__list">${opts.map(o => `<label class="col-toggle__item"><input type="checkbox" data-value="${escapeHtml(o.value)}" ${col.selected.has(o.value) ? 'checked' : ''} /> ${escapeHtml(o.label)}</label>`).join('')}</div>`;
-    panelEl.hidden = false;
+  let hidden;
+  try { hidden = JSON.parse(localStorage.getItem(store('hidden_v2'))); } catch (e) { hidden = null; }
+  if (!Array.isArray(hidden)) hidden = cfg.columns.filter(c => c.hidden).map(c => c.key);
+
+  const actionsCol = { key: 'actions', label: '操作', width: tab === 'trash' ? 140 : 112, locked: true, sticky: 'r', isActions: true };
+  const trashedCol = { key: 'trashedAt', label: '刪除時間', width: 150, sort: d => d.trashedAt || '', filter: 'kw', text: d => listDate((d.trashedAt || '').slice(0, 16)), cell: d => escapeHtml(listDate((d.trashedAt || '').slice(0, 16))) };
+  cfg.columns.forEach(c => { if (c.key === 'trashedAt') Object.assign(trashedCol, c); });
+
+  function visibleCols() {
+    if (tab === 'trash') {
+      const keep = cfg.columns.filter(c => c.key === 'cover' || c.key === 'title');
+      return [...keep, trashedCol, { ...actionsCol, width: 140 }];
+    }
+    return [...cfg.columns.filter(c => c.locked || !hidden.includes(c.key)), actionsCol];
   }
 
-  tableWrapEl.addEventListener('click', e => {
-    const btn = e.target.closest('.th-filter__btn');
-    if (!btn) return;
-    const key = btn.dataset.filterKey;
-    if (openKey === key) { openKey = null; renderPanel(); return; }
-    openKey = key;
-    renderPanel();
-    const r = btn.getBoundingClientRect();
-    panelEl.style.top = (r.bottom + window.scrollY + 6) + 'px';
-    panelEl.style.left = Math.max(8, r.right + window.scrollX - 200) + 'px';
-  });
+  const m = cfg.mount;
+  m.innerHTML = `
+    <div class="page-tabs" role="tablist">
+      <button type="button" class="page-tab active" data-tab="active">內容</button>
+      <button type="button" class="page-tab" data-tab="trash">垃圾桶</button>
+    </div>
+    <p class="tab-desc" data-el="trashDesc" hidden>${escapeHtml(cfg.trashDesc || '垃圾桶裡的內容仍佔用原本的網址，確定不要了再永久刪除')}</p>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="input input-sm toolbar-search"><input type="text" placeholder="關鍵字" aria-label="關鍵字" data-el="kw" /><i class="fa-solid fa-magnifying-glass"></i></div>
+        <span class="toolbar-sep"></span>
+        <div class="filter-chips">
+          <span class="chip setting" data-el="sizeChip"><span data-el="sizeText"></span> <i class="fa-solid fa-sort"></i>
+            <div class="chip-menu">${PAGE_SIZES.map(n => `<div data-size="${n}">${n} 筆</div>`).join('')}</div>
+          </span>
+        </div>
+        <span class="count-note" data-el="count"></span>
+      </div>
+      <div class="toolbar-actions" data-el="actions">
+        <a class="btn btn-primary btn-sm" href="${cfg.newHref}"><i class="fa-solid fa-plus"></i>${escapeHtml(cfg.newLabel)}</a>
+        <span class="col-config" data-el="colConfig">
+          <button type="button" class="btn btn-secondary btn-icon btn-sm" title="編輯顯示欄位" aria-label="編輯顯示欄位" data-el="colBtn"><i class="fa-solid fa-sliders"></i></button>
+          <div class="col-menu" data-el="colMenu"></div>
+        </span>
+      </div>
+    </div>
+    <div class="table cols-fixed scroll-x at-l at-r" data-el="table"><table><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
+    <div class="pagination" data-el="pager"></div>`;
+  const $ = n => m.querySelector(`[data-el="${n}"]`);
+  const tableWrap = $('table'), table = tableWrap.querySelector('table');
 
-  panelEl.addEventListener('click', e => {
-    if (!openKey) return;
-    const cb = e.target.closest('input[type=checkbox]');
-    if (cb) {
-      const sel = columns[openKey].selected;
-      const v = cb.dataset.value;
-      sel.has(v) ? sel.delete(v) : sel.add(v);
-      renderPanel();
-      onChange();
+  /* ── 表頭與欄寬:換頁籤、改顯示欄位時才重畫(篩選選單裡的輸入框才不會一直失焦) */
+  function renderHead() {
+    const cols = visibleCols();
+    let left = 0, minW = 0;
+    table.querySelector('colgroup').innerHTML = cols.map(c => { minW += c.width || 200; return c.width ? `<col style="width:${c.width}px">` : '<col>'; }).join('');
+    table.style.minWidth = minW + 'px';
+    table.querySelector('thead').innerHTML = `<tr>${cols.map(c => {
+      const st = stickyAttr(c, left); if (c.sticky === 'l') left += c.width || 0;
+      if (c.isActions) return `<th class="col-actions sticky-r">操作</th>`;
+      const icons = (c.sort ? '<i class="fa-solid fa-sort"></i>' : '') + (c.filter ? '<i class="fa-solid fa-filter"></i>' : '');
+      return `<th data-key="${c.key}"${st}><span class="th-in"><span class="th-label">${escapeHtml(c.label)}</span>${icons}</span>${c.filter ? `<div class="col-menu">${colMenuHtml(c)}</div>` : ''}</th>`;
+    }).join('')}</tr>`;
+    syncHeadState();
+  }
+  function stickyAttr(c, left) {
+    if (c.sticky === 'l') return ` class="sticky-l" style="left:${left}px"`;
+    if (c.sticky === 'r') return ' class="sticky-r"';
+    return '';
+  }
+  function colMenuHtml(c) {
+    if (c.filter === 'kw') return `<div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入${escapeHtml(c.label)}關鍵字" value="${escapeHtml(filters[c.key])}" />`;
+    const opts = c.options();
+    return `<div class="hint">欄位篩選</div>${opts.map(o => `<label><input type="checkbox" data-value="${escapeHtml(o.value)}" ${filters[c.key].has(o.value) ? '' : 'checked'} /><span>${escapeHtml(o.label)}</span></label>`).join('')}`;
+  }
+  function syncHeadState() {
+    table.querySelectorAll('thead th[data-key]').forEach(th => {
+      const k = th.dataset.key, f = filters[k];
+      th.classList.toggle('filtered', f instanceof Set ? f.size > 0 : !!(f && f.trim()));
+      const on = sort && sort.key === k;
+      th.classList.toggle('sorted', !!on);
+      const icon = th.querySelector('.fa-sort, .fa-sort-up, .fa-sort-down');
+      const want = on ? 'fa-sort-' + sort.dir : 'fa-sort';
+      if (icon && !icon.classList.contains(want)) {
+        const i = document.createElement('i'); i.className = 'fa-solid ' + want; icon.replaceWith(i);
+      }
+    });
+  }
+
+  /* ── 篩選、排序、分頁 */
+  function passes(d) {
+    if (kw) {
+      const hay = cfg.columns.filter(c => c.text).map(c => c.text(d)).join(' ').toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return visibleCols().every(c => {
+      const f = filters[c.key];
+      if (f instanceof Set) {
+        if (!f.size) return true;
+        const vals = c.values(d);
+        return (vals.length ? vals : [NONE_VALUE]).some(v => !f.has(v));
+      }
+      if (typeof f === 'string' && f.trim()) return (c.text(d) || '').toLowerCase().includes(f.trim().toLowerCase());
+      return true;
+    });
+  }
+  function render() {
+    const cols = visibleCols();
+    let list = (tab === 'trash' ? cfg.loadTrashed() : cfg.loadActive()).filter(passes);
+    if (sort) {
+      const c = cols.find(x => x.key === sort.key);
+      if (c) list = [...list].sort((a, b) => {
+        const x = c.sort(a), y = c.sort(b);
+        const r = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'zh-Hant');
+        return sort.dir === 'up' ? r : -r;
+      });
+    }
+    const total = list.length, pages = Math.max(1, Math.ceil(total / pageSize));
+    if (page > pages) page = pages;
+    const rows = list.slice((page - 1) * pageSize, page * pageSize);
+    table.querySelector('tbody').innerHTML = rows.length ? rows.map(d => {
+      let left = 0;
+      return `<tr>${cols.map(c => {
+        const st = stickyAttr(c, left); if (c.sticky === 'l') left += c.width || 0;
+        if (c.isActions) return `<td class="col-actions sticky-r"><div class="row-actions">${actionsHtml(d)}</div></td>`;
+        return `<td${st}>${c.cell(d)}</td>`;
+      }).join('')}</tr>`;
+    }).join('') : `<tr><td colspan="${cols.length}" class="empty-state">${tab === 'trash' && !cfg.loadTrashed().length ? '垃圾桶是空的' : `找不到符合的${escapeHtml(cfg.unit)}，試試看清空關鍵字或篩選條件`}</td></tr>`;
+    $('count').textContent = `共 ${total} 筆`;
+    $('sizeText').textContent = `每頁顯示：${pageSize} 筆`;
+    $('sizeChip').querySelectorAll('[data-size]').forEach(o => o.classList.toggle('current', Number(o.dataset.size) === pageSize));
+    renderPager(total, pages);
+    syncHeadState();
+    updateShadow();
+  }
+  function actionsHtml(d) {
+    if (tab === 'trash') return `<span class="row-action action" data-act="restore" data-id="${d.id}">還原</span><span class="row-action danger" data-act="purge" data-id="${d.id}">永久刪除</span>`;
+    return `<a class="row-action action" href="${cfg.newHref}?id=${d.id}">編輯</a><span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span>`;
+  }
+  function renderPager(total, pages) {
+    const pager = $('pager');
+    if (!total) { pager.hidden = true; return; }
+    pager.hidden = false;
+    const btn = (p, inner, title) => `<button type="button" class="page" data-page="${p}" title="${title}" aria-label="${title}">${inner}</button>`;
+    let from = Math.max(1, page - 3), to = Math.min(pages, from + 6); from = Math.max(1, to - 6);
+    const nums = []; for (let p = from; p <= to; p++) nums.push(`<button type="button" class="page${p === page ? ' current' : ''}" data-page="${p}">${p}</button>`);
+    pager.innerHTML = btn(1, '<i class="fa-solid fa-angles-left"></i>', '首頁') + btn(page - 1, '<i class="fa-solid fa-angle-left"></i>', '上一頁')
+      + nums.join('') + btn(page + 1, '<i class="fa-solid fa-angle-right"></i>', '下一頁') + btn(pages, '<i class="fa-solid fa-angles-right"></i>', '末頁')
+      + `<span class="jump">跳至 <span class="mini-input"><select aria-label="跳至頁數" data-el="jump">${Array.from({ length: pages }, (_, i) => `<option value="${i + 1}"${i + 1 === page ? ' selected' : ''}>${i + 1}</option>`).join('')}</select><i class="fa-solid fa-angle-down"></i></span> 頁</span>`;
+    pager.querySelectorAll('[data-page][title]').forEach(b => {
+      const p = Number(b.dataset.page);
+      b.disabled = p < 1 || p > pages || p === page;
+    });
+  }
+  function updateShadow() {
+    const x = tableWrap.scrollLeft, max = tableWrap.scrollWidth - tableWrap.clientWidth;
+    tableWrap.classList.toggle('at-l', x <= 0);
+    tableWrap.classList.toggle('at-r', x >= max - 1);
+  }
+
+  /* ── 顯示欄位設定 */
+  function renderColMenu() {
+    $('colMenu').innerHTML = '<div class="hint">顯示欄位設定</div>' + cfg.columns.map(c => c.locked
+      ? `<label class="locked"><input type="checkbox" checked disabled /><span>${escapeHtml(c.label)}</span></label>`
+      : `<label><input type="checkbox" data-col="${c.key}" ${hidden.includes(c.key) ? '' : 'checked'} /><span>${escapeHtml(c.label)}</span></label>`).join('')
+      + '<label class="locked"><input type="checkbox" checked disabled /><span>操作</span></label>';
+  }
+
+  /* ── 互動 */
+  function closeMenus(except) {
+    table.querySelectorAll('th.menu-open').forEach(th => { if (th !== except) th.classList.remove('menu-open'); });
+    if (except !== $('colConfig')) $('colConfig').classList.remove('menu-open');
+    if (except !== $('sizeChip')) $('sizeChip').classList.remove('open');
+  }
+  function openColMenu(th) {
+    closeMenus(th);
+    const open = !th.classList.contains('menu-open');
+    th.classList.toggle('menu-open', open);
+    if (!open) return;
+    /* 選單用固定定位，不被可左右捲動的表格框裁掉 */
+    const menu = th.querySelector('.col-menu'), r = th.getBoundingClientRect();
+    menu.style.position = 'fixed';
+    menu.style.top = (r.bottom + 2) + 'px';
+    menu.style.left = Math.min(r.left + 12, window.innerWidth - 216) + 'px';
+    const k = menu.querySelector('.kw'); if (k) k.focus();
+  }
+  table.querySelector('thead').addEventListener('click', e => {
+    const th = e.target.closest('th[data-key]');
+    if (!th) return;
+    if (e.target.closest('.col-menu')) return;
+    if (e.target.closest('.fa-sort, .fa-sort-up, .fa-sort-down')) {
+      const k = th.dataset.key;
+      sort = !sort || sort.key !== k ? { key: k, dir: 'up' } : sort.dir === 'up' ? { key: k, dir: 'down' } : null;
+      render();
       return;
     }
-    if (e.target.closest('[data-clear]')) {
-      columns[openKey].selected.clear();
-      renderPanel();
-      onChange();
+    if (e.target.closest('.fa-filter')) { e.stopPropagation(); openColMenu(th); }
+  });
+  table.querySelector('thead').addEventListener('change', e => {
+    const cb = e.target.closest('.col-menu input[type=checkbox]');
+    if (!cb) return;
+    const set = filters[cb.closest('th').dataset.key];
+    cb.checked ? set.delete(cb.dataset.value) : set.add(cb.dataset.value);
+    page = 1; render();
+  });
+  table.querySelector('thead').addEventListener('input', e => {
+    const k = e.target.closest('.col-menu .kw');
+    if (!k) return;
+    filters[k.closest('th').dataset.key] = k.value;
+    page = 1; render();
+  });
+  $('kw').addEventListener('input', e => { kw = e.target.value.trim().toLowerCase(); page = 1; render(); });
+  $('sizeChip').addEventListener('click', e => {
+    const o = e.target.closest('[data-size]');
+    if (o) {
+      pageSize = Number(o.dataset.size);
+      localStorage.setItem(store('pagesize_v2'), String(pageSize));
+      page = 1; $('sizeChip').classList.remove('open'); render();
+      return;
     }
+    closeMenus($('sizeChip'));
+    $('sizeChip').classList.toggle('open');
   });
-
+  $('colBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    closeMenus($('colConfig'));
+    $('colConfig').classList.toggle('menu-open');
+  });
+  $('colMenu').addEventListener('change', e => {
+    const cb = e.target.closest('[data-col]');
+    if (!cb) return;
+    const k = cb.dataset.col;
+    hidden = cb.checked ? hidden.filter(x => x !== k) : [...hidden, k];
+    localStorage.setItem(store('hidden_v2'), JSON.stringify(hidden));
+    renderHead(); render();
+  });
+  $('pager').addEventListener('click', e => {
+    const b = e.target.closest('[data-page]');
+    if (!b || b.disabled) return;
+    page = Number(b.dataset.page); render();
+  });
+  $('pager').addEventListener('change', e => { if (e.target.matches('[data-el="jump"]')) { page = Number(e.target.value); render(); } });
+  m.querySelector('.page-tabs').addEventListener('click', e => {
+    const t = e.target.closest('[data-tab]');
+    if (!t || t.dataset.tab === tab) return;
+    tab = t.dataset.tab;
+    m.querySelectorAll('.page-tab').forEach(x => x.classList.toggle('active', x === t));
+    $('trashDesc').hidden = tab !== 'trash';
+    $('actions').hidden = tab === 'trash';
+    sort = null; page = 1;
+    renderHead(); render();
+  });
+  tbodyActions();
+  function tbodyActions() {
+    table.querySelector('tbody').addEventListener('click', async e => {
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      const { act, id } = b.dataset;
+      const item = [...cfg.loadActive(), ...cfg.loadTrashed()].find(x => x.id === id);
+      const name = item ? item.title : '';
+      if (act === 'trash' && await kitConfirm({ title: `確定要刪除「${name}」嗎？`, desc: '會先移到垃圾桶，之後還可以還原', okText: '刪除', danger: true })) cfg.onTrash(id);
+      if (act === 'restore') cfg.onRestore(id);
+      if (act === 'purge' && await kitConfirm({ title: `確定要永久刪除「${name}」嗎？`, desc: '永久刪除後無法復原', okText: '永久刪除', danger: true })) cfg.onPurge(id);
+      render();
+    });
+  }
   document.addEventListener('click', e => {
-    if (!openKey) return;
-    if (e.target.closest('.th-filter__panel') || e.target.closest('.th-filter__btn')) return;
-    openKey = null;
-    panelEl.hidden = true;
+    if (e.target.closest('.col-menu') || e.target.closest('.fa-filter') || e.target.closest('[data-el="sizeChip"]') || e.target.closest('[data-el="colConfig"]')) return;
+    closeMenus(null);
   });
+  /* 捲動時收起固定定位的篩選選單，免得選單跟表頭分家 */
+  document.addEventListener('scroll', e => { if (!(e.target.closest && e.target.closest('.col-menu'))) table.querySelectorAll('th.menu-open').forEach(th => th.classList.remove('menu-open')); }, true);
+  tableWrap.addEventListener('scroll', updateShadow);
+  window.addEventListener('resize', updateShadow);
 
+  renderColMenu();
+  renderHead();
+  render();
+  return { render };
+}
+
+/* 列表通用欄位:每一頁共用的封面、標題、相關產品、防護領域、狀態、日期 */
+function commonColumns(opts) {
+  const o = Object.assign({ statusOf: getStatus, statusOrder: ['published', 'scheduled', 'draft'], thumb: d => d.cover || '', slugPrefix: '/' }, opts || {});
   return {
-    headerCell(key, label, title, getOptions, selected) {
-      columns[key] = { title, getOptions, selected };
-      return `<div class="th-filter-wrap">
-        <span>${escapeHtml(label)}</span>
-        <button type="button" class="th-filter__btn ${selected.size ? 'is-active' : ''}" data-filter-key="${key}"><i class="fa-solid fa-filter"></i></button>
-      </div>`;
-    },
-    syncPanel: renderPanel,
+    cover: { key: 'cover', label: '封面', width: 64, sticky: 'l', cell: d => listThumbHtml(o.thumb(d)) },
+    title: { key: 'title', label: '標題', locked: true, sticky: 'l', sort: d => d.title || '', filter: 'kw', text: d => d.title || '', cell: d => `<span class="cell-title">${escapeHtml(d.title)}</span>` },
+    slug: { key: 'slug', label: '網址代稱', width: 180, hidden: true, sort: d => d.slug || '', filter: 'kw', text: d => d.slug || '', cell: d => d.slug ? escapeHtml(o.slugPrefix + d.slug) : LIST_DASH },
+    tags: { key: 'tags', label: '標籤', width: 160, hidden: true, sort: d => (d.tags || []).join(','), filter: 'enum',
+      options: () => [...getCommonTags().map(v => ({ value: v, label: v })), { value: NONE_VALUE, label: '（未設定）' }], values: d => d.tags || [],
+      text: d => (d.tags || []).join(' '), cell: d => cellTags(tagChipsHtml(d.tags, 2, LIST_TAG, LIST_DASH)) },
+    products: { key: 'products', label: '相關產品', width: 140, sort: d => (d.productIds || []).map(productName).join(','), filter: 'enum',
+      options: () => [...getCatalogProducts().map(p => ({ value: p.id, label: p.name })), { value: NONE_VALUE, label: '（未設定）' }], values: d => d.productIds || [],
+      text: d => (d.productIds || []).map(productName).join(' '), cell: d => cellTags(productChipsHtml(d.productIds, 2, LIST_TAG, LIST_DASH)) },
+    domains: { key: 'domains', label: '防護領域', width: 130, sort: d => effectiveDomains(d).map(domainLabel).join(','), filter: 'enum',
+      options: () => [...getProtectionDomains().map(x => ({ value: x.key, label: x.name })), { value: NONE_VALUE, label: '（未設定）' }], values: d => effectiveDomains(d),
+      text: d => effectiveDomains(d).map(domainLabel).join(' '), cell: d => cellTags(domainChipsHtml(effectiveDomains(d), 1, LIST_TAG, LIST_DASH)) },
+    status: { key: 'status', label: '狀態', width: 96, sort: d => o.statusOrder.indexOf(o.statusOf(d)), filter: 'enum',
+      options: () => o.statusOrder.map(v => ({ value: v, label: STATUS_LABEL[v] })), values: d => [o.statusOf(d)], cell: d => statusTagHtml(o.statusOf(d)) },
+    date: { key: 'date', label: '發布時間', width: 140, sort: d => d.publishAt || '', filter: 'kw', text: d => listDate(d.publishAt), cell: d => d.publishAt ? escapeHtml(listDate(d.publishAt)) : LIST_DASH },
   };
 }
 
-/* ── 列表欄位顯示設定(封面 / 標籤 / 狀態等可勾選顯示,locked 欄位一律顯示)
-   共用元件,之後成功案例、影音專區列表可直接套用,只要換 storageKey 和 columns。
-   設定存在 localStorage,尚未設定過時預設全部顯示。──────────────────── */
-function createColumnToggle(root, storageKey, columns, onChange) {
-  function loadVisible() {
-    const raw = localStorage.getItem(storageKey);
-    let saved = null;
-    if (raw !== null) { try { saved = JSON.parse(raw); } catch (e) {} }
-    if (!Array.isArray(saved)) return columns.map(() => true);
-    return columns.map(c => c.locked || saved.includes(c.key));
-  }
-  let visible = loadVisible();
-
-  function visibleKeys() { return columns.filter((c, i) => visible[i]).map(c => c.key); }
-  function persist() { localStorage.setItem(storageKey, JSON.stringify(visibleKeys())); }
-
-  root.classList.add('col-toggle');
-  root.innerHTML = `
-    <button type="button" class="btn" id="colToggleBtn">顯示欄位 <i class="fa-solid fa-chevron-down" style="font-size:10px"></i></button>
-    <div class="col-toggle__panel" id="colTogglePanel" hidden>
-      ${columns.map((c, i) => `
-        <label class="col-toggle__item ${c.locked ? 'is-locked' : ''}">
-          <input type="checkbox" data-i="${i}" ${visible[i] ? 'checked' : ''} ${c.locked ? 'disabled' : ''} />
-          ${escapeHtml(c.label)}
-        </label>`).join('')}
-    </div>`;
-
-  const btn = root.querySelector('#colToggleBtn');
-  const panel = root.querySelector('#colTogglePanel');
-  btn.addEventListener('click', e => { e.stopPropagation(); panel.hidden = !panel.hidden; });
-  document.addEventListener('click', e => { if (!root.contains(e.target)) panel.hidden = true; });
-  panel.querySelectorAll('input').forEach(input => {
-    input.addEventListener('change', () => {
-      visible[Number(input.dataset.i)] = input.checked;
-      persist();
-      onChange(visibleKeys());
-    });
-  });
-
-  onChange(visibleKeys());
-}
+/* 外框載入後:麵包屑最後一層加上 id，編輯頁才能把「新增」改成「編輯」 */
+(function () {
+  const last = document.querySelector('.breadcrumb .crumb.last');
+  if (last && !document.getElementById('crumbCurrent')) last.id = 'crumbCurrent';
+})();
 
 function escapeHtml(s) {
   return (s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1143,4 +1347,30 @@ function mdPrefixLines(textarea, prefixFn) {
   </g></symbol>
   </svg>`;
   document.body.prepend(wrap.firstElementChild);
+})();
+
+/* 編輯頁「放大預覽」：右側預覽欄太窄時，用寬抽屜(955)看官網實際寬度的斷行。
+   抽屜打開時複製一份目前的預覽內容(拿掉 id，避免跟原本的預覽重複) */
+(function () {
+  const btn = document.querySelector('[data-preview-expand]');
+  const src = document.querySelector('.preview-stages');
+  if (!btn || !src) return;
+  const ov = document.createElement('div');
+  ov.className = 'overlay';
+  ov.id = 'previewDrawer';
+  ov.style.justifyContent = 'flex-end';
+  ov.innerHTML = `<div class="drawer drawer-wide">
+    <div class="drawer-header">放大預覽<button type="button" class="close" data-close aria-label="關閉"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="drawer-body"></div>
+    <div class="drawer-footer"><button type="button" class="btn btn-secondary" data-close>關閉</button></div>
+  </div>`;
+  document.body.appendChild(ov);
+  btn.setAttribute('data-open', '#previewDrawer');
+  btn.addEventListener('click', () => {
+    const clone = src.cloneNode(true);
+    clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    const body = ov.querySelector('.drawer-body');
+    body.innerHTML = '';
+    body.appendChild(clone);
+  });
 })();

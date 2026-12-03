@@ -1,208 +1,232 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title id="pageTitle">uniXecure 後台｜新增案例</title>
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/tokens.css" />
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.css" />
 <link rel="stylesheet" href="../ds/colors_and_type.css" />
 <link rel="stylesheet" href="style.css" />
-<script src="https://kit.fontawesome.com/fb083deec1.js" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
 </head>
-<body class="has-action-bar">
+<body data-page="cases">
 
-<div class="topbar">
-  <div class="wrap wrap--wide topbar__inner">
-    <div class="topbar__left">
-      <a class="topbar__brand" href="index.html">
-        <span class="topbar__brand-badge">UX</span>
-        uniXecure 內容管理後台
-      </a>
-      <div class="topbar__crumb">
-        <span class="topbar__crumb-sep">/</span>
-        <a href="cases.html">成功案例</a>
-        <span class="topbar__crumb-sep">/</span>
-        <span class="topbar__crumb-current" id="crumbCurrent">新增案例</span>
-      </div>
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row"><h1 id="formTitle">新增案例</h1></div>
+      <p class="page-desc" id="metaHint">填寫左側欄位，右側會即時預覽官網呈現的樣子</p>
     </div>
-    <a class="topbar__back" href="../index.html"><i>←</i> 回官網</a>
-  </div>
-</div>
 
-<div class="wrap wrap--wide">
-  <div class="page-head">
-    <div>
-      <h1 id="formTitle">新增案例</h1>
-      <p>填寫左側欄位，右側會即時預覽官網呈現的樣子。</p>
+    <div class="page-tabs" id="langTabs">
+      <button type="button" class="page-tab lang-tab active" data-lang="zh">繁中</button>
+      <button type="button" class="page-tab lang-tab" data-lang="en">EN<span class="lang-tab__dot" style="display:none"></span></button>
+      <button type="button" class="page-tab lang-tab" data-lang="ja">日本語<span class="lang-tab__dot" style="display:none"></span></button>
     </div>
-  </div>
 
-  <div class="lang-tabs" id="langTabs">
-    <button type="button" class="lang-tab is-active" data-lang="zh">繁中</button>
-    <button type="button" class="lang-tab" data-lang="en">EN<span class="lang-tab__dot" style="display:none"></span></button>
-    <button type="button" class="lang-tab" data-lang="ja">日本語<span class="lang-tab__dot" style="display:none"></span></button>
-  </div>
-
-  <div class="editor-layout">
-    <!-- 表單 -->
-    <div class="editor-form">
-
-      <div class="form-field">
-        <label>標題</label>
-        <input type="text" id="f_title" placeholder="請輸入案例標題" />
-      </div>
-
-      <div class="form-field" id="industryField">
-        <label>產業別</label>
-        <select id="f_industry">
-          <option value="">請選擇產業別</option>
-        </select>
-      </div>
-
-      <div class="form-field" id="publishAtField">
-        <label>發布日期時間 <span class="hint">留空 = 立即發布目前時間，選未來時間 = 自動排程</span></label>
-        <input type="datetime-local" id="f_publishAt" />
-      </div>
-
-      <div class="form-field">
-        <label>摘要 <span class="hint">列表卡片會顯示這段文字</span></label>
-        <textarea id="f_desc" style="min-height:70px" placeholder="請輸入摘要，約 1–2 句話"></textarea>
-      </div>
-
-      <div class="form-field" id="coverField">
-        <label>封面圖網址 <span class="hint">用於列表縮圖 / 內頁 Banner</span></label>
-        <input type="url" id="f_cover" placeholder="貼上圖片網址，例如 https://..." />
-        <img class="cover-preview" id="coverPreview" src="" alt="" style="display:none" />
-      </div>
-
-      <div class="form-field">
-        <label>說明</label>
-        <div class="md-toolbar" data-target="f_intro">
-          <button type="button" class="md-btn" data-md="bold">粗體</button>
-          <button type="button" class="md-btn" data-md="link">連結</button>
-        </div>
-        <textarea id="f_intro" style="min-height:80px" placeholder="客戶背景與面臨的情境概述"></textarea>
-      </div>
-
-      <div class="form-field">
-        <label>客戶需求</label>
-        <div class="md-toolbar" data-target="f_need">
-          <button type="button" class="md-btn" data-md="bold">粗體</button>
-          <button type="button" class="md-btn" data-md="link">連結</button>
-          <button type="button" class="md-btn" data-md="list">列點</button>
-        </div>
-        <textarea id="f_need" style="min-height:80px" placeholder="客戶原本遇到的問題與痛點"></textarea>
-      </div>
-
-      <div class="form-field">
-        <label>解決方案</label>
-        <div class="md-toolbar" data-target="f_solution">
-          <button type="button" class="md-btn" data-md="bold">粗體</button>
-          <button type="button" class="md-btn" data-md="link">連結</button>
-          <button type="button" class="md-btn" data-md="list">列點</button>
-        </div>
-        <textarea id="f_solution" style="min-height:80px" placeholder="uniXecure 導入了什麼方案來解決問題"></textarea>
-      </div>
-
-      <div class="form-field">
-        <label>創造價值</label>
-        <div class="md-toolbar" data-target="f_value">
-          <button type="button" class="md-btn" data-md="bold">粗體</button>
-          <button type="button" class="md-btn" data-md="link">連結</button>
-        </div>
-        <textarea id="f_value" style="min-height:80px" placeholder="導入後帶來的具體成效"></textarea>
-      </div>
-
-      <div class="form-field" id="solutionsField">
-        <label>導入方案 <span class="hint">可新增多筆，連結網址選填，從清單挑選會自動加進「相關產品」</span></label>
-        <div class="repeat-list" id="solutionsList"></div>
-        <button type="button" class="btn btn-sm repeat-add" id="addSolutionBtn"><i class="fa-solid fa-plus"></i> 新增方案</button>
-      </div>
-
-      <div class="form-field" id="productField">
-        <label>相關產品 <span class="hint">上稿只要選產品，產品類別與防護領域會自動帶入，不分語言</span></label>
-        <div id="productPicker"></div>
-      </div>
-
-      <div class="form-field" id="domainField">
-        <label>防護領域 <span class="hint">鎖頭圖示是產品帶入的，沒有對應產品的內容再手動勾選，不分語言</span></label>
-        <div id="domainPicker"></div>
-      </div>
-
-      <div class="form-field" id="tagPickerField">
-        <label>標籤 <span class="hint">一般關鍵字，產品請在「相關產品」選，不分語言</span></label>
-        <div id="tagPicker"></div>
-      </div>
-
-      <div class="form-field">
-        <label>頁尾 CTA 按鈕 <span class="hint">都填才會顯示，文字可翻譯、連結不分語言</span></label>
-        <div class="form-row">
-          <div class="form-field" style="margin-bottom:0">
-            <input type="text" id="f_ctaText" placeholder="按鈕文字，例如：了解更多" />
+    <div class="col-split editor-split">
+      <form class="form-ll" onsubmit="return false">
+        <div class="section">
+          <div class="section-title">基本資訊</div>
+          <div class="ff">
+            <label>標題 <span class="req">*</span></label>
+            <div class="ff-control"><input class="input" type="text" id="f_title" placeholder="請輸入案例標題" /></div>
           </div>
-          <div class="form-field" style="margin-bottom:0" id="ctaUrlField">
-            <select id="f_ctaUrlPreset" style="margin-bottom:6px">
-              <option value="">自訂網址…</option>
-              <option value="contact.html">聯絡我們</option>
-              <option value="raven.html">RAVEN 產品頁</option>
-              <option value="heis.html">HEIS 產品頁</option>
-              <option value="partners.html">代理產品</option>
-            </select>
-            <input type="url" id="f_ctaUrl" placeholder="按鈕連結網址" />
-          </div>
-        </div>
-      </div>
-
-      <details class="seo-details">
-        <summary>SEO 設定</summary>
-        <div class="seo-details__body">
-          <div class="form-field" id="slugField">
-            <label>網址代稱(Slug) <span class="hint">不分語言，各語言網址只差前面的語系代碼</span></label>
-            <div class="slug-row">
-              <span class="slug-row__prefix" id="slugPrefix">/tw/cases/</span>
-              <input type="text" id="f_slug" placeholder="會依標題自動產生，可手動修改" />
+          <div class="ff" id="industryField">
+            <label>產業別</label>
+            <div class="ff-control">
+              <select class="input input-native" id="f_industry"><option value="">請選擇產業別</option></select>
             </div>
-            <div class="slug-hint" id="slugHint"></div>
           </div>
-          <div class="form-field">
-            <label>SEO 標題 <span class="hint">留空則使用案例標題</span></label>
-            <input type="text" id="f_seoTitle" maxlength="70" placeholder="搜尋結果顯示的標題" />
-            <div class="char-count" id="seoTitleCount">0 / 60 建議字數</div>
+          <div class="ff" id="publishAtField">
+            <label>發布時間</label>
+            <div class="ff-control">
+              <input class="input" type="datetime-local" id="f_publishAt" />
+              <p class="help">留空會用按下發布的時間，選未來時間會自動排程</p>
+            </div>
           </div>
-          <div class="form-field">
-            <label>SEO 描述 <span class="hint">留空則使用摘要</span></label>
-            <textarea id="f_seoDesc" maxlength="200" style="min-height:60px" placeholder="搜尋結果顯示的描述文字"></textarea>
-            <div class="char-count" id="seoDescCount">0 / 160 建議字數</div>
+          <div class="ff">
+            <label>摘要</label>
+            <div class="ff-control">
+              <textarea class="input" id="f_desc" style="min-height:70px" placeholder="約 1～2 句話"></textarea>
+              <p class="help">列表卡片會顯示這段文字</p>
+            </div>
+          </div>
+          <div class="ff" id="coverField">
+            <label>封面圖網址</label>
+            <div class="ff-control">
+              <input class="input" type="url" id="f_cover" placeholder="貼上圖片網址，例如 https://..." />
+              <img class="cover-preview" id="coverPreview" src="" alt="" style="display:none" />
+              <p class="help">用於列表縮圖和內頁 Banner</p>
+            </div>
           </div>
         </div>
-      </details>
+
+        <div class="section">
+          <div class="section-title">內文</div>
+          <div class="ff">
+            <label>說明</label>
+            <div class="ff-control">
+              <div class="md-toolbar" data-target="f_intro">
+                <button type="button" class="btn btn-sm btn-secondary md-btn" data-md="bold">粗體</button>
+                <button type="button" class="btn btn-sm btn-secondary md-btn" data-md="link">連結</button>
+              </div>
+              <textarea class="input" id="f_intro" style="min-height:80px" placeholder="客戶背景與面臨的情境概述"></textarea>
+            </div>
+          </div>
+          <div class="ff">
+            <label>客戶需求</label>
+            <div class="ff-control">
+              <div class="md-toolbar" data-target="f_need">
+                <button type="button" class="btn btn-sm btn-secondary md-btn" data-md="bold">粗體</button>
+                <button type="button" class="btn btn-sm btn-secondary md-btn" data-md="link">連結</button>
+                <button type="button" class="btn btn-sm btn-secondary md-btn" data-md="list">列點</button>
+              </div>
+              <textarea class="input" id="f_need" style="min-height:80px" placeholder="客戶原本遇到的問題與痛點"></textarea>
+            </div>
+          </div>
+          <div class="ff">
+            <label>解決方案</label>
+            <div class="ff-control">
+              <div class="md-toolbar" data-target="f_solution">
+                <button type="button" class="btn btn-sm btn-secondary md-btn" data-md="bold">粗體</button>
+                <button type="button" class="btn btn-sm btn-secondary md-btn" data-md="link">連結</button>
+                <button type="button" class="btn btn-sm btn-secondary md-btn" data-md="list">列點</button>
+              </div>
+              <textarea class="input" id="f_solution" style="min-height:80px" placeholder="uniXecure 導入了什麼方案來解決問題"></textarea>
+            </div>
+          </div>
+          <div class="ff">
+            <label>創造價值</label>
+            <div class="ff-control">
+              <div class="md-toolbar" data-target="f_value">
+                <button type="button" class="btn btn-sm btn-secondary md-btn" data-md="bold">粗體</button>
+                <button type="button" class="btn btn-sm btn-secondary md-btn" data-md="link">連結</button>
+              </div>
+              <textarea class="input" id="f_value" style="min-height:80px" placeholder="導入後帶來的具體成效"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" id="classifySection">
+          <div class="section-title">分類</div>
+          <div class="ff" id="solutionsField">
+            <label>導入方案</label>
+            <div class="ff-control">
+              <div class="repeat-list" id="solutionsList"></div>
+              <div><button type="button" class="btn btn-secondary btn-sm" id="addSolutionBtn"><i class="fa-solid fa-plus"></i>新增方案</button></div>
+              <p class="help">可新增多筆，連結網址選填，從清單挑選會自動加進「相關產品」</p>
+            </div>
+          </div>
+          <div class="ff" id="productField">
+            <label>相關產品</label>
+            <div class="ff-control">
+              <div id="productPicker"></div>
+              <p class="help">上稿只要選產品，產品類別和防護領域會自動帶入</p>
+            </div>
+          </div>
+          <div class="ff" id="domainField">
+            <label>防護領域</label>
+            <div class="ff-control">
+              <div id="domainPicker"></div>
+              <p class="help">反灰的是產品帶入的，沒有對應產品的內容再手動勾選</p>
+            </div>
+          </div>
+          <div class="ff" id="tagPickerField">
+            <label>標籤</label>
+            <div class="ff-control">
+              <div id="tagPicker"></div>
+              <p class="help">一般關鍵字，產品請在「相關產品」選</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">頁尾按鈕</div>
+          <div class="ff">
+            <label>按鈕文字</label>
+            <div class="ff-control"><input class="input" type="text" id="f_ctaText" placeholder="例如：了解更多" /></div>
+          </div>
+          <div class="ff" id="ctaUrlField">
+            <label>按鈕連結</label>
+            <div class="ff-control">
+              <div class="ff-stack">
+                <select class="input input-native" id="f_ctaUrlPreset">
+                  <option value="">自訂網址…</option>
+                  <option value="contact.html">聯絡我們</option>
+                  <option value="raven.html">RAVEN 產品頁</option>
+                  <option value="heis.html">HEIS 產品頁</option>
+                  <option value="partners.html">代理產品</option>
+                </select>
+                <input class="input" type="url" id="f_ctaUrl" placeholder="按鈕連結網址" />
+              </div>
+              <p class="help">文字和連結都填才會顯示，連結不分語言</p>
+            </div>
+          </div>
+        </div>
+
+        <details class="seo-details">
+          <summary class="btn btn-sm btn-text"><i class="fa-solid fa-chevron-right"></i>SEO 設定</summary>
+          <div class="seo-details__body">
+            <div class="ff" id="slugField">
+              <label>網址代稱</label>
+              <div class="ff-control">
+                <div class="input slug-row"><span class="slug-row__prefix" id="slugPrefix">/tw/cases/</span><input type="text" id="f_slug" placeholder="會依標題自動產生，可手動修改" /></div>
+                <p class="slug-hint" id="slugHint"></p>
+                <p class="help">不分語言，各語言網址只差前面的語系代碼</p>
+              </div>
+            </div>
+            <div class="ff">
+              <label>SEO 標題</label>
+              <div class="ff-control">
+                <input class="input" type="text" id="f_seoTitle" maxlength="70" placeholder="留空會用案例標題" />
+                <p class="help char-count" id="seoTitleCount">0 / 60 建議字數</p>
+              </div>
+            </div>
+            <div class="ff">
+              <label>SEO 描述</label>
+              <div class="ff-control">
+                <textarea class="input" id="f_seoDesc" maxlength="200" style="min-height:60px" placeholder="留空會用摘要"></textarea>
+                <p class="help char-count" id="seoDescCount">0 / 160 建議字數</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </form>
+
+      <aside class="editor-preview">
+        <div class="section-head">
+          <div class="section-title">即時預覽</div>
+          <button type="button" class="btn btn-secondary btn-icon btn-sm" data-preview-expand title="放大預覽" aria-label="放大預覽"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+        </div>
+        <div class="preview-stages">
+          <div class="preview-stage" id="stageCard">
+            <div class="preview-stage__label">列表預覽</div>
+            <div class="preview-box"><div id="cardPreview"></div></div>
+          </div>
+          <div class="preview-stage" id="stageArticle">
+            <div class="preview-stage__label">內頁預覽</div>
+            <div class="preview-box"><div id="articlePreview"></div></div>
+          </div>
+        </div>
+      </aside>
     </div>
 
-    <!-- 預覽 -->
-    <div class="preview-panel">
-      <div class="preview-stage" id="stageCard">
-        <div class="preview-stage__label">列表預覽</div>
-        <div id="cardPreview"></div>
-      </div>
-
-      <div class="preview-stage" id="stageArticle">
-        <div class="preview-stage__label">內頁預覽</div>
-        <div id="articlePreview"></div>
+    <div class="sheet-footer">
+      <a class="btn btn-secondary" href="cases.html"><i class="fa-solid fa-arrow-left"></i>返回列表</a>
+      <div class="right">
+        <button type="button" class="btn btn-secondary" id="draftBtn">儲存草稿</button>
+        <button type="button" class="btn btn-primary" id="publishBtn">立即發布</button>
       </div>
     </div>
   </div>
-</div>
+</main>
 
-<div class="action-bar">
-  <div class="wrap wrap--wide action-bar__inner">
-    <div class="action-bar__meta" id="metaHint"></div>
-    <div class="action-bar__group">
-      <a class="btn btn-ghost" href="cases.html">取消</a>
-      <button class="btn" id="draftBtn">儲存草稿</button>
-      <button class="btn btn-primary" id="publishBtn">立即發布</button>
-    </div>
-  </div>
-</div>
-
+<script>window.adminCrumbs = [{ label: '成功案例', href: 'cases.html' }, '新增案例'];</script>
+<script src="shell-config.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/shell.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
 <script src="../catalog-data.js"></script>
 <script src="app.js"></script>
 <script>
@@ -230,7 +254,7 @@ function renderSolutions() {
   const box = document.getElementById('solutionsList');
   box.innerHTML = solutions.map((s, i) => `
     <div class="repeat-item">
-      <select class="repeat-row__preset" data-i="${i}">
+      <select class="input input-native repeat-row__preset" data-i="${i}">
         <option value="">從清單挑選…</option>
         <optgroup label="uniXecure 產品">
           ${SOLUTION_PRESETS.map(p => `<option value="${escapeHtml(p.name)}" ${s.name === p.name ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}
@@ -240,9 +264,9 @@ function renderSolutions() {
         </optgroup>
       </select>
       <div class="repeat-row">
-        <input type="text" data-i="${i}" data-f="name" placeholder="方案名稱，或從上方清單挑選" value="${escapeHtml(s.name)}" />
-        <input type="text" data-i="${i}" data-f="url" placeholder="連結網址(選填)" value="${escapeHtml(s.url)}" />
-        <button type="button" class="repeat-row__remove" data-remove="${i}" aria-label="刪除這一筆"><i class="fa-solid fa-xmark"></i></button>
+        <input class="input" type="text" data-i="${i}" data-f="name" placeholder="方案名稱，或從上方清單挑選" value="${escapeHtml(s.name)}" />
+        <input class="input" type="text" data-i="${i}" data-f="url" placeholder="連結網址(選填)" value="${escapeHtml(s.url)}" />
+        <button type="button" class="btn btn-secondary btn-icon repeat-row__remove" data-remove="${i}" title="刪除這一筆" aria-label="刪除這一筆"><i class="fa-solid fa-xmark"></i></button>
       </div>
     </div>`).join('');
 }
@@ -300,7 +324,7 @@ const TRANSLATABLE_FIELDS = [
 ];
 /* 不分語言的欄位(含網址代稱:同一篇文章各語言網址只差語系代碼,slug 本身不翻譯):
    切到 en/ja 分頁時直接隱藏整個欄位,不用文字說明,UI 本身就是引導。 */
-const LANG_LOCKED_FIELDS = ['industryField', 'publishAtField', 'coverField', 'tagPickerField', 'productField', 'domainField', 'solutionsField', 'ctaUrlField', 'slugField'];
+const LANG_LOCKED_FIELDS = ['industryField', 'publishAtField', 'coverField', 'classifySection', 'ctaUrlField', 'slugField'];
 const SLUG_LANG_PREFIX = { zh: 'tw', en: 'en', ja: 'jp' };
 
 function getAtPath(obj, path) { return path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj); }
@@ -347,7 +371,7 @@ function updateLangTabDots() {
 
 function switchLang(lang) {
   activeLang = lang;
-  document.querySelectorAll('.lang-tab').forEach(btn => btn.classList.toggle('is-active', btn.dataset.lang === lang));
+  document.querySelectorAll('.lang-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
   populateFieldsForLang(lang);
   const locked = lang !== 'zh';
   LANG_LOCKED_FIELDS.forEach(id => { document.getElementById(id).style.display = locked ? 'none' : ''; });

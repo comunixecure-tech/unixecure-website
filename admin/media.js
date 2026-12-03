@@ -32,115 +32,43 @@ const MEDIA = {
   videos: {
     name: '影音專區', unit: '影片', idPrefix: 'v', storageKey: 'ux_admin_videos_v1', seedType: 'video',
     noDate: true, /* 影片不填發布時間，只有草稿／已發布，列表依建立順序排 */
-    columns: [],
-    cell: () => '',
-    sub: d => d.videoUrl ? escapeHtml(d.videoUrl) : '尚未填影片網址',
+    columns: () => [{ key: 'videoUrl', label: '影片網址', width: 220, sort: d => d.videoUrl || '', filter: 'kw', text: d => d.videoUrl || '',
+      cell: d => d.videoUrl ? escapeHtml(d.videoUrl) : '<span class="cell-dash">尚未上傳</span>' }],
+    trashDesc: '確定不要了再永久刪除',
     fields: ['title', 'videoUrl', 'cover'],
   },
   reports: {
     name: '報告書專區', unit: '報告書', idPrefix: 'r', storageKey: 'ux_admin_reports_v1', seedType: 'report',
-    columns: [{ key: 'reportType', label: '文件類型', width: '110px' }, { key: 'year', label: '年份', width: '60px' }],
-    cell: (key, d) => key === 'reportType' ? `<span class="data-sub">${escapeHtml(d.reportType) || '—'}</span>` : `<div class="data-date">${escapeHtml(d.year) || '—'}</div>`,
-    sub: d => '/' + escapeHtml(d.slug || ''),
+    columns: C => [C.slug,
+      { key: 'reportType', label: '文件類型', width: 110, sort: d => d.reportType || '', filter: 'enum',
+        options: () => [...REPORT_TYPES.map(v => ({ value: v, label: v })), { value: NONE_VALUE, label: '（未設定）' }],
+        values: d => d.reportType ? [d.reportType] : [], text: d => d.reportType || '', cell: d => d.reportType ? escapeHtml(d.reportType) : LIST_DASH },
+      { key: 'year', label: '年份', width: 80, hidden: true, sort: d => d.year || '', filter: 'kw', text: d => d.year || '', cell: d => d.year ? escapeHtml(d.year) : LIST_DASH }],
+    trashDesc: '垃圾桶裡的報告書仍佔用原本的網址，避免還原後撞網址，確定不要了再永久刪除',
     fields: ['title', 'publishAt', 'year', 'reportType', 'desc', 'highlights', 'cover', 'fileUrl', 'slug', 'seoTitle', 'seoDesc'],
   },
 };
 function mediaStatus(type, d) { return MEDIA[type].noDate ? (d.status === 'draft' ? 'draft' : 'published') : getStatus(d); }
 function mediaStore(type) { const m = MEDIA[type]; return createContentStore(m.storageKey, newsroomSeed(m.seedType), m.idPrefix); }
 
-/* ── 列表頁 ───────────────────────────────── */
+/* ── 列表頁:共用 app.js 的 createAdminList ───────────────── */
 function initMediaList(type) {
-  const m = MEDIA[type], store = mediaStore(type), editor = `${type}-editor.html`;
-  const $ = id => document.getElementById(id);
-  let showTrash = false;
-  const COLUMNS = [
-    { key: 'cover', label: '封面', width: '64px' },
-    { key: 'title', label: '標題', width: 'minmax(220px,1fr)', locked: true },
-    ...m.columns,
-    { key: 'products', label: '相關產品', width: '140px' },
-    { key: 'domains', label: '防護領域', width: '140px' },
-    { key: 'status', label: '狀態', width: '100px' },
-    ...(m.noDate ? [] : [{ key: 'date', label: '日期', width: '90px' }]),
-    { key: 'actions', label: '操作', width: '160px', align: 'right', locked: true },
-  ];
-  const sel = { status: new Set(), products: new Set(), domains: new Set(), reportType: new Set() };
-  const STATUS_ORDER = m.noDate ? ['published', 'draft'] : ['published', 'scheduled', 'draft'];
-  const options = {
-    status: ['狀態篩選', () => STATUS_ORDER.map(v => ({ value: v, label: STATUS_LABEL[v] }))],
-    products: ['相關產品篩選', () => getCatalogProducts().map(p => ({ value: p.id, label: p.name }))],
-    domains: ['防護領域篩選', () => getProtectionDomains().map(d => ({ value: d.key, label: d.name }))],
-    reportType: ['文件類型篩選', () => REPORT_TYPES.map(v => ({ value: v, label: v }))],
-  };
-  const thumb = d => `<img class="data-thumb" src="${escapeHtml(mediaThumb(type, d))}" alt="" onerror="this.style.visibility='hidden'" />`;
-  const chips = html => `<div style="display:flex;flex-wrap:wrap;gap:4px">${html}</div>`;
-  const dash = '<span class="data-sub">—</span>';
-  function cell(key, d) {
-    switch (key) {
-      case 'cover': return thumb(d);
-      case 'title': return `<div><div class="data-title">${escapeHtml(d.title)}</div><div class="data-sub">${m.sub(d)}</div></div>`;
-      case 'products': return chips(productChipsHtml(d.productIds, 2, 'data-tag', dash));
-      case 'domains': return chips(domainChipsHtml(effectiveDomains(d), 2, 'data-tag', dash));
-      case 'status': { const s = mediaStatus(type, d); return `<span class="status-badge status-badge--${s}">${STATUS_LABEL[s]}</span>`; }
-      case 'date': return `<div class="data-date">${dateTimeCellHtml(d.publishAt)}</div>`;
-      case 'actions': return `<div class="data-actions"><a class="btn btn-sm" href="${editor}?id=${d.id}">編輯</a><button type="button" class="btn btn-sm btn-danger" data-act="trash" data-id="${d.id}">移到垃圾桶</button></div>`;
-      default: return m.cell(key, d);
-    }
-  }
-  let visibleCols = COLUMNS;
-  const pagination = createPagination($('pageSizePicker'), $('pagination'), `ux_admin_${type}_pagesize_v1`, render);
-  const headerFilter = createHeaderFilter($('thFilterPanel'), $('dataList'), () => { pagination.resetPage(); render(); });
-  function headerCell(c) {
-    if (options[c.key]) return headerFilter.headerCell(c.key, c.label, options[c.key][0], options[c.key][1], sel[c.key]);
-    return `<div${c.align === 'right' ? ' style="text-align:right"' : ''}>${c.label}</div>`;
-  }
-  function render() {
-    const kw = $('kw').value.trim().toLowerCase();
-    let list = store.loadActive().filter(d => !kw || d.title.toLowerCase().includes(kw))
-      .sort((a, b) => ((m.noDate ? b.createdAt : b.publishAt) || '').localeCompare((m.noDate ? a.createdAt : a.publishAt) || ''));
-    if (sel.status.size) list = list.filter(d => sel.status.has(mediaStatus(type, d)));
-    if (sel.products.size) list = list.filter(d => (d.productIds || []).some(id => sel.products.has(id)));
-    if (sel.domains.size) list = list.filter(d => effectiveDomains(d).some(k => sel.domains.has(k)));
-    if (sel.reportType.size) list = list.filter(d => sel.reportType.has(d.reportType));
-    const { pageList, total, totalPages } = pagination.paginate(list);
-    const head = `<div class="data-row data-row--head">${visibleCols.map(headerCell).join('')}</div>`;
-    $('dataList').innerHTML = head + (total
-      ? pageList.map(d => `<div class="data-row">${visibleCols.map(c => cell(c.key, d)).join('')}</div>`).join('')
-      : `<div class="empty-state">找不到符合的${m.unit}，試試看清空搜尋關鍵字或篩選條件</div>`);
-    pagination.renderControls(total, totalPages);
-    headerFilter.syncPanel();
-    $('trashToggle').textContent = `垃圾桶(${store.loadTrashed().length})`;
-    if (showTrash) renderTrash();
-  }
-  function renderTrash() {
-    const list = store.loadTrashed();
-    const head = '<div class="data-row data-row--head"><div>封面</div><div>標題</div><div>相關產品</div><div>刪除時間</div><div style="text-align:right">操作</div></div>';
-    $('trashList').innerHTML = head + (list.length ? list.map(d => `
-      <div class="data-row">${thumb(d)}
-        <div><div class="data-title">${escapeHtml(d.title)}</div><div class="data-sub">${m.sub(d)}</div></div>
-        ${chips(productChipsHtml(d.productIds, 2, 'data-tag', dash))}
-        <div class="data-date">${dateTimeCellHtml((d.trashedAt || '').slice(0, 16))}</div>
-        <div class="data-actions"><button type="button" class="btn btn-sm" data-act="restore" data-id="${d.id}">還原</button><button type="button" class="btn btn-sm btn-danger" data-act="purge" data-id="${d.id}">永久刪除</button></div>
-      </div>`).join('') : '<div class="empty-state">垃圾桶是空的</div>');
-  }
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-act]');
-    if (!b) return;
-    const { act, id } = b.dataset;
-    if (act === 'trash') { if (!confirm('移到垃圾桶?之後還可以還原，不會馬上消失。')) return; store.trashById(id); }
-    if (act === 'restore') store.restoreById(id);
-    if (act === 'purge') { if (!confirm('永久刪除後無法復原，確定嗎?')) return; store.purgeById(id); }
-    render(); if (showTrash) renderTrash();
+  const m = MEDIA[type], store = mediaStore(type);
+  const C = commonColumns({
+    statusOf: d => mediaStatus(type, d),
+    statusOrder: m.noDate ? ['published', 'draft'] : ['published', 'scheduled', 'draft'],
+    thumb: d => mediaThumb(type, d),
+    slugPrefix: '/reports/',
   });
-  $('kw').addEventListener('input', () => { pagination.resetPage(); render(); });
-  $('trashToggle').addEventListener('click', () => {
-    showTrash = !showTrash;
-    $('trashSection').style.display = showTrash ? 'block' : 'none';
-    if (showTrash) renderTrash();
-  });
-  createColumnToggle($('colToggle'), `ux_admin_${type}_cols_v1`, COLUMNS, keys => {
-    visibleCols = COLUMNS.filter(c => keys.includes(c.key));
-    $('dataList').style.setProperty('--cols', visibleCols.map(c => c.width).join(' '));
-    render();
+  const byDate = (a, b) => ((m.noDate ? b.createdAt : b.publishAt) || '').localeCompare((m.noDate ? a.createdAt : a.publishAt) || '');
+  createAdminList({
+    mount: document.getElementById('list'),
+    key: type, unit: m.unit, newHref: `${type}-editor.html`, newLabel: `新增${m.unit}`,
+    columns: [C.cover, C.title, ...m.columns(C), C.products, C.domains, C.status, ...(m.noDate ? [] : [C.date])],
+    loadActive: () => store.loadActive().sort(byDate),
+    loadTrashed: () => store.loadTrashed(),
+    onTrash: id => store.trashById(id), onRestore: id => store.restoreById(id), onPurge: id => store.purgeById(id),
+    trashDesc: m.trashDesc,
   });
 }
 
@@ -160,7 +88,7 @@ function initMediaEditor(type) {
     document.title = `uniXecure 後台｜編輯${m.unit}`;
     $('formTitle').textContent = $('crumbCurrent').textContent = `編輯${m.unit}`;
     m.fields.forEach(f => { $('f_' + f).value = existing[f] || ''; });
-    if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${formatDateTime(existing.updatedAt.slice(0, 16))}，目前狀態：${STATUS_LABEL[mediaStatus(type, existing)]}`;
+    if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}，目前狀態：${STATUS_LABEL[mediaStatus(type, existing)]}`;
   }
 
   function currentData() {

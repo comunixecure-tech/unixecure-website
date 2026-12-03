@@ -1,143 +1,156 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>uniXecure 後台｜新增報告書</title>
+<title id="pageTitle">uniXecure 後台｜新增報告書</title>
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/tokens.css" />
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.css" />
 <link rel="stylesheet" href="../ds/colors_and_type.css" />
 <link rel="stylesheet" href="style.css" />
-<script src="https://kit.fontawesome.com/fb083deec1.js" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
 </head>
-<body class="has-action-bar">
+<body data-page="reports">
 
-<div class="topbar">
-  <div class="wrap topbar__inner">
-    <div class="topbar__left">
-      <a class="topbar__brand" href="index.html">
-        <span class="topbar__brand-badge">UX</span>
-        uniXecure 內容管理後台
-      </a>
-      <div class="topbar__crumb">
-        <span class="topbar__crumb-sep">/</span>
-        <a href="reports.html">報告書專區</a>
-        <span class="topbar__crumb-sep">/</span>
-        <span class="topbar__crumb-current" id="crumbCurrent">新增報告書</span>
-      </div>
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row"><h1 id="formTitle">新增報告書</h1></div>
+      <p class="page-desc" id="metaHint">填寫左側欄位，右側會即時預覽官網呈現的樣子</p>
     </div>
-    <a class="topbar__back" href="../index.html"><i>←</i> 回官網</a>
-  </div>
-</div>
 
-<div class="wrap">
-  <div class="page-head">
-    <div>
-      <h1 id="formTitle">新增報告書</h1>
-      <p>填寫左側欄位，右側會即時預覽官網呈現的樣子。</p>
-    </div>
-  </div>
-
-  <div class="editor-layout">
-    <div class="editor-form">
-
-      <div class="form-field">
-        <label>標題</label>
-        <input type="text" id="f_title" placeholder="請輸入標題" />
-      </div>
-
-      <div class="form-field">
-        <label>發布日期時間 <span class="hint">留空 = 立即發布目前時間，選未來時間 = 自動排程</span></label>
-        <input type="datetime-local" id="f_publishAt" />
-      </div>
-
-      <div class="form-row">
-        <div class="form-field">
-          <label>年份</label>
-          <input type="text" id="f_year" maxlength="4" placeholder="例如 2026" />
-        </div>
-        <div class="form-field">
-          <label>文件類型</label>
-          <select id="f_reportType"><option value="">請選擇</option></select>
-        </div>
-      </div>
-
-      <div class="form-field">
-        <label>摘要 <span class="hint">內頁標題下方的說明</span></label>
-        <textarea id="f_desc" style="min-height:70px"></textarea>
-      </div>
-
-      <div class="form-field">
-        <label>本報告內容 <span class="hint">一行一個重點</span></label>
-        <textarea id="f_highlights" style="min-height:110px"></textarea>
-      </div>
-
-      <div class="form-field">
-        <label>封面圖網址 <span class="hint">列表封面與內頁封面，建議直式</span></label>
-        <input type="text" id="f_cover" placeholder="貼上圖片網址，例如 https://..." />
-        <img class="cover-preview" id="coverPreview" src="" alt="" style="display:none" />
-      </div>
-
-      <div class="form-field">
-        <label>報告檔案網址 <span class="hint">訪客填完表單後取得的檔案</span></label>
-        <input type="text" id="f_fileUrl" placeholder="PDF 連結" />
-      </div>
-
-      <div class="form-field">
-        <label>相關產品 <span class="hint">上稿只要選產品，產品類別與防護領域會自動帶入</span></label>
-        <div id="productPicker"></div>
-      </div>
-
-      <div class="form-field">
-        <label>防護領域 <span class="hint">鎖頭圖示是產品帶入的，沒有對應產品的內容再手動勾選</span></label>
-        <div id="domainPicker"></div>
-      </div>
-
-      <details class="seo-details">
-        <summary>SEO 設定</summary>
-        <div class="seo-details__body">
-          <div class="form-field">
-            <label>網址代稱(Slug)</label>
-            <div class="slug-row">
-              <span class="slug-row__prefix">/reports/</span>
-              <input type="text" id="f_slug" placeholder="會依標題自動產生，可手動修改" />
+    <div class="col-split editor-split">
+      <form class="form-ll" onsubmit="return false">
+        <div class="section">
+          <div class="section-title">基本資訊</div>
+          <div class="ff">
+            <label>標題 <span class="req">*</span></label>
+            <div class="ff-control">
+              <input class="input" type="text" id="f_title" placeholder="請輸入標題" />
             </div>
-            <div class="slug-hint" id="slugHint"></div>
           </div>
-          <div class="form-field">
-            <label>SEO 標題 <span class="hint">留空則使用報告標題</span></label>
-            <input type="text" id="f_seoTitle" maxlength="70" />
+          <div class="ff">
+            <label>發布時間</label>
+            <div class="ff-control">
+              <input class="input" type="datetime-local" id="f_publishAt" />
+              <p class="help">留空會用按下發布的時間，選未來時間會自動排程</p>
+            </div>
           </div>
-          <div class="form-field">
-            <label>SEO 描述 <span class="hint">留空則使用摘要</span></label>
-            <textarea id="f_seoDesc" maxlength="200" style="min-height:60px"></textarea>
+          <div class="ff">
+            <label>年份</label>
+            <div class="ff-control">
+              <input class="input" type="text" id="f_year" maxlength="4" placeholder="例如 2026" style="max-width:160px" />
+            </div>
+          </div>
+          <div class="ff">
+            <label>文件類型</label>
+            <div class="ff-control">
+              <select class="input input-native" id="f_reportType"><option value="">請選擇</option></select>
+            </div>
+          </div>
+          <div class="ff">
+            <label>摘要</label>
+            <div class="ff-control">
+              <textarea class="input" id="f_desc" style="min-height:70px"></textarea>
+              <p class="help">內頁標題下方的說明</p>
+            </div>
+          </div>
+          <div class="ff">
+            <label>本報告內容</label>
+            <div class="ff-control">
+              <textarea class="input" id="f_highlights" style="min-height:110px"></textarea>
+              <p class="help">一行一個重點</p>
+            </div>
+          </div>
+          <div class="ff">
+            <label>封面圖網址</label>
+            <div class="ff-control">
+              <input class="input" type="text" id="f_cover" placeholder="貼上圖片網址，例如 https://..." />
+              <img class="cover-preview" id="coverPreview" src="" alt="" style="display:none" />
+              <p class="help">列表封面和內頁封面，建議直式</p>
+            </div>
+          </div>
+          <div class="ff">
+            <label>報告檔案網址</label>
+            <div class="ff-control">
+              <input class="input" type="text" id="f_fileUrl" placeholder="PDF 連結" />
+              <p class="help">訪客填完表單後取得的檔案</p>
+            </div>
           </div>
         </div>
-      </details>
+
+        <div class="section">
+          <div class="section-title">分類</div>
+          <div class="ff">
+            <label>相關產品</label>
+            <div class="ff-control">
+              <div id="productPicker"></div>
+              <p class="help">上稿只要選產品，產品類別和防護領域會自動帶入</p>
+            </div>
+          </div>
+          <div class="ff">
+            <label>防護領域</label>
+            <div class="ff-control">
+              <div id="domainPicker"></div>
+              <p class="help">反灰的是產品帶入的，沒有對應產品的內容再手動勾選</p>
+            </div>
+          </div>
+        </div>
+
+        <details class="seo-details">
+          <summary class="btn btn-sm btn-text"><i class="fa-solid fa-chevron-right"></i>SEO 設定</summary>
+          <div class="seo-details__body">
+            <div class="ff">
+              <label>網址代稱</label>
+              <div class="ff-control">
+                <div class="input slug-row"><span class="slug-row__prefix">/reports/</span><input type="text" id="f_slug" placeholder="會依標題自動產生，可手動修改" /></div>
+                <p class="slug-hint" id="slugHint"></p>
+              </div>
+            </div>
+            <div class="ff">
+              <label>SEO 標題</label>
+              <div class="ff-control"><input class="input" type="text" id="f_seoTitle" maxlength="70" placeholder="留空會用報告標題" /></div>
+            </div>
+            <div class="ff">
+              <label>SEO 描述</label>
+              <div class="ff-control"><textarea class="input" id="f_seoDesc" maxlength="200" style="min-height:60px" placeholder="留空會用摘要"></textarea></div>
+            </div>
+          </div>
+        </details>
+      </form>
+
+      <aside class="editor-preview">
+        <div class="section-head">
+          <div class="section-title">即時預覽</div>
+          <button type="button" class="btn btn-secondary btn-icon btn-sm" data-preview-expand title="放大預覽" aria-label="放大預覽"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+        </div>
+        <div class="preview-stages">
+          <div class="preview-stage" id="stageCard">
+            <div class="preview-stage__label">列表預覽</div>
+            <div class="preview-box"><div id="cardPreview"></div></div>
+          </div>
+          <div class="preview-stage" id="stageArticle">
+            <div class="preview-stage__label">內頁預覽</div>
+            <div class="preview-box"><div id="articlePreview"></div></div>
+          </div>
+        </div>
+      </aside>
     </div>
 
-    <div class="preview-panel">
-      <div class="preview-stage" id="stageCard">
-        <div class="preview-stage__label">列表預覽</div>
-        <div id="cardPreview"></div>
-      </div>
-      <div class="preview-stage" id="stageArticle">
-        <div class="preview-stage__label">內頁預覽</div>
-        <div id="articlePreview"></div>
+    <div class="sheet-footer">
+      <a class="btn btn-secondary" href="reports.html"><i class="fa-solid fa-arrow-left"></i>返回列表</a>
+      <div class="right">
+        <button type="button" class="btn btn-secondary" id="draftBtn">儲存草稿</button>
+        <button type="button" class="btn btn-primary" id="publishBtn">立即發布</button>
       </div>
     </div>
   </div>
-</div>
+</main>
 
-<div class="action-bar">
-  <div class="wrap action-bar__inner">
-    <div class="action-bar__meta" id="metaHint"></div>
-    <div class="action-bar__group">
-      <a class="btn btn-ghost" href="reports.html">取消</a>
-      <button class="btn" id="draftBtn" type="button">儲存草稿</button>
-      <button class="btn btn-primary" id="publishBtn" type="button">立即發布</button>
-    </div>
-  </div>
-</div>
-
+<script>window.adminCrumbs = [{ label: '報告書專區', href: 'reports.html' }, '新增報告書'];</script>
+<script src="shell-config.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/shell.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
 <script src="../catalog-data.js"></script>
 <script src="../newsroom-data.js"></script>
 <script src="app.js"></script>

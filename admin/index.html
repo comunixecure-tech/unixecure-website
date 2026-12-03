@@ -1,81 +1,62 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>uniXecure 內容管理後台</title>
+<title>uniXecure 後台｜總覽</title>
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/tokens.css" />
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.css" />
 <link rel="stylesheet" href="style.css" />
-<script src="https://kit.fontawesome.com/fb083deec1.js" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
 </head>
-<body>
+<body data-page="home">
 
-<div class="topbar">
-  <div class="wrap topbar__inner">
-    <div class="topbar__left">
-      <a class="topbar__brand" href="index.html">
-        <span class="topbar__brand-badge">UX</span>
-        uniXecure 內容管理後台
-      </a>
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row"><h1>總覽</h1></div>
+      <p class="page-desc">官網各區塊的上稿入口，內容目前只存在這台電腦的瀏覽器裡，還沒接到正式官網</p>
     </div>
-    <a class="topbar__back" href="../index.html"><i>←</i> 回官網</a>
-  </div>
-</div>
-
-<div class="wrap">
-  <div class="page-head">
-    <div>
-      <h1>選擇要管理的內容類型</h1>
-      <p>點選卡片進入該類型的內容列表，新增或編輯官網上顯示的內容。</p>
+    <div class="table">
+      <table>
+        <colgroup><col style="width:200px"><col><col style="width:120px"><col style="width:140px"></colgroup>
+        <thead><tr><th>內容類型</th><th>說明</th><th class="num-col">內容數</th><th class="col-actions">操作</th></tr></thead>
+        <tbody id="types"></tbody>
+      </table>
     </div>
   </div>
+</main>
 
-  <div class="type-grid" id="typeGrid"></div>
-</div>
-
+<script src="shell-config.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/shell.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
 <script src="../catalog-data.js"></script>
 <script src="../newsroom-data.js"></script>
 <script src="app.js"></script>
 <script src="media.js"></script>
 <script>
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/edit?gid=2037813989#gid=2037813989';
+const count = fn => { try { return fn(); } catch (e) { return 0; } };
 const TYPES = [
-  { key:'news', name:'新聞中心', desc:'產品動態、合規升級、產業觀察', badge:'新', color:'#3c49ba', href:'news.html', open:true },
-  { key:'cases', name:'成功案例', desc:'各產業導入案例，含列表與內頁', badge:'案', color:'#4caf82', href:'cases.html', open:true },
-  { key:'products', name:'產品頁文案', desc:'在 Google Sheets 編輯，產品頁載入時即時讀取', badge:'產', color:'#d4577a', href:'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/edit?gid=2037813989#gid=2037813989', open:true, external:true },
-  { key:'contract', name:'共同供應契約', desc:'契約主檔與品項明細', badge:'契', color:'#8a5cf6', href:'#', open:false },
-  { key:'reports', name:'報告書專區', desc:'白皮書、技術文件、產品型錄', badge:'報', color:'#e2544a', href:'reports.html', open:true },
-  { key:'videos', name:'影音專區', desc:'直接連結至 YouTube 影片', badge:'影', color:'#2ba0c9', href:'videos.html', open:true },
-  { key:'partners', name:'代理產品', desc:'代理產品 / 品牌頁 / 產品頁 三層結構', badge:'代', color:'#c9852b', href:'#', open:false },
+  { icon: 'fa-newspaper', name: '新聞中心', desc: '產品動態、合規升級、產業觀察', href: 'news.html', n: () => loadActiveNews().length },
+  { icon: 'fa-trophy', name: '成功案例', desc: '各產業導入案例，含列表與內頁', href: 'cases.html', n: () => createContentStore('ux_admin_cases_v1', SEED_CASES, 'c').loadActive().length },
+  { icon: 'fa-circle-play', name: '影音專區', desc: '直接連到 YouTube 影片', href: 'videos.html', n: () => mediaStore('videos').loadActive().length },
+  { icon: 'fa-file-lines', name: '報告書專區', desc: '白皮書、技術文件、產品型錄', href: 'reports.html', n: () => mediaStore('reports').loadActive().length },
+  { icon: 'fa-table', name: '產品頁文案', desc: '在 Google Sheets 編輯，產品頁載入時即時讀取', href: SHEET_URL, external: true },
+  { icon: 'fa-file-contract', name: '共同供應契約', desc: '契約主檔與品項明細' },
+  { icon: 'fa-handshake', name: '代理產品', desc: '代理產品、品牌頁、產品頁三層結構' },
 ];
-
-function newsCount(){
-  try { return loadActiveNews().length; } catch(e){ return 0; }
-}
-function casesCount(){
-  try { return createContentStore('ux_admin_cases_v1', SEED_CASES, 'c').loadActive().length; } catch(e){ return 0; }
-}
-const mediaCount = type => () => { try { return mediaStore(type).loadActive().length; } catch(e){ return 0; } };
-const COUNTERS = { news: newsCount, cases: casesCount, videos: mediaCount('videos'), reports: mediaCount('reports') };
-
-const grid = document.getElementById('typeGrid');
-grid.innerHTML = TYPES.map(t => {
-  const count = COUNTERS[t.key] ? COUNTERS[t.key]() : null;
-  const countHtml = t.external
-    ? `<span class="type-card__count">在 Google Sheets 開啟 ↗</span>`
-    : t.open
-    ? `<span class="type-card__count">共 <b>${count}</b> 筆</span>`
-    : `<span class="type-card__count">尚未建立內容</span>`;
-  return `
-    <${t.open ? 'a' : 'div'} class="type-card ${t.open ? 'is-active' : 'is-disabled'}" ${t.open ? `href="${t.href}"${t.external ? ' target="_blank" rel="noopener"' : ''}` : ''}>
-      <div class="type-badge" style="background:${t.color}">${t.badge}</div>
-      <div>
-        <div class="type-card__title">${t.name}</div>
-        <div class="type-card__desc">${t.desc}</div>
-      </div>
-      <div class="type-card__foot">
-        ${countHtml}
-      </div>
-    </${t.open ? 'a' : 'div'}>
-  `;
+document.getElementById('types').innerHTML = TYPES.map(t => {
+  const action = t.external
+    ? `<a class="row-action detail" href="${t.href}" target="_blank" rel="noopener">開啟試算表</a>`
+    : t.href ? `<a class="row-action detail" href="${t.href}">管理</a>`
+    : '<span class="row-action disabled" aria-disabled="true">尚未開放</span>';
+  return `<tr>
+    <td><span class="type-name"><i class="fa-solid ${t.icon}"></i>${t.name}</span></td>
+    <td>${t.desc}</td>
+    <td class="num-col">${t.n ? count(t.n) : '<span class="cell-dash">—</span>'}</td>
+    <td class="col-actions"><div class="row-actions">${action}</div></td>
+  </tr>`;
 }).join('');
 </script>
 </body>
