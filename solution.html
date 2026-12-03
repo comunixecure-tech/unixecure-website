@@ -62,9 +62,11 @@
     return UXC.tile(p, true);
   }
 
+  page.className = 'sc--' + s.id;
   page.innerHTML =
-    '<header class="cat-detail-hero"><div class="wrap">' +
+    '<header class="cat-detail-hero sc-detail-hero"><div class="wrap">' +
       '<nav class="breadcrumb" aria-label="麵包屑"><a href="index.html">首頁</a><span class="breadcrumb__sep">/</span><a href="solutions.html">解決方案</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">' + esc(s.name) + '</span></nav>' +
+      '<i class="fa-solid ' + s.icon + ' sc-detail-hero__deco" aria-hidden="true"></i>' +
       '<div style="display:flex;align-items:center;gap:16px"><div class="sc-card__ic" style="width:56px;height:56px;font-size:24px"><i class="fa-solid ' + s.icon + '"></i></div>' +
       '<h1 class="pd-head__name">' + esc(s.name) + '</h1></div>' +
     '</div></header>' +

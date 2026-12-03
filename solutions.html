@@ -55,7 +55,8 @@
   var esc = UXC.esc;
   document.getElementById('grid').innerHTML = UXC.data.scenarios.map(function (s) {
     var steps = s.steps.map(function (st) { return esc(st.title); }).join('<i class="fa-solid fa-chevron-right"></i>');
-    return '<a class="sc-card" href="solution.html?id=' + s.id + '">' +
+    return '<a class="sc-card sc--' + s.id + '" href="solution.html?id=' + s.id + '">' +
+      '<i class="fa-solid ' + s.icon + ' sc-card__deco" aria-hidden="true"></i>' +
       '<div class="sc-card__ic"><i class="fa-solid ' + s.icon + '"></i></div>' +
       '<h2 class="sc-card__name">' + esc(s.name) + '</h2>' +
       '<p class="sc-card__pain">' + esc(s.pain) + '</p>' +
