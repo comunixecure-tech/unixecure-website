@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>uniXecure 後台｜影音專區管理</title>
+<link rel="stylesheet" href="../ds/colors_and_type.css" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://kit.fontawesome.com/fb083deec1.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar__inner">
+    <div class="topbar__left">
+      <a class="topbar__brand" href="index.html">
+        <span class="topbar__brand-badge">UX</span>
+        uniXecure 內容管理後台
+      </a>
+      <div class="topbar__crumb">
+        <span class="topbar__crumb-sep">/</span>
+        <span class="topbar__crumb-current">影音專區</span>
+      </div>
+    </div>
+    <a class="topbar__back" href="../index.html"><i>←</i> 回官網</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>影音專區</h1>
+    </div>
+  </div>
+
+  <div class="list-toolbar">
+    <div class="list-toolbar__left">
+      <div class="list-search">
+        <span>搜尋</span>
+        <input type="text" id="kw" placeholder="輸入標題關鍵字" />
+      </div>
+      <div id="pageSizePicker"></div>
+    </div>
+    <div class="list-toolbar__right">
+      <div id="colToggle"></div>
+      <a class="btn btn-primary" href="videos-editor.html">＋ 新增影片</a>
+      <button class="btn" id="trashToggle" type="button"></button>
+    </div>
+  </div>
+
+  <div class="data-list" id="dataList"></div>
+  <div class="pagination" id="pagination"></div>
+  <div class="th-filter__panel" id="thFilterPanel" hidden></div>
+
+  <div id="trashSection" style="display:none;margin-top:28px">
+    <div class="page-head" style="padding:0 0 14px">
+      <div>
+        <h1 style="font-size:16px">垃圾桶</h1>
+        <p>確定不要了再永久刪除</p>
+      </div>
+    </div>
+    <div class="data-list" id="trashList"></div>
+  </div>
+</div>
+
+<script src="../catalog-data.js"></script>
+<script src="../newsroom-data.js"></script>
+<script src="app.js"></script>
+<script src="media.js"></script>
+<script>initMediaList('videos');</script>
+</body>
+</html>

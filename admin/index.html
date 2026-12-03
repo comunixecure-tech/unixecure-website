@@ -32,15 +32,18 @@
   <div class="type-grid" id="typeGrid"></div>
 </div>
 
+<script src="../catalog-data.js"></script>
+<script src="../newsroom-data.js"></script>
 <script src="app.js"></script>
+<script src="media.js"></script>
 <script>
 const TYPES = [
   { key:'news', name:'新聞中心', desc:'產品動態、合規升級、產業觀察', badge:'新', color:'#3c49ba', href:'news.html', open:true },
   { key:'cases', name:'成功案例', desc:'各產業導入案例，含列表與內頁', badge:'案', color:'#4caf82', href:'cases.html', open:true },
   { key:'products', name:'產品頁文案', desc:'在 Google Sheets 編輯，產品頁載入時即時讀取', badge:'產', color:'#d4577a', href:'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/edit?gid=2037813989#gid=2037813989', open:true, external:true },
   { key:'contract', name:'共同供應契約', desc:'契約主檔與品項明細', badge:'契', color:'#8a5cf6', href:'#', open:false },
-  { key:'reports', name:'報告書專區', desc:'白皮書、技術文件、產品型錄', badge:'報', color:'#e2544a', href:'#', open:false },
-  { key:'videos', name:'影音專區', desc:'直接連結至 YouTube 影片', badge:'影', color:'#2ba0c9', href:'#', open:false },
+  { key:'reports', name:'報告書專區', desc:'白皮書、技術文件、產品型錄', badge:'報', color:'#e2544a', href:'reports.html', open:true },
+  { key:'videos', name:'影音專區', desc:'直接連結至 YouTube 影片', badge:'影', color:'#2ba0c9', href:'videos.html', open:true },
   { key:'partners', name:'代理產品', desc:'代理產品 / 品牌頁 / 產品頁 三層結構', badge:'代', color:'#c9852b', href:'#', open:false },
 ];
 
@@ -50,7 +53,8 @@ function newsCount(){
 function casesCount(){
   try { return createContentStore('ux_admin_cases_v1', SEED_CASES, 'c').loadActive().length; } catch(e){ return 0; }
 }
-const COUNTERS = { news: newsCount, cases: casesCount };
+const mediaCount = type => () => { try { return mediaStore(type).loadActive().length; } catch(e){ return 0; } };
+const COUNTERS = { news: newsCount, cases: casesCount, videos: mediaCount('videos'), reports: mediaCount('reports') };
 
 const grid = document.getElementById('typeGrid');
 grid.innerHTML = TYPES.map(t => {

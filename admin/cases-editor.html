@@ -113,19 +113,24 @@
       </div>
 
       <div class="form-field" id="solutionsField">
-        <label>導入方案 <span class="hint">可新增多筆，連結網址選填</span></label>
+        <label>導入方案 <span class="hint">可新增多筆，連結網址選填，從清單挑選會自動加進「相關產品」</span></label>
         <div class="repeat-list" id="solutionsList"></div>
         <button type="button" class="btn btn-sm repeat-add" id="addSolutionBtn"><i class="fa-solid fa-plus"></i> 新增方案</button>
       </div>
 
-      <div class="form-field" id="tagPickerField">
-        <label>標籤 <span class="hint">挑選導入方案會自動帶入對應標籤，不分語言</span></label>
-        <div id="tagPicker"></div>
+      <div class="form-field" id="productField">
+        <label>相關產品 <span class="hint">上稿只要選產品，產品類別與防護領域會自動帶入，不分語言</span></label>
+        <div id="productPicker"></div>
       </div>
 
       <div class="form-field" id="domainField">
-        <label>補充防護領域 <span class="hint">選了產品標籤會自動帶入該產品的領域，只有沒有對應產品的內容才需要補選，不分語言</span></label>
+        <label>防護領域 <span class="hint">鎖頭圖示是產品帶入的，沒有對應產品的內容再手動勾選，不分語言</span></label>
         <div id="domainPicker"></div>
+      </div>
+
+      <div class="form-field" id="tagPickerField">
+        <label>標籤 <span class="hint">一般關鍵字，產品請在「相關產品」選，不分語言</span></label>
+        <div id="tagPicker"></div>
       </div>
 
       <div class="form-field">
@@ -213,6 +218,8 @@ const existing = editId ? casesStore.getById(editId) : null;
 let slugTouched = !!existing;
 const tagPicker = createTagPicker(document.getElementById('tagPicker'), existing ? existing.tags : [], () => renderPreview());
 const domainPicker = createDomainPicker(document.getElementById('domainPicker'), existing ? existing.domains : []);
+const productPicker = createProductPicker(document.getElementById('productPicker'), existing ? existing.productIds : [], ids => { domainPicker.setDerived(derivedDomains(ids)); renderPreview(); });
+domainPicker.setDerived(derivedDomains(productPicker.getProducts()));
 
 /* 導入方案:可新增/刪除多筆,不分語言(產品名稱翻譯走 app.js 的字典) */
 let solutions = (existing && existing.solutions && existing.solutions.length)
@@ -252,9 +259,10 @@ document.getElementById('solutionsList').addEventListener('change', e => {
   const isPartner = !ownPreset && PARTNER_BRANDS.includes(sel.value);
   if (!ownPreset && !isPartner) return;
   solutions[Number(sel.dataset.i)] = { name: sel.value, url: ownPreset ? ownPreset.url : '' };
-  /* 選了方案就自動帶入對應標籤:自家產品用固定的 tag,代理品牌用品牌名稱本身 */
-  const tag = ownPreset ? ownPreset.tag : sel.value;
-  if (tag) tagPicker.addTag(tag);
+  /* 選了方案就自動加進「相關產品」;產品清單裡沒有的(例如 SIVAS)改成加標籤 */
+  const pid = productIdOfSolution(sel.value);
+  if (pid) productPicker.add(pid);
+  else if (ownPreset) tagPicker.addTag(ownPreset.tag);
   renderSolutions();
   renderPreview();
 });
@@ -292,7 +300,7 @@ const TRANSLATABLE_FIELDS = [
 ];
 /* 不分語言的欄位(含網址代稱:同一篇文章各語言網址只差語系代碼,slug 本身不翻譯):
    切到 en/ja 分頁時直接隱藏整個欄位,不用文字說明,UI 本身就是引導。 */
-const LANG_LOCKED_FIELDS = ['industryField', 'publishAtField', 'coverField', 'tagPickerField', 'domainField', 'solutionsField', 'ctaUrlField', 'slugField'];
+const LANG_LOCKED_FIELDS = ['industryField', 'publishAtField', 'coverField', 'tagPickerField', 'productField', 'domainField', 'solutionsField', 'ctaUrlField', 'slugField'];
 const SLUG_LANG_PREFIX = { zh: 'tw', en: 'en', ja: 'jp' };
 
 function getAtPath(obj, path) { return path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj); }
@@ -473,6 +481,7 @@ function buildItemData() {
     ctaText: content.zh.ctaText.trim(),
     ctaUrl: document.getElementById('f_ctaUrl').value.trim(),
     tags: tagPicker.getTags(),
+    productIds: productPicker.getProducts(),
     domains: domainPicker.getDomains(),
     slug: document.getElementById('f_slug').value.trim(),
     seoTitle: content.zh.seoTitle.trim(),
@@ -505,7 +514,7 @@ function renderPreview() {
   if (d.cover) { coverImg.src = d.cover; coverImg.style.display = 'block'; }
   else { coverImg.style.display = 'none'; }
 
-  const tagsHtml = tagChipsHtml(d.tags, 3, 'mock-card__tag');
+  const prodsHtml = productChipsHtml(d.productIds, 3, 'mock-card__tag');
 
   document.getElementById('cardPreview').innerHTML = `
     ${scheduled ? '<div class="status-badge status-badge--scheduled" style="margin-bottom:10px">已排程</div>' : ''}
@@ -514,7 +523,7 @@ function renderPreview() {
       <div class="mock-card__body">
         <div class="mock-card__meta">
           <span class="mock-card__industry">${escapeHtml(industryLabel) || '尚未選擇產業'}</span>
-          <div style="display:flex;gap:4px;flex-wrap:wrap">${tagsHtml}</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap">${prodsHtml}</div>
         </div>
         <p class="mock-card__title">${escapeHtml(title) || '(尚未輸入標題)'}</p>
         <p class="mock-card__desc">${escapeHtml(desc) || '(尚未輸入摘要)'}</p>

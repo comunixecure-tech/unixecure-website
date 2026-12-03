@@ -74,6 +74,7 @@ const CASE_COLUMNS = [
   { key: 'cover', label: '封面', width: '64px' },
   { key: 'title', label: '標題', width: 'minmax(220px,1fr)', locked: true },
   { key: 'industry', label: '產業', width: '100px' },
+  { key: 'products', label: '相關產品', width: '140px' },
   { key: 'domains', label: '防護領域', width: '140px' },
   { key: 'solutions', label: '導入方案', width: '160px' },
   { key: 'completion', label: '完成度', width: '90px' },
@@ -87,7 +88,8 @@ function caseCell(key, c) {
     case 'cover': return `<img class="data-thumb" src="${c.cover || ''}" alt="" onerror="this.style.visibility='hidden'" />`;
     case 'title': return `<div><div class="data-title">${escapeHtml(c.title)}</div><div class="data-sub">/${c.slug || ''}</div></div>`;
     case 'industry': return `<span class="data-sub">${escapeHtml(c.industry || '—')}</span>`;
-    case 'domains': return `<div style="display:flex;flex-wrap:wrap;gap:4px">${domainChipsHtml(c.domains, 2, 'data-tag', '<span class="data-sub">—</span>')}</div>`;
+    case 'products': return `<div style="display:flex;flex-wrap:wrap;gap:4px">${productChipsHtml(c.productIds, 2, 'data-tag', '<span class="data-sub">—</span>')}</div>`;
+    case 'domains': return `<div style="display:flex;flex-wrap:wrap;gap:4px">${domainChipsHtml(effectiveDomains(c), 2, 'data-tag', '<span class="data-sub">—</span>')}</div>`;
     case 'solutions': return `<div style="display:flex;flex-wrap:wrap;gap:4px">${solutionsChipsHtml(c.solutions, 2, 'data-tag', '<span class="data-sub">—</span>')}</div>`;
     case 'completion': {
       const { filled, total } = getCaseCompletion(c);
@@ -105,6 +107,7 @@ const statusFilterSel = new Set();
 const industryFilterSel = new Set();
 const solutionsFilterSel = new Set();
 const domainFilterSel = new Set();
+const productFilterSel = new Set();
 
 /* 導入方案篩選選項:彙整目前所有現存案例用過的方案名稱,依字母/筆畫排序 */
 function getAllSolutionNames() {
@@ -134,6 +137,10 @@ function headerCell(c) {
     return headerFilter.headerCell('industry', c.label, '產業篩選',
       () => CASE_INDUSTRIES.map(v => ({ value: v, label: v })), industryFilterSel);
   }
+  if (c.key === 'products') {
+    return headerFilter.headerCell('products', c.label, '相關產品篩選',
+      () => getCatalogProducts().map(p => ({ value: p.id, label: p.name })), productFilterSel);
+  }
   if (c.key === 'domains') {
     return headerFilter.headerCell('domains', c.label, '防護領域篩選',
       () => getProtectionDomains().map(d => ({ value: d.key, label: d.name })), domainFilterSel);
@@ -156,7 +163,8 @@ function render() {
   let list = casesStore.loadActive().filter(c => !kw || c.title.toLowerCase().includes(kw));
   if (statusFilterSel.size) list = list.filter(c => statusFilterSel.has(getStatus(c)));
   if (industryFilterSel.size) list = list.filter(c => industryFilterSel.has(c.industry));
-  if (domainFilterSel.size) list = list.filter(c => (c.domains || []).some(d => domainFilterSel.has(d)));
+  if (productFilterSel.size) list = list.filter(c => (c.productIds || []).some(id => productFilterSel.has(id)));
+  if (domainFilterSel.size) list = list.filter(c => effectiveDomains(c).some(d => domainFilterSel.has(d)));
   if (solutionsFilterSel.size) list = list.filter(c => (c.solutions || []).some(s => solutionsFilterSel.has(s.name)));
 
   const { pageList, total, totalPages } = pagination.paginate(list);

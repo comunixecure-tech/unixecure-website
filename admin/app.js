@@ -168,9 +168,9 @@ function loadNews() {
   const raw = localStorage.getItem(STORAGE_KEY);
   if (!raw) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_NEWS));
-    return [...SEED_NEWS];
+    return SEED_NEWS.map(withProducts);
   }
-  try { return JSON.parse(raw).map(normalizeNews); } catch (e) { return [...SEED_NEWS]; }
+  try { return JSON.parse(raw).map(normalizeNews).map(withProducts); } catch (e) { return SEED_NEWS.map(withProducts); }
 }
 
 /* 舊資料相容:早期版本有獨立的 prods(產品線)欄位,併入 tags */
@@ -297,9 +297,9 @@ function createContentStore(storageKey, seedData, idPrefix) {
     const raw = localStorage.getItem(storageKey);
     if (!raw) {
       localStorage.setItem(storageKey, JSON.stringify(seedData));
-      return [...seedData];
+      return seedData.map(withProducts);
     }
-    try { return JSON.parse(raw); } catch (e) { return [...seedData]; }
+    try { return JSON.parse(raw).map(withProducts); } catch (e) { return seedData.map(withProducts); }
   }
   function saveList(list) { localStorage.setItem(storageKey, JSON.stringify(list)); }
   function loadActive() { return load().filter(x => !x.trashed); }
@@ -629,6 +629,101 @@ function tagChipsHtml(tags, max, cls, emptyHtml = '') {
 function getProtectionDomains() { return (window.UX_CATALOG && window.UX_CATALOG.domains) || []; }
 function domainLabel(key) { const d = getProtectionDomains().find(x => x.key === key); return d ? d.name : key; }
 
+/* ── 層級規則（跟前台「最新消息」一致）──────────────────────
+   上稿只需要選「相關產品」(productIds)，產品類別與防護領域由 ../catalog-data.js 的產品資料帶入。
+   item.domains 只存「手動補充」的防護領域，給沒有對應產品的內容用。 */
+const TAG_PRODUCT_ID = { RAVEN: 'raven', HEIS: 'heis', SRMAS: 'srmas', LUCAS: 'lucas', SESC: 'sesc', '資安健診': 'health' };
+const BRAND_PRODUCT_ID = {
+  CHELPIS: 'chelpis', Delinea: 'delinea', illumio: 'illumio', Claroty: 'claroty', Entrust: 'entrust', TrendAI: 'tippingpoint',
+  Rapid7: 'rapid7', CelloPoint: 'cellopoint', Invicti: 'invicti', 'Recorded Future': 'recordedfuture', Tufin: 'tufin',
+  OPSWAT: 'opswat', NEiTHNET: 'neithnet', AuthenTrend: 'authentrend', eLock: 'elock',
+};
+function getCatalogProducts() { return (window.UX_CATALOG && window.UX_CATALOG.products) || []; }
+function getCatalogCats() { return (window.UX_CATALOG && window.UX_CATALOG.cats) || []; }
+function productById(id) { return getCatalogProducts().find(p => p.id === id) || null; }
+function productName(id) { const p = productById(id); return p ? p.name : id; }
+function productIdOfSolution(name) {
+  const preset = SOLUTION_PRESETS.find(p => p.name === name);
+  return preset ? TAG_PRODUCT_ID[preset.tag] : BRAND_PRODUCT_ID[name];
+}
+function derivedDomains(productIds) {
+  const set = new Set();
+  (productIds || []).forEach(id => { const p = productById(id); if (p) p.dom.forEach(k => set.add(k)); });
+  return getProtectionDomains().map(d => d.key).filter(k => set.has(k));
+}
+/* 實際生效的防護領域 = 產品帶入 + 手動補充 */
+function effectiveDomains(item) {
+  const set = new Set([...derivedDomains(item.productIds), ...(item.domains || [])]);
+  return getProtectionDomains().map(d => d.key).filter(k => set.has(k));
+}
+/* 舊資料相容:沒有 productIds 的資料，從產品標籤與導入方案推回相關產品，產品標籤不再重複保留在標籤欄 */
+function withProducts(item) {
+  if (item.productIds || !getCatalogProducts().length) return item;
+  const ids = [
+    ...(item.tags || []).map(t => TAG_PRODUCT_ID[t]),
+    ...(item.solutions || []).map(s => productIdOfSolution(s.name)),
+  ].filter(Boolean);
+  const productIds = [...new Set(ids)];
+  const derived = derivedDomains(productIds);
+  const out = { ...item, productIds, domains: (item.domains || []).filter(k => !derived.includes(k)) };
+  if (item.tags) out.tags = item.tags.filter(t => !TAG_PRODUCT_ID[t]);
+  return out;
+}
+function productChipsHtml(ids, max, cls, emptyHtml = '') {
+  const list = ids || [];
+  if (!list.length) return emptyHtml;
+  const shown = list.slice(0, max).map(id => `<span class="${cls}">${escapeHtml(productName(id))}</span>`).join(' ');
+  return shown + (list.length > max ? ` <span class="${cls} tag-more">+${list.length - max}</span>` : '');
+}
+
+/* 編輯頁用:相關產品(依產品類別分組、可搜尋)，下方顯示自動帶入的產品類別 */
+function createProductPicker(root, initial, onChange) {
+  let selected = (initial || []).filter(id => productById(id));
+  root.classList.add('prod-picker');
+  root.innerHTML = `
+    <div class="prod-picker__selected"></div>
+    <input class="prod-picker__search" type="text" placeholder="搜尋產品或品牌" aria-label="搜尋產品" />
+    <div class="prod-picker__list"></div>
+    <div class="prod-picker__auto"></div>`;
+  const search = root.querySelector('.prod-picker__search');
+  function renderList() {
+    const kw = search.value.trim().toLowerCase();
+    root.querySelector('.prod-picker__list').innerHTML = getCatalogCats().map(c => {
+      const list = getCatalogProducts().filter(p => p.cat === c.key && (!kw || (p.name + ' ' + p.sub).toLowerCase().includes(kw)));
+      if (!list.length) return '';
+      return `<div class="prod-picker__cat">${escapeHtml(c.name)}</div><div class="chip-select">${list.map(p =>
+        `<button type="button" class="chip-toggle ${selected.includes(p.id) ? 'is-active' : ''}" data-product="${p.id}" title="${escapeHtml(p.sub)}">${escapeHtml(p.name)}</button>`).join('')}</div>`;
+    }).join('') || '<div class="prod-picker__empty">找不到符合的產品</div>';
+  }
+  function render() {
+    root.querySelector('.prod-picker__selected').innerHTML = selected.map(id => `
+      <span class="tag-chip tag-chip--prod">${escapeHtml(productName(id))}<button type="button" data-product-remove="${id}" aria-label="移除 ${escapeHtml(productName(id))}">×</button></span>`).join('')
+      || '<span class="prod-picker__empty">尚未選擇產品</span>';
+    const cats = getCatalogCats().filter(c => selected.some(id => productById(id).cat === c.key)).map(c => c.name);
+    root.querySelector('.prod-picker__auto').innerHTML = `自動帶入的產品類別：<b>${cats.length ? escapeHtml(cats.join('、')) : '無（不會出現在產品類別篩選）'}</b>`;
+    renderList();
+  }
+  function change() { render(); onChange && onChange(selected); }
+  root.addEventListener('click', e => {
+    const t = e.target.closest('[data-product]');
+    const r = e.target.closest('[data-product-remove]');
+    if (t) {
+      const id = t.dataset.product;
+      selected = selected.includes(id) ? selected.filter(x => x !== id) : [...selected, id];
+      change();
+    } else if (r) {
+      selected = selected.filter(x => x !== r.dataset.productRemove);
+      change();
+    }
+  });
+  search.addEventListener('input', renderList);
+  render();
+  return {
+    getProducts: () => selected,
+    add(id) { if (productById(id) && !selected.includes(id)) { selected = [...selected, id]; change(); } },
+  };
+}
+
 /* 列表用:純文字版,最多顯示 max 個,其餘收成 +N */
 function domainChipsHtml(keys, max, cls, emptyHtml = '') {
   const list = keys || [];
@@ -637,24 +732,29 @@ function domainChipsHtml(keys, max, cls, emptyHtml = '') {
   return shown + (list.length > max ? ` <span class="${cls} tag-more">+${list.length - max}</span>` : '');
 }
 
-/* 編輯頁用:可複選的領域按鈕 */
+/* 編輯頁用:防護領域。產品帶入的領域鎖定顯示，其餘可手動補選；getDomains 只回傳手動補選的部分 */
 function createDomainPicker(root, initial, onChange) {
   let selected = (initial || []).filter(k => getProtectionDomains().some(d => d.key === k));
+  let derived = [];
   root.classList.add('tag-picker');
   function render() {
-    root.innerHTML = `<div class="chip-select">${getProtectionDomains().map(d =>
-      `<button type="button" class="chip-toggle ${selected.includes(d.key) ? 'is-active' : ''}" data-domain="${d.key}" title="${escapeHtml(d.line)}"><i class="fa-solid ${d.icon}" style="margin-right:6px"></i>${escapeHtml(d.name)}</button>`).join('')}</div>`;
+    root.innerHTML = `<div class="chip-select">${getProtectionDomains().map(d => {
+      const auto = derived.includes(d.key);
+      return `<button type="button" class="chip-toggle ${auto ? 'is-locked' : selected.includes(d.key) ? 'is-active' : ''}" ${auto ? 'disabled' : ''} data-domain="${d.key}" title="${escapeHtml(auto ? '由相關產品帶入' : d.line)}"><i class="fa-solid ${auto ? 'fa-lock' : d.icon}" style="margin-right:6px"></i>${escapeHtml(d.name)}</button>`;
+    }).join('')}</div>`;
   }
   root.addEventListener('click', e => {
     const b = e.target.closest('[data-domain]');
-    if (!b) return;
+    if (!b || b.disabled) return;
     const k = b.dataset.domain;
     selected = selected.includes(k) ? selected.filter(x => x !== k) : [...selected, k];
     render(); onChange && onChange(selected);
   });
   render();
-  const order = () => getProtectionDomains().map(d => d.key).filter(k => selected.includes(k));
-  return { getDomains: order };
+  return {
+    getDomains: () => getProtectionDomains().map(d => d.key).filter(k => selected.includes(k) && !derived.includes(k)),
+    setDerived(keys) { derived = keys || []; render(); },
+  };
 }
 
 /* 「導入方案」列表欄用:純文字版(不帶 logo),最多顯示 max 個,其餘收成 +N */
@@ -674,7 +774,6 @@ function createTagPicker(root, initial, onChange) {
       <span class="tag-picker__selected"></span>
       <input class="tag-picker__input" type="text" placeholder="按 Enter 新增" />
     </div>
-    <div class="tag-picker__group"><span class="tag-picker__label">產品</span><div class="chip-select" data-group="prod"></div></div>
     <div class="tag-picker__group" data-wrap="common"><span class="tag-picker__label">常用標籤</span><div class="chip-select" data-group="common"></div></div>`;
   const box = root.querySelector('.tag-picker__box');
   const input = root.querySelector('.tag-picker__input');
@@ -684,7 +783,6 @@ function createTagPicker(root, initial, onChange) {
   function render() {
     root.querySelector('.tag-picker__selected').innerHTML = selected.map(t => `
       <span class="tag-chip ${PRODUCT_TAGS.includes(t) ? 'tag-chip--prod' : ''}">${escapeHtml(t)}<button type="button" data-remove="${escapeHtml(t)}" aria-label="移除 ${escapeHtml(t)}">×</button></span>`).join('');
-    root.querySelector('[data-group=prod]').innerHTML = PRODUCT_TAGS.map(toggleBtn).join('');
     const common = getCommonTags().slice(0, 5);
     root.querySelector('[data-group=common]').innerHTML = common.map(toggleBtn).join('');
     root.querySelector('[data-wrap=common]').style.display = common.length ? '' : 'none';

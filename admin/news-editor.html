@@ -52,6 +52,11 @@
       </div>
 
       <div class="form-field">
+        <label>活動地點 <span class="hint">選填，填了代表這是一場活動，列表日期旁會標示「活動」</span></label>
+        <input type="text" id="f_eventLoc" placeholder="例如：南港展覽館、線上直播" />
+      </div>
+
+      <div class="form-field">
         <label>摘要 <span class="hint">列表卡片會顯示這段文字</span></label>
         <textarea id="f_desc" style="min-height:70px" placeholder="請輸入摘要，約 1–2 句話"></textarea>
       </div>
@@ -74,14 +79,19 @@
         <textarea id="f_body" style="min-height:220px" placeholder="請輸入新聞內文，空行分段。可用上方工具列插入粗體、連結、列點、圖片"></textarea>
       </div>
 
-      <div class="form-field">
-        <label>標籤</label>
-        <div id="tagPicker"></div>
+      <div class="form-field" id="productField">
+        <label>相關產品 <span class="hint">上稿只要選產品，產品類別與防護領域會自動帶入</span></label>
+        <div id="productPicker"></div>
       </div>
 
       <div class="form-field" id="domainField">
-        <label>補充防護領域 <span class="hint">選了產品標籤會自動帶入該產品的領域，只有沒有對應產品的內容才需要在這裡補選</span></label>
+        <label>防護領域 <span class="hint">鎖頭圖示是產品帶入的，沒有對應產品的內容再手動勾選</span></label>
         <div id="domainPicker"></div>
+      </div>
+
+      <div class="form-field">
+        <label>標籤 <span class="hint">一般關鍵字，產品請在「相關產品」選</span></label>
+        <div id="tagPicker"></div>
       </div>
 
       <div class="form-field">
@@ -163,6 +173,8 @@ const existing = editId ? getNewsById(editId) : null;
 let slugTouched = !!existing;
 const tagPicker = createTagPicker(document.getElementById('tagPicker'), existing ? existing.tags : [], () => renderPreview());
 const domainPicker = createDomainPicker(document.getElementById('domainPicker'), existing ? existing.domains : []);
+const productPicker = createProductPicker(document.getElementById('productPicker'), existing ? existing.productIds : [], ids => { domainPicker.setDerived(derivedDomains(ids)); renderPreview(); });
+domainPicker.setDerived(derivedDomains(productPicker.getProducts()));
 
 /* 編輯模式帶入既有資料 */
 if (existing) {
@@ -172,6 +184,7 @@ if (existing) {
   document.getElementById('f_title').value = existing.title || '';
   document.getElementById('f_publishAt').value = existing.publishAt || '';
   document.getElementById('f_desc').value = existing.desc || '';
+  document.getElementById('f_eventLoc').value = existing.eventLoc || '';
   document.getElementById('f_cover').value = existing.cover || '';
   document.getElementById('f_body').value = existing.body || '';
   document.getElementById('f_ctaText').value = existing.ctaText || '';
@@ -249,7 +262,7 @@ document.getElementById('btnImage').addEventListener('click', () => {
   mdInsertAtCursor(bodyTa, `\n![${alt}](${url})\n`, '', '');
 });
 
-const fields = ['f_title','f_publishAt','f_desc','f_cover','f_body','f_ctaText','f_ctaUrl','f_slug','f_seoTitle','f_seoDesc'];
+const fields = ['f_title','f_eventLoc','f_publishAt','f_desc','f_cover','f_body','f_ctaText','f_ctaUrl','f_slug','f_seoTitle','f_seoDesc'];
 
 function currentData() {
   return {
@@ -262,7 +275,9 @@ function currentData() {
     ctaText: document.getElementById('f_ctaText').value.trim(),
     ctaUrl: document.getElementById('f_ctaUrl').value.trim(),
     tags: tagPicker.getTags(),
+    productIds: productPicker.getProducts(),
     domains: domainPicker.getDomains(),
+    eventLoc: document.getElementById('f_eventLoc').value.trim(),
     slug: document.getElementById('f_slug').value.trim(),
     seoTitle: document.getElementById('f_seoTitle').value.trim(),
     seoDesc: document.getElementById('f_seoDesc').value.trim(),
@@ -278,7 +293,7 @@ function renderPreview() {
   if (d.cover) { coverImg.src = d.cover; coverImg.style.display = 'block'; }
   else { coverImg.style.display = 'none'; }
 
-  const tagsHtml = tagChipsHtml(d.tags, 3, 'mock-card__tag');
+  const prodsHtml = productChipsHtml(d.productIds, 3, 'mock-card__tag');
 
   document.getElementById('cardPreview').innerHTML = `
     ${scheduled ? '<div class="status-badge status-badge--scheduled" style="margin-bottom:10px">已排程</div>' : ''}
@@ -286,8 +301,8 @@ function renderPreview() {
       <img class="mock-card__thumb" src="${d.cover || ''}" alt="" onerror="this.removeAttribute('src')" />
       <div class="mock-card__body">
         <div class="mock-card__meta">
-          <span class="mock-card__date">${formatDateTime(d.publishAt) || '尚未設定日期'}</span>
-          <div style="display:flex;gap:4px;flex-wrap:wrap">${tagsHtml}</div>
+          <span class="mock-card__date">${formatDateTime(d.publishAt) || '尚未設定日期'}${d.eventLoc ? ' · 活動' : ''}</span>
+          <div style="display:flex;gap:4px;flex-wrap:wrap">${prodsHtml}</div>
         </div>
         <p class="mock-card__title">${escapeHtml(d.title) || '(尚未輸入標題)'}</p>
         <p class="mock-card__desc">${escapeHtml(d.desc) || '(尚未輸入摘要)'}</p>
