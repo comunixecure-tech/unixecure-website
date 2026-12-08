@@ -1082,6 +1082,7 @@ window.UX_CATALOG = {
   },
   {
    "id": "sesc",
+   "href": "sesc.html",
    "name": "SESC",
    "sub": "雲端郵件安全防護平台",
    "cat": "own",
@@ -1314,8 +1315,9 @@ window.UX_CATALOG = {
   },
   {
    "id": "socmdr",
-   "name": "SOC／MDR 服務",
-   "sub": "資安監控、威脅獵捕與通報",
+   "name": "SOC／MSSP 服務",
+   "sub": "資安監控託管服務",
+   "href": "soc-mssp.html",
    "cat": "service",
    "dom": [
     "soc"
@@ -1375,6 +1377,27 @@ window.UX_CATALOG = {
    ],
    "logoDark": "ds/unixecure-logo-white.png",
    "href": "health.html"
+  },
+  {
+   "id": "sourcecode",
+   "name": "原始碼檢測",
+   "sub": "開發階段先把關",
+   "cat": "service",
+   "dom": [
+    "app"
+   ],
+   "logo": "ds/unixecure-logo-black.png",
+   "tag": "上線前先找出程式漏洞",
+   "desc": "自動化靜態程式碼分析搭配專家驗證，對齊 OWASP Top 10 與 CWE，排除誤判並指出漏洞所在行數與安全寫法",
+   "caps": [
+    "靜態程式碼分析",
+    "OWASP／CWE 對齊",
+    "專家驗證",
+    "修補建議"
+   ],
+   "links": [],
+   "logoDark": "ds/unixecure-logo-white.png",
+   "href": "source-code.html"
   },
   {
    "id": "pentest",

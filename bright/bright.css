@@ -206,6 +206,7 @@ img, svg { display: block; max-width: 100%; }
   height: 32px; width: auto; max-width: 140px; flex-shrink: 0; display: block;
   color: var(--b-ink); /* currentColor 給 svg 主體路徑繼承 */
 }
+.nav__drop-ptext { width: 120px; text-align: center; flex-shrink: 0; font-size: 20px; font-weight: 700; color: var(--b-ink); letter-spacing: .04em; }
 .nav__drop-pdesc { font-size: 16px; color: var(--b-ink-3); transition: color .15s; }
 .nav__drop-product:hover .nav__drop-pdesc { color: var(--b-ink-2); }
 .nav__link {

@@ -77,7 +77,10 @@
           <div class="footer__nav-group">
             <h4>資安服務</h4>
             <ul>
+              <li><a href="sesc.html">SESC 次世代郵件安全雲</a></li>
               <li><a href="health.html">資安健診</a></li>
+              <li><a href="source-code.html">原始碼檢測</a></li>
+              <li><a href="soc-mssp.html">SOC／MSSP 資安監控託管服務</a></li>
               <li><a href="products.html?cat=agency">所有代理產品</a></li>
               <li><a href="products.html?cat=own,service">所有自有產品與服務</a></li>
               <li><a href="solutions.html">解決方案</a></li>
@@ -188,6 +191,11 @@
           <a class="nav__drop-product" href="heis.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="HEIS"><use href="#lg-heis"></use></svg><span class="nav__drop-pdesc">資安意識人因分析系統</span></a>
           <a class="nav__drop-product" href="srmas.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="SRMAS"><use href="#lg-srmas"></use></svg><span class="nav__drop-pdesc">系統資源監控暨告警系統</span></a>
           <a class="nav__drop-product" href="lucas.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="LUCAS"><use href="#lg-lucas"></use></svg><span class="nav__drop-pdesc">跡證保存系統</span></a>
+          <a class="nav__drop-product" href="sesc.html"><span class="nav__drop-ptext">SESC</span><span class="nav__drop-pdesc">次世代郵件安全雲</span></a>
+          <div class="nav__drop-divider"></div>
+          <a class="nav__drop-link" href="health.html">資安健診</a>
+          <a class="nav__drop-link" href="source-code.html">原始碼檢測</a>
+          <a class="nav__drop-link" href="soc-mssp.html">SOC／MSSP 資安監控託管服務</a>
           <div class="nav__drop-divider"></div>
           <a class="nav__drop-link" href="products.html?cat=own,service">所有自有產品與服務</a>
         </div>
@@ -238,6 +246,10 @@
     <a class="nav__m-link nav__m-sub" href="heis.html">HEIS 資安意識人因分析系統</a>
     <a class="nav__m-link nav__m-sub" href="srmas.html">SRMAS 系統資源監控暨告警系統</a>
     <a class="nav__m-link nav__m-sub" href="lucas.html">LUCAS 跡證保存系統</a>
+    <a class="nav__m-link nav__m-sub" href="sesc.html">SESC 次世代郵件安全雲</a>
+    <a class="nav__m-link nav__m-sub" href="health.html">資安健診</a>
+    <a class="nav__m-link nav__m-sub" href="source-code.html">原始碼檢測</a>
+    <a class="nav__m-link nav__m-sub" href="soc-mssp.html">SOC／MSSP 資安監控託管服務</a>
     <div class="nav__m-divider"></div>
     <a class="nav__m-link" href="products.html?cat=agency">代理產品</a>
     <a class="nav__m-link" href="solutions.html">解決方案</a>

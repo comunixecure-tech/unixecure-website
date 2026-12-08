@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="軟體漏洞修補成本太高？原始碼檢測服務支援多種程式語言，對齊 OWASP 標準，由專家協助排除誤判並提供具體修補建議，從開發源頭把關，確保應用程式安全上線" />
+<title>原始碼檢測服務｜及早揪出程式漏洞，落實安全軟體開發</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://kit.fontawesome.com/fb083deec1.js" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    try {
+      var k = 'ux-theme';
+      var saved = localStorage.getItem(k);
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="ds/colors_and_type.css" />
+<link rel="stylesheet" href="bright/bright.css" />
+<link rel="stylesheet" href="bright/sections.css" />
+<link rel="stylesheet" href="bright/back-to-top.css" />
+<link rel="stylesheet" href="bright/content-cards.css" />
+<link rel="stylesheet" href="bright/heis.css" />
+<link rel="stylesheet" href="bright/product.css?v=2" />
+<link rel="stylesheet" href="bright/hero-art.css" />
+<link rel="stylesheet" href="bright/product-hero.css" />
+<script src="image-slot.js"></script>
+</head>
+<body data-sheet-product="原始碼檢測" style="--pa:#7A4FD0;--pa2:#5B36A8;--pa-soft:#c2a8f0">
+<site-nav></site-nav>
+
+<!-- ════════════ HERO ════════════ -->
+<header class="heis-hero prod-hero" id="top">
+  <div class="heis-hero__bg" aria-hidden="true">
+    <div class="heis-hero__grid"></div>
+    <div class="heis-hero__glow"></div>
+    <div class="heis-hero__glow2"></div>
+  </div>
+  <div class="heis-hero__row">
+  <div class="heis-hero__inner">
+    <div class="heis-hero__left">
+      <nav class="breadcrumb heis-hero__crumb" aria-label="麵包屑"><a href="index.html">首頁</a><span class="breadcrumb__sep">/</span><a href="products.html?cat=own,service">自有產品服務</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">原始碼檢測</span></nav>
+      
+      <p class="heis-hero__tag">Source Code Review</p>
+      <h1 class="heis-hero__title">原始碼<em>檢測</em></h1>
+      <p class="heis-hero__lede">在軟體開發階段及早發掘並修補安全漏洞，從源頭確保應用程式安全</p>
+      <div class="heis-hero__actions">
+        <a class="heis-hero__cta" href="#contact">預約諮詢 <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="heis-hero__shot" aria-hidden="true">
+    <div class="hero-art">
+      <div class="hero-art__stage">
+        <div class="hero-art__grid"></div>
+        <div class="hero-art__glow hero-art__glow--indigo"></div>
+        <div class="hero-art__glow hero-art__glow--amber"></div>
+        <div class="hero-art__panes">
+          <div class="hero-art__pane hero-art__pane--a"></div>
+          <div class="hero-art__pane hero-art__pane--b"></div>
+          <div class="hero-art__pane hero-art__pane--c"></div>
+        </div>
+        <div class="hero-art__node hero-art__node--1"></div>
+        <div class="hero-art__node hero-art__node--2"></div>
+        <div class="hero-art__node hero-art__node--3"></div>
+        <div class="hero-art__node hero-art__node--4"></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</header>
+
+<nav class="page-tabs page-tabs--light" aria-label="頁面章節">
+  <div class="wrap">
+    <div class="page-tabs__links">
+    <a class="page-tab is-active" href="#top">產品簡介</a>
+    <a class="page-tab" href="#features">核心功能</a>
+    <a class="page-tab" href="#diff">差異化優勢</a>
+    </div>
+    <div class="page-tabs__brand"><span class="page-tabs__brand-name">原始碼檢測</span></div>
+  </div>
+</nav>
+
+<!-- ════════════ 產品簡介（試算表有填才顯示）════════════ -->
+<section class="page-section prod-intro" id="intro" hidden>
+  <div class="prod-intro__bg" aria-hidden="true">
+    <div class="prod-intro__glow prod-intro__glow--a"></div>
+    <div class="prod-intro__glow prod-intro__glow--b"></div>
+  </div>
+  <div class="wrap"></div>
+</section>
+
+<!-- ════════════ 痛點 ════════════ -->
+<section class="page-section page-section--white prod-pains" id="pains">
+  <div class="wrap">
+    <h2 class="prod-h2">為什麼需要原始碼檢測</h2>
+    <div class="prod-pains__grid">
+      <div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-sack-dollar"></i></div><p class="prod-pain__desc">應用程式上線後才發現資安漏洞，導致修補成本大幅增加，甚至面臨資料外洩風險</p></div>
+      <div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-code"></i></div><p class="prod-pain__desc">開發人員缺乏安全程式碼撰寫觀念，容易在開發過程中引入 SQL Injection 等常見漏洞</p></div>
+      <div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-file-circle-question"></i></div><p class="prod-pain__desc">企業自行導入檢測工具門檻高，且難以判讀掃描報告中的誤判與複雜的安全問題</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 關鍵數據 ════════════ -->
+<section class="page-section page-section--tint prod-stats">
+  <div class="wrap">
+    <h2 class="prod-h2">關鍵數據</h2>
+    <div class="prod-stats__grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="prod-stat reveal"><div class="prod-stat__num">100<span>倍</span></div><p class="prod-stat__label">營運階段修補漏洞成本為設計階段的100倍</p></div>
+      <div class="prod-stat reveal"><div class="prod-stat__num">OWASP<span></span></div><p class="prod-stat__label">檢測能有效涵蓋十大網頁應用程式安全風險</p></div>
+    </div>
+    <p class="prod-stats__src">資料來源：IBM / OWASP</p>
+  </div>
+</section>
+
+<!-- ════════════ 核心功能（沒有配圖，用橫排卡片）════════════ -->
+<section class="page-section prod-features" id="features">
+  <div class="prod-features__deco" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="prod-h2">原始碼檢測 核心功能</h2>
+    <div class="prod-features__grid">
+      <div class="prod-feat reveal"><i class="fa-solid fa-magnifying-glass-chart prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">自動化靜態程式碼分析</h3><p class="prod-feat__desc">支援多種主流程式語言，快速掃描原始碼中的已知安全弱點</p></div>
+      <div class="prod-feat reveal"><i class="fa-solid fa-list-check prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">國際資安標準對齊</h3><p class="prod-feat__desc">檢測項目涵蓋 OWASP Top 10、CWE 等國際公認的軟體安全標準</p></div>
+      <div class="prod-feat reveal"><i class="fa-solid fa-user-check prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">誤判排除與專家驗證</h3><p class="prod-feat__desc">由資安專家協助過濾掃描工具產生的誤判，確保報告的準確性</p></div>
+      <div class="prod-feat reveal"><i class="fa-solid fa-wrench prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">具體程式碼修補建議</h3><p class="prod-feat__desc">精確指出漏洞所在行數，並提供安全寫法範例，加速開發者修補</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 差異化優勢 ════════════ -->
+<section class="page-section page-section--dark prod-diff" id="diff">
+  <div class="wrap">
+    <h2 class="prod-h2">為什麼選擇 原始碼檢測</h2>
+    <div class="prod-diff__list">
+      <div class="prod-diff__row reveal"><div class="prod-diff__num">01</div><div><p class="prod-diff__desc">結合自動化工具掃描與專家人工審查，大幅降低漏判與誤判率，提供最可靠的檢測結果</p></div></div>
+      <div class="prod-diff__row reveal"><div class="prod-diff__num">02</div><div><p class="prod-diff__desc">提供開發團隊安全程式碼諮詢，不僅找出問題，更協助提升企業整體的安全開發能力</p></div></div>
+    </div>
+    <div class="prod-diff__proof-label">法規合規對應</div>
+    <div class="prod-table-wrap reveal">
+      <table class="prod-table">
+        <thead><tr><th>法規名稱</th><th>對應要求</th><th>原始碼檢測 如何滿足</th></tr></thead>
+        <tbody>
+          <tr><td>資通安全管理法</td><td>系統開發與維護安全要求</td><td>原始碼檢測服務支援多種程式語言並對齊 OWASP 標準，及早揪出漏洞，協助企業滿足系統開發安全要求</td></tr>
+          <tr><td>金融機構辦理電腦系統資訊安全評估辦法</td><td>執行應用程式原始碼掃描</td><td>原始碼檢測服務結合自動化工具與專家驗證，提供具體修補建議，協助金融機構確保應用程式安全</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CONTACT CTA ════════════ -->
+<site-cta title-pre="想了解 原始碼檢測 如何協助您？" title-amber="預約專人諮詢" sub="留下您的需求，資安顧問將於一個工作天內與您聯繫，協助評估最適合的方案"></site-cta>
+
+<!-- ════════════ FOOTER ════════════ -->
+<site-footer></site-footer>
+
+<script>
+function initProductPage(){
+if(window.__productInited)return;window.__productInited=true;
+(() => {
+  const btn = document.getElementById('relatedMore');
+  const grid = document.getElementById('relatedGrid');
+  if (!btn || !grid) return;
+  const hiddenCards = [...grid.querySelectorAll('.prod-related__card.is-hidden')];
+  if (!hiddenCards.length) { btn.style.display = 'none'; return; }
+  let expanded = false;
+  btn.addEventListener('click', () => {
+    expanded = !expanded;
+    hiddenCards.forEach(c => { c.classList.toggle('is-hidden', !expanded); if (expanded) { c.style.opacity = 1; c.style.transform = 'translateY(0)'; } });
+    btn.innerHTML = expanded ? '收起 <i class="fa-solid fa-chevron-up"></i>' : '查看更多 <i class="fa-solid fa-chevron-down"></i>';
+  });
+})();
+
+(() => {
+  document.querySelectorAll('.prod-acc').forEach(acc => {
+  const items = Array.from(acc.querySelectorAll('.prod-acc__item'));
+  const wrap = acc.closest('.prod-features__split');
+  const shot = wrap && wrap.querySelector('.prod-feat-shot');
+  const img = shot && shot.querySelector('img');
+  const cap = wrap && wrap.querySelector('.prod-feat-shot__cap');
+  function activate(item) {
+    const row = item.querySelector('.prod-acc__row');
+    items.forEach(i => { i.classList.remove('is-active'); i.querySelector('.prod-acc__row').setAttribute('aria-expanded', 'false'); });
+    item.classList.add('is-active'); row.setAttribute('aria-expanded', 'true');
+    if (cap) cap.textContent = row.querySelector('.prod-acc__title').textContent;
+    const src = item.dataset.shot;
+    if (src && img && img.getAttribute('src') !== src) {
+      shot.classList.add('is-fading');
+      setTimeout(() => {
+        img.src = src;
+        img.onload = () => shot.classList.remove('is-fading');
+        if (img.complete) shot.classList.remove('is-fading');
+      }, 200);
+    }
+  }
+  items.forEach(item => {
+    const row = item.querySelector('.prod-acc__row');
+    row.addEventListener('click', () => {
+      if (!item.classList.contains('is-active')) activate(item);
+    });
+  });
+
+  const track = document.querySelector('.prod-features__pin-track');
+  if (!track) return;
+  let ticking = false;
+  function updateByScroll() {
+    ticking = false;
+    if (window.innerWidth <= 860) return;
+    const rect = track.getBoundingClientRect();
+    const total = rect.height - window.innerHeight;
+    if (total <= 0) return;
+    const scrolled = Math.min(Math.max(-rect.top, 0), total);
+    const progress = scrolled / total;
+    const idx = Math.min(items.length - 1, Math.floor(progress * items.length));
+    if (!items[idx].classList.contains('is-active')) activate(items[idx]);
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(updateByScroll); ticking = true; } }, { passive: true });
+  window.addEventListener('resize', updateByScroll);
+  updateByScroll();
+  });
+})();
+
+
+(() => {
+  const nums = document.querySelectorAll('.prod-stat__num');
+  if (!nums.length) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mainTextNode(el) { return Array.from(el.childNodes).find(n => n.nodeType === 3 && n.textContent.trim().length); }
+  function animate(el) {
+    const node = mainTextNode(el);
+    if (!node) return;
+    const raw = node.textContent.trim();
+    if (reduced) { node.textContent = raw; return; }
+    const isNumeric = /^[\d,]+(\.\d+)?$/.test(raw);
+    const start = performance.now();
+    if (isNumeric) {
+      const num = parseFloat(raw.replace(/,/g, ''));
+      const decimals = (raw.split('.')[1] || '').length;
+      const hasComma = raw.includes(',');
+      const duration = 1200;
+      (function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = num * eased;
+        let text = decimals ? val.toFixed(decimals) : Math.round(val).toString();
+        if (hasComma) text = Number(text).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+        node.textContent = text;
+        if (p < 1) requestAnimationFrame(tick); else node.textContent = raw;
+      })(start);
+    } else {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      const duration = 700;
+      (function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        let out = '';
+        for (let i = 0; i < raw.length; i++) {
+          const ch = raw[i];
+          if (ch === ' ' || ch === '/' || ch === '.') { out += ch; continue; }
+          out += (p > 0.7 && Math.random() < (p - 0.7) / 0.3) ? ch : chars[Math.floor(Math.random() * chars.length)];
+        }
+        node.textContent = out;
+        if (p < 1) requestAnimationFrame(tick); else node.textContent = raw;
+      })(start);
+    }
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { io.unobserve(entry.target); animate(entry.target); }
+    });
+  }, { threshold: 0.4 });
+  nums.forEach(el => io.observe(el));
+})();
+
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = 'translateY(0)'; } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => {
+  el.style.opacity = 0;
+  el.style.transform = 'translateY(18px)';
+  el.style.transition = 'opacity .5s var(--b-ease), transform .5s var(--b-ease)';
+  observer.observe(el);
+});
+}
+setTimeout(initProductPage,4000);
+</script>
+<site-back-to-top></site-back-to-top>
+<script src="site-chrome.js"></script>
+<script src="product-sheet.js"></script>
+<script>(function(){var nav=document.querySelector('.page-tabs');if(!nav)return;function onScroll(){nav.classList.toggle('is-stuck',nav.getBoundingClientRect().top<=72);}onScroll();window.addEventListener('scroll',onScroll,{passive:true});var tabs=document.querySelectorAll('.page-tab');tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('is-active');});t.classList.add('is-active');});});var sections=Array.from(tabs).map(function(t){return document.querySelector(t.getAttribute('href'));}).filter(Boolean);var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){tabs.forEach(function(t){t.classList.remove('is-active');});var a=document.querySelector('.page-tab[href="#'+e.target.id+'"]');if(a)a.classList.add('is-active');}});},{rootMargin:'-140px 0px -50% 0px',threshold:0});sections.forEach(function(s){io.observe(s);});})();</script>
+</body>
+</html>
