@@ -3,11 +3,14 @@
   var D = UXC.data, esc = UXC.esc;
   /* 同一套列表給三個頁面用：products.html（全部）、own.html（自有產品與服務）、agency.html（代理產品）
      <body data-scope="own|agency"> 決定這頁只列哪些類別 */
-  var SCOPE = { own: ['own', 'service'], agency: ['agency'] }[document.body.dataset.scope] || null;
+  /* 第三方平台與投資事業兩頁都列（2026-12-08） */
+  var SCOPE = { own: ['own', 'service', 'third', 'invest'], agency: ['agency', 'third', 'invest'] }[document.body.dataset.scope] || null;
   var products = SCOPE ? D.products.filter(function (p) { return SCOPE.indexOf(p.cat) > -1; }) : D.products;
   var cats = SCOPE ? D.cats.filter(function (c) { return SCOPE.indexOf(c.key) > -1; }) : D.cats;
   var catRow = document.getElementById('catChips').closest('.cat-filter');
   if (cats.length < 2 && catRow) catRow.style.display = 'none';
+  // 只列部分類別的頁面，在產品類別列右側放「看更多類別」連到所有產品組合
+  if (SCOPE && catRow) catRow.insertAdjacentHTML('beforeend', '<a class="cat-more" href="products.html">看更多類別 →</a>');
   var state = { q: UXC.param('q') || '', cats: new Set(), doms: new Set() };
   (UXC.param('cat') || '').split(',').filter(function (k) { return UXC.CAT[k] && (!SCOPE || SCOPE.indexOf(k) > -1); }).forEach(function (k) { state.cats.add(k); });
   (UXC.param('dom') || '').split(',').filter(function (k) { return UXC.DOM[k]; }).forEach(function (k) { state.doms.add(k); });
@@ -69,7 +72,7 @@
     syncUrl();
   }
 
-  function clearAll() { state.q = ''; kw.value = ''; state.cats.clear(); state.doms.clear(); render(); }
+  function clearAll() { state.q = ''; kw.value = ''; kwBox && kwBox.classList.remove('is-open'); state.cats.clear(); state.doms.clear(); render(); }
 
   // 在篩選區或列表的空白處點一下就重置
   var zones = [document.querySelector('.cat-hero'), document.querySelector('.list-main')];
@@ -87,6 +90,16 @@
   });
   document.getElementById('clearBtn').addEventListener('click', clearAll);
   kw.addEventListener('input', function () { state.q = kw.value.trim(); render(); });
+  // 搜尋框平常收成放大鏡，點了才展開；有關鍵字時維持展開
+  var kwBox = document.getElementById('kwBox');
+  function openKw(on) { kwBox.classList.toggle('is-open', on); }
+  if (state.q) openKw(true);
+  document.getElementById('kwBtn').addEventListener('click', function () {
+    if (kwBox.classList.contains('is-open') && !kw.value) { openKw(false); return; }
+    openKw(true); kw.focus();
+  });
+  kw.addEventListener('blur', function () { if (!kw.value) openKw(false); });
+  kw.addEventListener('keydown', function (e) { if (e.key === 'Escape') { kw.value = ''; state.q = ''; render(); kw.blur(); } });
   /* 外部（例如代理總頁的防護領域圖）可以切換領域篩選 */
   window.UXList = { toggleDom: function (k) { state.doms.has(k) ? state.doms.delete(k) : state.doms.add(k); render(); } };
   render();

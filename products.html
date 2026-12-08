@@ -34,16 +34,14 @@
     <div class="page-hero__titlerow">
       <h1 class="page-hero__title">所有產品<em>組合</em></h1>
       <span class="page-hero__count" id="resultCount"></span>
+      <button class="cat-clear" id="clearBtn" type="button" hidden><i class="fa-solid fa-rotate-left"></i> 清除條件</button>
+      <div class="ux-search ux-search--collapse" id="kwBox">
+        <button type="button" class="ux-search__btn" id="kwBtn" aria-label="搜尋產品" title="搜尋產品"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <input type="text" id="kw" placeholder="例如：釣魚、GCB、PQC" aria-label="搜尋產品" />
+      </div>
     </div>
     <p class="page-hero__sub">自有產品、資安服務和代理品牌一起看，依產品類別或防護領域篩選，也能直接搜尋遇到的資安問題</p>
     <div class="filter-bar">
-      <div class="filter-bar__row">
-        <div class="ux-search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="kw" placeholder="例如：釣魚、GCB、PQC" />
-        </div>
-        <button class="cat-clear" id="clearBtn" type="button" hidden><i class="fa-solid fa-rotate-left"></i> 清除條件</button>
-      </div>
       <div class="cat-filter">
         <span class="cat-filter__label">產品類別</span>
         <div class="cat-chips" id="catChips"></div>

@@ -82,7 +82,7 @@
               <li><a href="source-code.html">原始碼檢測</a></li>
               <li><a href="soc-mssp.html">SOC／MSSP 資安監控託管服務</a></li>
               <li><a href="agency.html">所有代理產品</a></li>
-              <li><a href="own.html">所有自有產品與服務</a></li>
+              <li><a href="own.html">所有產品與服務</a></li>
               <li><a href="products.html">所有產品組合</a></li>
               <li><a href="solutions.html">解決方案</a></li>
             </ul>
@@ -185,20 +185,46 @@
     </a>
     <div class="nav__links">
       <div class="nav__item nav__item--drop">
-        <a class="nav__link" href="own.html" aria-haspopup="true"${svcActive ? ' aria-current="page"' : ''}>產品</a>
-        <div class="nav__drop nav__drop--products">
-          <a class="nav__drop-product" href="raven.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="RAVEN"><use href="#lg-raven"></use></svg><span class="nav__drop-pdesc">資安監控維運中心</span></a>
-          <a class="nav__drop-product" href="heis.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="HEIS"><use href="#lg-heis"></use></svg><span class="nav__drop-pdesc">資安意識人因分析系統</span></a>
-          <a class="nav__drop-product" href="srmas.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="SRMAS"><use href="#lg-srmas"></use></svg><span class="nav__drop-pdesc">系統資源監控暨告警系統</span></a>
-          <a class="nav__drop-product" href="lucas.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="LUCAS"><use href="#lg-lucas"></use></svg><span class="nav__drop-pdesc">跡證保存系統</span></a>
-          <a class="nav__drop-product" href="sesc.html"><span class="nav__drop-ptext">SESC</span><span class="nav__drop-pdesc">次世代郵件安全雲</span></a>
-          <div class="nav__drop-divider"></div>
-          <a class="nav__drop-link" href="health.html">資安健診</a>
-          <a class="nav__drop-link" href="source-code.html">原始碼檢測</a>
-          <a class="nav__drop-link" href="soc-mssp.html">SOC／MSSP 資安監控託管服務</a>
-          <div class="nav__drop-divider"></div>
-          <a class="nav__drop-link" href="own.html">所有自有產品與服務</a>
-          <a class="nav__drop-link" href="products.html">所有產品組合（含代理）</a>
+        <a class="nav__link" href="own.html" aria-haspopup="true"${svcActive ? ' aria-current="page"' : ''}>產品與服務</a>
+        <div class="nav__drop nav__drop--mega">
+          <div class="nav__mega-groups">
+          <div class="nav__mega-group">
+            <a class="nav__mega-title" href="own.html?cat=own">自研產品／檢測服務 <i class="fa-solid fa-arrow-right"></i></a>
+            <div class="nav__mega-list">
+              <a class="nav__mega-item" href="raven.html"><b>RAVEN</b><span>資安監控維運中心</span></a>
+              <a class="nav__mega-item" href="heis.html"><b>HEIS</b><span>資安意識人因分析系統</span></a>
+              <a class="nav__mega-item" href="srmas.html"><b>SRMAS</b><span>系統資源監控暨告警系統</span></a>
+              <a class="nav__mega-item" href="lucas.html"><b>LUCAS</b><span>跡證保存系統</span></a>
+              <a class="nav__mega-item" href="sesc.html"><b>SESC</b><span>次世代郵件安全雲</span></a>
+              <a class="nav__mega-item" href="product.html?id=qatlas"><b>Q-Atlas</b><span>後量子密碼遷移管理平台</span></a>
+            </div>
+          </div>
+          <div class="nav__mega-group">
+            <a class="nav__mega-title" href="own.html?cat=service">自有資安服務 <i class="fa-solid fa-arrow-right"></i></a>
+            <div class="nav__mega-list">
+              <a class="nav__mega-item" href="soc-mssp.html"><b>SOC／MSSP</b><span>資安監控託管服務</span></a>
+              <a class="nav__mega-item" href="health.html"><b>資安健診</b><span>弱點掃描與定期健檢</span></a>
+              <a class="nav__mega-item" href="source-code.html"><b>原始碼檢測</b><span>開發階段先把關</span></a>
+              <a class="nav__mega-item" href="product.html?id=pentest"><b>滲透測試</b><span>事件前主動驗證</span></a>
+            </div>
+          </div>
+          <div class="nav__mega-group">
+            <a class="nav__mega-title" href="own.html?cat=third">第三方平台／整合服務 <i class="fa-solid fa-arrow-right"></i></a>
+            <div class="nav__mega-list">
+              <a class="nav__mega-item" href="product.html?id=uberagent"><b>uberAgent</b><span>端點可觀測性</span></a>
+              <a class="nav__mega-item" href="product.html?id=cortex"><b>Cortex XDR／XSIAM</b><span>AI 驅動 SOC</span></a>
+              <a class="nav__mega-item" href="product.html?id=xsoar"><b>Cortex XSOAR</b><span>資安協作與自動化</span></a>
+            </div>
+          </div>
+          <div class="nav__mega-group">
+            <a class="nav__mega-title" href="own.html?cat=invest">投資事業 <i class="fa-solid fa-arrow-right"></i></a>
+            <div class="nav__mega-list">
+              <a class="nav__mega-item" href="product.html?id=janus"><b>Janus 一安智能</b><span>零信任與微分段</span></a>
+            </div>
+          </div>
+          </div>
+          <!-- 右側預留給行銷之後放的圖（2026-12-08） -->
+          <div class="nav__mega-art" aria-hidden="true"><span>圖片預留區</span></div>
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="agency.html"${agencyActive ? ' aria-current="page"' : ''}>代理</a></div>
@@ -241,16 +267,11 @@
 </nav>
 <div class="nav__mobile" id="navMobile" aria-hidden="true">
   <div class="nav__mobile-body">
-    <a class="nav__m-label" href="own.html">產品</a>
-    <a class="nav__m-link nav__m-sub" href="raven.html">RAVEN 資安監控維運中心</a>
-    <a class="nav__m-link nav__m-sub" href="heis.html">HEIS 資安意識人因分析系統</a>
-    <a class="nav__m-link nav__m-sub" href="srmas.html">SRMAS 系統資源監控暨告警系統</a>
-    <a class="nav__m-link nav__m-sub" href="lucas.html">LUCAS 跡證保存系統</a>
-    <a class="nav__m-link nav__m-sub" href="sesc.html">SESC 次世代郵件安全雲</a>
-    <a class="nav__m-link nav__m-sub" href="health.html">資安健診</a>
-    <a class="nav__m-link nav__m-sub" href="source-code.html">原始碼檢測</a>
-    <a class="nav__m-link nav__m-sub" href="soc-mssp.html">SOC／MSSP 資安監控託管服務</a>
-    <a class="nav__m-link nav__m-sub" href="products.html">所有產品組合（含代理）</a>
+    <a class="nav__m-label" href="own.html">產品與服務</a>
+    <a class="nav__m-link nav__m-sub" href="own.html?cat=own">自研產品／檢測服務</a>
+    <a class="nav__m-link nav__m-sub" href="own.html?cat=service">自有資安服務</a>
+    <a class="nav__m-link nav__m-sub" href="own.html?cat=third">第三方平台／整合服務</a>
+    <a class="nav__m-link nav__m-sub" href="own.html?cat=invest">投資事業</a>
     <div class="nav__m-divider"></div>
     <a class="nav__m-link" href="agency.html">代理</a>
     <a class="nav__m-link" href="solutions.html">解決方案</a>

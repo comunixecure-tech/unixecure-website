@@ -198,3 +198,8 @@ tr.drop-after > td { box-shadow: inset 0 -2px 0 var(--btn-default); }
 .slide-preview .hero__cta-row{margin-top:16px}
 .slide-preview .btn--primary{padding:8px 16px;font-size:14px}
 .slide-preview .hs-slide__art img{max-width:100%}
+
+/* 起訖成對欄位（共同供應契約的契約期間） */
+.range-pair { display: flex; align-items: center; gap: var(--space-xs); }
+.range-pair .input { flex: 1; min-width: 0; }
+.help.error-text { color: var(--tag-red-text); }

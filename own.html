@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>自有產品與服務 · uniXecure 智慧資安科技</title>
+<title>產品與服務 · uniXecure 智慧資安科技</title>
 <meta name="description" content="uniXecure 智慧資安科技的自研產品、代理品牌與資安服務，可依產品類別與防護領域篩選，找到適合的資安方案。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,19 +32,17 @@
 <header class="page-hero page-hero--list cat-hero cat-hero--tint">
   <div class="wrap">
     <div class="page-hero__titlerow">
-      <h1 class="page-hero__title">自有產品<em>與服務</em></h1>
+      <h1 class="page-hero__title">產品<em>與服務</em></h1>
       <span class="page-hero__count" id="resultCount"></span>
+      <button class="cat-clear" id="clearBtn" type="button" hidden><i class="fa-solid fa-rotate-left"></i> 清除條件</button>
+      <div class="ux-search ux-search--collapse" id="kwBox">
+        <button type="button" class="ux-search__btn" id="kwBtn" aria-label="搜尋產品" title="搜尋產品"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <input type="text" id="kw" placeholder="例如：釣魚、GCB、PQC" aria-label="搜尋產品" />
+      </div>
     </div>
-    <p class="page-hero__sub">uniXecure 自主研發的資安產品與專業服務，依防護領域篩選，也能直接搜尋遇到的資安問題</p>
+    <p class="page-hero__sub">uniXecure 自主研發的資安產品與專業服務，加上整合的第三方平台與投資事業，依防護領域篩選就能找到合適的組合</p>
     <!-- 自有產品的主視覺圖之後放這裡（設計中） -->
     <div class="filter-bar">
-      <div class="filter-bar__row">
-        <div class="ux-search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="kw" placeholder="例如：釣魚、GCB、PQC" />
-        </div>
-        <button class="cat-clear" id="clearBtn" type="button" hidden><i class="fa-solid fa-rotate-left"></i> 清除條件</button>
-      </div>
       <div class="cat-filter">
         <span class="cat-filter__label">產品類別</span>
         <div class="cat-chips" id="catChips"></div>

@@ -38,6 +38,10 @@
 <script src="agency.js"></script>
 <script src="own.js"></script>
 <script src="../home-slides.js"></script>
+<script src="../contract-data.js"></script>
+<script src="simple-list.js"></script>
+<script src="solutions-admin.js"></script>
+<script src="contracts-admin.js"></script>
 <script>
 const SHEET_URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/edit?gid=2037813989#gid=2037813989';
 const count = fn => { try { return fn(); } catch (e) { return 0; } };
@@ -47,7 +51,8 @@ const TYPES = [
   { icon: 'fa-circle-play', name: '影音專區', desc: '直接連到 YouTube 影片', href: 'videos.html', n: () => mediaStore('videos').loadActive().length },
   { icon: 'fa-file-lines', name: '報告書專區', desc: '白皮書、技術文件、產品型錄', href: 'reports.html', n: () => mediaStore('reports').loadActive().length },
   { icon: 'fa-table', name: '產品頁文案', desc: '在 Google Sheets 編輯，產品頁載入時即時讀取', href: SHEET_URL, external: true },
-  { icon: 'fa-file-contract', name: '共同供應契約', desc: '契約主檔與品項明細' },
+  { icon: 'fa-file-contract', name: '共同供應契約', desc: '契約主檔與品項明細', href: 'contracts.html', n: () => CT_STORE.load().filter(x => !x.trashed).length },
+  { icon: 'fa-lightbulb', name: '解決方案', desc: '情境、痛點與每一步搭配的產品', href: 'solutions.html', n: () => SOL_STORE.load().filter(x => !x.trashed).length },
   { icon: 'fa-panorama', name: '首頁輪播', desc: '首頁 Banner 的文案、底色、插圖與播放期間', href: 'slides.html', n: () => UX_SLIDES.load().length },
   { icon: 'fa-cube', name: '自有產品', desc: '自研產品與服務的頁面文案（上線後取代試算表）', href: 'own.html', n: () => loadOwn().filter(x => !x.trashed).length },
   { icon: 'fa-handshake', name: '代理品牌', desc: '代理品牌的介紹文案、Logo 與官網列表順序（上線前以試算表為準）', href: 'agency.html', n: () => loadAgency().filter(x => !x.trashed).length },

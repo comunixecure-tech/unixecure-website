@@ -38,8 +38,13 @@
         <div class="page-hero__titlerow">
           <h1 class="page-hero__title">代理<em>產品</em></h1>
           <span class="page-hero__count" id="resultCount"></span>
+          <button class="cat-clear" id="clearBtn" type="button" hidden><i class="fa-solid fa-rotate-left"></i> 清除條件</button>
+          <div class="ux-search ux-search--collapse" id="kwBox">
+            <button type="button" class="ux-search__btn" id="kwBtn" aria-label="搜尋產品" title="搜尋產品"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <input type="text" id="kw" placeholder="例如：釣魚、GCB、PQC" aria-label="搜尋產品" />
+          </div>
         </div>
-        <p class="page-hero__sub">uniXecure 代理的國際資安品牌，依八大防護領域整理，點右邊的領域就能篩出對應的產品</p>
+        <p class="page-hero__sub">uniXecure 代理的國際資安品牌，以及整合的第三方平台與投資事業，依八大防護領域整理，點右邊的領域就能篩出對應的產品</p>
       </div>
       <div class="agency-hero__orbit">
         <div class="hero-art hero-art--home hero-orbit" role="group" aria-label="八大防護領域">
@@ -56,13 +61,6 @@
       </div>
     </div>
     <div class="filter-bar">
-      <div class="filter-bar__row">
-        <div class="ux-search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="kw" placeholder="例如：釣魚、GCB、PQC" />
-        </div>
-        <button class="cat-clear" id="clearBtn" type="button" hidden><i class="fa-solid fa-rotate-left"></i> 清除條件</button>
-      </div>
       <div class="cat-filter">
         <span class="cat-filter__label">產品類別</span>
         <div class="cat-chips" id="catChips"></div>

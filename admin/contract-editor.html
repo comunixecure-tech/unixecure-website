@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>uniXecure 後台｜新增契約</title>
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/tokens.css" />
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.css" />
+<link rel="stylesheet" href="../ds/colors_and_type.css" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+</head>
+<body data-page="contracts">
+
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row"><h1 id="formTitle">新增契約</h1></div>
+      <p class="page-desc" id="metaHint">填寫左側欄位，右側會即時預覽，新增的會排在列表最後</p>
+    </div>
+
+    <div class="col-split editor-split">
+      <form class="form-ll" onsubmit="return false">
+        <div class="section">
+          <div class="section-title">契約主檔</div>
+          <div class="ff"><label>契約名稱 <span class="req">*</span></label><div class="ff-control"><input class="input" type="text" id="f_title" placeholder="例如 Claroty 114年第一次電腦軟體共同供應契約採購" /></div></div>
+          <div class="ff"><label>品牌</label><div class="ff-control"><input class="input" type="text" id="f_brand" placeholder="例如 Claroty" /></div></div>
+          <div class="ff"><label>契約編號</label><div class="ff-control"><input class="input" type="text" id="f_no" placeholder="例如 1140101" /><p class="help">前三碼是年度，官網用來做年度篩選</p></div></div>
+          <div class="ff"><label>契約期間</label><div class="ff-control"><div class="range-pair"><input class="input" type="text" id="f_start" placeholder="114/04/01" /><span>–</span><input class="input" type="text" id="f_end" placeholder="115/03/31" /></div><p class="help">民國年／月／日</p></div></div>
+          <div class="ff"><label>契約檔案</label><div class="ff-control"><input class="input" type="text" id="f_file" placeholder="PDF 網址" /><p class="help">官網「下載」按鈕連到這裡</p></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">品項明細</div>
+          <div class="ff wide"><label>品項</label><div class="ff-control"><textarea class="input" id="f_items" rows="6" placeholder="Claroty xDome｜年授權｜100 節點"></textarea><p class="help">選填，一行一項「品項名稱｜規格｜備註」</p></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">分類</div>
+          <div class="ff"><label>語系 <span class="req">*</span></label><div class="ff-control"><div id="langField"></div><p class="help">只會出現在選的語系，其他語系的版本要另外新增一筆</p></div></div>
+        </div>
+      </form>
+
+      <aside class="editor-preview">
+        <div class="section-head">
+          <div class="section-title">即時預覽</div>
+          <button type="button" class="btn btn-secondary btn-icon btn-sm" data-preview-expand title="放大預覽" aria-label="放大預覽"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+        </div>
+        <div class="preview-stages">
+          <div class="preview-stage" id="stageArticle">
+            <div class="preview-stage__label">契約卡片與內頁</div>
+            <div class="preview-box"><div id="articlePreview"></div></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="sheet-footer">
+      <a class="btn btn-secondary" href="contracts.html"><i class="fa-solid fa-arrow-left"></i>返回列表</a>
+      <div class="right">
+        <button type="button" class="btn btn-secondary" id="draftBtn">儲存草稿</button>
+        <button type="button" class="btn btn-primary" id="publishBtn">發布</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>window.adminCrumbs = [{ label: '共同供應契約', href: 'contracts.html' }, /[?&]id=/.test(location.search) ? '編輯契約' : '新增契約'];</script>
+<script src="shell-config.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/shell.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
+<script src="../contract-data.js"></script>
+<script src="app.js"></script>
+<script src="simple-list.js"></script>
+<script src="contracts-admin.js"></script>
+<script>initContractEditor();</script>
+</body>
+</html>

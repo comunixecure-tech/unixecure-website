@@ -209,6 +209,38 @@ img, svg { display: block; max-width: 100%; }
 .nav__drop-ptext { width: 120px; text-align: center; flex-shrink: 0; font-size: 20px; font-weight: 700; color: var(--b-ink); letter-spacing: .04em; }
 .nav__drop-pdesc { font-size: 16px; color: var(--b-ink-3); transition: color .15s; }
 .nav__drop-product:hover .nav__drop-pdesc { color: var(--b-ink-2); }
+/* ── 產品與服務 mega 下拉：四個類別＋右側預留圖片區（2026-12-08） ── */
+.nav__drop--mega {
+  left: 0; transform: translateY(0) scale(0.99);
+  width: min(960px, calc(100vw - 48px)); padding: 24px;
+  display: grid; grid-template-columns: 1fr 280px; gap: 24px;
+}
+.nav__item--drop:hover .nav__drop--mega,
+.nav__item--drop:focus-within .nav__drop--mega { transform: translateY(0) scale(1); }
+.nav__mega-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; align-content: start; }
+.nav__mega-title {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 0 12px;
+  font-size: 14px; font-weight: 700; color: var(--b-indigo); text-decoration: none;
+}
+.nav__mega-title i { font-size: 12px; opacity: 0; transform: translateX(-4px); transition: opacity .15s, transform .15s; }
+.nav__mega-title:hover i { opacity: 1; transform: none; }
+.nav__mega-list { display: flex; flex-direction: column; }
+.nav__mega-item {
+  display: flex; align-items: baseline; gap: 12px; padding: 8px 12px; border-radius: 8px;
+  text-decoration: none; color: var(--b-ink-3); font-size: 14px; transition: background .15s, color .15s;
+}
+.nav__mega-item b { flex: none; font-size: 16px; font-weight: 700; color: var(--b-ink); }
+.nav__mega-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav__mega-item:hover { background: var(--b-bg-tint); color: var(--b-ink-2); }
+.nav__mega-art {
+  border-radius: 12px; min-height: 280px; display: flex; align-items: flex-end; padding: 16px;
+  background: radial-gradient(120% 80% at 100% 0, rgba(60,73,186,.18), transparent 60%),
+              radial-gradient(100% 80% at 0 100%, rgba(255,180,21,.14), transparent 60%), var(--b-bg-wash);
+  color: var(--b-ink-4); font-size: 12px; letter-spacing: .04em;
+}
+[data-theme="dark"] .nav__mega-art { background: radial-gradient(120% 80% at 100% 0, rgba(90,117,215,.24), transparent 60%), rgba(255,255,255,.04); }
+@media (max-width: 1100px) { .nav__drop--mega { grid-template-columns: 1fr; } .nav__mega-art { display: none; } }
+
 .nav__link {
   position: relative;
   font-size: 16px;

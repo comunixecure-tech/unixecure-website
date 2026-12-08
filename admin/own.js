@@ -16,7 +16,7 @@ const OWN_FIELDS = [
   ['seoTitle', 'SEO Title', 'SEO Title', 1, '30 字內，產品名＋主要關鍵字'],
   ['meta', 'Meta Description', 'Meta Description', 3, '70～110 字，痛點＋解法＋行動'],
 ];
-const OWN_CAT = { own: '自研產品', service: '資安服務' };
+const OWN_CAT = { own: '自研產品', service: '資安服務', third: '第三方平台', invest: '投資事業' };
 /* 正式名稱（CLAUDE.md 產品清單與文案試算表），種子資料用 */
 const OWN_NAMES = {
   raven: ['', 'Risk Analytics & Visualization for Exposure Neutralization'], heis: ['資安意識人因分析系統', 'Human Error Insight System'],
@@ -26,7 +26,7 @@ const OWN_NAMES = {
 };
 
 function ownSeed() {
-  return getCatalogProducts().filter(p => p.cat === 'own' || p.cat === 'service').map(p => ({
+  return getCatalogProducts().filter(p => p.cat in OWN_CAT).map(p => ({
     id: p.id, code: p.name, cat: p.cat, nameZh: OWN_NAMES[p.id] ? OWN_NAMES[p.id][0] : (p.sub || ''), nameEn: OWN_NAMES[p.id] ? OWN_NAMES[p.id][1] : '', href: p.href || '',
     hero: p.tag || '', intro: '', pains: '', stats: '', features: (p.caps || []).join('\n'), diffs: '', law: '', scenarios: '', links: '',
     seoTitle: '', meta: p.desc || '', logo: p.logo || '', langs: ['zh'], status: 'published',

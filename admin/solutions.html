@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>uniXecure 後台｜解決方案</title>
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/tokens.css" />
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.css" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+</head>
+<body data-page="solutions">
+
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row"><h1>解決方案</h1></div>
+      <p class="page-desc">官網解決方案頁的情境、痛點與每一步搭配的產品，順序就是官網的顯示順序。<strong>目前前台還沒接這裡</strong>，上線時再切換</p>
+    </div>
+    <div class="page-tabs" role="tablist">
+      <button type="button" class="page-tab active" data-tab="active">內容</button>
+      <button type="button" class="page-tab" data-tab="trash">垃圾桶</button>
+    </div>
+    <p class="tab-desc" id="trashDesc" hidden>確定不要了再永久刪除</p>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="input input-sm toolbar-search"><input type="text" placeholder="關鍵字" aria-label="關鍵字" id="kw" /><i class="fa-solid fa-magnifying-glass"></i></div>
+        <span class="count-note" id="count"></span>
+        <span class="count-note cell-dash" id="dragHint" hidden>搜尋時不能拖曳排序，清空關鍵字再調整</span>
+      </div>
+      <div class="toolbar-actions" id="actions">
+        <a class="btn btn-primary btn-sm" href="solution-editor.html"><i class="fa-solid fa-plus"></i>新增解決方案</a>
+      </div>
+    </div>
+    <div class="table cols-fixed" id="table"><table><thead></thead><tbody></tbody></table></div>
+  </div>
+</main>
+
+<script src="shell-config.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/shell.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
+<script src="../catalog-data.js"></script>
+<script src="app.js"></script>
+<script src="simple-list.js"></script>
+<script src="solutions-admin.js"></script>
+<script>initSolutionList();</script>
+</body>
+</html>
