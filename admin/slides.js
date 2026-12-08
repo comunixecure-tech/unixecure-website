@@ -100,10 +100,8 @@ function initSlideEditor() {
     F.forEach(k => { d[k] = $('f_' + k).value.trim(); });
     return d;
   }
-  function renderPreview() {
-    const html = SLIDES.slideHtml(currentData(), '../');
-    $('slidePreview').innerHTML = `<div class="hero hero--slides slide-preview">${html.replace('class="hs-slide', 'class="hs-slide is-on')}</div>`;
-  }
+  const frame = framePreview($('slidePreview'), '../index.html?preview=1', { height: 520 });
+  function renderPreview() { frame.post({ type: 'ux-slide-draft', slide: currentData() }); }
   const form = document.querySelector('form');
   form.addEventListener('input', renderPreview); form.addEventListener('change', renderPreview);
   $('f_art').addEventListener('change', renderPreview);

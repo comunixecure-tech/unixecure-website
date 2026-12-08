@@ -29,16 +29,8 @@ function initContractEditor() {
     fields: ['brand', 'title', 'no', 'start', 'end', 'file', 'items'], listPage: 'contracts.html', idPrefix: 'contract', nameOf: d => d.title,
     fill: () => { $('formTitle').textContent = '編輯共同供應契約'; },
   });
-  function preview() {
-    const d = ed.current();
-    const items = (d.items || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => l.split('｜'));
-    $('articlePreview').innerHTML = `<div class="mock-article">
-      <div class="mock-article__crumb">首頁 / 最新 / 共同供應契約</div>
-      <h2 class="mock-article__title">${escapeHtml(d.title) || '(尚未輸入契約名稱)'}${d.no ? `（${escapeHtml(d.no)}）` : ''}</h2>
-      <p class="mock-article__lead">契約編號　${escapeHtml(d.no)}<br />契約期間　${escapeHtml(d.start)} – ${escapeHtml(d.end)}</p>
-      ${items.length ? `<div class="mock-article__h2">品項明細</div><div class="mock-article__body"><ul>${items.map(i => `<li><strong>${escapeHtml(i[0])}</strong>　${i.slice(1).map(escapeHtml).join('｜')}</li>`).join('')}</ul></div>` : ''}
-    </div>`;
-  }
+  const frame = framePreview($('articlePreview'), '../contract.html?preview=1', { height: 760 });
+  function preview() { frame.post({ type: 'ux-contract-draft', contract: ed.current() }); }
   document.querySelector('form').addEventListener('input', preview);
   preview();
 }

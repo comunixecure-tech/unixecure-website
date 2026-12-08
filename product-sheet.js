@@ -327,6 +327,18 @@
 
   function finish() { if (typeof window.initProductPage === 'function') window.initProductPage(); }
 
+  /* 後台預覽（?preview=1）：不讀試算表，改吃後台送來的草稿，欄位名稱跟試算表表頭一樣 */
+  if (window.UX_IS_PREVIEW) {
+    window.addEventListener('message', function (e) {
+      var m = e.data;
+      if (!m || m.type !== 'ux-sheet-draft') return;
+      var keys = Object.keys(m.row || {});
+      var head = ['產品代號', '狀態', '語系'].concat(keys);
+      apply([head, [code, '完成', '中'].concat(keys.map(function (k) { return m.row[k]; }))]);
+    });
+    finish();
+    return;
+  }
   fetch(URL).then(function (r) { return r.text(); }).then(function (text) {
     if (window.__productInited) return;
     apply(parseCsv(text));

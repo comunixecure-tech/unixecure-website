@@ -182,6 +182,7 @@ function initAgencyEditor() {
     };
   }
 
+  const articleFrame = framePreview($('articlePreview'), '../product.html?preview=1&id=' + encodeURIComponent(existing ? existing.id : 'draft'), { height: 760 });
   function renderPreview() {
     const d = currentData();
     const logo = d.logo ? `<img src="${escapeHtml(mediaSrc(d.logo))}" alt="" />` : '<span class="mock-empty-logo">Logo</span>';
@@ -193,13 +194,7 @@ function initAgencyEditor() {
       <span class="mock-tile__sub">${escapeHtml(d.sub)}</span>
       <span class="mock-tile__doms">${escapeHtml(doms)}</span>
     </div>`;
-    $('articlePreview').innerHTML = `<div class="mock-article">
-      <div class="mock-article__crumb">首頁 / 代理產品 / ${escapeHtml(d.title)}</div>
-      <h2 class="mock-article__title">${escapeHtml(d.title) || '(尚未輸入品牌名稱)'}</h2>
-      <p class="mock-article__lead"><strong>${escapeHtml(d.tag) || '(尚未輸入一句話賣點)'}</strong><br />${escapeHtml(d.desc) || '(尚未輸入品牌介紹)'}</p>
-      ${d.caps.length ? `<div class="mock-article__h2">核心能力</div><div class="mock-article__tags">${d.caps.map(c => `<span class="mock-article__tag">${escapeHtml(c)}</span>`).join('')}</div>` : ''}
-      ${d.links.length ? `<div class="mock-article__h2">相關資源</div><div class="mock-article__body"><ul>${d.links.map(l => `<li><a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a></li>`).join('')}</ul></div>` : ''}
-    </div>`;
+    articleFrame.post({ type: 'ux-product-draft', baseId: d.id || 'draft', product: { id: d.id || 'draft', cat: 'agency', name: d.title || '（尚未輸入品牌名稱）', sub: d.sub, logo: d.logo ? feSrc(d.logo) : '', logoDark: d.logoDark ? feSrc(d.logoDark) : '', tag: d.tag, desc: d.desc, caps: d.caps, links: d.links, dom: d.dom } });
   }
   ['f_title', 'f_sub', 'f_logo', 'f_logoDark', 'f_tag', 'f_desc', 'f_caps'].forEach(id => $(id).addEventListener('input', renderPreview));
   $('linksList').addEventListener('input', renderPreview);
@@ -366,16 +361,11 @@ function initAgencyItemEditor() {
     ['name', 'sub', 'group', 'tag', 'lede', 'intro', 'featuresLead'].forEach(k => { d[k] = $('f_' + k).value.trim(); });
     return d;
   }
+  const articleFrame = framePreview($('articlePreview'), '../product.html?preview=1&id=' + encodeURIComponent(curBrand || 'draft'), { height: 760 });
   function renderPreview() {
     const d = currentData();
-    $('articlePreview').innerHTML = `<div class="mock-article">
-      <div class="mock-article__crumb">首頁 / 代理 / ${escapeHtml(d.brand ? brandName(d.brand) : '(品牌)')}</div>
-      <span class="mock-article__tag">${escapeHtml(d.tag || d.group || '標籤')}</span>
-      <h2 class="mock-article__title">${escapeHtml(d.name) || '(尚未輸入產品名稱)'}${d.sub ? ' － ' + escapeHtml(d.sub) : ''}</h2>
-      ${d.lede ? `<p class="mock-article__lead">${escapeHtml(d.lede)}</p>` : ''}
-      ${d.intro ? `<div class="mock-article__h2">產品簡介</div><div class="mock-article__body"><p>${escapeHtml(d.intro)}</p></div>` : '<p class="mock-article__lead">沒有產品簡介時，官網會顯示「完整介紹準備中」</p>'}
-      ${d.features.length ? `<div class="mock-article__h2">核心功能</div>${d.featuresLead ? `<p class="mock-article__lead">${escapeHtml(d.featuresLead)}</p>` : ''}<div class="mock-article__body"><ul>${d.features.map(f => `<li><strong>${escapeHtml(f.title)}</strong>　${escapeHtml(f.desc)}</li>`).join('')}</ul></div>` : ''}
-    </div>`;
+    if (!d.brand) { articleFrame.post({ type: 'ux-product-draft', baseId: '', product: { id: 'draft', cat: 'agency', name: '（請先選擇品牌）' } }); return; }
+    articleFrame.post({ type: 'ux-product-draft', baseId: d.brand, item: { id: d.id, name: d.name, sub: d.sub, group: d.group, tag: d.tag, lede: d.lede, intro: d.intro, featuresLead: d.featuresLead, features: d.features, storyHtml: d.storyHtml } });
   }
   document.querySelector('form').addEventListener('input', renderPreview);
   document.querySelector('form').addEventListener('change', renderPreview);

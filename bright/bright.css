@@ -999,3 +999,11 @@ body { transition: background-color .4s var(--b-ease), color .4s var(--b-ease); 
 .nav__admin:hover { color: var(--b-indigo); border-color: var(--b-indigo); }
 .nav__admin i { font-size: 12px; }
 @media (max-width: 940px) { .nav__admin { display: none; } }
+
+/* 後台即時預覽（?preview=1）：拿掉站台外框，只留頁面內容 */
+.is-preview site-nav,.is-preview site-cta,.is-preview site-footer,.is-preview site-back-to-top,.is-preview .read-subnav{display:none}
+.is-preview .sc-detail-hero,.is-preview .cat-detail-hero{padding-top:40px}
+.is-preview .article-hero{padding-top:48px}
+.is-preview .page-hero{padding-top:56px}
+.is-preview .nav,.is-preview .nav__mobile,.is-preview .cta,.is-preview .footer,.is-preview .back-to-top,.is-preview #backToTop{display:none!important}
+.is-preview .c-card--draft{box-shadow:0 0 0 2px var(--b-indigo),var(--b-shadow-sm)}

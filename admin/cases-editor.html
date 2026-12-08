@@ -540,6 +540,8 @@ function currentData() {
 /* 預覽會依目前選的語言分頁,套用跟真實資料一樣的 fallback 邏輯(getLocalizedField / getIndustryLabel /
    getSolutionDisplayName,都定義在 app.js,共用同一套規則)。沒翻譯的欄位會自動顯示繁中內容,
    這就是拿來示範多語系 fallback 概念的地方。 */
+const cardFrame = framePreview(document.getElementById('cardPreview'), '../newsroom.html?tab=cases&preview=1', { height: 260 });
+const articleFrame = framePreview(document.getElementById('articlePreview'), '../cases-detail.html?preview=1');
 function renderPreview() {
   const d = buildItemData();
   const lang = activeLang;
@@ -559,57 +561,31 @@ function renderPreview() {
 
   const prodsHtml = productChipsHtml(d.productIds, 3, 'mock-card__tag');
 
-  document.getElementById('cardPreview').innerHTML = `
-    ${scheduled ? '<div class="status-badge status-badge--scheduled" style="margin-bottom:10px">已排程</div>' : ''}
-    <div class="mock-card">
-      <img class="mock-card__thumb" src="${escapeHtml(mediaSrc(d.cover))}" alt="" onerror="this.removeAttribute('src')" />
-      <div class="mock-card__body">
-        <div class="mock-card__meta">
-          <span class="mock-card__industry">${escapeHtml(industryLabel) || '尚未選擇產業'}</span>
-          <div style="display:flex;gap:4px;flex-wrap:wrap">${prodsHtml}</div>
-        </div>
-        <p class="mock-card__title">${escapeHtml(title) || '(尚未輸入標題)'}</p>
-        <p class="mock-card__desc">${escapeHtml(desc) || '(尚未輸入摘要)'}</p>
-      </div>
-    </div>
-  `;
+  cardFrame.post({ type: 'ux-card-draft', kind: 'case', cover: d.cover ? feSrc(d.cover) : '', prods: d.productIds, item: { title: title || '(尚未輸入標題)', desc: desc || '(尚未輸入摘要)', ind: industryLabel || '尚未選擇產業', date: (d.publishAt || '').slice(0, 10) || '2026-01-01' } });
 
-  const solutionsHtml = d.solutions.length ? `
-    <div class="mock-case-product">
-      <div class="mock-case-product__label">導入方案</div>
-      ${d.solutions.map(s => `
-        <div class="mock-case-product__item">
-          <div class="mock-case-product__logobox">${solutionLogoHtml(s.name, '../')}</div>
+  const solutionsHtml = d.solutions.map(s => `
+        <div class="case-product__item">
+          <div class="case-product__logobox">${solutionLogoHtml(s.name, '')}</div>
           ${s.url
-            ? `<a class="mock-case-product__link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(getSolutionDisplayName(s.name, lang))} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`
-            : `<span class="mock-case-product__name">${escapeHtml(getSolutionDisplayName(s.name, lang))}</span>`}
-        </div>`).join('')}
-    </div>` : '';
-
-  document.getElementById('articlePreview').innerHTML = `
-    ${scheduled ? '<div class="status-badge status-badge--scheduled" style="margin-bottom:10px">已排程，尚未到發布時間</div>' : ''}
-    <div class="mock-article">
-      <div class="mock-article__crumb">首頁 / 最新消息 / 成功案例</div>
-      ${industryLabel ? `<span class="mock-article__industry">${escapeHtml(industryLabel)}</span>` : ''}
-      <h2 class="mock-article__title">${escapeHtml(title) || '(尚未輸入標題)'}</h2>
-      <p class="mock-article__lead">${mdInline(introText) || '(尚未輸入說明)'}</p>
-      ${d.cover ? `<img class="mock-article__banner" src="${escapeHtml(mediaSrc(d.cover))}" alt="" onerror="this.style.display='none'" />` : ''}
-      <div class="mock-article__body">
-        <div class="mock-article__h2">客戶需求</div>
-        ${mdToHtml(needText)}
-        <div class="mock-article__h2">解決方案</div>
-        ${mdToHtml(solutionText)}
-        <div class="mock-article__h2">創造價值</div>
-        ${mdToHtml(valueText)}
-      </div>
-      ${solutionsHtml}
-      ${ctaTextLocalized && d.ctaUrl ? `<div class="mock-article__cta-row"><a class="mock-article__cta" href="${escapeHtml(d.ctaUrl)}" target="_blank" rel="noopener">${escapeHtml(ctaTextLocalized)}</a></div>` : ''}
-      <div class="mock-article__tags">
-        ${sortTags(d.tags).map(t => `<span class="mock-article__tag">#${escapeHtml(t)}</span>`).join('') || '<span style="color:var(--ink-4);font-size:12px">(尚未輸入標籤)</span>'}
-      </div>
-    </div>
-  `;
+            ? `<a class="case-product__link" href="#">${escapeHtml(getSolutionDisplayName(s.name, lang))} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`
+            : `<span class="case-product__name">${escapeHtml(getSolutionDisplayName(s.name, lang))}</span>`}
+        </div>`).join('');
+  const sec = (h, t) => t ? `<h2>${h}</h2>${mdToHtml(t)}` : '';
+  articleFrame.send([
+    { sel: '#articleTitle', text: title || '(尚未輸入標題)' },
+    { sel: '.article-hero__crumb .breadcrumb__current-mid:last-of-type', text: industryLabel || '尚未選擇產業' },
+    { sel: '.article > a.tag', text: industryLabel || '尚未選擇產業' },
+    { sel: '.article__lead', html: mdInline(introText) || '(尚未輸入說明)' },
+    { sel: '.article__banner', html: d.cover ? `<img src="${escapeHtml(feSrc(d.cover))}" alt="" style="width:100%;height:100%;object-fit:cover" />` : '', hide: !d.cover },
+    { sel: '.article__body', html: sec('客戶需求', needText) + sec('解決方案', solutionText) + sec('創造價值', valueText) || '<p>(尚未輸入內文)</p>' },
+    { sel: '.case-product', html: '<div class="case-product__label">導入方案</div>' + solutionsHtml, hide: !d.solutions.length },
+    { sel: '.article__promo', hide: true },
+    { sel: '.article__promo-cta', html: feCta(ctaTextLocalized, d.ctaUrl), hide: !(ctaTextLocalized && d.ctaUrl) },
+    { sel: '.article__tags', html: feTags(d.tags) || '<span style="color:var(--b-ink-4);font-size:14px">(尚未輸入標籤)</span>' },
+    { sel: '.article__pagenav,.more-sec', hide: true },
+  ]);
 }
+
 
 /* 發布按鈕文字依日期動態調整:未來時間 → 排程發布 */
 function updatePublishBtnLabel() {

@@ -1441,3 +1441,31 @@ function mdPrefixLines(textarea, prefixFn) {
     body.appendChild(clone);
   });
 })();
+
+/* ───── 即時預覽：直接嵌前台頁面（?preview=1），草稿用 ops 送進去，樣式跟前台完全一樣 ─────
+   ops 格式見 ../preview-bridge.js；前台頁以 1280 寬渲染再縮到預覽欄寬度 */
+function feSrc(v) { const s = mediaSrc(v); return /^\.\.\//.test(s) ? s.slice(3) : s; }
+function framePreview(host, url, opts) {
+  opts = opts || {};
+  const box = host.closest('.preview-box'); if (box) box.classList.add('preview-box--frame');
+  host.innerHTML = '<div class="fe-frame"><iframe name="ux-preview" title="前台預覽" src="' + url + '"></iframe></div>';
+  const wrap = host.firstChild, frame = wrap.firstChild;
+  if (opts.height) wrap.style.height = opts.height + 'px';
+  let ready = false, queued = null;
+  function fit() {
+    const k = Math.min(1, wrap.clientWidth / 1280);
+    frame.style.transform = 'scale(' + k + ')';
+    frame.style.height = (wrap.clientHeight / k) + 'px';
+  }
+  new ResizeObserver(fit).observe(wrap); fit();
+  function post(msg) { frame.contentWindow.postMessage(msg, '*'); }
+  window.addEventListener('message', e => {
+    if (e.source !== frame.contentWindow || !e.data || e.data.type !== 'ux-preview-ready') return;
+    ready = true; if (queued) post(queued);
+  });
+  /* 前台頁重新載入時（發出 ready）會把最後一次草稿再送一次 */
+  return { send(ops) { this.post({ type: 'ux-patch', ops }); }, post(m) { queued = m; if (ready) post(m); } };
+}
+const feDate = s => '<i class="fa-regular fa-calendar"></i>' + (formatDateTime(s) || '尚未設定日期').replace(/-/g, ' / ');
+const feTags = tags => sortTags(tags).map(t => `<a class="tag tag--outline" href="#">#${escapeHtml(t)}</a>`).join('');
+const feCta = (text, url) => text && url ? `<a class="nav__cta" href="#">${escapeHtml(text)} <i class="fa-solid fa-arrow-right"></i></a>` : '';

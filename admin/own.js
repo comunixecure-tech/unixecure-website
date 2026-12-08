@@ -139,16 +139,26 @@ function initOwnEditor() {
     BASIC.concat(OWN_FIELDS.map(f => f[0])).forEach(k => { d[k] = $('f_' + k).value.trim(); });
     return d;
   }
+  /* 預覽直接嵌前台的產品頁：有自己頁面的（raven.html 之類）用那一頁，把文案欄位當成試算表那一列送進去；
+     沒有自己頁面的（第三方、投資事業）用通用產品頁 product.html 重畫 */
+  const SHEET_KEYS = { nameEn: '產品英文全名' };
+  OWN_FIELDS.forEach(f => { SHEET_KEYS[f[0]] = f[1]; });
+  let frame = null, frameUrl = '';
+  function pageUrl(d) {
+    const h = (d.href || '').trim();
+    return /^[\w-]+\.html$/.test(h) ? `../${h}?preview=1` : `../product.html?preview=1&id=${encodeURIComponent(d.id || 'draft')}`;
+  }
   function renderPreview() {
-    const d = currentData();
-    const feats = lines(d.features).map(l => l.split('｜'));
-    $('articlePreview').innerHTML = `<div class="mock-article">
-      <div class="mock-article__crumb">首頁 / 產品 / ${escapeHtml(d.code)}</div>
-      <h2 class="mock-article__title">${escapeHtml(d.code) || '(尚未輸入代號)'} ${escapeHtml(d.nameZh)}</h2>
-      <p class="mock-article__lead">${escapeHtml(d.nameEn)}<br /><strong>${escapeHtml(d.hero) || '(尚未輸入價值主張)'}</strong></p>
-      ${lines(d.pains).length ? `<div class="mock-article__h2">痛點</div><div class="mock-article__body"><ul>${lines(d.pains).map(x => `<li>${escapeHtml(x.replace(/^\d+[.、]\s*/, ''))}</li>`).join('')}</ul></div>` : ''}
-      ${feats.length ? `<div class="mock-article__h2">${escapeHtml(d.code)} 核心功能</div><div class="mock-article__body"><ul>${feats.map(f => `<li><strong>${escapeHtml(f[0])}</strong>　${escapeHtml(f[1] || '')}</li>`).join('')}</ul></div>` : ''}
-    </div>`;
+    const d = currentData(), url = pageUrl(d);
+    if (url !== frameUrl) { frameUrl = url; frame = framePreview($('articlePreview'), url, { height: 760 }); }
+    if (/product\.html/.test(url)) {
+      const caps = lines(d.features).map(l => l.split('｜')[0]);
+      frame.post({ type: 'ux-product-draft', baseId: d.id, product: { name: d.code || '（尚未輸入代號）', sub: d.nameZh || d.nameEn, tag: d.hero, desc: d.meta || d.hero, caps, cat: d.cat, links: [] } });
+    } else {
+      const row = {};
+      Object.keys(SHEET_KEYS).forEach(k => { row[SHEET_KEYS[k]] = d[k] || ''; });
+      frame.post({ type: 'ux-sheet-draft', row });
+    }
   }
   document.querySelector('form').addEventListener('input', renderPreview);
   function save(status) {

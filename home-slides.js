@@ -46,7 +46,7 @@
     if (!slides.length) slides = [SEED[0]];
     var track = root.querySelector('.hs-track'), dots = root.querySelector('.hs-dots');
     track.innerHTML = slides.map(function (s) { return slideHtml(s); }).join('');
-    var els = track.children, cur = 0, timer = null;
+    var els = track.children, cur = 0, timer = null, frozen = false;
     dots.innerHTML = slides.length > 1 ? slides.map(function (s, i) { return '<button type="button" class="hs-dot" aria-label="第 ' + (i + 1) + ' 張"></button>'; }).join('') : '';
     root.querySelectorAll('.hs-arrow').forEach(function (b) { b.hidden = slides.length < 2; });
     function go(i) {
@@ -55,12 +55,21 @@
       var ds = dots.children; for (var j = 0; j < ds.length; j++) ds[j].classList.toggle('is-on', j === cur);
     }
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function play() { stop(); if (!reduce && els.length > 1) timer = setInterval(function () { go(cur + 1); }, 7000); }
+    function play() { stop(); if (!reduce && !frozen && els.length > 1) timer = setInterval(function () { go(cur + 1); }, 7000); }
     function stop() { if (timer) clearInterval(timer); timer = null; }
     dots.addEventListener('click', function (e) { var b = e.target.closest('.hs-dot'); if (!b) return; go([].indexOf.call(dots.children, b)); play(); });
     root.addEventListener('click', function (e) { var a = e.target.closest('.hs-arrow'); if (!a) return; go(cur + (a.dataset.dir === 'next' ? 1 : -1)); play(); });
     root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', play);
     go(0); play();
+    /* 後台預覽（?preview=1）：只顯示後台正在編輯的這一張，不輪播 */
+    if (window.UX_IS_PREVIEW) window.addEventListener('message', function (e) {
+      var m = e.data;
+      if (!m || m.type !== 'ux-slide-draft') return;
+      frozen = true; stop();
+      track.innerHTML = slideHtml(m.slide);
+      dots.innerHTML = ''; root.querySelectorAll('.hs-arrow').forEach(function (b) { b.hidden = true; });
+      go(0);
+    });
   }
   window.UX_SLIDES = { KEY: KEY, THEMES: THEMES, SEED: SEED, load: load, live: live, slideHtml: slideHtml, mount: mount };
 })();

@@ -321,6 +321,8 @@ function currentData() {
   };
 }
 
+const cardFrame = framePreview(document.getElementById('cardPreview'), '../newsroom.html?tab=news&preview=1', { height: 260 });
+const articleFrame = framePreview(document.getElementById('articlePreview'), '../news-detail.html?preview=1');
 function renderPreview() {
   const d = currentData();
   const scheduled = d.publishAt && new Date(d.publishAt).getTime() > Date.now();
@@ -331,38 +333,23 @@ function renderPreview() {
 
   const prodsHtml = productChipsHtml(d.productIds, 3, 'mock-card__tag');
 
-  document.getElementById('cardPreview').innerHTML = `
-    ${scheduled ? '<div class="status-badge status-badge--scheduled" style="margin-bottom:10px">已排程</div>' : ''}
-    <div class="mock-card">
-      <img class="mock-card__thumb" src="${escapeHtml(mediaSrc(d.cover))}" alt="" onerror="this.removeAttribute('src')" />
-      <div class="mock-card__body">
-        <div class="mock-card__meta">
-          <span class="mock-card__date">${formatDateTime(d.publishAt) || '尚未設定日期'}${d.eventLoc ? ' · 活動' : ''}</span>
-          <div style="display:flex;gap:4px;flex-wrap:wrap">${prodsHtml}</div>
-        </div>
-        <p class="mock-card__title">${escapeHtml(d.title) || '(尚未輸入標題)'}</p>
-        <p class="mock-card__desc">${escapeHtml(d.desc) || '(尚未輸入摘要)'}</p>
-      </div>
-    </div>
-  `;
+  cardFrame.post({ type: 'ux-card-draft', kind: 'news', cover: d.cover ? feSrc(d.cover) : '', prods: d.productIds, item: { title: d.title || '(尚未輸入標題)', desc: d.desc || '(尚未輸入摘要)', date: (d.publishAt || '').slice(0, 10) || '2026-01-01', event: !!d.eventLoc } });
 
   const bodyHtml = mdToHtml(d.body);
 
-  document.getElementById('articlePreview').innerHTML = `
-    ${scheduled ? '<div class="status-badge status-badge--scheduled" style="margin-bottom:10px">已排程，尚未到發布時間</div>' : ''}
-    <div class="mock-article">
-      <div class="mock-article__crumb">首頁 / 最新消息 / 新聞中心</div>
-      <div class="mock-article__date">${formatDateTime(d.publishAt) || '尚未設定日期'}</div>
-      <h2 class="mock-article__title">${escapeHtml(d.title) || '(尚未輸入標題)'}</h2>
-      ${d.cover ? `<img class="mock-article__banner" src="${escapeHtml(mediaSrc(d.cover))}" alt="" onerror="this.style.display='none'" />` : ''}
-      <div class="mock-article__body">${bodyHtml}</div>
-      ${d.ctaText && d.ctaUrl ? `<div class="mock-article__cta-row"><a class="mock-article__cta" href="${escapeHtml(d.ctaUrl)}" target="_blank" rel="noopener">${escapeHtml(d.ctaText)}</a></div>` : ''}
-      <div class="mock-article__tags">
-        ${sortTags(d.tags).map(t => `<span class="mock-article__tag">#${escapeHtml(t)}</span>`).join('') || '<span style="color:var(--ink-4);font-size:12px">(尚未輸入標籤)</span>'}
-      </div>
-    </div>
-  `;
+  articleFrame.send([
+    { sel: '#articleTitle', text: d.title || '(尚未輸入標題)' },
+    { sel: '.article-hero__date', html: feDate(d.publishAt) },
+    { sel: '.article__lead', text: d.desc || '(尚未輸入摘要)' },
+    { sel: '.article__banner', html: d.cover ? `<img src="${escapeHtml(feSrc(d.cover))}" alt="" style="width:100%;height:100%;object-fit:cover" />` : '', hide: !d.cover },
+    { sel: '.article__body', html: bodyHtml || '<p>(尚未輸入內文)</p>' },
+    { sel: '.article__promo', hide: true },
+    { sel: '.article__promo-cta', html: feCta(d.ctaText, d.ctaUrl), hide: !(d.ctaText && d.ctaUrl) },
+    { sel: '.article__tags', html: feTags(d.tags) || '<span style="color:var(--b-ink-4);font-size:14px">(尚未輸入標籤)</span>' },
+    { sel: '.article__pagenav,.more-sec', hide: true },
+  ]);
 }
+
 
 /* 發布按鈕文字依日期動態調整:未來時間 → 排程發布 */
 function updatePublishBtnLabel() {

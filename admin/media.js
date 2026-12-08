@@ -102,6 +102,8 @@ function initMediaEditor(type) {
     return d;
   }
 
+  const cardFrame = framePreview($('cardPreview'), `../newsroom.html?tab=${type === 'videos' ? 'videos' : 'reports'}&preview=1`, { height: type === 'videos' ? 340 : 400 });
+  const articleFrame = type === 'reports' ? framePreview($('articlePreview'), '../reports-detail.html?preview=1') : null;
   function renderPreview() {
     const d = currentData(), img = mediaThumb(type, d);
     const scheduled = !m.noDate && d.publishAt && new Date(d.publishAt).getTime() > Date.now();
@@ -112,21 +114,22 @@ function initMediaEditor(type) {
     const picture = img ? `<img src="${escapeHtml(img)}" alt="" />` : '';
     const title = escapeHtml(d.title) || '(尚未輸入標題)';
     const domText = effectiveDomains(d).map(domainLabel).join('、') || '尚未帶入';
+    const cov = img ? feSrc(img) : '';
     if (type === 'videos') {
-      $('cardPreview').innerHTML = `${badge}<div class="mock-video"><div class="mock-video__thumb">${picture}<span class="mock-video__play"><i class="fa-solid fa-play"></i></span></div>
-        <div class="mock-video__body"><div class="mock-video__prods">${prods}</div><p class="mock-card__title">${title}</p></div></div>
-        <p class="mock-note">防護領域：${escapeHtml(domText)}</p>`;
-      return;
+      cardFrame.post({ type: 'ux-card-draft', kind: 'video', cover: cov, prods: d.productIds, item: { title: d.title || '(尚未輸入標題)' } });
+    } else {
+      cardFrame.post({ type: 'ux-card-draft', kind: 'report', cover: cov, prods: d.productIds, item: { title: d.title || '(尚未輸入標題)', year: d.year || '', rtype: d.reportType || '' } });
     }
-    const meta = [d.year, d.reportType].filter(Boolean).map(escapeHtml).join(' · ') || '尚未設定年份與類型';
-    $('cardPreview').innerHTML = `${badge}<div class="mock-report"><div class="mock-report__cover">${picture}</div><p class="mock-card__date">${meta}</p><p class="mock-card__title">${title}</p></div>
-      <p class="mock-note">相關產品：${d.productIds.map(productName).map(escapeHtml).join('、') || '無'}<br />防護領域：${escapeHtml(domText)}</p>`;
+    if (type === 'videos') return;
     const points = d.highlights.split('\n').map(x => x.trim()).filter(Boolean);
-    $('articlePreview').innerHTML = `<div class="mock-article"><div class="mock-article__crumb">首頁 / 最新消息 / 報告書專區</div>
-      <div class="mock-article__date">${meta}</div><h2 class="mock-article__title">${title}</h2>
-      <p class="mock-article__lead">${escapeHtml(d.desc) || '(尚未輸入摘要)'}</p>
-      <div class="mock-article__h2">本報告內容</div>
-      <div class="mock-article__body">${points.length ? `<ul>${points.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>` : '<p>(尚未輸入內容重點)</p>'}</div></div>`;
+    articleFrame.send([
+      { sel: '.rep-hero__meta', text: [d.year, d.reportType].filter(Boolean).join(' · ') || '尚未設定年份與類型' },
+      { sel: '.rep-hero__title', text: d.title || '(尚未輸入標題)' },
+      { sel: '.rep-hero__desc', text: d.desc || '(尚未輸入摘要)' },
+      { sel: '.rep-hero__cover', html: img ? `<img src="${escapeHtml(feSrc(img))}" alt="" style="width:100%;height:100%;object-fit:cover" />` : '' },
+      { sel: '.rep-points', html: points.map(x => `<div class="rep-point"><i class="fa-solid fa-circle-check"></i><span>${escapeHtml(x)}</span></div>`).join('') || '<p>(尚未輸入內容重點)</p>' },
+      { sel: '.gd,.more-sec,.article__pagenav', hide: true },
+    ]);
   }
 
   function checkSlug() {

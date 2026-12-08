@@ -99,7 +99,7 @@
       var next = JSON.stringify({ brands: t[0], items: t[1] });
       if (next === agCached) return;
       localStorage.setItem(AG_CACHE, next);
-      if (!sessionStorage.getItem('ux_ag_reloaded')) { sessionStorage.setItem('ux_ag_reloaded', '1'); location.reload(); }
+      if (!window.UX_IS_PREVIEW && !sessionStorage.getItem('ux_ag_reloaded')) { sessionStorage.setItem('ux_ag_reloaded', '1'); location.reload(); }
     }).catch(function () { /* 連不到試算表就用上次存的或原本資料 */ });
   }
 

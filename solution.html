@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="preview-bridge.js"></script>
 <script src="https://kit.fontawesome.com/fb083deec1.js" crossorigin="anonymous"></script>
 <script>
   (function () {
@@ -39,8 +40,8 @@
 (function () {
   var esc = UXC.esc, all = UXC.data.scenarios, page = document.getElementById('page');
   /* 後台「解決方案」編輯頁用 iframe 載入 ?preview=1，並用 postMessage 送草稿進來，預覽就跟前台一模一樣 */
-  var preview = UXC.param('preview') === '1';
-  if (preview) document.body.classList.add('is-preview');
+  var preview = !!window.UX_IS_PREVIEW;
+  
   var i0 = all.findIndex(function (s) { return s.id === UXC.param('id'); });
   if (i0 < 0 && !preview) {
     page.innerHTML = '<div class="cat-missing wrap"><p>找不到這個解決方案</p><a class="btn btn--primary" href="solutions.html">回解決方案</a></div>';
@@ -61,6 +62,10 @@
       '<svg class="sf-conn__v" width="12" height="100%">' + line(6, 0, 6, '100%') + '</svg>' +
       '<span class="sf-cue"><i class="fa-solid fa-arrow-right sf-cue__h"></i><i class="fa-solid fa-arrow-down sf-cue__v"></i></span></div>';
   }
+  function descHtml(t) {
+    if (!t) return '';
+    return '<div class="sf-desc">' + String(t).split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</div>';
+  }
   function prod(id) {
     var p = UXC.PROD[id];
     return p ? UXC.tile(p, true) : ''; /* 後台下架或刪除的代理產品就不顯示 */
@@ -76,6 +81,7 @@
     '</div></header>' +
     '<section class="cat-sec cat-sec--wash"><div class="wrap">' +
       '<div class="sf-pain"><span class="sf-pain__ic"><i class="fa-solid fa-triangle-exclamation"></i></span><div><p class="sf-label">客戶痛點</p><p class="sf-text">' + esc(s.pain) + '</p></div></div>' +
+      descHtml(s.desc) +
       '<div class="sf-vrow sf-vrow--in">' + conn('v') + '</div>' +
       '<div class="sf-steps">' + s.steps.map(function (st, n) {
         return '<div class="sf-step"><span class="sf-step__no">STEP ' + (n + 1) + '</span><h2 class="sf-step__title">' + esc(st.title) + '</h2>' + st.products.map(prod).join('') + '</div>';

@@ -29,8 +29,12 @@
           <div class="ff"><label>目標</label><div class="ff-control"><textarea class="input" id="f_goal" rows="2"></textarea><p class="help">一句話說導入後變成什麼樣</p></div></div>
         </div>
         <div class="section">
+          <div class="section-title">說明</div>
+          <div class="ff wide"><label>情境說明</label><div class="ff-control"><textarea class="input" id="f_desc" rows="8" placeholder="可寫長文，用空白行分段"></textarea><p class="help">顯示在前台解決方案頁，痛點與步驟之間；空白行會分成不同段落</p></div></div>
+        </div>
+        <div class="section">
           <div class="section-title">搭配步驟</div>
-          <div class="ff wide"><label>步驟</label><div class="ff-control"><textarea class="input" id="f_steps" rows="6" placeholder="擋入口｜TippingPoint、Cellopoint"></textarea><p class="help">一行一步「步驟名稱｜產品名稱、產品名稱」，順序就是官網上的順序</p><p class="help" id="productHint"></p><p class="help error-text" id="stepsWarn" hidden></p></div></div>
+          <div class="ff wide"><label>步驟</label><div class="ff-control"><div class="step-list" id="stepList"></div><button type="button" class="btn btn-secondary btn-sm step-add" id="addStep"><i class="fa-solid fa-plus"></i>新增步驟</button><p class="help">順序就是官網上的順序，每個步驟可以搭配多個產品</p></div></div>
         </div>
         <div class="section">
           <div class="section-title">分類</div>

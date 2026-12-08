@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="preview-bridge.js"></script>
 <script src="https://kit.fontawesome.com/fb083deec1.js" crossorigin="anonymous"></script>
 <script>
   (function () {
@@ -37,8 +38,8 @@
 <script src="catalog-data.js"></script>
 <script src="catalog.js"></script>
 <script>
-(function () {
-  var esc = UXC.esc, p = UXC.PROD[UXC.param('id')], page = document.getElementById('page');
+function bootProduct(draft) {
+  var esc = UXC.esc, p = draft ? draft.product : UXC.PROD[UXC.param('id')], page = document.getElementById('page');
   if (!p) {
     page.innerHTML = '<div class="cat-missing wrap"><p>找不到這項產品</p><a class="btn btn--primary" href="products.html">回產品總覽</a></div>';
     return;
@@ -47,7 +48,7 @@
   var isAgency = p.cat === 'agency';
   var parentHref = isAgency ? 'agency.html' : 'own.html';
   var parentName = isAgency ? '代理產品' : '自有產品服務';
-  if (isAgency) document.querySelector('site-nav').setAttribute('active', 'partners');
+  var sn = document.querySelector('site-nav'); if (isAgency && sn) sn.setAttribute('active', 'partners');
   document.title = p.name + '｜' + p.sub + ' · uniXecure 智慧資安科技';
   document.querySelector('meta[name="description"]').setAttribute('content', p.desc);
 
@@ -193,16 +194,20 @@
     tabsNav.querySelector('.pt-arrow--l').addEventListener('click', function () { tabsScroller.scrollBy({ left: -tabsScroller.clientWidth * 0.6, behavior: 'smooth' }); });
     tabsNav.querySelector('.pt-arrow--r').addEventListener('click', function () { tabsScroller.scrollBy({ left: tabsScroller.clientWidth * 0.6, behavior: 'smooth' }); });
   }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-item]');
-    if (!a || !tabsNav || e.metaKey || e.ctrlKey) return;
-    e.preventDefault();
-    history.pushState(null, '', a.getAttribute('href'));
-    openItem(a.dataset.item, true);
-  });
-  window.addEventListener('popstate', function () { openItem(UXC.param('item') || '', true); });
+  window.__pd = { openItem: openItem, tabsNav: tabsNav };
+  if (!window.__pdBound) {
+    window.__pdBound = true;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-item]'), t = window.__pd.tabsNav;
+      if (!a || !t || e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      history.pushState(null, '', a.getAttribute('href'));
+      window.__pd.openItem(a.dataset.item, true);
+    });
+    window.addEventListener('popstate', function () { window.__pd.openItem(UXC.param('item') || '', true); });
+  }
   if (tabsNav) {
-    var startItem = UXC.param('item') || '';
+    var startItem = draft ? (draft.startItem || '') : (UXC.param('item') || '');
     openItem(startItem, false);
     updateTabEdges();
     if (startItem) requestAnimationFrame(function () { openItem(startItem, true); });
@@ -217,7 +222,33 @@
     document.querySelectorAll('#relatedGrid .prod-related__card').forEach(function (c, n) { if (n >= 4) c.classList.toggle('is-hidden', !open); });
     more.innerHTML = open ? '收起 <i class="fa-solid fa-chevron-up"></i>' : '查看更多 <i class="fa-solid fa-chevron-down"></i>';
   });
-})();
+}
+if (!window.UX_IS_PREVIEW || UXC.param('id')) bootProduct();
+/* 後台預覽（?preview=1）：收到草稿就用草稿重畫整頁。
+   product：要覆蓋的欄位；baseId：沿用哪個產品／品牌的其他資料；item：代理產品（旗下產品）草稿 */
+if (window.UX_IS_PREVIEW) window.addEventListener('message', function (e) {
+  var m = e.data;
+  if (!m || m.type !== 'ux-product-draft') return;
+  var base = UXC.PROD[m.baseId] || {}, p = {};
+  Object.keys(base).forEach(function (k) { p[k] = base[k]; });
+  Object.keys(m.product || {}).forEach(function (k) { p[k] = m.product[k]; });
+  p.id = p.id || m.baseId || 'draft'; p.cat = p.cat || 'agency';
+  p.name = p.name || '（尚未輸入名稱）'; p.sub = p.sub || ''; p.tag = p.tag || '';
+  p.desc = p.desc || ''; p.dom = p.dom || []; p.caps = p.caps || []; p.links = p.links || []; p.related = p.related || [];
+  var start = '';
+  if (m.item) {
+    var d = m.item, items = (p.items || []).slice(), id = d.id || 'draft-item';
+    var o = { id: id, name: d.name || '（尚未輸入產品名稱）', sub: d.sub || '', group: d.group || '', tag: d.tag || d.group || '' };
+    if (d.intro) o.detail = { badge: o.tag, lede: d.lede || '', intro: d.intro, featuresLead: d.featuresLead || '', features: d.features || [], storyHtml: d.storyHtml || '' };
+    var at = items.findIndex(function (x) { return x.id === id; });
+    if (at < 0) items.push(o); else items[at] = o;
+    p.items = items;
+    var gs = [], seen = {};
+    items.forEach(function (x) { if (x.group && !seen[x.group]) { seen[x.group] = 1; gs.push({ key: x.group, name: x.group }); } });
+    p.itemGroups = gs; start = id;
+  }
+  bootProduct({ product: p, startItem: start });
+});
 </script>
 <site-back-to-top></site-back-to-top>
 <script src="site-chrome.js"></script>

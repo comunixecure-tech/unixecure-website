@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="preview-bridge.js"></script>
 <script src="https://kit.fontawesome.com/fb083deec1.js" crossorigin="anonymous"></script>
 <script>
   (function () {
@@ -154,7 +155,7 @@
     if (!it._prods.length) return '';
     return '<div class="nr-logos">' + it._prods.map(function (p) { return '<span class="nr-logo" title="' + esc(p.name) + '">' + UXC.logoImgs(p) + '</span>'; }).join('') + '</div>';
   }
-  function photo(it, i) { var a = PHOTOS[it.type]; return a[i % a.length]; }
+  function photo(it, i) { if (it.__cover) return it.__cover; var a = PHOTOS[it.type]; return a[i % a.length]; }
   function slot(it, i, ph) { return '<image-slot id="nr-' + it.id + '" placeholder="' + ph + '" shape="rect" src="' + photo(it, i) + '"></image-slot>'; }
 
   var CARD = {
@@ -189,6 +190,19 @@
       '<span class="nr-type nr-type--' + it.type + '">' + TYPE_LABEL[it.type] + '</span>' + (it.type === 'video' ? '<div class="lc-playbtn"><i class="fa-solid fa-play"></i></div>' : '') + '</div>' +
       '<div class="lc-body"><div class="lc-meta-line"><span>' + meta + '</span>' + logos(it) + '</div><h3 class="lc-title">' + esc(it.title) + '</h3></div></a>';
   }
+
+  /* 後台預覽（?preview=1）：只畫後台正在編輯的這張列表卡片，樣式跟列表頁一樣 */
+  if (window.UX_IS_PREVIEW) window.addEventListener('message', function (e) {
+    var m = e.data;
+    if (!m || m.type !== 'ux-card-draft') return;
+    var it = m.item;
+    it.id = 'draft'; it.link = '#'; it.type = m.kind; it.__cover = m.cover || '';
+    it._prods = (m.prods || []).map(function (id) { return UXC.PROD[id]; }).filter(Boolean);
+    var box = document.getElementById('cardDraftBox');
+    if (!box) { box = document.createElement('div'); box.id = 'cardDraftBox'; box.style.cssText = 'position:fixed;inset:0;z-index:9999;overflow:auto;background:#fff;padding:32px 48px'; document.body.appendChild(box); }
+    var one = CARD[m.kind](it, 0);
+    box.innerHTML = m.kind === 'report' ? '<div class="rep-grid">' + one + '</div>' : m.kind === 'video' ? '<div class="lc-grid lc-grid--3 nr-cols">' + one + '</div>' : '<div class="lc-grid lc-grid--1 nr-rows">' + one + '</div>';
+  });
 
   function activeFilters() { return !!(state.q || state.cats.size || state.doms.size || Object.keys(state.x).some(function (f) { return state.x[f].size; })); }
 
