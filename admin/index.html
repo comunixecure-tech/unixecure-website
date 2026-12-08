@@ -33,7 +33,9 @@
 <script src="../catalog-data.js"></script>
 <script src="../newsroom-data.js"></script>
 <script src="app.js"></script>
+<script src="library.js"></script>
 <script src="media.js"></script>
+<script src="agency.js"></script>
 <script>
 const SHEET_URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/edit?gid=2037813989#gid=2037813989';
 const count = fn => { try { return fn(); } catch (e) { return 0; } };
@@ -44,7 +46,8 @@ const TYPES = [
   { icon: 'fa-file-lines', name: '報告書專區', desc: '白皮書、技術文件、產品型錄', href: 'reports.html', n: () => mediaStore('reports').loadActive().length },
   { icon: 'fa-table', name: '產品頁文案', desc: '在 Google Sheets 編輯，產品頁載入時即時讀取', href: SHEET_URL, external: true },
   { icon: 'fa-file-contract', name: '共同供應契約', desc: '契約主檔與品項明細' },
-  { icon: 'fa-handshake', name: '代理產品', desc: '代理產品、品牌頁、產品頁三層結構' },
+  { icon: 'fa-handshake', name: '代理產品', desc: '代理品牌的介紹文案、Logo 與官網列表順序', href: 'agency.html', n: () => loadAgency().filter(x => !x.trashed).length },
+  { icon: 'fa-images', name: '媒體庫', desc: '官網用到的圖片，其他頁放圖時從這裡挑', href: 'library.html', n: () => activeMedia().length },
 ];
 document.getElementById('types').innerHTML = TYPES.map(t => {
   const action = t.external

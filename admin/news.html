@@ -26,12 +26,13 @@
 <script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
 <script src="../catalog-data.js"></script>
 <script src="app.js"></script>
+<script src="library.js"></script>
 <script>
 const C = commonColumns({ slugPrefix: '/news/' });
 createAdminList({
   mount: document.getElementById('list'),
   key: 'news', unit: '新聞', newHref: 'news-editor.html', newLabel: '新增新聞',
-  columns: [C.cover, C.title, C.slug, C.tags, C.products, C.domains, C.status, C.date],
+  columns: [C.cover, C.title, C.slug, C.tags, C.products, C.domains, C.langs, C.status, C.date],
   loadActive: () => loadActiveNews().sort((a, b) => (b.publishAt || '').localeCompare(a.publishAt || '')),
   loadTrashed: loadTrashedNews,
   onTrash: trashNewsById, onRestore: restoreNewsById, onPurge: purgeNewsById,

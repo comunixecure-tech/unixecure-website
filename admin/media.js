@@ -3,7 +3,7 @@
 const REPORT_TYPES = ['白皮書', '技術文件', '產品型錄'];
 
 /* 站台相對路徑在後台底下要往上一層 */
-function adminSrc(u) { return !u ? '' : /^(https?:|data:|\.\.\/)/.test(u) ? u : '../' + u; }
+function adminSrc(u) { return mediaSrc(u); }
 function youtubeId(url) { const m = (url || '').match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/); return m ? m[1] : ''; }
 function mediaThumb(type, d) {
   if (d.cover) return adminSrc(d.cover);
@@ -64,7 +64,7 @@ function initMediaList(type) {
   createAdminList({
     mount: document.getElementById('list'),
     key: type, unit: m.unit, newHref: `${type}-editor.html`, newLabel: `新增${m.unit}`,
-    columns: [C.cover, C.title, ...m.columns(C), C.products, C.domains, C.status, ...(m.noDate ? [] : [C.date])],
+    columns: [C.cover, C.title, ...m.columns(C), C.products, C.domains, C.langs, C.status, ...(m.noDate ? [] : [C.date])],
     loadActive: () => store.loadActive().sort(byDate),
     loadTrashed: () => store.loadTrashed(),
     onTrash: id => store.trashById(id), onRestore: id => store.restoreById(id), onPurge: id => store.purgeById(id),
@@ -80,7 +80,9 @@ function initMediaEditor(type) {
   const existing = editId ? store.getById(editId) : null;
   let slugTouched = !!existing;
   if (type === 'reports') $('f_reportType').insertAdjacentHTML('beforeend', REPORT_TYPES.map(v => `<option>${v}</option>`).join(''));
+  const langField = createLangField($('langField'), existing ? existing.langs : null);
   const domainPicker = createDomainPicker($('domainPicker'), existing ? existing.domains : [], () => renderPreview());
+  attachMediaPicker($('f_cover'));
   const productPicker = createProductPicker($('productPicker'), existing ? existing.productIds : [], ids => { domainPicker.setDerived(derivedDomains(ids)); renderPreview(); });
   domainPicker.setDerived(derivedDomains(productPicker.getProducts()));
 
@@ -94,6 +96,7 @@ function initMediaEditor(type) {
   function currentData() {
     const d = { ...(existing || {}) };
     m.fields.forEach(f => { d[f] = f === 'highlights' ? $('f_' + f).value : $('f_' + f).value.trim(); });
+    d.langs = langField.get();
     d.productIds = productPicker.getProducts();
     d.domains = domainPicker.getDomains();
     return d;
@@ -152,6 +155,7 @@ function initMediaEditor(type) {
   function save(status) {
     const d = currentData();
     if (!d.title) { alert('請至少輸入標題再儲存'); return; }
+    if (!langsOk(d.langs)) return;
     if (m.noDate) delete d.publishAt;
     else if (status === 'published' && !d.publishAt) d.publishAt = nowLocalInputValue();
     if (type === 'reports') {

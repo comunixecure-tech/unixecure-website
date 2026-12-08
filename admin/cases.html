@@ -26,6 +26,7 @@
 <script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
 <script src="../catalog-data.js"></script>
 <script src="app.js"></script>
+<script src="library.js"></script>
 <script>
 const casesStore = createContentStore('ux_admin_cases_v1', SEED_CASES, 'c');
 const C = commonColumns({ slugPrefix: '/cases/' });
@@ -51,7 +52,7 @@ const completion = { key: 'completion', label: '完成度', width: 88, hidden: t
 createAdminList({
   mount: document.getElementById('list'),
   key: 'cases', unit: '案例', newHref: 'cases-editor.html', newLabel: '新增案例',
-  columns: [C.cover, C.title, C.slug, industry, C.products, C.domains, solutions, C.tags, completion, C.status, C.date],
+  columns: [C.cover, C.title, C.slug, industry, C.products, C.domains, solutions, C.tags, completion, C.langs, C.status, C.date],
   loadActive: () => casesStore.loadActive().sort((a, b) => (b.publishAt || '').localeCompare(a.publishAt || '')),
   loadTrashed: () => casesStore.loadTrashed(),
   onTrash: id => casesStore.trashById(id), onRestore: id => casesStore.restoreById(id), onPurge: id => casesStore.purgeById(id),

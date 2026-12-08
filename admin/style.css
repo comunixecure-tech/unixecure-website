@@ -146,3 +146,42 @@
   .mock-card__thumb { width: 100%; height: 160px; }
   .mock-article__title { font-size: 24px; }
 }
+
+/* ── 媒體庫 ─────────────────────────── */
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-m); }
+.media-grid--picker { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-s); }
+.media-tile {
+  display: flex; flex-direction: column; gap: var(--space-xxs); padding: var(--space-xs); text-align: left;
+  border: 1px solid var(--border-default); border-radius: var(--radius-card); background: var(--bg-default); min-width: 0;
+}
+.media-tile:hover { border-color: var(--border-hover); }
+.media-tile.is-selected { border-color: var(--btn-default); box-shadow: 0 0 0 1px var(--btn-default); background: var(--bg-actived); }
+.media-tile__img { display: block; aspect-ratio: 4 / 3; border-radius: var(--radius-btn); overflow: hidden; background: var(--bg-hover); }
+.media-tile__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media-tile__name { font: var(--weight-regular) var(--text-caption); color: var(--text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.media-tile__meta { font: var(--weight-regular) var(--text-caption2); color: var(--text-disable); }
+.media-picker { min-height: 420px; }
+.media-picker .toolbar { margin-bottom: 0; }
+.media-drop { border: 1px dashed var(--border-default); border-radius: var(--radius-card); padding: var(--space-m); text-align: center; color: var(--text-disable); font: var(--weight-regular) var(--text-caption); margin-bottom: var(--space-m); }
+.media-drop.is-over { border-color: var(--border-hover); background: var(--bg-actived); color: var(--text-link); }
+.media-preview { display: block; width: 100%; max-height: 280px; object-fit: contain; background: var(--bg-hover); border-radius: var(--radius-card); }
+.media-field .input { flex: 1; min-width: 0; }
+
+/* ── 代理產品 ───────────────────────── */
+.drag-cell { color: var(--text-disable); cursor: grab; text-align: center; }
+.drag-cell :is(.fa-solid, svg) { font-size: 12px; }
+tr.is-dragging { opacity: .4; }
+tr.drop-before > td { box-shadow: inset 0 2px 0 var(--btn-default); }
+tr.drop-after > td { box-shadow: inset 0 -2px 0 var(--btn-default); }
+.order-num { color: var(--text-disable); }
+.logo-cell { display: block; width: 88px; height: 24px; object-fit: contain; object-position: left center; }
+.modal-footer .footer-left { margin-right: auto; }
+/* 代理產品卡片預覽（對齊官網產品總覽 .b-tile.pt） */
+.mock-tile{display:flex;flex-direction:column;align-items:flex-start;gap:0;max-width:280px;padding:52px 22px 22px;border-radius:16px;background:linear-gradient(155deg,#fff6e4 0,#fff 72%);box-shadow:0 1px 2px rgba(17,19,28,.04),0 2px 6px rgba(17,19,28,.05);position:relative}
+.mock-tile__cat{position:absolute;top:18px;left:22px;font-size:12px;font-weight:600;color:#B45A02;background:#FFF0D1;border-radius:6px;padding:2px 8px}
+.mock-tile__logo{display:flex;align-items:center;width:170px;height:54px;margin-bottom:20px}
+.mock-tile__logo img{max-width:100%;max-height:100%;object-fit:contain;object-position:left center}
+.mock-empty-logo{font-size:12px;color:var(--ink-4);border:1px dashed var(--line);border-radius:6px;padding:12px 24px}
+.mock-tile__name{font-size:18px;font-weight:700;color:var(--ink)}
+.mock-tile__sub{font-size:14px;color:var(--ink-2);margin-top:4px}
+.mock-tile__doms{font-size:12px;color:var(--ink-3);margin-top:12px}

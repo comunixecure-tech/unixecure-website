@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>uniXecure 後台｜媒體庫</title>
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/tokens.css" />
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.css" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+</head>
+<body data-page="library">
+
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row"><h1>媒體庫</h1></div>
+      <p class="page-desc">官網用到的圖片集中放這裡，新聞、案例、報告書等頁面放圖時可以直接從這裡挑</p>
+    </div>
+    <div class="page-tabs" role="tablist">
+      <button type="button" class="page-tab active" data-tab="active">圖片</button>
+      <button type="button" class="page-tab" data-tab="trash">垃圾桶</button>
+    </div>
+    <p class="tab-desc" id="trashDesc" hidden>垃圾桶裡的圖片還留著原本的網址，用到它的內容不會破圖，確定不要了再永久刪除</p>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="input input-sm toolbar-search"><input type="text" placeholder="關鍵字" aria-label="關鍵字" id="kw" /><i class="fa-solid fa-magnifying-glass"></i></div>
+        <span class="count-note" id="count"></span>
+      </div>
+      <div class="toolbar-actions" id="actions">
+        <label class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-from-bracket"></i>上傳圖片<input type="file" accept="image/*" multiple hidden id="file" /></label>
+      </div>
+    </div>
+    <div class="media-drop" id="drop">把圖片拖到這裡也可以上傳，一次可以多張</div>
+    <div class="media-grid" id="grid"></div>
+  </div>
+</main>
+
+<div class="overlay" id="infoOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">圖片資訊</div>
+    <div class="modal-body" id="infoBody"></div>
+    <div class="modal-footer" id="infoFooter"></div>
+  </div>
+</div>
+
+<script src="shell-config.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/shell.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
+<script src="../catalog-data.js"></script>
+<script src="app.js"></script>
+<script src="library.js"></script>
+<script>
+let tab = 'active', kw = '', openId = null;
+const $ = id => document.getElementById(id);
+
+/* 這張圖被哪些內容用到（掃後台存過的內容） */
+function mediaUsage(path) {
+  const names = { news: '新聞', cases: '成功案例', videos: '影片', reports: '報告書', agency: '代理產品' };
+  const hits = [];
+  Object.keys(localStorage).filter(k => k.startsWith('ux_admin_') && k !== MEDIA_LIB_KEY).forEach(k => {
+    let list; try { list = JSON.parse(localStorage.getItem(k)); } catch (e) { return; }
+    if (!Array.isArray(list)) return;
+    const type = Object.keys(names).find(t => k.includes(t));
+    list.filter(x => x && !x.trashed && JSON.stringify(x).includes(path)).forEach(x => hits.push(`${names[type] || '內容'}「${x.title || x.name}」`));
+  });
+  return hits;
+}
+
+function render() {
+  const all = loadMediaLib().filter(m => tab === 'trash' ? m.trashed : !m.trashed);
+  const list = all.filter(m => mediaMatches(m, kw));
+  $('count').textContent = `共 ${list.length} 張`;
+  $('grid').innerHTML = list.length ? list.map(m => mediaTileHtml(m, false)).join('')
+    : `<p class="empty-state">${tab === 'trash' && !all.length ? '垃圾桶是空的' : '找不到符合的圖片'}</p>`;
+}
+
+function openInfo(id) {
+  const m = loadMediaLib().find(x => x.id === id);
+  if (!m) return;
+  openId = id;
+  const used = mediaUsage(m.path);
+  const trash = !!m.trashed;
+  $('infoBody').innerHTML = `
+    <img class="media-preview" src="${escapeHtml(mediaSrc(m.path))}" alt="" />
+    <div class="field"><label>名稱</label><input class="input" type="text" id="i_name" value="${escapeHtml(m.name)}"${trash ? ' disabled' : ''} /></div>
+    <div class="field"><label>替代文字</label><input class="input" type="text" id="i_alt" value="${escapeHtml(m.alt)}" placeholder="描述圖片內容，給搜尋引擎和螢幕閱讀器用"${trash ? ' disabled' : ''} /></div>
+    <dl class="def-list">
+      <dt>網址</dt><dd>${escapeHtml(m.path)}</dd>
+      ${m.w ? `<dt>尺寸</dt><dd>${m.w} × ${m.h} px${m.bytes ? `，${fileSizeText(m.bytes)}` : ''}</dd>` : ''}
+      <dt>上傳時間</dt><dd>${escapeHtml(listDate(m.createdAt))}</dd>
+      <dt>用在哪裡</dt><dd>${used.length ? used.map(escapeHtml).join('<br />') : '目前沒有內容用到'}</dd>
+    </dl>`;
+  $('infoFooter').innerHTML = trash
+    ? '<button type="button" class="btn btn-secondary" data-act="close">取消</button><button type="button" class="btn btn-danger" data-act="purge">永久刪除</button><button type="button" class="btn btn-primary" data-act="restore">還原</button>'
+    : '<button type="button" class="btn btn-text footer-left" data-act="trash"><i class="fa-solid fa-trash"></i>刪除</button><button type="button" class="btn btn-secondary" data-act="close">取消</button><button type="button" class="btn btn-primary" data-act="save">儲存</button>';
+  $('infoOverlay').classList.add('open');
+}
+function closeInfo() { $('infoOverlay').classList.remove('open'); openId = null; }
+function update(fn) { const list = loadMediaLib(); const m = list.find(x => x.id === openId); if (!m) return; fn(m, list); }
+
+$('infoFooter').addEventListener('click', async e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const act = a.dataset.act;
+  if (act === 'close') return closeInfo();
+  const m = loadMediaLib().find(x => x.id === openId);
+  if (act === 'save') update((x, list) => { x.name = $('i_name').value.trim() || x.name; x.alt = $('i_alt').value.trim(); saveMediaLib(list); });
+  if (act === 'trash') {
+    const used = mediaUsage(m.path);
+    const ok = await kitConfirm({ title: `確定要刪除「${m.name}」嗎？`, desc: used.length ? `有 ${used.length} 篇內容用到這張圖，會先移到垃圾桶，那些內容暫時不會破圖` : '會先移到垃圾桶，之後還可以還原', okText: '刪除', danger: true });
+    if (!ok) return;
+    update((x, list) => { x.trashed = true; x.trashedAt = new Date().toISOString(); saveMediaLib(list); });
+  }
+  if (act === 'restore') update((x, list) => { x.trashed = false; x.trashedAt = null; saveMediaLib(list); });
+  if (act === 'purge') {
+    const ok = await kitConfirm({ title: `確定要永久刪除「${m.name}」嗎？`, desc: '永久刪除後無法復原，用到這張圖的內容會破圖', okText: '永久刪除', danger: true });
+    if (!ok) return;
+    saveMediaLib(loadMediaLib().filter(x => x.id !== openId));
+  }
+  closeInfo(); render();
+});
+$('infoOverlay').addEventListener('click', e => { if (e.target === $('infoOverlay')) closeInfo(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && openId) closeInfo(); });
+
+$('grid').addEventListener('click', e => { const t = e.target.closest('[data-media]'); if (t) openInfo(t.dataset.media); });
+$('kw').addEventListener('input', e => { kw = e.target.value.trim().toLowerCase(); render(); });
+async function upload(files) { const added = await addMediaFiles(files); if (added.length) { kw = ''; $('kw').value = ''; render(); } }
+$('file').addEventListener('change', async e => { await upload(e.target.files); e.target.value = ''; });
+const drop = $('drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('is-over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('is-over')));
+drop.addEventListener('drop', e => { e.preventDefault(); upload(e.dataTransfer.files); });
+
+document.querySelector('.page-tabs').addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]'); if (!t || t.dataset.tab === tab) return;
+  tab = t.dataset.tab;
+  document.querySelectorAll('.page-tab').forEach(x => x.classList.toggle('active', x === t));
+  $('trashDesc').hidden = tab !== 'trash';
+  $('actions').hidden = drop.hidden = tab === 'trash';
+  render();
+});
+render();
+</script>
+</body>
+</html>

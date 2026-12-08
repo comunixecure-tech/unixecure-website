@@ -382,6 +382,38 @@ const SUPPORTED_LANGS = [
   { code: 'ja', label: '日本語' },
 ];
 
+/* ── 內容語系:每篇內容自己決定要出現在官網哪些語系(可複選)。
+   跟上面的「翻譯」是兩件事:語系決定「這篇在哪個語系的官網出現」,翻譯是「同一篇在其他語系怎麼顯示」。
+   舊資料沒有這個欄位,一律當作只出現在繁中。 */
+const CONTENT_LANGS = [
+  { code: 'zh', label: '中文' },
+  { code: 'en', label: '英文' },
+  { code: 'ja', label: '日文' },
+];
+function langsOf(item) { return (item && Array.isArray(item.langs) && item.langs.length) ? item.langs : ['zh']; }
+function langLabel(code) { const l = CONTENT_LANGS.find(x => x.code === code); return l ? l.label : code; }
+function langChipsHtml(codes, cls) { return codes.map(c => `<span class="${cls}">${escapeHtml(langLabel(c))}</span>`).join(''); }
+/* 表單上的語系欄位:一排 checkbox,至少要勾一個 */
+function createLangField(root, initial, onChange) {
+  const picked = new Set(initial && initial.length ? initial : ['zh']);
+  root.innerHTML = `<div class="choice-group">${CONTENT_LANGS.map(l =>
+    `<label class="checkbox-row"><input type="checkbox" value="${l.code}"${picked.has(l.code) ? ' checked' : ''} /><span>${l.label}</span></label>`).join('')}</div>`;
+  root.addEventListener('change', e => {
+    const cb = e.target.closest('input[type=checkbox]');
+    if (!cb) return;
+    cb.checked ? picked.add(cb.value) : picked.delete(cb.value);
+    if (onChange) onChange(get());
+  });
+  function get() { return CONTENT_LANGS.map(l => l.code).filter(c => picked.has(c)); }
+  return { get };
+}
+/* 存檔前檢查:沒勾任何語系就擋下 */
+function langsOk(langs) {
+  if (langs && langs.length) return true;
+  alert('請至少勾選一個語系，這篇內容才知道要出現在哪裡');
+  return false;
+}
+
 /* 取得某語言 + 欄位的「有效顯示值」:該語言有填就用該語言的,沒填就 fallback 回繁中基礎內容。
    field 支援 'body.intro' 這種路徑,給巢狀欄位用。 */
 function getLocalizedField(item, lang, field) {
@@ -843,7 +875,7 @@ function statusTagHtml(s) { return `<span class="tag tag-gray">${STATUS_LABEL[s]
 const LIST_TAG = 'tag tag-gray';
 const LIST_DASH = '<span class="cell-dash">—</span>';
 function cellTags(html) { return `<span class="cell-tags">${html}</span>`; }
-function listThumbHtml(src) { return src ? `<img class="list-thumb" src="${escapeHtml(src)}" alt="" onerror="this.style.visibility='hidden'" />` : '<span class="list-thumb"></span>'; }
+function listThumbHtml(src) { if (src && typeof mediaSrc === 'function') src = mediaSrc(src); return src ? `<img class="list-thumb" src="${escapeHtml(src)}" alt="" onerror="this.style.visibility='hidden'" />` : '<span class="list-thumb"></span>'; }
 
 /* 確認框(設計系統的 modal-confirm):破壞性操作標題轉紅、主要按鈕用 Danger。回傳 Promise<boolean> */
 function kitConfirm({ title, desc = '', okText = '確定', danger = false }) {
@@ -1176,6 +1208,9 @@ function commonColumns(opts) {
     domains: { key: 'domains', label: '防護領域', width: 130, sort: d => effectiveDomains(d).map(domainLabel).join(','), filter: 'enum',
       options: () => [...getProtectionDomains().map(x => ({ value: x.key, label: x.name })), { value: NONE_VALUE, label: '（未設定）' }], values: d => effectiveDomains(d),
       text: d => effectiveDomains(d).map(domainLabel).join(' '), cell: d => cellTags(domainChipsHtml(effectiveDomains(d), 1, LIST_TAG, LIST_DASH)) },
+    langs: { key: 'langs', label: '語系', width: 120, sort: d => langsOf(d).join(','), filter: 'enum',
+      options: () => CONTENT_LANGS.map(l => ({ value: l.code, label: l.label })), values: d => langsOf(d),
+      text: d => langsOf(d).map(langLabel).join(' '), cell: d => cellTags(langChipsHtml(langsOf(d), LIST_TAG)) },
     status: { key: 'status', label: '狀態', width: 96, sort: d => o.statusOrder.indexOf(o.statusOf(d)), filter: 'enum',
       options: () => o.statusOrder.map(v => ({ value: v, label: STATUS_LABEL[v] })), values: d => [o.statusOf(d)], cell: d => statusTagHtml(o.statusOf(d)) },
     date: { key: 'date', label: '發布時間', width: 140, sort: d => d.publishAt || '', filter: 'kw', text: d => listDate(d.publishAt), cell: d => d.publishAt ? escapeHtml(listDate(d.publishAt)) : LIST_DASH },
@@ -1194,7 +1229,8 @@ function escapeHtml(s) {
 
 function mdInline(text) {
   let t = escapeHtml(text);
-  t = t.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="mock-article__img" />');
+  /* 圖片網址可能是媒體庫的路徑，預覽時換成真正的圖 */
+  t = t.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => `<img src="${typeof mediaSrc === 'function' ? escapeHtml(mediaSrc(src.replace(/&amp;/g, '&'))) : src}" alt="${alt}" class="mock-article__img" />`);
   t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
   t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   return t;

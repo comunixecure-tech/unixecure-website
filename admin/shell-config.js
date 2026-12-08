@@ -9,6 +9,8 @@
     { icon: 'fa-trophy', label: '成功案例', page: 'cases', href: 'cases.html' },
     { icon: 'fa-circle-play', label: '影音專區', page: 'videos', href: 'videos.html' },
     { icon: 'fa-file-lines', label: '報告書專區', page: 'reports', href: 'reports.html' },
+    { icon: 'fa-handshake', label: '代理產品', page: 'agency', href: 'agency.html' },
+    { icon: 'fa-images', label: '媒體庫', page: 'library', href: 'library.html' },
     { icon: 'fa-table', label: '產品頁文案', href: 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/edit?gid=2037813989#gid=2037813989' },
     { icon: 'fa-arrow-up-right-from-square', label: '回官網', href: '../index.html' }
   ];

@@ -78,8 +78,8 @@
             <h4>資安服務</h4>
             <ul>
               <li><a href="#">資安健診</a></li>
-              <li><a href="partners.html">所有代理產品</a></li>
-              <li><a href="products.html">所有產品與服務</a></li>
+              <li><a href="products.html?cat=agency">所有代理產品</a></li>
+              <li><a href="products.html?cat=own,service">所有自有產品與服務</a></li>
               <li><a href="solutions.html">解決方案</a></li>
             </ul>
           </div>
@@ -115,7 +115,10 @@
       const link = (key, href, label) => `<a class="nav__link${key === active ? ' nav__link-contract' : ''}" href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
       const newsGroup = ['newsroom', 'news', 'cases', 'videos', 'reports', 'contract', 'events'];
       const newsActive = newsGroup.includes(active);
-      const svcActive = ['products', 'partners'].includes(active);
+      // 產品總覽同一頁，依網址帶的類別決定 Nav 亮「自有產品服務」還是「代理產品」
+      const catParam = active === 'products' ? (new URLSearchParams(location.search).get('cat') || '') : '';
+      const agencyActive = active === 'partners' || (active === 'products' && catParam === 'agency');
+      const svcActive = active === 'products' && !agencyActive;
       const dropLink = (key, href, label) => `<a class="nav__drop-link" href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
       this.outerHTML = `
 <svg class="logo-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -179,16 +182,17 @@
     <div class="nav__links">
       <div class="nav__item">${link('about', 'about.html', '關於我們')}</div>
       <div class="nav__item nav__item--drop">
-        <a class="nav__link" href="products.html" aria-haspopup="true"${svcActive ? ' aria-current="page"' : ''}>服務項目</a>
+        <a class="nav__link" href="products.html?cat=own,service" aria-haspopup="true"${svcActive ? ' aria-current="page"' : ''}>自有產品服務</a>
         <div class="nav__drop nav__drop--products">
           <a class="nav__drop-product" href="raven.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="RAVEN"><use href="#lg-raven"></use></svg><span class="nav__drop-pdesc">資安監控維運中心</span></a>
           <a class="nav__drop-product" href="heis.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="HEIS"><use href="#lg-heis"></use></svg><span class="nav__drop-pdesc">資安意識人因分析系統</span></a>
           <a class="nav__drop-product" href="#"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="SRMAS"><use href="#lg-srmas"></use></svg><span class="nav__drop-pdesc">系統資源監控暨告警系統</span></a>
           <a class="nav__drop-product" href="#"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="LUCAS"><use href="#lg-lucas"></use></svg><span class="nav__drop-pdesc">跡證保存系統</span></a>
           <div class="nav__drop-divider"></div>
-          <a class="nav__drop-link" href="products.html?cat=agency">代理產品</a>
+          <a class="nav__drop-link" href="products.html?cat=own,service">所有自有產品與服務</a>
         </div>
       </div>
+      <div class="nav__item"><a class="nav__link" href="products.html?cat=agency"${agencyActive ? ' aria-current="page"' : ''}>代理產品</a></div>
       <div class="nav__item">${link('solutions', 'solutions.html', '解決方案')}</div>
       <div class="nav__item nav__item--drop">
         <a class="nav__link" href="newsroom.html" aria-haspopup="true"${newsActive ? ' aria-current="page"' : ''}>最新消息</a>
@@ -229,13 +233,13 @@
 <div class="nav__mobile" id="navMobile" aria-hidden="true">
   <div class="nav__mobile-body">
     <a class="nav__m-link" href="about.html">關於我們</a>
-    <a class="nav__m-label" href="products.html">服務項目</a>
+    <a class="nav__m-label" href="products.html?cat=own,service">自有產品服務</a>
     <a class="nav__m-link nav__m-sub" href="raven.html">RAVEN 資安監控維運中心</a>
     <a class="nav__m-link nav__m-sub" href="#">HEIS 資安意識人因分析系統</a>
     <a class="nav__m-link nav__m-sub" href="#">SRMAS 系統資源監控暨告警系統</a>
     <a class="nav__m-link nav__m-sub" href="#">LUCAS 跡證保存系統</a>
-    <a class="nav__m-link nav__m-sub" href="products.html?cat=agency">代理產品</a>
     <div class="nav__m-divider"></div>
+    <a class="nav__m-link" href="products.html?cat=agency">代理產品</a>
     <a class="nav__m-link" href="solutions.html">解決方案</a>
     <a class="nav__m-label" href="newsroom.html">最新消息</a>
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=news">新聞中心</a>

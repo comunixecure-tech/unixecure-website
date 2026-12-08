@@ -51,7 +51,7 @@
           <div class="ff">
             <label>封面圖網址</label>
             <div class="ff-control">
-              <input class="input" type="url" id="f_cover" placeholder="貼上圖片網址，例如 https://..." />
+              <input class="input" type="text" id="f_cover" placeholder="貼上圖片網址，例如 https://..." />
               <img class="cover-preview" id="coverPreview" src="" alt="" style="display:none" />
               <p class="help">用於列表縮圖和內頁 Banner</p>
             </div>
@@ -77,6 +77,13 @@
 
         <div class="section">
           <div class="section-title">分類</div>
+          <div class="ff mid">
+            <label>語系 <span class="req">*</span></label>
+            <div class="ff-control">
+              <div id="langField"></div>
+              <p class="help">這篇要出現在官網哪些語系，可以複選</p>
+            </div>
+          </div>
           <div class="ff" id="productField">
             <label>相關產品</label>
             <div class="ff-control">
@@ -186,11 +193,14 @@
 <script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
 <script src="../catalog-data.js"></script>
 <script src="app.js"></script>
+<script src="library.js"></script>
 <script>
 const params = new URLSearchParams(location.search);
 const editId = params.get('id');
 const existing = editId ? getNewsById(editId) : null;
 let slugTouched = !!existing;
+const langField = createLangField(document.getElementById('langField'), existing ? existing.langs : null);
+attachMediaPicker(document.getElementById('f_cover'));
 const tagPicker = createTagPicker(document.getElementById('tagPicker'), existing ? existing.tags : [], () => renderPreview());
 const domainPicker = createDomainPicker(document.getElementById('domainPicker'), existing ? existing.domains : []);
 const productPicker = createProductPicker(document.getElementById('productPicker'), existing ? existing.productIds : [], ids => { domainPicker.setDerived(derivedDomains(ids)); renderPreview(); });
@@ -276,10 +286,12 @@ document.getElementById('btnIndent').addEventListener('click', () => {
   mdPrefixLines(bodyTa, line => line.trim() === '' ? line : '  ' + line);
 });
 document.getElementById('btnImage').addEventListener('click', () => {
-  const url = prompt('請輸入圖片網址', 'https://');
-  if (!url) return;
-  const alt = prompt('圖片說明文字(選填)', '') || '';
-  mdInsertAtCursor(bodyTa, `\n![${alt}](${url})\n`, '', '');
+  /* 從媒體庫挑圖，說明文字用媒體庫裡填的替代文字 */
+  const pos = [bodyTa.selectionStart, bodyTa.selectionEnd];
+  openMediaPicker({ title: '插入圖片', onPick: m => {
+    bodyTa.focus(); bodyTa.setSelectionRange(pos[0], pos[1]);
+    mdInsertAtCursor(bodyTa, `\n![${m.alt || ''}](${m.path})\n`, '', '');
+  } });
 });
 
 const fields = ['f_title','f_eventLoc','f_publishAt','f_desc','f_cover','f_body','f_ctaText','f_ctaUrl','f_slug','f_seoTitle','f_seoDesc'];
@@ -294,6 +306,7 @@ function currentData() {
     body: document.getElementById('f_body').value,
     ctaText: document.getElementById('f_ctaText').value.trim(),
     ctaUrl: document.getElementById('f_ctaUrl').value.trim(),
+    langs: langField.get(),
     tags: tagPicker.getTags(),
     productIds: productPicker.getProducts(),
     domains: domainPicker.getDomains(),
@@ -310,7 +323,7 @@ function renderPreview() {
   const scheduled = d.publishAt && new Date(d.publishAt).getTime() > Date.now();
 
   const coverImg = document.getElementById('coverPreview');
-  if (d.cover) { coverImg.src = d.cover; coverImg.style.display = 'block'; }
+  if (d.cover) { coverImg.src = mediaSrc(d.cover); coverImg.style.display = 'block'; }
   else { coverImg.style.display = 'none'; }
 
   const prodsHtml = productChipsHtml(d.productIds, 3, 'mock-card__tag');
@@ -318,7 +331,7 @@ function renderPreview() {
   document.getElementById('cardPreview').innerHTML = `
     ${scheduled ? '<div class="status-badge status-badge--scheduled" style="margin-bottom:10px">已排程</div>' : ''}
     <div class="mock-card">
-      <img class="mock-card__thumb" src="${d.cover || ''}" alt="" onerror="this.removeAttribute('src')" />
+      <img class="mock-card__thumb" src="${escapeHtml(mediaSrc(d.cover))}" alt="" onerror="this.removeAttribute('src')" />
       <div class="mock-card__body">
         <div class="mock-card__meta">
           <span class="mock-card__date">${formatDateTime(d.publishAt) || '尚未設定日期'}${d.eventLoc ? ' · 活動' : ''}</span>
@@ -338,7 +351,7 @@ function renderPreview() {
       <div class="mock-article__crumb">首頁 / 最新消息 / 新聞中心</div>
       <div class="mock-article__date">${formatDateTime(d.publishAt) || '尚未設定日期'}</div>
       <h2 class="mock-article__title">${escapeHtml(d.title) || '(尚未輸入標題)'}</h2>
-      ${d.cover ? `<img class="mock-article__banner" src="${d.cover}" alt="" onerror="this.style.display='none'" />` : ''}
+      ${d.cover ? `<img class="mock-article__banner" src="${escapeHtml(mediaSrc(d.cover))}" alt="" onerror="this.style.display='none'" />` : ''}
       <div class="mock-article__body">${bodyHtml}</div>
       ${d.ctaText && d.ctaUrl ? `<div class="mock-article__cta-row"><a class="mock-article__cta" href="${escapeHtml(d.ctaUrl)}" target="_blank" rel="noopener">${escapeHtml(d.ctaText)}</a></div>` : ''}
       <div class="mock-article__tags">
@@ -371,6 +384,7 @@ document.getElementById('f_ctaUrlPreset').addEventListener('change', function ()
 document.getElementById('draftBtn').addEventListener('click', () => {
   const d = currentData();
   if (!d.title) { alert('請至少輸入標題再儲存'); return; }
+  if (!langsOk(d.langs)) return;
   if (!d.slug) { d.slug = 'n' + Date.now(); }
   const slugStatus = checkSlugAndRender();
   if (slugStatus === 'live' || slugStatus === 'trash') { alert('這個網址(slug)已經被使用，請先修改再儲存'); return; }
@@ -383,6 +397,7 @@ document.getElementById('draftBtn').addEventListener('click', () => {
 document.getElementById('publishBtn').addEventListener('click', () => {
   const d = currentData();
   if (!d.title) { alert('請至少輸入標題再儲存'); return; }
+  if (!langsOk(d.langs)) return;
   if (!d.publishAt) { d.publishAt = nowLocalInputValue(); }
   if (!d.slug) { d.slug = 'n' + Date.now(); }
   const slugStatus = checkSlugAndRender();
