@@ -2,6 +2,31 @@
 (function () {
   var D = window.UX_CATALOG;
   var CAT = {}, DOM = {}, PROD = {};
+
+  /* 代理產品改用後台（admin/agency.html）存的內容與順序：只收已發布、沒在垃圾桶、語系有中文的。
+     Demo 階段後台只存在瀏覽器（localStorage），所以只有同一台電腦、同一個瀏覽器看得到；
+     沒動過後台就照 catalog-data.js。正式版改成讀後台 API */
+  try {
+    var saved = JSON.parse(localStorage.getItem('ux_admin_agency_v1') || 'null');
+    if (Array.isArray(saved)) {
+      var media = JSON.parse(localStorage.getItem('ux_admin_media_v1') || '[]');
+      var img = function (v) {
+        var hit = v && media.filter(function (m) { return m.path === v && m.data; })[0];
+        return hit ? hit.data : v;
+      };
+      var agency = saved.filter(function (x) {
+        return !x.trashed && x.status !== 'draft' && (!x.langs || !x.langs.length || x.langs.indexOf('zh') > -1);
+      }).map(function (x) {
+        var p = {}; Object.keys(x).forEach(function (k) { p[k] = x[k]; });
+        p.name = x.title || x.name; p.cat = 'agency'; p.dom = x.domains || x.dom || [];
+        p.caps = x.caps || []; p.links = x.links || [];
+        p.logo = img(x.logo); p.logoDark = x.logoDark ? img(x.logoDark) : '';
+        return p;
+      });
+      D.products = D.products.filter(function (p) { return p.cat !== 'agency'; }).concat(agency);
+    }
+  } catch (e) { /* 讀不到就照原本資料 */ }
+
   D.cats.forEach(function (c, i) { CAT[c.key] = c; c.order = i; });
   D.products.sort(function (a, b) { return CAT[a.cat].order - CAT[b.cat].order; });
   D.domains.forEach(function (d) { DOM[d.key] = d; });

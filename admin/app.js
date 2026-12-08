@@ -13,11 +13,11 @@ const PRODUCT_TAGS = ['RAVEN', 'HEIS', 'SRMAS', 'LUCAS', 'SESC', 'SIVAS', '資�
 const SOLUTION_PRESETS = [
   { name: 'RAVEN 資安監控維運中心', nameEn: 'RAVEN Managed Security Operations Center', nameJa: 'RAVEN セキュリティ運用監視センター', url: 'raven.html', logo: 'raven', tag: 'RAVEN' },
   { name: 'HEIS 資安意識人因分析系統', nameEn: 'HEIS Human Error Insight System', nameJa: 'HEIS セキュリティ意識ヒューマンエラー分析システム', url: 'heis.html', logo: 'heis', tag: 'HEIS' },
-  { name: 'SRMAS 系統資源監控暨告警系統', nameEn: 'SRMAS System Resource Monitoring & Alerting System', nameJa: 'SRMAS システムリソース監視・アラートシステム', url: '', logo: 'srmas', tag: 'SRMAS' },
-  { name: 'LUCAS 跡證保存系統', nameEn: 'LUCAS Log Unified Central Analysis System', nameJa: 'LUCAS ログ統合保存システム', url: '', logo: 'lucas', tag: 'LUCAS' },
+  { name: 'SRMAS 系統資源監控暨告警系統', nameEn: 'SRMAS System Resource Monitoring & Alerting System', nameJa: 'SRMAS システムリソース監視・アラートシステム', url: 'srmas.html', logo: 'srmas', tag: 'SRMAS' },
+  { name: 'LUCAS 跡證保存系統', nameEn: 'LUCAS Log Unified Central Analysis System', nameJa: 'LUCAS ログ統合保存システム', url: 'lucas.html', logo: 'lucas', tag: 'LUCAS' },
   { name: 'SESC 次世代郵件安全雲', nameEn: 'SESC Smart Email Security Cloud', nameJa: 'SESC 次世代メールセキュリティクラウド', url: '', logo: null, tag: 'SESC' },
   { name: 'SIVAS', nameEn: 'SIVAS', nameJa: 'SIVAS', url: '', logo: null, tag: 'SIVAS' },
-  { name: '資安健診', nameEn: 'Security Health Checkup', nameJa: 'セキュリティ健診', url: '', logo: null, tag: '資安健診' },
+  { name: '資安健診', nameEn: 'Security Health Checkup', nameJa: 'セキュリティ健診', url: 'health.html', logo: null, tag: '資安健診' },
 ];
 /* 代理品牌 logo(對齊 partners.html 的 logo 路徑,從 admin/ 底下引用要加 ../)
    TODO:目前只到「品牌」這層,但導入方案實務上常常是某品牌底下的某個產品(不是品牌本身)。
@@ -382,9 +382,10 @@ const SUPPORTED_LANGS = [
   { code: 'ja', label: '日本語' },
 ];
 
-/* ── 內容語系:每篇內容自己決定要出現在官網哪些語系(可複選)。
-   跟上面的「翻譯」是兩件事:語系決定「這篇在哪個語系的官網出現」,翻譯是「同一篇在其他語系怎麼顯示」。
-   舊資料沒有這個欄位,一律當作只出現在繁中。 */
+/* ── 內容語系:每篇內容只屬於一個語系,只出現在那個語系的官網(2026-12-08 決定單選)。
+   英文版、日文版要另外新增一篇,所以某些文章可以只有中文、某些語系不出現。
+   資料存成 langs:['zh'] 這種只有一個值的陣列,之後要改回複選不用轉資料。
+   舊資料沒有這個欄位,一律當作中文。 */
 const CONTENT_LANGS = [
   { code: 'zh', label: '中文' },
   { code: 'en', label: '英文' },
@@ -393,18 +394,20 @@ const CONTENT_LANGS = [
 function langsOf(item) { return (item && Array.isArray(item.langs) && item.langs.length) ? item.langs : ['zh']; }
 function langLabel(code) { const l = CONTENT_LANGS.find(x => x.code === code); return l ? l.label : code; }
 function langChipsHtml(codes, cls) { return codes.map(c => `<span class="${cls}">${escapeHtml(langLabel(c))}</span>`).join(''); }
-/* 表單上的語系欄位:一排 checkbox,至少要勾一個 */
+/* 表單上的語系欄位:一排 radio,單選 */
+let langFieldSeq = 0;
 function createLangField(root, initial, onChange) {
-  const picked = new Set(initial && initial.length ? initial : ['zh']);
+  let picked = (initial && initial[0]) || 'zh';
+  const name = 'lang' + (++langFieldSeq);
   root.innerHTML = `<div class="choice-group">${CONTENT_LANGS.map(l =>
-    `<label class="checkbox-row"><input type="checkbox" value="${l.code}"${picked.has(l.code) ? ' checked' : ''} /><span>${l.label}</span></label>`).join('')}</div>`;
+    `<label class="radio-row"><input type="radio" name="${name}" value="${l.code}"${picked === l.code ? ' checked' : ''} /><span>${l.label}</span></label>`).join('')}</div>`;
   root.addEventListener('change', e => {
-    const cb = e.target.closest('input[type=checkbox]');
-    if (!cb) return;
-    cb.checked ? picked.add(cb.value) : picked.delete(cb.value);
+    const r = e.target.closest('input[type=radio]');
+    if (!r) return;
+    picked = r.value;
     if (onChange) onChange(get());
   });
-  function get() { return CONTENT_LANGS.map(l => l.code).filter(c => picked.has(c)); }
+  function get() { return [picked]; }
   return { get };
 }
 /* 存檔前檢查:沒勾任何語系就擋下 */

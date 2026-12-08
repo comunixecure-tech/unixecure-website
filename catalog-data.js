@@ -1131,7 +1131,8 @@ window.UX_CATALOG = {
      "soon": true
     }
    ],
-   "logoDark": "assets/products/LUCAS-white.svg"
+   "logoDark": "assets/products/LUCAS-white.svg",
+   "href": "lucas.html"
   },
   {
    "id": "raven",
@@ -1187,7 +1188,8 @@ window.UX_CATALOG = {
      "url": "https://www.cio.com.tw/?p=61289"
     }
    ],
-   "logoDark": "assets/products/SRMAS-white.svg"
+   "logoDark": "assets/products/SRMAS-white.svg",
+   "href": "srmas.html"
   },
   {
    "id": "uberagent",
@@ -1371,7 +1373,8 @@ window.UX_CATALOG = {
      "url": "https://uanalyze.com.tw/articles/6549334352"
     }
    ],
-   "logoDark": "ds/unixecure-logo-white.png"
+   "logoDark": "ds/unixecure-logo-white.png",
+   "href": "health.html"
   },
   {
    "id": "pentest",

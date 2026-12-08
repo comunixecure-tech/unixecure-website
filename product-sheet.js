@@ -4,6 +4,7 @@
   var SHEET_ID = '10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8';
   var GID = '2037813989';
   var OK_STATUS = ['待審核', '完成'];
+  var PAGE_LANG = '中'; /* 試算表「語系」欄的值：中／英／日，之後做英日文版時依頁面語系切換 */
   var URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&gid=' + GID;
   var MARK = /^\s*(?:\d+[.、．)](?!\d)|[-•・])\s*/;
 
@@ -187,6 +188,15 @@
     if (heading) setText($('.prod-h2', s), heading);
     if (lead) setText($('.prod-features__lead', s), lead);
     var acc = $('.prod-acc', s);
+    /* 沒有配圖的產品頁用橫排卡片（.prod-features__grid），沒有手風琴 */
+    if (!acc) {
+      var grid = $('.prod-features__grid', s);
+      if (grid) rebuild(grid, items, function (node, it) {
+        setText($('.prod-feat__title', node), it.title);
+        setText($('.prod-feat__desc', node), it.desc);
+      });
+      return;
+    }
     rebuild(acc, items, function (node, it, i) {
       setText($('.prod-acc__title', node), it.title);
       setText($('.prod-acc__desc', node), it.desc);
@@ -290,10 +300,12 @@
   function apply(rows) {
     var head = rows[0] || [];
     function col(name) { return head.indexOf(name); }
-    var iCode = col('產品代號'), iStatus = col('狀態');
+    var iCode = col('產品代號'), iStatus = col('狀態'), iLang = col('語系');
     if (iCode < 0 || iStatus < 0) return;
+    /* 同一個產品每個語系各一列；官網目前只有中文，所以只吃語系是「中」的列（沒有語系欄或留空也當中文） */
     var hit = rows.slice(1).filter(function (r) {
-      return (r[iCode] || '').trim() === code && OK_STATUS.indexOf((r[iStatus] || '').trim()) > -1;
+      var lang = iLang < 0 ? '' : (r[iLang] || '').trim();
+      return (r[iCode] || '').trim() === code && OK_STATUS.indexOf((r[iStatus] || '').trim()) > -1 && (!lang || lang === PAGE_LANG);
     })[0];
     if (!hit) return;
     function f(name) { var i = col(name); return i < 0 ? '' : clean(hit[i]); }

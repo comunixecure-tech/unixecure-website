@@ -59,7 +59,7 @@
   }
   function prod(id) {
     var p = UXC.PROD[id];
-    return UXC.tile(p, true);
+    return p ? UXC.tile(p, true) : ''; /* 後台下架或刪除的代理產品就不顯示 */
   }
 
   page.className = 'sc--' + s.id;

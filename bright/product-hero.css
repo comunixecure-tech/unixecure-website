@@ -1,0 +1,17 @@
+/* ════════════════════════════════════════════════════════════
+   自有產品內頁共用 Hero（SRMAS、LUCAS、資安健診）
+   沿用 heis.css 的 Hero 版型，代表色由 <body> 的 --pa / --pa2 / --pa-soft 帶入；
+   沒有產品截圖，右側放 hero-art.css 的抽象插畫
+   ════════════════════════════════════════════════════════════ */
+.prod-hero .heis-hero__grid{background-image:radial-gradient(color-mix(in srgb,var(--pa) 10%,transparent) 1px,transparent 1px)}
+[data-theme="dark"] .prod-hero .heis-hero__grid{background-image:radial-gradient(color-mix(in srgb,var(--pa) 24%,transparent) 1px,transparent 1px)}
+.prod-hero .heis-hero__glow2{background:radial-gradient(circle,color-mix(in srgb,var(--pa) 12%,transparent) 0%,transparent 70%)}
+.prod-hero .heis-hero__title em{color:var(--pa2)}
+[data-theme="dark"] .prod-hero .heis-hero__title em{color:var(--pa-soft)}
+[data-theme="dark"] .prod-hero .heis-hero__crumb a:hover{color:var(--pa-soft)}
+.prod-hero .heis-hero__shot{justify-content:center}
+.prod-hero .heis-hero__shot{padding-top:96px;padding-bottom:48px}
+.prod-hero .hero-art{width:min(440px,100%)}
+.prod-hero .hero-art__glow--amber{background:var(--pa)}
+/* 沒有標題的差異化優勢：說明文字直接當主文 */
+.prod-diff__row .prod-diff__desc:only-child{font-size:18px;color:#fff;line-height:1.8}

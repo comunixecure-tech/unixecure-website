@@ -19,7 +19,8 @@
       <p class="page-desc" id="metaHint">填寫左側欄位，右側會即時預覽官網呈現的樣子</p>
     </div>
 
-    <div class="page-tabs" id="langTabs">
+    <!-- 2026-12-08 改成每個語系各自一篇，翻譯頁籤先收起來（程式保留，之後要恢復拿掉 hidden 即可） -->
+    <div class="page-tabs" id="langTabs" hidden>
       <button type="button" class="page-tab lang-tab active" data-lang="zh">繁中</button>
       <button type="button" class="page-tab lang-tab" data-lang="en">EN<span class="lang-tab__dot" style="display:none"></span></button>
       <button type="button" class="page-tab lang-tab" data-lang="ja">日本語<span class="lang-tab__dot" style="display:none"></span></button>
@@ -115,7 +116,7 @@
             <label>語系 <span class="req">*</span></label>
             <div class="ff-control">
               <div id="langField"></div>
-              <p class="help">這篇要出現在官網哪些語系，可以複選</p>
+              <p class="help">這篇只會出現在選的語系，其他語系的版本要另外新增一篇</p>
             </div>
           </div>
           <div class="ff" id="solutionsField">
@@ -164,7 +165,10 @@
                   <option value="contact.html">聯絡我們</option>
                   <option value="raven.html">RAVEN 產品頁</option>
                   <option value="heis.html">HEIS 產品頁</option>
-                  <option value="partners.html">代理產品</option>
+                  <option value="srmas.html">SRMAS 產品頁</option>
+                  <option value="lucas.html">LUCAS 產品頁</option>
+                  <option value="health.html">資安健診服務頁</option>
+                  <option value="products.html?cat=agency">代理產品</option>
                 </select>
                 <input class="input" type="url" id="f_ctaUrl" placeholder="按鈕連結網址" />
               </div>
@@ -248,7 +252,10 @@ const params = new URLSearchParams(location.search);
 const editId = params.get('id');
 const existing = editId ? casesStore.getById(editId) : null;
 let slugTouched = !!existing;
-const langField = createLangField(document.getElementById('langField'), existing ? existing.langs : null);
+const langField = createLangField(document.getElementById('langField'), existing ? existing.langs : null, langs => {
+  /* 網址前綴跟著這篇的語系 */
+  document.getElementById('slugPrefix').textContent = `/${SLUG_LANG_PREFIX[langs[0]]}/cases/`;
+});
 attachMediaPicker(document.getElementById('f_cover'));
 const tagPicker = createTagPicker(document.getElementById('tagPicker'), existing ? existing.tags : [], () => renderPreview());
 const domainPicker = createDomainPicker(document.getElementById('domainPicker'), existing ? existing.domains : []);
@@ -402,6 +409,7 @@ TRANSLATABLE_FIELDS.forEach(f => {
 });
 
 populateFieldsForLang('zh');
+document.getElementById('slugPrefix').textContent = `/${SLUG_LANG_PREFIX[langField.get()[0]]}/cases/`;
 updateLangTabDots();
 
 /* 編輯模式帶入既有資料(不分語言的共用欄位;可翻譯欄位已經由上面的 content 帶入) */

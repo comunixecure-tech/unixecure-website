@@ -1,6 +1,6 @@
 /* 代理產品維護：列表（可拖曳排序）與編輯頁共用。
    種子資料取官網產品總覽的同一份（catalog-data.js 裡類別是「代理產品」的項目），
-   排序就是官網「代理產品」列表的顯示順序。Demo 只存在這台電腦的瀏覽器（localStorage），還沒接到前台。
+   排序就是官網「代理產品」列表的顯示順序，前台 catalog.js 會讀這份。Demo 只存在這台電腦的瀏覽器（localStorage）。
    需先載入 ../catalog-data.js、app.js、library.js。 */
 const AGENCY_KEY = 'ux_admin_agency_v1';
 const AGENCY_LINK_TYPES = [
