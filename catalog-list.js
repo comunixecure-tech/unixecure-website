@@ -9,8 +9,6 @@
   var cats = SCOPE ? D.cats.filter(function (c) { return SCOPE.indexOf(c.key) > -1; }) : D.cats;
   var catRow = document.getElementById('catChips').closest('.cat-filter');
   if (cats.length < 2 && catRow) catRow.style.display = 'none';
-  // 只列部分類別的頁面，在產品類別列右側放「看更多類別」連到所有產品組合
-  if (SCOPE && catRow) catRow.insertAdjacentHTML('beforeend', '<a class="cat-more" href="products.html">看更多類別 →</a>');
   var state = { q: UXC.param('q') || '', cats: new Set(), doms: new Set() };
   (UXC.param('cat') || '').split(',').filter(function (k) { return UXC.CAT[k] && (!SCOPE || SCOPE.indexOf(k) > -1); }).forEach(function (k) { state.cats.add(k); });
   (UXC.param('dom') || '').split(',').filter(function (k) { return UXC.DOM[k]; }).forEach(function (k) { state.doms.add(k); });
@@ -21,6 +19,8 @@
   document.getElementById('catChips').innerHTML = cats.map(function (c) {
     return '<button type="button" class="cat-chip cat-tag--' + c.key + '" data-cat="' + c.key + '">' + esc(c.name) + '<span class="cat-chip__n"></span></button>';
   }).join('');
+  // 只列部分類別的頁面，類別 chip 後面接「看更多類別」連到所有產品組合
+  if (SCOPE) document.getElementById('catChips').insertAdjacentHTML('beforeend', '<a class="cat-more" href="products.html">看更多類別 →</a>');
   document.getElementById('domChips').innerHTML = D.domains.map(function (d) {
     return '<button type="button" class="cat-chip" data-dom="' + d.key + '" title="' + esc(d.line) + '"><i class="fa-solid ' + d.icon + '"></i>' + esc(d.name) + '</button>';
   }).join('');

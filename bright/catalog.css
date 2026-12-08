@@ -303,7 +303,7 @@ a.dom-pill:hover{background:var(--b-indigo);color:#fff}
 /* 代理產品總頁：左邊標題、右邊八大防護領域環繞圖（深色卡片） */
 .agency-hero{display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:center;margin-bottom:24px}
 .agency-hero__orbit .hero-orbit{max-width:440px}
-.agency-hero__orbit .hero-orbit .hero-art__stage{border-radius:24px;padding:8px;background:radial-gradient(ellipse 52% 72% at 80% 22%,rgba(68,83,216,.60),transparent 64%),radial-gradient(ellipse 42% 58% at 4% 92%,rgba(245,183,49,.34),transparent 64%),radial-gradient(130% 110% at 72% 12%,#262e74 0%,#161a3a 46%,#0a0d20 100%);box-shadow:0 24px 56px -24px rgba(22,26,58,.6)}
+.agency-hero__orbit .hero-orbit .hero-art__stage{padding:8px}
 @media(max-width:980px){.agency-hero{grid-template-columns:1fr}.agency-hero__orbit{max-width:400px}}
 
 /* 頁首搜尋：平常只露放大鏡，點了才展開輸入框；有關鍵字時維持展開 */
@@ -323,7 +323,38 @@ a.dom-pill:hover{background:var(--b-indigo);color:#fff}
 @media (prefers-reduced-motion:reduce){.ux-search--collapse,.ux-search--collapse input{transition:none}}
 
 /* 產品類別列右側的「看更多類別」 */
-.cat-filter .cat-chips{flex:1}
-.cat-more{flex:none;font-size:13px;font-weight:600;color:var(--b-indigo);text-decoration:none;line-height:36px;white-space:nowrap}
+.cat-more{display:inline-flex;align-items:center;height:36px;padding:0 4px;font-size:14px;font-weight:600;color:var(--b-indigo);text-decoration:none;white-space:nowrap}
 .cat-more:hover{text-decoration:underline}
 [data-theme="dark"] .cat-more{color:#aab8f0}
+
+/* 產品總頁 hero：沿用原首頁宇宙圖配色，整塊深底白字，亮暗模式都一樣；右側插圖直接浮在底色上（2026-12-08） */
+html[data-theme] .cat-hero.cat-hero--space{
+  background:
+    radial-gradient(ellipse 52% 72% at 80% 22%, rgba(68,83,216,.60), transparent 64%),
+    radial-gradient(ellipse 42% 58% at 3% 92%, rgba(245,183,49,.30), transparent 64%),
+    radial-gradient(ellipse 38% 52% at 20% 58%, rgba(219,72,137,.20), transparent 66%),
+    radial-gradient(130% 110% at 72% 12%, #262e74 0%, #161a3a 46%, #0a0d20 100%);
+}
+html[data-theme] .cat-hero--space::before{background-image:radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px)}
+.cat-hero--space .page-hero__title{color:#fff}
+.cat-hero--space .page-hero__title em{color:#9db2ff}
+.cat-hero--space .page-hero__sub{color:rgba(255,255,255,.74)}
+.cat-hero--space .page-hero__count{color:rgba(255,255,255,.56)}
+.cat-hero--space .cat-filter__label{color:rgba(255,255,255,.64)}
+.cat-hero--space .cat-chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.88)}
+.cat-hero--space .cat-chip:hover{border-color:#9db2ff;color:#fff;background:rgba(255,255,255,.10)}
+.cat-hero--space .cat-chip.is-on{background:#4f6bea;border-color:#4f6bea;color:#fff}
+/* 類別 chip 在深底上：保留各類別色，用亮一點的字色 */
+.cat-hero--space .cat-chip[class*="cat-tag--"]{color:var(--cc-l,#fff);background:color-mix(in srgb,var(--cc-l) 14%,transparent);border-color:transparent}
+.cat-hero--space .cat-chip[class*="cat-tag--"]:hover{border-color:var(--cc-l);color:var(--cc-l)}
+.cat-hero--space .cat-tag--own{--cc-l:#AAB8F0}
+.cat-hero--space .cat-tag--service{--cc-l:#8FD474}
+.cat-hero--space .cat-tag--agency{--cc-l:#FFC766}
+.cat-hero--space .cat-tag--third{--cc-l:#CDA8EA}
+.cat-hero--space .cat-tag--invest{--cc-l:#F39CC2}
+.cat-hero--space .cat-chip[class*="cat-tag--"].is-on{background:color-mix(in srgb,var(--cc-l) 26%,transparent);border-color:var(--cc-l);color:#fff}
+.cat-hero--space .cat-clear,.cat-hero--space .cat-more{color:#9db2ff}
+.cat-hero--space .ux-search__btn{color:rgba(255,255,255,.8)}
+.cat-hero--space .ux-search--collapse .ux-search__btn:hover{color:#fff;background:rgba(255,255,255,.12)}
+.cat-hero--space .ux-search--collapse input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+.cat-hero--space .ux-search--collapse input::placeholder{color:rgba(255,255,255,.5)}
