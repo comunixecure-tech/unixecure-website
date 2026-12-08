@@ -185,3 +185,16 @@ tr.drop-after > td { box-shadow: inset 0 -2px 0 var(--btn-default); }
 .mock-tile__name{font-size:18px;font-weight:700;color:var(--ink)}
 .mock-tile__sub{font-size:14px;color:var(--ink-2);margin-top:4px}
 .mock-tile__doms{font-size:12px;color:var(--ink-3);margin-top:12px}
+
+/* 首頁輪播 */
+.theme-swatch{display:inline-block;width:32px;height:20px;border-radius:2px;vertical-align:middle;margin-right:8px}
+.theme-field{display:flex;flex-wrap:wrap;gap:var(--space-s) var(--space-m)}
+.theme-opt{display:inline-flex;align-items:center;gap:var(--space-xs);font:var(--weight-regular) var(--text-caption);color:var(--text-color);cursor:pointer}
+.theme-opt__sw{width:48px;height:32px;border-radius:var(--radius-btn)}
+.slide-preview.hero.hero--slides{min-height:0;height:280px;border-radius:var(--radius-card)}
+.slide-preview .hs-slide__inner{padding:24px 32px;gap:24px}
+.slide-preview .hs-slide__title{font-size:28px}
+.slide-preview .hs-slide__sub{font-size:14px;margin-top:12px}
+.slide-preview .hero__cta-row{margin-top:16px}
+.slide-preview .btn--primary{padding:8px 16px;font-size:14px}
+.slide-preview .hs-slide__art img{max-width:100%}

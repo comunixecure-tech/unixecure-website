@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>uniXecure 後台｜新增代理產品</title>
+<title>uniXecure 後台｜新增代理品牌</title>
 <link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/tokens.css" />
 <link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.css" />
 <link rel="stylesheet" href="../ds/colors_and_type.css" />
@@ -15,7 +15,7 @@
 <main class="content" hidden>
   <div class="sheet">
     <div class="page-head">
-      <div class="page-head-row"><h1 id="formTitle">新增代理產品</h1></div>
+      <div class="page-head-row"><h1 id="formTitle">新增代理品牌</h1></div>
       <p class="page-desc" id="metaHint">填寫左側欄位，右側會即時預覽官網呈現的樣子，新增的會排在列表最後</p>
     </div>
 
@@ -54,7 +54,7 @@
             <div class="ff-control"><input class="input" type="text" id="f_tag" placeholder="例如 曝險從端點到雲端一次看清" /></div>
           </div>
           <div class="ff">
-            <label>產品介紹</label>
+            <label>品牌介紹</label>
             <div class="ff-control"><textarea class="input" id="f_desc" rows="4" placeholder="2 到 3 句，說清楚解決什麼問題"></textarea></div>
           </div>
           <div class="ff">
@@ -76,7 +76,7 @@
             <label>旗下產品</label>
             <div class="ff-control">
               <div class="ff-stack" id="itemsList"></div>
-              <p class="help">旗下產品的介紹頁內容這版還不能在後台編輯</p>
+              <p class="help">旗下產品到<a href="agency-items.html" id="itemsLink">代理產品</a>管理</p>
             </div>
           </div>
         </div>
@@ -111,7 +111,7 @@
             <div class="preview-box"><div id="cardPreview"></div></div>
           </div>
           <div class="preview-stage" id="stageArticle">
-            <div class="preview-stage__label">產品介紹頁</div>
+            <div class="preview-stage__label">品牌介紹頁</div>
             <div class="preview-box"><div id="articlePreview"></div></div>
           </div>
         </div>
@@ -128,7 +128,7 @@
   </div>
 </main>
 
-<script>window.adminCrumbs = [{ label: '代理產品', href: 'agency.html' }, '新增代理產品'];</script>
+<script>window.adminCrumbs = [{ label: '代理品牌', href: 'agency.html' }, /[?&]id=/.test(location.search) ? '編輯代理品牌' : '新增代理品牌'];</script>
 <script src="shell-config.js"></script>
 <script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/shell.js"></script>
 <script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>

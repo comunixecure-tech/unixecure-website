@@ -81,8 +81,9 @@
               <li><a href="health.html">資安健診</a></li>
               <li><a href="source-code.html">原始碼檢測</a></li>
               <li><a href="soc-mssp.html">SOC／MSSP 資安監控託管服務</a></li>
-              <li><a href="products.html?cat=agency">所有代理產品</a></li>
-              <li><a href="products.html?cat=own,service">所有自有產品與服務</a></li>
+              <li><a href="agency.html">所有代理產品</a></li>
+              <li><a href="own.html">所有自有產品與服務</a></li>
+              <li><a href="products.html">所有產品組合</a></li>
               <li><a href="solutions.html">解決方案</a></li>
             </ul>
           </div>
@@ -120,8 +121,8 @@
       const newsActive = newsGroup.includes(active);
       // 產品總覽同一頁，依網址帶的類別決定 Nav 亮「產品」還是「代理」
       const catParam = active === 'products' ? (new URLSearchParams(location.search).get('cat') || '') : '';
-      const agencyActive = active === 'partners' || (active === 'products' && catParam === 'agency');
-      const svcActive = active === 'products' && !agencyActive;
+      const agencyActive = active === 'agency' || active === 'partners' || (active === 'products' && catParam === 'agency');
+      const svcActive = active === 'own' || (active === 'products' && !agencyActive);
       const dropLink = (key, href, label) => `<a class="nav__drop-link" href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
       this.outerHTML = `
 <svg class="logo-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -184,7 +185,7 @@
     </a>
     <div class="nav__links">
       <div class="nav__item nav__item--drop">
-        <a class="nav__link" href="products.html?cat=own,service" aria-haspopup="true"${svcActive ? ' aria-current="page"' : ''}>產品</a>
+        <a class="nav__link" href="own.html" aria-haspopup="true"${svcActive ? ' aria-current="page"' : ''}>產品</a>
         <div class="nav__drop nav__drop--products">
           <a class="nav__drop-product" href="raven.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="RAVEN"><use href="#lg-raven"></use></svg><span class="nav__drop-pdesc">資安監控維運中心</span></a>
           <a class="nav__drop-product" href="heis.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="HEIS"><use href="#lg-heis"></use></svg><span class="nav__drop-pdesc">資安意識人因分析系統</span></a>
@@ -196,10 +197,11 @@
           <a class="nav__drop-link" href="source-code.html">原始碼檢測</a>
           <a class="nav__drop-link" href="soc-mssp.html">SOC／MSSP 資安監控託管服務</a>
           <div class="nav__drop-divider"></div>
-          <a class="nav__drop-link" href="products.html?cat=own,service">所有自有產品與服務</a>
+          <a class="nav__drop-link" href="own.html">所有自有產品與服務</a>
+          <a class="nav__drop-link" href="products.html">所有產品組合（含代理）</a>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="products.html?cat=agency"${agencyActive ? ' aria-current="page"' : ''}>代理</a></div>
+      <div class="nav__item"><a class="nav__link" href="agency.html"${agencyActive ? ' aria-current="page"' : ''}>代理</a></div>
       <div class="nav__item">${link('solutions', 'solutions.html', '解決方案')}</div>
       <div class="nav__item nav__item--drop">
         <a class="nav__link" href="newsroom.html" aria-haspopup="true"${newsActive ? ' aria-current="page"' : ''}>最新</a>
@@ -239,7 +241,7 @@
 </nav>
 <div class="nav__mobile" id="navMobile" aria-hidden="true">
   <div class="nav__mobile-body">
-    <a class="nav__m-label" href="products.html?cat=own,service">產品</a>
+    <a class="nav__m-label" href="own.html">產品</a>
     <a class="nav__m-link nav__m-sub" href="raven.html">RAVEN 資安監控維運中心</a>
     <a class="nav__m-link nav__m-sub" href="heis.html">HEIS 資安意識人因分析系統</a>
     <a class="nav__m-link nav__m-sub" href="srmas.html">SRMAS 系統資源監控暨告警系統</a>
@@ -248,8 +250,9 @@
     <a class="nav__m-link nav__m-sub" href="health.html">資安健診</a>
     <a class="nav__m-link nav__m-sub" href="source-code.html">原始碼檢測</a>
     <a class="nav__m-link nav__m-sub" href="soc-mssp.html">SOC／MSSP 資安監控託管服務</a>
+    <a class="nav__m-link nav__m-sub" href="products.html">所有產品組合（含代理）</a>
     <div class="nav__m-divider"></div>
-    <a class="nav__m-link" href="products.html?cat=agency">代理</a>
+    <a class="nav__m-link" href="agency.html">代理</a>
     <a class="nav__m-link" href="solutions.html">解決方案</a>
     <a class="nav__m-label" href="newsroom.html">最新</a>
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=news">新聞中心</a>

@@ -3,29 +3,105 @@
   var D = window.UX_CATALOG;
   var CAT = {}, DOM = {}, PROD = {};
 
-  /* 代理產品改用後台（admin/agency.html）存的內容與順序：只收已發布、沒在垃圾桶、語系有中文的。
-     Demo 階段後台只存在瀏覽器（localStorage），所以只有同一台電腦、同一個瀏覽器看得到；
-     沒動過後台就照 catalog-data.js。正式版改成讀後台 API */
-  try {
-    var saved = JSON.parse(localStorage.getItem('ux_admin_agency_v1') || 'null');
-    if (Array.isArray(saved)) {
-      var media = JSON.parse(localStorage.getItem('ux_admin_media_v1') || '[]');
-      var img = function (v) {
-        var hit = v && media.filter(function (m) { return m.path === v && m.data; })[0];
-        return hit ? hit.data : v;
-      };
-      var agency = saved.filter(function (x) {
-        return !x.trashed && x.status !== 'draft' && (!x.langs || !x.langs.length || x.langs.indexOf('zh') > -1);
-      }).map(function (x) {
-        var p = {}; Object.keys(x).forEach(function (k) { p[k] = x[k]; });
-        p.name = x.title || x.name; p.cat = 'agency'; p.dom = x.domains || x.dom || [];
-        p.caps = x.caps || []; p.links = x.links || [];
-        p.logo = img(x.logo); p.logoDark = x.logoDark ? img(x.logoDark) : '';
-        return p;
-      });
-      D.products = D.products.filter(function (p) { return p.cat !== 'agency'; }).concat(agency);
+  /* 代理品牌與產品：上線前以 Google 試算表的「代理品牌」「代理產品」分頁為準（2026-12-08 決定）。
+     列的順序就是官網顯示順序；狀態「待審核」「完成」才採用，「下架」會拿掉，其他狀態先沿用 catalog-data.js 的內容。
+     試算表沒有的品牌不顯示。讀到的內容先存在瀏覽器，下次開頁直接用，同時抓最新版，有變就重新整理一次。
+     正式上線後改讀後台（admin/agency.html、agency-items.html），這段換成後台 API */
+  var AG_SHEET = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&gid=';
+  var AG_GID = { brands: 3101, items: 3102 }, AG_CACHE = 'ux_sheet_agency_v1';
+  var OK = ['待審核', '完成'];
+  function parseCsv(text) {
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (c !== '\r') cell += c;
     }
-  } catch (e) { /* 讀不到就照原本資料 */ }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function table(rows) {
+    var head = (rows[0] || []).map(function (h) { return h.trim(); });
+    return rows.slice(1).map(function (r) { var o = {}; head.forEach(function (h, i) { o[h] = (r[i] || '').trim(); }); return o; });
+  }
+  function lines(v) { return (v || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
+  function mediaImg(v) {
+    try { var m = JSON.parse(localStorage.getItem('ux_admin_media_v1') || '[]').filter(function (x) { return x.path === v && x.data; })[0]; if (m) return m.data; } catch (e) {}
+    return v;
+  }
+  var LINK_TYPE = { '官網與文件': 'site', '型錄下載': 'pdf', '影片': 'video', '媒體報導': 'media' };
+  function clone(o) { return JSON.parse(JSON.stringify(o || {})); }
+  function applyAgency(raw) {
+    var domKey = {}; D.domains.forEach(function (d) { domKey[d.name] = d.key; });
+    var base = {}; D.products.forEach(function (p) { if (p.cat === 'agency') base[p.id] = p; });
+    var langOk = function (r) { return !r['語系'] || r['語系'] === '中'; };
+    var items = table(parseCsv(raw.items || '')).filter(function (r) { return r['品牌代號'] && r['產品代號'] && langOk(r); });
+    var seen = {}, out = [];
+    table(parseCsv(raw.brands || '')).forEach(function (r) {
+      var id = r['品牌代號'], st = r['狀態'];
+      if (!id || seen[id] || !langOk(r) || st === '下架') return;
+      var ok = OK.indexOf(st) > -1;
+      if (!ok && !base[id]) return;
+      seen[id] = 1;
+      var p = clone(base[id]);
+      if (ok) {
+        p.id = id; p.cat = 'agency';
+        p.name = r['品牌名稱'] || p.name || id;
+        if (r['產品／方案']) p.sub = r['產品／方案'];
+        if (r['一句話賣點']) p.tag = r['一句話賣點'];
+        if (r['品牌介紹']) p.desc = r['品牌介紹'];
+        if (r['核心能力']) p.caps = lines(r['核心能力']);
+        if (r['防護領域']) p.dom = r['防護領域'].split(/[、,，\s]+/).map(function (n) { return domKey[n]; }).filter(Boolean);
+        if (r['Logo']) p.logo = mediaImg(r['Logo']);
+        if (r['深色 Logo']) p.logoDark = mediaImg(r['深色 Logo']);
+        if (r['相關資源']) p.links = lines(r['相關資源']).map(function (l) {
+          var x = l.split('｜'), url = (x[2] || '').trim();
+          return url ? { type: LINK_TYPE[(x[0] || '').trim()] || 'site', label: (x[1] || '').trim(), url: url }
+            : { type: LINK_TYPE[(x[0] || '').trim()] || 'video', label: (x[1] || '').trim(), url: '', soon: true };
+        });
+      }
+      p.dom = p.dom || []; p.caps = p.caps || []; p.links = p.links || [];
+      var rows = items.filter(function (it) { return it['品牌代號'] === id && it['狀態'] !== '下架'; });
+      if (rows.length) {
+        var old = {}; (p.items || []).forEach(function (it) { old[it.id] = it; });
+        var groups = [];
+        p.items = rows.map(function (it) {
+          var o = clone(old[it['產品代號']]);
+          if (OK.indexOf(it['狀態']) < 0) return old[it['產品代號']] ? o : null;
+          o.id = it['產品代號']; o.name = it['產品名稱'] || o.name || o.id;
+          if (it['一句話說明']) o.sub = it['一句話說明'];
+          if (it['分類']) { o.group = it['分類']; if (groups.indexOf(it['分類']) < 0) groups.push(it['分類']); }
+          if (it['標籤']) o.tag = it['標籤'];
+          if (it['產品簡介']) {
+            var d = o.detail || {};
+            d.badge = it['標籤'] || d.badge || ''; d.lede = it['產品導言'] || d.lede || ''; d.intro = it['產品簡介'];
+            d.featuresLead = it['核心功能導言'] || d.featuresLead || '';
+            d.features = lines(it['核心功能']).map(function (l) { var i = l.indexOf('｜'); return i < 0 ? { title: l, desc: '' } : { title: l.slice(0, i).trim(), desc: l.slice(i + 1).trim() }; });
+            d.storyHtml = d.storyHtml || '';
+            o.detail = d;
+          }
+          return o;
+        }).filter(Boolean);
+        p.itemGroups = groups.map(function (g) { return { key: g, name: g }; });
+      }
+      out.push(p);
+    });
+    if (out.length) D.products = D.products.filter(function (p) { return p.cat !== 'agency'; }).concat(out);
+  }
+  var agCached = null;
+  try { agCached = localStorage.getItem(AG_CACHE); if (agCached) applyAgency(JSON.parse(agCached)); } catch (e) { /* 讀不到就照原本資料 */ }
+  if (window.fetch) {
+    var get = function (gid) { return fetch(AG_SHEET + gid).then(function (r) { if (!r.ok) throw r; return r.text(); }); };
+    Promise.all([get(AG_GID.brands), get(AG_GID.items)]).then(function (t) {
+      var next = JSON.stringify({ brands: t[0], items: t[1] });
+      if (next === agCached) return;
+      localStorage.setItem(AG_CACHE, next);
+      if (!sessionStorage.getItem('ux_ag_reloaded')) { sessionStorage.setItem('ux_ag_reloaded', '1'); location.reload(); }
+    }).catch(function () { /* 連不到試算表就用上次存的或原本資料 */ });
+  }
 
   D.cats.forEach(function (c, i) { CAT[c.key] = c; c.order = i; });
   D.products.sort(function (a, b) { return CAT[a.cat].order - CAT[b.cat].order; });

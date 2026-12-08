@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>產品總覽 · uniXecure 智慧資安科技</title>
+<title>所有產品組合 · uniXecure 智慧資安科技</title>
 <meta name="description" content="uniXecure 智慧資安科技的自研產品、代理品牌與資安服務，可依產品類別與防護領域篩選，找到適合的資安方案。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,10 +32,10 @@
 <header class="page-hero page-hero--list cat-hero cat-hero--tint">
   <div class="wrap">
     <div class="page-hero__titlerow">
-      <h1 class="page-hero__title">產品<em>總覽</em></h1>
+      <h1 class="page-hero__title">所有產品<em>組合</em></h1>
       <span class="page-hero__count" id="resultCount"></span>
     </div>
-    <p class="page-hero__sub">依產品類別或防護領域篩選，也能直接搜尋遇到的資安問題</p>
+    <p class="page-hero__sub">自有產品、資安服務和代理品牌一起看，依產品類別或防護領域篩選，也能直接搜尋遇到的資安問題</p>
     <div class="filter-bar">
       <div class="filter-bar__row">
         <div class="ux-search">
@@ -68,91 +68,8 @@
 
 <script src="catalog-data.js"></script>
 <script src="catalog.js"></script>
-<script>
-(function () {
-  var D = UXC.data, esc = UXC.esc;
-  var state = { q: UXC.param('q') || '', cats: new Set(), doms: new Set() };
-  (UXC.param('cat') || '').split(',').filter(function (k) { return UXC.CAT[k]; }).forEach(function (k) { state.cats.add(k); });
-  (UXC.param('dom') || '').split(',').filter(function (k) { return UXC.DOM[k]; }).forEach(function (k) { state.doms.add(k); });
+<script src="catalog-list.js"></script>
 
-  var kw = document.getElementById('kw');
-  kw.value = state.q;
-
-  document.getElementById('catChips').innerHTML = D.cats.map(function (c) {
-    return '<button type="button" class="cat-chip cat-tag--' + c.key + '" data-cat="' + c.key + '">' + esc(c.name) + '<span class="cat-chip__n"></span></button>';
-  }).join('');
-  document.getElementById('domChips').innerHTML = D.domains.map(function (d) {
-    return '<button type="button" class="cat-chip" data-dom="' + d.key + '" title="' + esc(d.line) + '"><i class="fa-solid ' + d.icon + '"></i>' + esc(d.name) + '</button>';
-  }).join('');
-
-  function hay(p) {
-    return [p.name, p.sub, p.tag, p.desc, p.caps.join(' '), UXC.CAT[p.cat].name,
-      p.dom.map(function (k) { return UXC.DOM[k].name; }).join(' ')].join(' ').toLowerCase();
-  }
-
-
-  function syncUrl() {
-    var q = new URLSearchParams();
-    if (state.q) q.set('q', state.q);
-    if (state.cats.size) q.set('cat', Array.from(state.cats).join(','));
-    if (state.doms.size) q.set('dom', Array.from(state.doms).join(','));
-    var s = q.toString();
-    history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
-  }
-
-  function inCats(p) { return !state.cats.size || state.cats.has(p.cat); }
-  function inDoms(p) { return !state.doms.size || p.dom.some(function (k) { return state.doms.has(k); }); }
-
-  // 另一組沒有對應產品的選項就藏起來，已選的保留，避免選了卻看不到
-  function syncChips() {
-    document.querySelectorAll('[data-cat]').forEach(function (b) {
-      var k = b.dataset.cat, n = D.products.filter(function (p) { return p.cat === k && inDoms(p); }).length;
-      b.classList.toggle('is-on', state.cats.has(k));
-      b.hidden = !n && !state.cats.has(k);
-      b.querySelector('.cat-chip__n').textContent = n;
-    });
-    document.querySelectorAll('[data-dom]').forEach(function (b) {
-      var k = b.dataset.dom, n = D.products.filter(function (p) { return p.dom.indexOf(k) > -1 && inCats(p); }).length;
-      b.classList.toggle('is-on', state.doms.has(k));
-      b.hidden = !n && !state.doms.has(k);
-    });
-  }
-
-  function render() {
-    syncChips();
-    var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-    var list = D.products.filter(function (p) {
-      return inCats(p) && inDoms(p) && terms.every(function (t) { return hay(p).indexOf(t) > -1; });
-    });
-    var active = state.q || state.cats.size || state.doms.size;
-    document.getElementById('clearBtn').hidden = !active;
-    document.getElementById('resultCount').textContent = '共 ' + list.length + ' 項';
-    document.getElementById('grid').innerHTML = list.length ? list.map(UXC.tile).join('')
-      : '<div class="cat-empty">找不到符合的產品，換個關鍵字或<button type="button" class="cat-clear" data-clear>清除條件</button>試試</div>';
-    syncUrl();
-  }
-
-  function clearAll() { state.q = ''; kw.value = ''; state.cats.clear(); state.doms.clear(); render(); }
-
-  // 在篩選區或列表的空白處點一下就重置
-  var zones = [document.querySelector('.cat-hero'), document.querySelector('.list-main')];
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-cat],[data-dom],[data-clear]');
-    if (!b) {
-      var blank = !e.target.closest('a,button,input,label,.b-tile') && zones.some(function (z) { return z.contains(e.target); });
-      if (blank && !String(window.getSelection())) clearAll();
-      return;
-    }
-    if (b.hasAttribute('data-clear')) return clearAll();
-    var set = b.dataset.cat ? state.cats : state.doms, key = b.dataset.cat || b.dataset.dom;
-    set.has(key) ? set.delete(key) : set.add(key);
-    render();
-  });
-  document.getElementById('clearBtn').addEventListener('click', clearAll);
-  kw.addEventListener('input', function () { state.q = kw.value.trim(); render(); });
-  render();
-})();
-</script>
 <site-back-to-top></site-back-to-top>
 <script src="site-chrome.js"></script>
 </body>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>uniXecure 後台｜新增自有產品</title>
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/tokens.css" />
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.css" />
+<link rel="stylesheet" href="../ds/colors_and_type.css" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+</head>
+<body data-page="own">
+
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row"><h1 id="formTitle">新增自有產品</h1></div>
+      <p class="page-desc" id="metaHint">填寫左側欄位，右側會即時預覽，新增的會排在列表最後</p>
+    </div>
+
+    <div class="col-split editor-split">
+      <form class="form-ll" onsubmit="return false">
+        <div class="section">
+          <div class="section-title">基本資訊</div>
+          <div class="ff"><label>產品代號 <span class="req">*</span></label><div class="ff-control"><input class="input" type="text" id="f_code" placeholder="例如 LUCAS" /><p class="help">英文縮寫，跟試算表的「產品代號」一樣</p></div></div>
+          <div class="ff"><label>類別</label><div class="ff-control"><select class="input input-native" id="f_cat"><option value="own">自研產品</option><option value="service">資安服務</option></select></div></div>
+          <div class="ff"><label>中文名稱</label><div class="ff-control"><input class="input" type="text" id="f_nameZh" /></div></div>
+          <div class="ff"><label>英文全名</label><div class="ff-control"><input class="input" type="text" id="f_nameEn" /></div></div>
+          <div class="ff"><label>產品頁網址</label><div class="ff-control"><input class="input" type="text" id="f_href" placeholder="例如 lucas.html" /></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">產品頁文案</div>
+          <div id="copyFields"></div>
+        </div>
+        <div class="section">
+          <div class="section-title">分類</div>
+          <div class="ff"><label>語系 <span class="req">*</span></label><div class="ff-control"><div id="langField"></div><p class="help">只會出現在選的語系，其他語系的版本要另外新增一筆</p></div></div>
+        </div>
+      </form>
+
+      <aside class="editor-preview">
+        <div class="section-head">
+          <div class="section-title">即時預覽</div>
+          <button type="button" class="btn btn-secondary btn-icon btn-sm" data-preview-expand title="放大預覽" aria-label="放大預覽"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+        </div>
+        <div class="preview-stages">
+          <div class="preview-stage" id="stageArticle">
+            <div class="preview-stage__label">產品頁</div>
+            <div class="preview-box"><div id="articlePreview"></div></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="sheet-footer">
+      <a class="btn btn-secondary" href="own.html"><i class="fa-solid fa-arrow-left"></i>返回列表</a>
+      <div class="right">
+        <button type="button" class="btn btn-secondary" id="draftBtn">儲存草稿</button>
+        <button type="button" class="btn btn-primary" id="publishBtn">發布</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>window.adminCrumbs = [{ label: '自有產品', href: 'own.html' }, /[?&]id=/.test(location.search) ? '編輯自有產品' : '新增自有產品'];</script>
+<script src="shell-config.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/shell.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
+<script src="../catalog-data.js"></script>
+<script src="app.js"></script>
+<script src="library.js"></script>
+<script src="own.js"></script>
+<script>initOwnEditor();</script>
+</body>
+</html>

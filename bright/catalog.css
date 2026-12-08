@@ -284,3 +284,9 @@ a.dom-pill:hover{background:var(--b-indigo);color:#fff}
 [class*="sc--"] .sf-dash{stroke:var(--sc)}
 [class*="sc--"] .sf-base{stroke:color-mix(in srgb,var(--sc) 22%,transparent)}
 [class*="sc--"] .sf-cue{color:var(--sc);border-color:color-mix(in srgb,var(--sc) 30%,transparent);box-shadow:0 4px 14px -4px color-mix(in srgb,var(--sc) 55%,transparent)}
+
+/* 代理產品總頁：左邊標題、右邊八大防護領域環繞圖（深色卡片） */
+.agency-hero{display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:center;margin-bottom:24px}
+.agency-hero__orbit .hero-orbit{max-width:440px}
+.agency-hero__orbit .hero-orbit .hero-art__stage{border-radius:24px;padding:8px;background:radial-gradient(ellipse 52% 72% at 80% 22%,rgba(68,83,216,.60),transparent 64%),radial-gradient(ellipse 42% 58% at 4% 92%,rgba(245,183,49,.34),transparent 64%),radial-gradient(130% 110% at 72% 12%,#262e74 0%,#161a3a 46%,#0a0d20 100%);box-shadow:0 24px 56px -24px rgba(22,26,58,.6)}
+@media(max-width:980px){.agency-hero{grid-template-columns:1fr}.agency-hero__orbit{max-width:400px}}

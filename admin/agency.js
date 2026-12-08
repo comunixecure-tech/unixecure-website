@@ -40,7 +40,7 @@ function initAgencyList() {
     $('dragHint').hidden = tab !== 'active' || !kw;
     const head = tab === 'trash'
       ? '<th style="width:112px">Logo</th><th>品牌名稱</th><th style="width:150px">刪除時間</th><th class="col-actions sticky-r" style="width:140px">操作</th>'
-      : '<th style="width:40px" aria-label="拖曳排序"></th><th class="num-col" style="width:64px">順序</th><th style="width:112px">Logo</th><th style="width:160px">品牌名稱</th><th>產品／方案</th><th style="width:150px">防護領域</th><th style="width:120px">語系</th><th style="width:96px">狀態</th><th class="col-actions sticky-r" style="width:112px">操作</th>';
+      : '<th style="width:40px" aria-label="拖曳排序"></th><th class="num-col" style="width:64px">順序</th><th style="width:112px">Logo</th><th style="width:160px">品牌名稱</th><th>產品／方案</th><th style="width:150px">防護領域</th><th class="num-col" style="width:80px">產品數</th><th style="width:120px">語系</th><th style="width:96px">狀態</th><th class="col-actions sticky-r" style="width:112px">操作</th>';
     $('table').querySelector('thead').innerHTML = `<tr>${head}</tr>`;
     const logo = d => d.logo ? `<img class="logo-cell" src="${escapeHtml(mediaSrc(d.logo))}" alt="" />` : LIST_DASH;
     $('table').querySelector('tbody').innerHTML = rows.length ? rows.map(d => {
@@ -54,11 +54,12 @@ function initAgencyList() {
         <td><span class="cell-title">${escapeHtml(d.title)}</span></td>
         <td>${d.sub ? escapeHtml(d.sub) : LIST_DASH}</td>
         <td>${cellTags(domainChipsHtml(d.domains, 1, LIST_TAG, LIST_DASH))}</td>
+        <td class="num-col">${itemCount(d.id) ? `<a class="row-action detail" href="agency-items.html?brand=${encodeURIComponent(d.id)}">${itemCount(d.id)}</a>` : LIST_DASH}</td>
         <td>${cellTags(langChipsHtml(langsOf(d), LIST_TAG))}</td>
         <td>${statusTagHtml(agencyStatus(d))}</td>
         <td class="col-actions sticky-r"><div class="row-actions"><a class="row-action action" href="agency-editor.html?id=${encodeURIComponent(d.id)}">編輯</a><span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span></div></td>
       </tr>`;
-    }).join('') : `<tr><td colspan="9" class="empty-state">${tab === 'trash' && !pool.length ? '垃圾桶是空的' : '找不到符合的代理產品'}</td></tr>`;
+    }).join('') : `<tr><td colspan="10" class="empty-state">${tab === 'trash' && !pool.length ? '垃圾桶是空的' : '找不到符合的代理品牌'}</td></tr>`;
   }
 
   /* 拖曳排序：放開時寫回儲存順序（垃圾桶裡的項目維持在原位置） */
@@ -129,9 +130,9 @@ function initAgencyEditor() {
   let links = existing && existing.links ? existing.links.map(l => ({ ...l })) : [];
 
   if (existing) {
-    document.title = 'uniXecure 後台｜編輯代理產品';
-    $('formTitle').textContent = '編輯代理產品';
-    const crumb = $('crumbCurrent'); if (crumb) crumb.textContent = '編輯代理產品';
+    document.title = 'uniXecure 後台｜編輯代理品牌';
+    $('formTitle').textContent = '編輯代理品牌';
+    const crumb = $('crumbCurrent'); if (crumb) crumb.textContent = '編輯代理品牌';
     $('f_title').value = existing.title || '';
     $('f_sub').value = existing.sub || '';
     $('f_logo').value = existing.logo || '';
@@ -140,7 +141,8 @@ function initAgencyEditor() {
     $('f_desc').value = existing.desc || '';
     $('f_caps').value = (existing.caps || []).join('\n');
     if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}，目前狀態：${STATUS_LABEL[agencyStatus(existing)]}`;
-    const items = existing.items || [];
+    const items = loadAgencyItems().filter(x => x.brand === existing.id && !x.trashed);
+    $('itemsLink').href = 'agency-items.html?brand=' + encodeURIComponent(existing.id);
     if (items.length) {
       $('itemsField').hidden = false;
       $('itemsList').innerHTML = items.map(it => `<div>${escapeHtml(it.name)}<span class="cell-dash">　${escapeHtml(it.sub || '')}</span></div>`).join('');
@@ -192,7 +194,7 @@ function initAgencyEditor() {
     $('articlePreview').innerHTML = `<div class="mock-article">
       <div class="mock-article__crumb">首頁 / 代理產品 / ${escapeHtml(d.title)}</div>
       <h2 class="mock-article__title">${escapeHtml(d.title) || '(尚未輸入品牌名稱)'}</h2>
-      <p class="mock-article__lead"><strong>${escapeHtml(d.tag) || '(尚未輸入一句話賣點)'}</strong><br />${escapeHtml(d.desc) || '(尚未輸入產品介紹)'}</p>
+      <p class="mock-article__lead"><strong>${escapeHtml(d.tag) || '(尚未輸入一句話賣點)'}</strong><br />${escapeHtml(d.desc) || '(尚未輸入品牌介紹)'}</p>
       ${d.caps.length ? `<div class="mock-article__h2">核心能力</div><div class="mock-article__tags">${d.caps.map(c => `<span class="mock-article__tag">${escapeHtml(c)}</span>`).join('')}</div>` : ''}
       ${d.links.length ? `<div class="mock-article__h2">相關資源</div><div class="mock-article__body"><ul>${d.links.map(l => `<li><a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a></li>`).join('')}</ul></div>` : ''}
     </div>`;
@@ -222,5 +224,175 @@ function initAgencyEditor() {
   $('draftBtn').addEventListener('click', () => save('draft'));
   $('publishBtn').addEventListener('click', () => save('published'));
   renderLinks();
+  renderPreview();
+}
+
+/* ══ 代理產品（品牌底下的產品）════════════════════════
+   每筆掛在一個品牌（brand＝品牌代號）底下，陣列順序＝同品牌內的顯示順序。
+   種子取 catalog-data.js 各品牌的 items。 */
+const AGENCY_ITEMS_KEY = 'ux_admin_agency_items_v1';
+function agencyItemsSeed() {
+  const out = [];
+  getCatalogProducts().filter(p => p.cat === 'agency').forEach(p => {
+    const groups = {}; (p.itemGroups || []).forEach(g => { groups[g.key] = g.name; });
+    (p.items || []).forEach(it => {
+      const d = it.detail || {};
+      out.push({
+        id: it.id, brand: p.id, name: it.name, sub: it.sub || '', group: groups[it.group] || it.group || '', tag: d.badge || it.tag || '',
+        lede: d.lede || '', intro: d.intro || '', featuresLead: d.featuresLead || '', features: d.features || [],
+        storyHtml: d.storyHtml || '', langs: ['zh'], status: 'published',
+        createdAt: '2026-11-01T09:00', updatedAt: '2026-11-01T09:00',
+      });
+    });
+  });
+  return out;
+}
+function loadAgencyItems() {
+  const raw = localStorage.getItem(AGENCY_ITEMS_KEY);
+  if (raw) { try { return JSON.parse(raw); } catch (e) { /* 壞掉就重來 */ } }
+  return agencyItemsSeed();
+}
+function saveAgencyItems(list) { localStorage.setItem(AGENCY_ITEMS_KEY, JSON.stringify(list)); }
+function itemCount(brandId) { return loadAgencyItems().filter(x => x.brand === brandId && !x.trashed).length; }
+function brandName(id) { const b = loadAgency().find(x => x.id === id); return b ? b.title : id; }
+
+function initAgencyItemList() {
+  let tab = 'active', kw = '', brand = new URLSearchParams(location.search).get('brand') || '';
+  const $ = id => document.getElementById(id);
+  const brands = loadAgency().filter(b => !b.trashed);
+  $('brandSel').innerHTML = '<option value="">全部品牌</option>' + brands.map(b => `<option value="${escapeHtml(b.id)}"${b.id === brand ? ' selected' : ''}>${escapeHtml(b.title)}</option>`).join('');
+  const hay = d => [d.name, d.sub, d.group, d.tag, d.lede, d.intro, brandName(d.brand)].join(' ').toLowerCase();
+
+  function render() {
+    const all = loadAgencyItems();
+    const pool = all.filter(d => (tab === 'trash' ? d.trashed : !d.trashed) && (!brand || d.brand === brand));
+    const rows = pool.filter(d => !kw || hay(d).includes(kw));
+    const canDrag = tab === 'active' && !kw && !!brand;
+    $('count').textContent = `共 ${rows.length} 筆`;
+    $('dragHint').hidden = tab !== 'active' || canDrag;
+    $('dragHint').textContent = kw ? '搜尋時不能拖曳排序，清空關鍵字再調整' : '先選一個品牌，才能拖曳調整該品牌內的產品順序';
+    const head = tab === 'trash'
+      ? '<th>產品名稱</th><th style="width:160px">品牌</th><th style="width:150px">刪除時間</th><th class="col-actions sticky-r" style="width:140px">操作</th>'
+      : '<th style="width:40px" aria-label="拖曳排序"></th><th class="num-col" style="width:64px">順序</th><th style="width:200px">產品名稱</th><th style="width:140px">品牌</th><th>一句話說明</th><th style="width:120px">分類</th><th style="width:96px">完整介紹</th><th style="width:96px">語系</th><th style="width:96px">狀態</th><th class="col-actions sticky-r" style="width:112px">操作</th>';
+    $('table').querySelector('thead').innerHTML = `<tr>${head}</tr>`;
+    $('table').querySelector('tbody').innerHTML = rows.length ? rows.map(d => {
+      if (tab === 'trash') return `<tr><td><span class="cell-title">${escapeHtml(d.name)}</span></td><td>${escapeHtml(brandName(d.brand))}</td><td>${escapeHtml(listDate((d.trashedAt || '').slice(0, 16)))}</td>
+        <td class="col-actions sticky-r"><div class="row-actions"><span class="row-action action" data-act="restore" data-id="${d.id}">還原</span><span class="row-action danger" data-act="purge" data-id="${d.id}">永久刪除</span></div></td></tr>`;
+      const order = pool.filter(x => x.brand === d.brand).indexOf(d) + 1;
+      return `<tr data-id="${d.id}"${canDrag ? ' draggable="true"' : ''}>
+        <td class="drag-cell"${canDrag ? ' title="拖曳調整順序"' : ''}>${canDrag ? '<i class="fa-solid fa-grip-vertical"></i>' : ''}</td>
+        <td class="num-col order-num">${order}</td>
+        <td><span class="cell-title">${escapeHtml(d.name)}</span></td>
+        <td>${escapeHtml(brandName(d.brand))}</td>
+        <td>${d.sub ? escapeHtml(d.sub) : LIST_DASH}</td>
+        <td>${d.group ? escapeHtml(d.group) : LIST_DASH}</td>
+        <td>${d.intro ? '<span class="tag tag-sm tag-green">已填</span>' : '<span class="tag tag-sm tag-gray">準備中</span>'}</td>
+        <td>${cellTags(langChipsHtml(langsOf(d), LIST_TAG))}</td>
+        <td>${statusTagHtml(d.status === 'draft' ? 'draft' : 'published')}</td>
+        <td class="col-actions sticky-r"><div class="row-actions"><a class="row-action action" href="agency-item-editor.html?id=${encodeURIComponent(d.id)}">編輯</a><span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span></div></td>
+      </tr>`;
+    }).join('') : `<tr><td colspan="10" class="empty-state">${tab === 'trash' && !pool.length ? '垃圾桶是空的' : '找不到符合的代理產品'}</td></tr>`;
+    $('addBtn').href = 'agency-item-editor.html' + (brand ? '?brand=' + encodeURIComponent(brand) : '');
+  }
+
+  let dragId = null;
+  const tbody = $('table').querySelector('tbody');
+  const clearMarks = () => tbody.querySelectorAll('.drop-before, .drop-after').forEach(r => r.classList.remove('drop-before', 'drop-after'));
+  tbody.addEventListener('dragstart', e => { const tr = e.target.closest('tr[data-id]'); if (!tr) return; dragId = tr.dataset.id; tr.classList.add('is-dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragId); });
+  tbody.addEventListener('dragover', e => { const tr = e.target.closest('tr[data-id]'); if (!tr || !dragId) return; e.preventDefault(); clearMarks(); const r = tr.getBoundingClientRect(); if (tr.dataset.id !== dragId) tr.classList.add(e.clientY < r.top + r.height / 2 ? 'drop-before' : 'drop-after'); });
+  tbody.addEventListener('dragend', () => { dragId = null; clearMarks(); tbody.querySelectorAll('.is-dragging').forEach(r => r.classList.remove('is-dragging')); });
+  tbody.addEventListener('drop', e => {
+    const tr = e.target.closest('tr[data-id]'); if (!tr || !dragId) return; e.preventDefault();
+    const before = tr.classList.contains('drop-before'), targetId = tr.dataset.id;
+    if (targetId !== dragId) {
+      const list = loadAgencyItems(), from = list.findIndex(x => x.id === dragId), [item] = list.splice(from, 1);
+      let to = list.findIndex(x => x.id === targetId); if (!before) to += 1;
+      list.splice(to, 0, item); saveAgencyItems(list);
+    }
+    dragId = null; render();
+  });
+  tbody.addEventListener('click', async e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const list = loadAgencyItems(), d = list.find(x => x.id === b.dataset.id); if (!d) return;
+    if (b.dataset.act === 'trash') {
+      if (!await kitConfirm({ title: `確定要刪除「${d.name}」嗎？`, desc: '會先移到垃圾桶，之後還可以還原', okText: '刪除', danger: true })) return;
+      d.trashed = true; d.trashedAt = new Date().toISOString();
+    }
+    if (b.dataset.act === 'restore') { d.trashed = false; d.trashedAt = null; }
+    if (b.dataset.act === 'purge') {
+      if (!await kitConfirm({ title: `確定要永久刪除「${d.name}」嗎？`, desc: '永久刪除後無法復原', okText: '永久刪除', danger: true })) return;
+      list.splice(list.indexOf(d), 1);
+    }
+    saveAgencyItems(list); render();
+  });
+  $('kw').addEventListener('input', e => { kw = e.target.value.trim().toLowerCase(); render(); });
+  $('brandSel').addEventListener('change', e => { brand = e.target.value; render(); });
+  document.querySelector('.page-tabs').addEventListener('click', e => {
+    const t = e.target.closest('[data-tab]'); if (!t || t.dataset.tab === tab) return;
+    tab = t.dataset.tab;
+    document.querySelectorAll('.page-tab').forEach(x => x.classList.toggle('active', x === t));
+    $('trashDesc').hidden = tab !== 'trash'; $('actions').hidden = tab === 'trash';
+    render();
+  });
+  render();
+}
+
+function initAgencyItemEditor() {
+  const $ = id => document.getElementById(id);
+  const qs = new URLSearchParams(location.search);
+  const editId = qs.get('id');
+  const existing = editId ? loadAgencyItems().find(x => x.id === editId) : null;
+  const brands = loadAgency().filter(b => !b.trashed);
+  const curBrand = existing ? existing.brand : (qs.get('brand') || '');
+  $('f_brand').innerHTML = '<option value="">選擇品牌</option>' + brands.map(b => `<option value="${escapeHtml(b.id)}"${b.id === curBrand ? ' selected' : ''}>${escapeHtml(b.title)}</option>`).join('');
+  if (existing) {
+    document.title = 'uniXecure 後台｜編輯代理產品';
+    $('formTitle').textContent = '編輯代理產品';
+    ['name', 'sub', 'group', 'tag', 'lede', 'intro', 'featuresLead'].forEach(k => { $('f_' + k).value = existing[k] || ''; });
+    $('f_features').value = (existing.features || []).map(f => f.title + '｜' + f.desc).join('\n');
+    $('storyNote').hidden = !existing.storyHtml;
+    if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}`;
+  }
+  const langField = createLangField($('langField'), existing ? existing.langs : null);
+  function currentData() {
+    const features = $('f_features').value.split('\n').map(x => x.trim()).filter(Boolean).map(line => {
+      const i = line.indexOf('｜'); return i < 0 ? { title: line, desc: '' } : { title: line.slice(0, i).trim(), desc: line.slice(i + 1).trim() };
+    });
+    const d = { ...(existing || {}), brand: $('f_brand').value, features, langs: langField.get() };
+    ['name', 'sub', 'group', 'tag', 'lede', 'intro', 'featuresLead'].forEach(k => { d[k] = $('f_' + k).value.trim(); });
+    return d;
+  }
+  function renderPreview() {
+    const d = currentData();
+    $('articlePreview').innerHTML = `<div class="mock-article">
+      <div class="mock-article__crumb">首頁 / 代理 / ${escapeHtml(d.brand ? brandName(d.brand) : '(品牌)')}</div>
+      <span class="mock-article__tag">${escapeHtml(d.tag || d.group || '標籤')}</span>
+      <h2 class="mock-article__title">${escapeHtml(d.name) || '(尚未輸入產品名稱)'}${d.sub ? ' － ' + escapeHtml(d.sub) : ''}</h2>
+      ${d.lede ? `<p class="mock-article__lead">${escapeHtml(d.lede)}</p>` : ''}
+      ${d.intro ? `<div class="mock-article__h2">產品簡介</div><div class="mock-article__body"><p>${escapeHtml(d.intro)}</p></div>` : '<p class="mock-article__lead">沒有產品簡介時，官網會顯示「完整介紹準備中」</p>'}
+      ${d.features.length ? `<div class="mock-article__h2">核心功能</div>${d.featuresLead ? `<p class="mock-article__lead">${escapeHtml(d.featuresLead)}</p>` : ''}<div class="mock-article__body"><ul>${d.features.map(f => `<li><strong>${escapeHtml(f.title)}</strong>　${escapeHtml(f.desc)}</li>`).join('')}</ul></div>` : ''}
+    </div>`;
+  }
+  document.querySelector('form').addEventListener('input', renderPreview);
+  document.querySelector('form').addEventListener('change', renderPreview);
+  function save(status) {
+    const d = currentData();
+    if (!d.brand) { alert('請先選擇品牌'); return; }
+    if (!d.name) { alert('請先輸入產品名稱'); return; }
+    if (!langsOk(d.langs)) return;
+    d.status = status; d.updatedAt = new Date().toISOString();
+    const list = loadAgencyItems();
+    if (existing) list[list.findIndex(x => x.id === existing.id)] = d;
+    else {
+      let id = slugify(d.name) || 'item', n = 2;
+      while (list.some(x => x.id === id)) id = `${slugify(d.name) || 'item'}-${n++}`;
+      d.id = id; d.createdAt = d.updatedAt; list.push(d);
+    }
+    saveAgencyItems(list);
+    location.href = 'agency-items.html?brand=' + encodeURIComponent(d.brand);
+  }
+  $('draftBtn').addEventListener('click', () => save('draft'));
+  $('publishBtn').addEventListener('click', () => save('published'));
+  $('backBtn').href = 'agency-items.html' + (curBrand ? '?brand=' + encodeURIComponent(curBrand) : '');
   renderPreview();
 }

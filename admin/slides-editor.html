@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>uniXecure 後台｜新增輪播</title>
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/tokens.css" />
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.css" />
+<link rel="stylesheet" href="../ds/colors_and_type.css" />
+<link rel="stylesheet" href="../bright/home-slides.css" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+</head>
+<body data-page="slides">
+
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row"><h1 id="formTitle">新增輪播</h1></div>
+      <p class="page-desc" id="metaHint">填寫左側欄位，右側會即時預覽，新增的會排在最後</p>
+    </div>
+
+    <div class="col-split editor-split">
+      <form class="form-ll" onsubmit="return false">
+        <div class="section">
+          <div class="section-title">文案</div>
+          <div class="ff"><label>標題 <span class="req">*</span></label><div class="ff-control"><input class="input" type="text" id="f_title" placeholder="例如 資訊安全治理" /><p class="help">建議 12 字內</p></div></div>
+          <div class="ff"><label>標題第二行</label><div class="ff-control"><input class="input" type="text" id="f_em" placeholder="例如 首選廠商" /><p class="help">選填，會加底線強調</p></div></div>
+          <div class="ff"><label>副標</label><div class="ff-control"><textarea class="input" id="f_sub" rows="3"></textarea><p class="help">建議 40 字內</p></div></div>
+          <div class="ff"><label>按鈕文字</label><div class="ff-control"><input class="input" type="text" id="f_ctaText" placeholder="例如 聯絡我們" /><p class="help">選填，沒填就不顯示按鈕</p></div></div>
+          <div class="ff"><label>按鈕連結</label><div class="ff-control"><input class="input" type="text" id="f_ctaHref" placeholder="例如 contact.html 或 https://…" /></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">視覺</div>
+          <div class="ff"><label>底色</label><div class="ff-control"><div class="theme-field" id="themeField"></div></div></div>
+          <div class="ff"><label>右側插圖</label><div class="ff-control"><input class="input" type="text" id="f_art" /><p class="help">選填，沒有插圖時文字靠左、底色撐滿整張</p></div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">播放設定</div>
+          <div class="ff"><label>上架時間</label><div class="ff-control"><input class="input" type="datetime-local" id="f_startAt" /><p class="help">選填，沒填就是發布後立刻播放</p></div></div>
+          <div class="ff"><label>下架時間</label><div class="ff-control"><input class="input" type="datetime-local" id="f_endAt" /><p class="help">選填，沒填就一直播放</p></div></div>
+          <div class="ff"><label>語系 <span class="req">*</span></label><div class="ff-control"><div id="langField"></div><p class="help">只會出現在選的語系，其他語系的版本要另外新增一張</p></div></div>
+        </div>
+      </form>
+
+      <aside class="editor-preview">
+        <div class="section-head">
+          <div class="section-title">即時預覽</div>
+          <button type="button" class="btn btn-secondary btn-icon btn-sm" data-preview-expand title="放大預覽" aria-label="放大預覽"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+        </div>
+        <div class="preview-stages"><div class="preview-stage"><div class="preview-stage__label">首頁輪播</div><div class="preview-box"><div id="slidePreview"></div></div></div></div>
+      </aside>
+    </div>
+
+    <div class="sheet-footer">
+      <a class="btn btn-secondary" href="slides.html"><i class="fa-solid fa-arrow-left"></i>返回列表</a>
+      <div class="right">
+        <button type="button" class="btn btn-secondary" id="draftBtn">儲存草稿</button>
+        <button type="button" class="btn btn-primary" id="publishBtn">發布</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>window.adminCrumbs = [{ label: '首頁輪播', href: 'slides.html' }, /[?&]id=/.test(location.search) ? '編輯輪播' : '新增輪播'];</script>
+<script src="shell-config.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/shell.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
+<script src="../home-slides.js"></script>
+<script src="app.js"></script>
+<script src="library.js"></script>
+<script src="slides.js"></script>
+<script>initSlideEditor();</script>
+</body>
+</html>

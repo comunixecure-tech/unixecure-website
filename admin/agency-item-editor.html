@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>uniXecure 後台｜新增代理產品</title>
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/tokens.css" />
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.css" />
+<link rel="stylesheet" href="../ds/colors_and_type.css" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+</head>
+<body data-page="agency-items">
+
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row"><h1 id="formTitle">新增代理產品</h1></div>
+      <p class="page-desc" id="metaHint">填寫左側欄位，右側會即時預覽，新增的會排在該品牌最後</p>
+    </div>
+
+    <div class="col-split editor-split">
+      <form class="form-ll" onsubmit="return false">
+        <div class="section">
+          <div class="section-title">基本資訊</div>
+          <div class="ff">
+            <label>所屬品牌 <span class="req">*</span></label>
+            <div class="ff-control"><select class="input input-native" id="f_brand"></select></div>
+          </div>
+          <div class="ff">
+            <label>產品名稱 <span class="req">*</span></label>
+            <div class="ff-control"><input class="input" type="text" id="f_name" placeholder="例如 InsightIDR" /></div>
+          </div>
+          <div class="ff">
+            <label>一句話說明</label>
+            <div class="ff-control"><input class="input" type="text" id="f_sub" placeholder="例如 XDR + SIEM 解決方案" /></div>
+          </div>
+          <div class="ff">
+            <label>分類</label>
+            <div class="ff-control">
+              <input class="input" type="text" id="f_group" placeholder="例如 雲端安全" />
+              <p class="help">品牌頁用來分組篩選，同一品牌有兩種以上分類才會出現篩選按鈕</p>
+            </div>
+          </div>
+          <div class="ff">
+            <label>標籤</label>
+            <div class="ff-control"><input class="input" type="text" id="f_tag" placeholder="例如 終端資料安全" /></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">介紹文案</div>
+          <div class="ff">
+            <label>產品導言</label>
+            <div class="ff-control"><textarea class="input" id="f_lede" rows="3" placeholder="1 到 2 句，放在產品名稱下面"></textarea></div>
+          </div>
+          <div class="ff">
+            <label>產品簡介</label>
+            <div class="ff-control">
+              <textarea class="input" id="f_intro" rows="5"></textarea>
+              <p class="help">沒填的話，官網這個產品會顯示「完整介紹準備中」</p>
+            </div>
+          </div>
+          <div class="ff">
+            <label>核心功能導言</label>
+            <div class="ff-control"><input class="input" type="text" id="f_featuresLead" /></div>
+          </div>
+          <div class="ff">
+            <label>核心功能</label>
+            <div class="ff-control">
+              <textarea class="input" id="f_features" rows="6" placeholder="使用者行為分析｜建立使用者與實體行為基準…"></textarea>
+              <p class="help">一行一項，格式是「標題｜說明」</p>
+              <p class="help" id="storyNote" hidden>這個產品還有一段圖文內容，這版保留原樣，不在這裡編輯</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">分類</div>
+          <div class="ff">
+            <label>語系 <span class="req">*</span></label>
+            <div class="ff-control">
+              <div id="langField"></div>
+              <p class="help">只會出現在選的語系，其他語系的版本要另外新增一筆</p>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <aside class="editor-preview">
+        <div class="section-head">
+          <div class="section-title">即時預覽</div>
+          <button type="button" class="btn btn-secondary btn-icon btn-sm" data-preview-expand title="放大預覽" aria-label="放大預覽"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+        </div>
+        <div class="preview-stages">
+          <div class="preview-stage" id="stageArticle">
+            <div class="preview-stage__label">產品介紹</div>
+            <div class="preview-box"><div id="articlePreview"></div></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="sheet-footer">
+      <a class="btn btn-secondary" id="backBtn" href="agency-items.html"><i class="fa-solid fa-arrow-left"></i>返回列表</a>
+      <div class="right">
+        <button type="button" class="btn btn-secondary" id="draftBtn">儲存草稿</button>
+        <button type="button" class="btn btn-primary" id="publishBtn">發布</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>window.adminCrumbs = [{ label: '代理產品', href: 'agency-items.html' }, /[?&]id=/.test(location.search) ? '編輯代理產品' : '新增代理產品'];</script>
+<script src="shell-config.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/shell.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
+<script src="../catalog-data.js"></script>
+<script src="app.js"></script>
+<script src="library.js"></script>
+<script src="agency.js"></script>
+<script>initAgencyItemEditor();</script>
+</body>
+</html>

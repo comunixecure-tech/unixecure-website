@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="bright/content-cards.css" />
 <link rel="stylesheet" href="bright/list-page.css" />
 <link rel="stylesheet" href="bright/hero-art.css" />
-<link rel="stylesheet" href="bright/hero-orbit.css" />
+<link rel="stylesheet" href="bright/home-slides.css" />
 <script src="image-slot.js"></script>
   <style>
     /* CTA 漸層由 bright/sections.css .cases-sec + .cta 統一管理 */
@@ -53,62 +53,27 @@
   <!-- ════════════════ PRODUCT LOGO SPRITE (currentColor wordmark + red accent) ════════════════ -->
   <site-nav></site-nav>
 
-  <!-- ════════════════ HERO ════════════════ -->
-  <header class="hero hero--aurora" id="top">
-    <div class="hero__bg"></div>
-    <div class="wrap">
-      <div class="hero__grid">
-
-        <!-- left -->
-        <div class="hero__copy" data-stagger>
-
-
-          <p style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.03em;color:#b45309;background:#fef3c7;border:1px solid #fde68a;border-radius:6px;padding:4px 10px;margin-bottom:12px;">
-            <i class="fa-solid fa-triangle-exclamation"></i> 此為測試站台，非真實官網
-          </p>
-
-          <h1 class="hero__title">
-            資訊安全治理<br />
-            <span class="underline">首選廠商</span>
-          </h1>
-
-          <p class="hero__sub">
-            <strong>智慧資安科技 uniXecure</strong>，具備首屈一指國內外資安產品、身經百戰資安專家團隊、
-            高效合規的資訊安全流程。
-          </p>
-
-          <div class="hero__cta-row">
-            <a class="btn btn--primary" href="contact.html">聯絡我們 <span class="arrow">→</span></a>
-            
-          </div>
-
-          <div class="hero__trust">
-            <span>通過國際認證</span>
-            <span class="hero__trust-divider"></span>
-            <div class="hero__trust-certs">
-              <span class="hero__trust-cert">ISO <b>27001</b></span>
-              <span class="hero__trust-cert">ISO <b>27701</b></span>
-              <span class="hero__trust-cert">ISO <b>20000</b></span>
-              <span class="hero__trust-cert">G-SOC <b>2.0</b></span>
-            </div>
-          </div>
+  <!-- ════════════════ HERO：首頁輪播（內容由後台「首頁輪播」管理，home-slides.js 產生）════════════════ -->
+  <header class="hero hero--slides" id="top" aria-roledescription="carousel" aria-label="首頁輪播">
+    <div class="hs-track"></div>
+    <div class="wrap hs-bar">
+      <div class="hs-bar__left">
+      <p class="hs-test-badge"><i class="fa-solid fa-triangle-exclamation"></i> 此為測試站台，非真實官網</p>
+      <div class="hero__trust">
+        <span>通過國際認證</span>
+        <span class="hero__trust-divider"></span>
+        <div class="hero__trust-certs">
+          <span class="hero__trust-cert">ISO <b>27001</b></span>
+          <span class="hero__trust-cert">ISO <b>27701</b></span>
+          <span class="hero__trust-cert">ISO <b>20000</b></span>
+          <span class="hero__trust-cert">G-SOC <b>2.0</b></span>
         </div>
-
-        <!-- right: bespoke abstract art piece — a faceted gem drifting amid orbit rings and light-trails -->
-        <div class="hero__visual reveal">
-          <div class="hero-art hero-art--home hero-orbit" role="group" aria-label="八大防護領域">
-            <div class="hero-art__stage">
-              <svg class="ho__rings" id="hoRings" viewBox="0 0 100 100" aria-hidden="true">
-                <circle class="ho__ring ho__ring--dash" cx="50" cy="50" r="22" />
-                <circle class="ho__ring" cx="50" cy="50" r="36" />
-                <circle class="ho__ring ho__ring--dash ho__ring--rev" cx="50" cy="50" r="46" />
-              </svg>
-              <div class="ho__core"><span class="ho__hex"></span><img src="ds/unixecure-logo-white.png" alt="uniXecure 智慧資安科技" /></div>
-              <div class="ho__nodes" id="hoNodes"></div>
-            </div>
-          </div>
-        </div>
-
+      </div>
+      </div>
+      <div class="hs-ctrl">
+        <button type="button" class="hs-arrow" data-dir="prev" aria-label="上一張"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="hs-dots"></div>
+        <button type="button" class="hs-arrow" data-dir="next" aria-label="下一張"><i class="fa-solid fa-chevron-right"></i></button>
       </div>
     </div>
   </header>
@@ -451,42 +416,8 @@
     // ── hamburger menu ─────────────────────────────────────────
       </script>
 <script src="catalog-data.js"></script>
-<script>
-(function () {
-  var D = window.UX_CATALOG, rings = document.getElementById('hoRings'), box = document.getElementById('hoNodes');
-  if (!D || !rings || !box) return;
-  var R = 36, R0 = 15.5, R1 = 6.2, ns = 'http://www.w3.org/2000/svg', nodes = [], flows = [];
-  // 八個領域沿圈依色相漸變，每個領域有自己的醒目色
-  var COLORS = { id: '#60a5fa', net: '#a78bfa', mail: '#e879f9', app: '#fb7185', ot: '#fb923c', pqc: '#facc15', ai: '#4ade80', soc: '#22d3ee' };
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  D.domains.forEach(function (d, i) {
-    var a = -Math.PI / 2 + i * 2 * Math.PI / D.domains.length, x = 50 + R * Math.cos(a), y = 50 + R * Math.sin(a);
-    // 連線從中心六角形外緣出發、到節點圓圈邊緣為止，角度與圓心對齊
-    function pt(r) { return [(50 + r * Math.cos(a)).toFixed(2), (50 + r * Math.sin(a)).toFixed(2)]; }
-    function line(cls) {
-      var p1 = pt(R0), p2 = pt(R - R1), l = document.createElementNS(ns, 'line');
-      l.setAttribute('class', cls); l.setAttribute('x1', p1[0]); l.setAttribute('y1', p1[1]); l.setAttribute('x2', p2[0]); l.setAttribute('y2', p2[1]);
-      rings.appendChild(l); return l;
-    }
-    line('ho__spoke');
-    var f = line('ho__flow'); f.style.setProperty('--d', (i * 0.18).toFixed(2) + 's'); f.style.setProperty('--nc', COLORS[d.key]); flows.push(f);
-    var el = document.createElement('a');
-    el.className = 'ho__node'; el.href = 'products.html?dom=' + d.key; el.title = d.line;
-    el.style.setProperty('--x', x.toFixed(2) + '%'); el.style.setProperty('--y', y.toFixed(2) + '%'); el.style.setProperty('--nc', COLORS[d.key]);
-    el.innerHTML = '<span class="ho__ic"><i class="fa-solid ' + d.icon + '"></i></span><span class="ho__name">' + esc(d.name) + '</span>';
-    box.appendChild(el); nodes.push(el);
-  });
-  var cur = 0, paused = false;
-  function light() {
-    nodes.forEach(function (n, i) { n.classList.toggle('is-lit', i === cur); flows[i].classList.toggle('is-lit', i === cur); });
-    cur = (cur + 1) % nodes.length;
-  }
-  box.addEventListener('mouseover', function (e) { var n = e.target.closest('.ho__node'); if (!n) return; paused = true; cur = nodes.indexOf(n); light(); cur = (cur + 1) % nodes.length; });
-  box.addEventListener('mouseleave', function () { paused = false; });
-  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { if (!paused) light(); }, 1800);
-  light();
-})();
-</script>
+<script src="home-slides.js"></script>
+<script>UX_SLIDES.mount(document.getElementById('top'));</script>
 <site-back-to-top></site-back-to-top>  <script src="site-chrome.js"></script>
 </body>
 </html>

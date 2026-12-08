@@ -45,7 +45,7 @@
   }
   // 代理產品歸在 Nav 的「代理產品」，其餘歸「自有產品服務」，麵包屑跟著換
   var isAgency = p.cat === 'agency';
-  var parentHref = isAgency ? 'products.html?cat=agency' : 'products.html?cat=own,service';
+  var parentHref = isAgency ? 'agency.html' : 'own.html';
   var parentName = isAgency ? '代理產品' : '自有產品服務';
   if (isAgency) document.querySelector('site-nav').setAttribute('active', 'partners');
   document.title = p.name + '｜' + p.sub + ' · uniXecure 智慧資安科技';

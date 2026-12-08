@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>uniXecure 後台｜代理產品</title>
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/tokens.css" />
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.css" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+</head>
+<body data-page="agency-items">
+
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row"><h1>代理產品</h1></div>
+      <p class="page-desc">代理品牌底下的各個產品，每個產品在官網有自己的介紹。<strong>上線前前台以「代理產品文案」試算表為準</strong>，這裡是正式上線後的管理方式</p>
+    </div>
+    <div class="page-tabs" role="tablist">
+      <button type="button" class="page-tab active" data-tab="active">內容</button>
+      <button type="button" class="page-tab" data-tab="trash">垃圾桶</button>
+    </div>
+    <p class="tab-desc" id="trashDesc" hidden>確定不要了再永久刪除</p>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <select class="input input-native input-sm" id="brandSel" aria-label="品牌" style="width:180px"></select>
+        <div class="input input-sm toolbar-search"><input type="text" placeholder="關鍵字" aria-label="關鍵字" id="kw" /><i class="fa-solid fa-magnifying-glass"></i></div>
+        <span class="count-note" id="count"></span>
+        <span class="count-note cell-dash" id="dragHint" hidden></span>
+      </div>
+      <div class="toolbar-actions" id="actions">
+        <a class="btn btn-primary btn-sm" id="addBtn" href="agency-item-editor.html"><i class="fa-solid fa-plus"></i>新增代理產品</a>
+      </div>
+    </div>
+    <div class="table cols-fixed" id="table"><table><thead></thead><tbody></tbody></table></div>
+  </div>
+</main>
+
+<script src="shell-config.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/shell.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
+<script src="../catalog-data.js"></script>
+<script src="app.js"></script>
+<script src="library.js"></script>
+<script src="agency.js"></script>
+<script>initAgencyItemList();</script>
+</body>
+</html>
