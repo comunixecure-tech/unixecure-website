@@ -118,7 +118,7 @@
       const link = (key, href, label) => `<a class="nav__link${key === active ? ' nav__link-contract' : ''}" href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
       const newsGroup = ['newsroom', 'news', 'cases', 'videos', 'reports', 'contract', 'events'];
       const newsActive = newsGroup.includes(active);
-      // 產品總覽同一頁，依網址帶的類別決定 Nav 亮「自有產品服務」還是「代理產品」
+      // 產品總覽同一頁，依網址帶的類別決定 Nav 亮「產品」還是「代理」
       const catParam = active === 'products' ? (new URLSearchParams(location.search).get('cat') || '') : '';
       const agencyActive = active === 'partners' || (active === 'products' && catParam === 'agency');
       const svcActive = active === 'products' && !agencyActive;
@@ -183,9 +183,8 @@
       <img class="nav__logo-white" src="ds/unixecure-logo-white.png" alt="uniXecure" />
     </a>
     <div class="nav__links">
-      <div class="nav__item">${link('about', 'about.html', '關於我們')}</div>
       <div class="nav__item nav__item--drop">
-        <a class="nav__link" href="products.html?cat=own,service" aria-haspopup="true"${svcActive ? ' aria-current="page"' : ''}>自有產品服務</a>
+        <a class="nav__link" href="products.html?cat=own,service" aria-haspopup="true"${svcActive ? ' aria-current="page"' : ''}>產品</a>
         <div class="nav__drop nav__drop--products">
           <a class="nav__drop-product" href="raven.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="RAVEN"><use href="#lg-raven"></use></svg><span class="nav__drop-pdesc">資安監控維運中心</span></a>
           <a class="nav__drop-product" href="heis.html"><svg class="nav__drop-plogo" viewBox="0 0 1770 500" role="img" aria-label="HEIS"><use href="#lg-heis"></use></svg><span class="nav__drop-pdesc">資安意識人因分析系統</span></a>
@@ -200,10 +199,10 @@
           <a class="nav__drop-link" href="products.html?cat=own,service">所有自有產品與服務</a>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="products.html?cat=agency"${agencyActive ? ' aria-current="page"' : ''}>代理產品</a></div>
+      <div class="nav__item"><a class="nav__link" href="products.html?cat=agency"${agencyActive ? ' aria-current="page"' : ''}>代理</a></div>
       <div class="nav__item">${link('solutions', 'solutions.html', '解決方案')}</div>
       <div class="nav__item nav__item--drop">
-        <a class="nav__link" href="newsroom.html" aria-haspopup="true"${newsActive ? ' aria-current="page"' : ''}>最新消息</a>
+        <a class="nav__link" href="newsroom.html" aria-haspopup="true"${newsActive ? ' aria-current="page"' : ''}>最新</a>
         <div class="nav__drop">
           ${dropLink('news', 'newsroom.html?tab=news', '新聞中心')}
           ${dropLink('cases', 'newsroom.html?tab=cases', '成功案例')}
@@ -212,14 +211,14 @@
           ${dropLink('contract', 'contract.html', '共同供應契約')}
         </div>
       </div>
+      <div class="nav__item">${link('about', 'about.html', '關於')}</div>
     </div>
     <div class="nav__spacer"></div>
     <div class="nav__right">
       <a class="nav__admin" href="admin/index.html" title="切換到後台 Demo"><i class="fa-solid fa-gear"></i> 後台</a>
       <div class="nav__lang" id="langPicker">
-        <button class="nav__lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" id="langBtn">
-          <i class="fa-solid fa-globe"></i><span id="langLabel">繁中</span>
-          <i class="fa-solid fa-chevron-down nav__lang-caret"></i>
+        <button class="nav__lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" id="langBtn" title="切換語系" aria-label="切換語系">
+          <i class="fa-solid fa-globe"></i>
         </button>
         <ul class="nav__lang-drop" role="listbox" aria-label="選擇語言">
           <li class="is-active" role="option" data-lang="繁中">繁體中文</li>
@@ -240,8 +239,7 @@
 </nav>
 <div class="nav__mobile" id="navMobile" aria-hidden="true">
   <div class="nav__mobile-body">
-    <a class="nav__m-link" href="about.html">關於我們</a>
-    <a class="nav__m-label" href="products.html?cat=own,service">自有產品服務</a>
+    <a class="nav__m-label" href="products.html?cat=own,service">產品</a>
     <a class="nav__m-link nav__m-sub" href="raven.html">RAVEN 資安監控維運中心</a>
     <a class="nav__m-link nav__m-sub" href="heis.html">HEIS 資安意識人因分析系統</a>
     <a class="nav__m-link nav__m-sub" href="srmas.html">SRMAS 系統資源監控暨告警系統</a>
@@ -251,14 +249,15 @@
     <a class="nav__m-link nav__m-sub" href="source-code.html">原始碼檢測</a>
     <a class="nav__m-link nav__m-sub" href="soc-mssp.html">SOC／MSSP 資安監控託管服務</a>
     <div class="nav__m-divider"></div>
-    <a class="nav__m-link" href="products.html?cat=agency">代理產品</a>
+    <a class="nav__m-link" href="products.html?cat=agency">代理</a>
     <a class="nav__m-link" href="solutions.html">解決方案</a>
-    <a class="nav__m-label" href="newsroom.html">最新消息</a>
+    <a class="nav__m-label" href="newsroom.html">最新</a>
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=news">新聞中心</a>
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=cases">成功案例</a>
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=videos">影音專區</a>
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=reports">報告書專區</a>
     <a class="nav__m-link nav__m-sub" href="contract.html">共同供應契約</a>
+    <a class="nav__m-link" href="about.html">關於</a>
     <div class="nav__m-divider"></div>
     <a class="nav__m-link" href="admin/index.html">後台（Demo）</a>
     <a class="nav__m-cta" href="contact.html">聯絡我們 <i class="fa-solid fa-arrow-right" style="margin-left:8px"></i></a>
@@ -299,7 +298,7 @@
       langDrop.addEventListener('click', e => {
         const li = e.target.closest('li[data-lang]'); if (!li) return;
         langDrop.querySelectorAll('li').forEach(x => x.classList.remove('is-active'));
-        li.classList.add('is-active'); langLabel.textContent = li.dataset.lang; toggle(false);
+        li.classList.add('is-active'); if (langLabel) langLabel.textContent = li.dataset.lang; toggle(false);
       });
       document.addEventListener('click', () => toggle(false));
       document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });

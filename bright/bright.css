@@ -260,7 +260,8 @@ img, svg { display: block; max-width: 100%; }
 .nav__lang-btn:hover, .nav__lang-btn[aria-expanded="true"] {
   color: var(--b-indigo); border-color: var(--b-indigo); transform: translateY(-1px);
 }
-.nav__lang-btn .fa-globe { font-size: 14px; }
+.nav__lang-btn .fa-globe { font-size: 16px; }
+.nav__lang-btn { width: 40px; padding: 0; justify-content: center; }
 .nav__lang-caret { font-size: 10px; transition: transform .2s var(--b-ease); }
 .nav__lang-btn[aria-expanded="true"] .nav__lang-caret { transform: rotate(180deg); }
 .nav__lang-drop {
