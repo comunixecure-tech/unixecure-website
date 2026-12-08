@@ -41,17 +41,26 @@ function initSolutionEditor() {
     fill: d => { $('f_steps').value = solStepsText(d.steps); $('formTitle').textContent = '編輯解決方案'; },
     collect: d => { d.steps = solParseSteps($('f_steps').value).steps; return d; },
   });
-  function preview() {
+  /* 預覽直接載入前台的解決方案頁（?preview=1），草稿用 postMessage 送進去，樣式跟前台完全一樣。
+     前台頁面以 1280 寬渲染，再縮小到預覽欄的寬度 */
+  const box = $('articlePreview');
+  box.innerHTML = '<div class="fe-frame"><iframe title="解決方案預覽" src="../solution.html?preview=1"></iframe></div>';
+  const frame = box.querySelector('iframe'), wrap = box.querySelector('.fe-frame');
+  let ready = false;
+  function fit() {
+    const k = Math.min(1, wrap.clientWidth / 1280);
+    frame.style.transform = `scale(${k})`;
+    frame.style.height = (wrap.clientHeight / k) + 'px';
+  }
+  new ResizeObserver(fit).observe(wrap); fit();
+  function send() {
+    if (!ready) return;
     const d = ed.current(), { bad } = solParseSteps($('f_steps').value);
     $('stepsWarn').hidden = !bad.length;
     $('stepsWarn').textContent = bad.length ? '找不到這些產品，存檔時會略過：' + bad.join('、') : '';
-    $('articlePreview').innerHTML = `<div class="mock-article">
-      <div class="mock-article__crumb">首頁 / 解決方案 / ${escapeHtml(d.name)}</div>
-      <h2 class="mock-article__title"><i class="fa-solid ${escapeHtml(d.icon || 'fa-lightbulb')}"></i> ${escapeHtml(d.name) || '(尚未輸入情境名稱)'}</h2>
-      <p class="mock-article__lead">${escapeHtml(d.pain)}<br /><strong>${escapeHtml(d.goal)}</strong></p>
-      <div class="mock-article__body"><ol>${d.steps.map(s => `<li><strong>${escapeHtml(s.title)}</strong>　${s.products.map(solProductName).map(escapeHtml).join('、')}</li>`).join('')}</ol></div>
-    </div>`;
+    frame.contentWindow.postMessage({ type: 'ux-solution-preview', scenario: { ...d, id: d.id || 'draft', name: d.name || '（尚未輸入情境名稱）', icon: d.icon || 'fa-lightbulb', pain: d.pain || '', goal: d.goal || '' } }, '*');
   }
+  window.addEventListener('message', e => { if (e.data && e.data.type === 'ux-solution-preview-ready') { ready = true; send(); } });
+  const preview = send;
   document.querySelector('form').addEventListener('input', preview);
-  preview();
 }

@@ -358,3 +358,7 @@ html[data-theme] .cat-hero--space::before{background-image:radial-gradient(rgba(
 .cat-hero--space .ux-search--collapse .ux-search__btn:hover{color:#fff;background:rgba(255,255,255,.12)}
 .cat-hero--space .ux-search--collapse input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
 .cat-hero--space .ux-search--collapse input::placeholder{color:rgba(255,255,255,.5)}
+
+/* 後台用 iframe 預覽解決方案頁（?preview=1）：拿掉站台外框，只留內容 */
+.is-preview site-nav,.is-preview site-cta,.is-preview site-footer,.is-preview site-back-to-top{display:none}
+.is-preview .sc-detail-hero{padding-top:40px}

@@ -52,3 +52,5 @@ html[data-theme] .hero.hero--aurora{
 .ho__node:focus-visible .ho__ic{outline:2px solid var(--nc);outline-offset:3px}
 
 @media(prefers-reduced-motion:reduce){.ho__ring--dash,.ho__flow,.ho__core::before{animation:none!important}}
+
+.ho__node.is-empty{opacity:.35;pointer-events:none}

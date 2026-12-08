@@ -203,3 +203,12 @@ tr.drop-after > td { box-shadow: inset 0 -2px 0 var(--btn-default); }
 .range-pair { display: flex; align-items: center; gap: var(--space-xs); }
 .range-pair .input { flex: 1; min-width: 0; }
 .help.error-text { color: var(--tag-red-text); }
+
+/* 解決方案預覽：直接嵌前台頁面 */
+.preview-box--frame { padding: 0; overflow: hidden; }
+.fe-frame { position: relative; height: 720px; overflow: hidden; }
+.fe-frame iframe { position: absolute; top: 0; left: 0; width: 1280px; border: 0; transform-origin: 0 0; background: #fff; }
+
+/* 側欄左上不放 icon */
+.sidebar .menu-base .logo { display: none; }
+.sidebar .menu-base .brand { padding-left: var(--space-m); }

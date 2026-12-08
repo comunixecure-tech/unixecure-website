@@ -42,13 +42,14 @@ function saveOwn(list) { localStorage.setItem(OWN_KEY, JSON.stringify(list)); }
 
 function initOwnList() {
   let tab = 'active', kw = '';
+  let qm = () => true;
   const $ = id => document.getElementById(id);
   const hay = d => [d.code, d.nameZh, d.nameEn, d.hero].join(' ').toLowerCase();
   const filled = d => OWN_FIELDS.filter(f => (d[f[0]] || '').trim()).length;
   function render() {
     const all = loadOwn();
     const pool = all.filter(d => tab === 'trash' ? d.trashed : !d.trashed);
-    const rows = pool.filter(d => !kw || hay(d).includes(kw));
+    const rows = pool.filter(d => qm(d) && (!kw || hay(d).includes(kw)));
     const canDrag = tab === 'active' && !kw;
     $('count').textContent = `共 ${rows.length} 筆`;
     $('dragHint').hidden = tab !== 'active' || !kw;
@@ -103,6 +104,7 @@ function initOwnList() {
     }
     saveOwn(list); render();
   });
+  qm = mountQuickFilter(document.querySelector('.toolbar-search'), quickFilterGroups(), render);
   $('kw').addEventListener('input', e => { kw = e.target.value.trim().toLowerCase(); render(); });
   document.querySelector('.page-tabs').addEventListener('click', e => {
     const t = e.target.closest('[data-tab]'); if (!t || t.dataset.tab === tab) return;

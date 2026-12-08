@@ -101,6 +101,6 @@
   kw.addEventListener('blur', function () { if (!kw.value) openKw(false); });
   kw.addEventListener('keydown', function (e) { if (e.key === 'Escape') { kw.value = ''; state.q = ''; render(); kw.blur(); } });
   /* 外部（例如代理總頁的防護領域圖）可以切換領域篩選 */
-  window.UXList = { toggleDom: function (k) { state.doms.has(k) ? state.doms.delete(k) : state.doms.add(k); render(); } };
+  window.UXList = { hasDom: function (k) { return products.some(function (p) { return p.dom.indexOf(k) > -1; }); }, toggleDom: function (k) { state.doms.has(k) ? state.doms.delete(k) : state.doms.add(k); render(); } };
   render();
 })();

@@ -872,6 +872,29 @@ function createTagPicker(root, initial, onChange) {
 /* 狀態:灰底 tag ＋ 尾端色點(已發布綠、已排程黃、草稿灰) */
 const STATUS_DOT = { published: 'success', scheduled: 'warning', draft: 'off' };
 /* 列表的日期時間:一行顯示 2026/12/03 09:00 */
+/* 列表左上的並排按鈕篩選：語系、狀態（可複選，都沒選＝全部）。
+   groups：[{ key, label, options:[{value,label}], values(d) → [值] }]；回傳 match(d)。
+   元件跟設計系統一樣用 .view-toggle.multi-select，選中的按鈕是 btn-primary（kit.js 負責切換樣式） */
+function quickFilterGroups(opts) {
+  const o = Object.assign({ langs: true, statuses: ['published', 'draft'], statusOf: d => (d.status === 'draft' ? 'draft' : 'published') }, opts || {});
+  const g = [];
+  if (o.langs) g.push({ key: 'langs', label: '語系', options: CONTENT_LANGS.map(l => ({ value: l.code, label: l.label })), values: d => langsOf(d) });
+  if (o.statuses) g.push({ key: 'status', label: '狀態', options: o.statuses.map(v => ({ value: v, label: STATUS_LABEL[v] })), values: d => [o.statusOf(d)] });
+  return g;
+}
+function mountQuickFilter(afterEl, groups, onChange) {
+  if (!afterEl || !groups.length) return () => true;
+  const box = document.createElement('span');
+  box.className = 'quick-filters';
+  box.innerHTML = groups.map(g => `<span class="view-toggle multi-select" data-qf="${g.key}" role="group" aria-label="${escapeHtml(g.label)}">${g.options.map(o => `<button type="button" class="btn btn-sm btn-secondary" data-view="${escapeHtml(o.value)}" title="${escapeHtml(g.label)}：${escapeHtml(o.label)}">${escapeHtml(o.label)}</button>`).join('')}</span>`).join('');
+  afterEl.after(box);
+  const picked = key => new Set([...box.querySelectorAll(`[data-qf="${key}"] .btn-primary`)].map(b => b.dataset.view));
+  /* kit.js 先切換按鈕樣式，等它做完再重畫列表 */
+  /* kit.js 在 document 的捕獲階段處理並擋掉事件，所以這裡也掛在 document 捕獲階段（後掛，所以排在它後面） */
+  document.addEventListener('click', e => { if (box.contains(e.target) && e.target.closest('[data-view]')) setTimeout(onChange, 0); }, true);
+  return d => groups.every(g => { const sel = picked(g.key); return !sel.size || g.values(d).some(v => sel.has(v)); });
+}
+
 function listDate(v) { return v ? v.replace('T', ' ').replaceAll('-', '/') : ''; }
 function statusTagHtml(s) { return `<span class="tag tag-gray">${STATUS_LABEL[s]}<span class="tag-dot ${STATUS_DOT[s]}"></span></span>`; }
 /* 列表用 S 尺寸灰色 tag，最多顯示 max 個 */
@@ -917,6 +940,9 @@ function createAdminList(cfg) {
   let page = 1, tab = 'active', kw = '', sort = null, openMenu = null;
   const filters = {}; /* enum:Set(取消勾選的值)；kw:字串 */
   cfg.columns.forEach(c => { if (c.filter === 'enum') filters[c.key] = new Set(); if (c.filter === 'kw') filters[c.key] = ''; });
+  /* 語系、狀態改成工具列左上的並排按鈕，表頭就不再放篩選（避免同一條件兩處可篩） */
+  const quickCols = cfg.columns.filter(c => c.quick);
+  let quickMatch = () => true;
 
   let hidden;
   try { hidden = JSON.parse(localStorage.getItem(store('hidden_v2'))); } catch (e) { hidden = null; }
@@ -964,6 +990,7 @@ function createAdminList(cfg) {
     <div class="pagination" data-el="pager"></div>`;
   const $ = n => m.querySelector(`[data-el="${n}"]`);
   const tableWrap = $('table'), table = tableWrap.querySelector('table');
+  quickMatch = mountQuickFilter(m.querySelector('.toolbar-search'), quickCols.map(c => ({ key: c.key, label: c.label, options: c.options(), values: c.values })), () => { page = 1; render(); });
 
   /* ── 表頭與欄寬:換頁籤、改顯示欄位時才重畫(篩選選單裡的輸入框才不會一直失焦) */
   function renderHead() {
@@ -1005,6 +1032,7 @@ function createAdminList(cfg) {
 
   /* ── 篩選、排序、分頁 */
   function passes(d) {
+    if (!quickMatch(d)) return false;
     if (kw) {
       const hay = cfg.columns.filter(c => c.text).map(c => c.text(d)).join(' ').toLowerCase();
       if (!hay.includes(kw)) return false;
@@ -1211,10 +1239,10 @@ function commonColumns(opts) {
     domains: { key: 'domains', label: '防護領域', width: 130, sort: d => effectiveDomains(d).map(domainLabel).join(','), filter: 'enum',
       options: () => [...getProtectionDomains().map(x => ({ value: x.key, label: x.name })), { value: NONE_VALUE, label: '（未設定）' }], values: d => effectiveDomains(d),
       text: d => effectiveDomains(d).map(domainLabel).join(' '), cell: d => cellTags(domainChipsHtml(effectiveDomains(d), 1, LIST_TAG, LIST_DASH)) },
-    langs: { key: 'langs', label: '語系', width: 120, sort: d => langsOf(d).join(','), filter: 'enum',
+    langs: { key: 'langs', label: '語系', width: 120, sort: d => langsOf(d).join(','), quick: true,
       options: () => CONTENT_LANGS.map(l => ({ value: l.code, label: l.label })), values: d => langsOf(d),
       text: d => langsOf(d).map(langLabel).join(' '), cell: d => cellTags(langChipsHtml(langsOf(d), LIST_TAG)) },
-    status: { key: 'status', label: '狀態', width: 96, sort: d => o.statusOrder.indexOf(o.statusOf(d)), filter: 'enum',
+    status: { key: 'status', label: '狀態', width: 96, sort: d => o.statusOrder.indexOf(o.statusOf(d)), quick: true,
       options: () => o.statusOrder.map(v => ({ value: v, label: STATUS_LABEL[v] })), values: d => [o.statusOf(d)], cell: d => statusTagHtml(o.statusOf(d)) },
     date: { key: 'date', label: '發布時間', width: 140, sort: d => d.publishAt || '', filter: 'kw', text: d => listDate(d.publishAt), cell: d => d.publishAt ? escapeHtml(listDate(d.publishAt)) : LIST_DASH },
   };

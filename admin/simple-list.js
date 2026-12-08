@@ -11,9 +11,10 @@ function initSimpleList(store, cfg) {
   let tab = 'active', kw = '';
   const $ = id => document.getElementById(id);
   const cols = (cfg.head.match(/<th/g) || []).length + 2;
+  let qm = () => true;
   function render() {
     const pool = store.load().filter(d => tab === 'trash' ? d.trashed : !d.trashed);
-    const rows = pool.filter(d => !kw || cfg.hay(d).toLowerCase().includes(kw));
+    const rows = pool.filter(d => qm(d) && (!kw || cfg.hay(d).toLowerCase().includes(kw)));
     const canDrag = tab === 'active' && !kw && cfg.sortable !== false;
     $('count').textContent = `共 ${rows.length} 筆`;
     $('dragHint').hidden = tab !== 'active' || !kw || cfg.sortable === false;
@@ -60,6 +61,7 @@ function initSimpleList(store, cfg) {
     }
     store.save(list); render();
   });
+  qm = mountQuickFilter(document.querySelector('.toolbar-search'), quickFilterGroups(cfg.quick), render);
   $('kw').addEventListener('input', e => { kw = e.target.value.trim().toLowerCase(); render(); });
   document.querySelector('.page-tabs').addEventListener('click', e => {
     const t = e.target.closest('[data-tab]'); if (!t || t.dataset.tab === tab) return;

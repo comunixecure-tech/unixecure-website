@@ -20,6 +20,8 @@ window.UXOrbit = function (root, hrefFor, onPick) {
     var f = line('ho__flow'); f.style.setProperty('--d', (i * 0.18).toFixed(2) + 's'); f.style.setProperty('--nc', COLORS[d.key]); flows.push(f);
     var el = document.createElement('a');
     el.className = 'ho__node'; el.href = hrefFor ? hrefFor(d.key) : 'products.html?dom=' + d.key; el.dataset.k = d.key; el.title = d.line;
+    // 這一頁沒有對應產品的領域淡化、不能點，避免點了變空白
+    if (window.UXList && !window.UXList.hasDom(d.key)) el.classList.add('is-empty');
     el.style.setProperty('--x', x.toFixed(2) + '%'); el.style.setProperty('--y', y.toFixed(2) + '%'); el.style.setProperty('--nc', COLORS[d.key]);
     el.innerHTML = '<span class="ho__ic"><i class="fa-solid ' + d.icon + '"></i></span><span class="ho__name">' + esc(d.name) + '</span>';
     box.appendChild(el); nodes.push(el);

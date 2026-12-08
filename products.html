@@ -25,22 +25,41 @@
 <link rel="stylesheet" href="bright/back-to-top.css" />
 <link rel="stylesheet" href="bright/list-page.css" />
 <link rel="stylesheet" href="bright/catalog.css" />
+<link rel="stylesheet" href="bright/hero-art.css" />
+<link rel="stylesheet" href="bright/hero-orbit.css" />
 </head>
 <body>
 <site-nav active="products"></site-nav>
 
 <header class="page-hero page-hero--list cat-hero cat-hero--space">
   <div class="wrap">
-    <div class="page-hero__titlerow">
-      <h1 class="page-hero__title">所有產品<em>組合</em></h1>
-      <span class="page-hero__count" id="resultCount"></span>
-      <button class="cat-clear" id="clearBtn" type="button" hidden><i class="fa-solid fa-rotate-left"></i> 清除條件</button>
-      <div class="ux-search ux-search--collapse" id="kwBox">
-        <button type="button" class="ux-search__btn" id="kwBtn" aria-label="搜尋產品" title="搜尋產品"><i class="fa-solid fa-magnifying-glass"></i></button>
-        <input type="text" id="kw" placeholder="例如：釣魚、GCB、PQC" aria-label="搜尋產品" />
+    <div class="agency-hero">
+      <div class="agency-hero__copy">
+        <div class="page-hero__titlerow">
+          <h1 class="page-hero__title">所有產品<em>組合</em></h1>
+          <span class="page-hero__count" id="resultCount"></span>
+          <button class="cat-clear" id="clearBtn" type="button" hidden><i class="fa-solid fa-rotate-left"></i> 清除條件</button>
+          <div class="ux-search ux-search--collapse" id="kwBox">
+            <button type="button" class="ux-search__btn" id="kwBtn" aria-label="搜尋產品" title="搜尋產品"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <input type="text" id="kw" placeholder="例如：釣魚、GCB、PQC" aria-label="搜尋產品" />
+          </div>
+        </div>
+        <p class="page-hero__sub">自有產品、資安服務和代理品牌一起看，依產品類別或防護領域篩選，也能直接搜尋遇到的資安問題</p>
+      </div>
+      <div class="agency-hero__orbit">
+        <div class="hero-art hero-art--home hero-orbit" role="group" aria-label="八大防護領域">
+          <div class="hero-art__stage">
+            <svg class="ho__rings" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="ho__ring ho__ring--dash" cx="50" cy="50" r="22" />
+              <circle class="ho__ring" cx="50" cy="50" r="36" />
+              <circle class="ho__ring ho__ring--dash ho__ring--rev" cx="50" cy="50" r="46" />
+            </svg>
+            <div class="ho__core"><span class="ho__hex"></span><img src="ds/unixecure-logo-white.png" alt="uniXecure 智慧資安科技" /></div>
+            <div class="ho__nodes"></div>
+          </div>
+        </div>
       </div>
     </div>
-    <p class="page-hero__sub">自有產品、資安服務和代理品牌一起看，依產品類別或防護領域篩選，也能直接搜尋遇到的資安問題</p>
     <div class="filter-bar">
       <div class="cat-filter">
         <span class="cat-filter__label">產品類別</span>
@@ -67,6 +86,13 @@
 <script src="catalog-data.js"></script>
 <script src="catalog.js"></script>
 <script src="catalog-list.js"></script>
+<script src="hero-orbit.js"></script>
+<script>
+  UXOrbit(document.querySelector('.agency-hero__orbit'), function (k) { return 'products.html?dom=' + k; }, function (k) {
+    UXList.toggleDom(k);
+    document.querySelector('.filter-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
 
 <site-back-to-top></site-back-to-top>
 <script src="site-chrome.js"></script>

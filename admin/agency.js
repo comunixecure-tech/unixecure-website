@@ -28,13 +28,14 @@ function agencyStatus(d) { return d.status === 'draft' ? 'draft' : 'published'; 
 /* ── 列表頁 ─────────────────────────────── */
 function initAgencyList() {
   let tab = 'active', kw = '';
+  let qm = () => true;
   const $ = id => document.getElementById(id);
   const hay = d => [d.title, d.sub, d.tag, d.desc, (d.caps || []).join(' '), (d.domains || []).map(domainLabel).join(' ')].join(' ').toLowerCase();
 
   function render() {
     const all = loadAgency();
     const pool = all.filter(d => tab === 'trash' ? d.trashed : !d.trashed);
-    const rows = pool.filter(d => !kw || hay(d).includes(kw));
+    const rows = pool.filter(d => qm(d) && (!kw || hay(d).includes(kw)));
     const canDrag = tab === 'active' && !kw;
     $('count').textContent = `共 ${rows.length} 筆`;
     $('dragHint').hidden = tab !== 'active' || !kw;
@@ -110,6 +111,7 @@ function initAgencyList() {
     }
     saveAgency(list); render();
   });
+  qm = mountQuickFilter(document.querySelector('.toolbar-search'), quickFilterGroups(), render);
   $('kw').addEventListener('input', e => { kw = e.target.value.trim().toLowerCase(); render(); });
   document.querySelector('.page-tabs').addEventListener('click', e => {
     const t = e.target.closest('[data-tab]'); if (!t || t.dataset.tab === tab) return;
@@ -258,6 +260,7 @@ function brandName(id) { const b = loadAgency().find(x => x.id === id); return b
 
 function initAgencyItemList() {
   let tab = 'active', kw = '', brand = new URLSearchParams(location.search).get('brand') || '';
+  let qm = () => true;
   const $ = id => document.getElementById(id);
   const brands = loadAgency().filter(b => !b.trashed);
   $('brandSel').innerHTML = '<option value="">全部品牌</option>' + brands.map(b => `<option value="${escapeHtml(b.id)}"${b.id === brand ? ' selected' : ''}>${escapeHtml(b.title)}</option>`).join('');
@@ -266,7 +269,7 @@ function initAgencyItemList() {
   function render() {
     const all = loadAgencyItems();
     const pool = all.filter(d => (tab === 'trash' ? d.trashed : !d.trashed) && (!brand || d.brand === brand));
-    const rows = pool.filter(d => !kw || hay(d).includes(kw));
+    const rows = pool.filter(d => qm(d) && (!kw || hay(d).includes(kw)));
     const canDrag = tab === 'active' && !kw && !!brand;
     $('count').textContent = `共 ${rows.length} 筆`;
     $('dragHint').hidden = tab !== 'active' || canDrag;
@@ -325,6 +328,7 @@ function initAgencyItemList() {
     }
     saveAgencyItems(list); render();
   });
+  qm = mountQuickFilter(document.querySelector('.toolbar-search'), quickFilterGroups(), render);
   $('kw').addEventListener('input', e => { kw = e.target.value.trim().toLowerCase(); render(); });
   $('brandSel').addEventListener('change', e => { brand = e.target.value; render(); });
   document.querySelector('.page-tabs').addEventListener('click', e => {
