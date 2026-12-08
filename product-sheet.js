@@ -10,6 +10,9 @@
 
   var code = document.body.getAttribute('data-sheet-product');
   if (!code) return;
+  /* 試算表「產品代號」可以填頁面上的代號（LUCAS），也可以填頁面網址的 slug（lucas.html → lucas），大小寫不拘 */
+  var slug = (location.pathname.split('/').pop() || '').replace(/\.html?$/i, '').toLowerCase();
+  function codeOk(v) { v = (v || '').trim().toLowerCase(); return !!v && (v === code.toLowerCase() || v === slug); }
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -305,7 +308,7 @@
     /* 同一個產品每個語系各一列；官網目前只有中文，所以只吃語系是「中」的列（沒有語系欄或留空也當中文） */
     var hit = rows.slice(1).filter(function (r) {
       var lang = iLang < 0 ? '' : (r[iLang] || '').trim();
-      return (r[iCode] || '').trim() === code && OK_STATUS.indexOf((r[iStatus] || '').trim()) > -1 && (!lang || lang === PAGE_LANG);
+      return codeOk(r[iCode]) && OK_STATUS.indexOf((r[iStatus] || '').trim()) > -1 && (!lang || lang === PAGE_LANG);
     })[0];
     if (!hit) return;
     function f(name) { var i = col(name); return i < 0 ? '' : clean(hit[i]); }
