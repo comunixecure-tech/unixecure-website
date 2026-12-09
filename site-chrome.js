@@ -33,15 +33,10 @@
         <div class="cta__main">
           <h2 class="cta__title" style="margin-top:0">${g('title-pre')}<span class="amber">${g('title-amber')}</span></h2>
           <p class="cta__sub">${g('sub')}</p>
-          <div class="cta__row">
-            <a class="btn btn--white" href="${g('btn-href')}">${g('btn-label')} <span class="arrow">→</span></a>
-          </div>
           ${resources}
         </div>
-        <div class="cta__side">
-          <a class="cta__tile" href="mailto:servicedesk@unixecure.com.tw"><i class="fa-solid fa-envelope"></i><span><b>服務信箱</b>servicedesk@unixecure.com.tw</span></a>
-          <a class="cta__tile" href="tel:+886424523928"><i class="fa-solid fa-phone"></i><span><b>服務專線</b>04-2452-3928</span></a>
-          <div class="cta__tile cta__tile--plain"><i class="fa-regular fa-clock"></i><span><b>服務時間</b>週一至週五 09:00–17:00</span></div>
+        <div class="cta__row">
+          <a class="btn btn--white" href="${g('btn-href')}">${g('btn-label')} <span class="arrow">→</span></a>
         </div>
       </div>
     </div>
