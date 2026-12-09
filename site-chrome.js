@@ -57,6 +57,17 @@
         if (clear(c)) return;
         sec.style.setProperty('--cta-bg', c);
       });
+      /* 整張卡片都是點擊範圍：點到卡片任何地方都走按鈕的連結（點到其他連結或選取文字時不攔） */
+      requestAnimationFrame(() => {
+        const card = document.querySelector('#' + sectionId + ' .cta__card');
+        const main = card && card.querySelector('.cta__row .btn');
+        if (!card || !main) return;
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          if (String(getSelection()).length) return;
+          main.click();
+        });
+      });
     }
   }
 

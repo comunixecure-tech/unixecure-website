@@ -814,3 +814,14 @@ section[id] { scroll-margin-top: 128px; }
 
 /* CTA：上半沿用上方底色，下半（跟頁尾重疊的那段）透明，讓卡片真的跨在交界上 */
 .cta { --cta-overlap: 56px; margin-bottom: calc(-1 * var(--cta-overlap)) !important; background: linear-gradient(var(--cta-bg, transparent), var(--cta-bg, transparent)) top / 100% calc(100% - var(--cta-overlap)) no-repeat; }
+
+/* CTA 整張卡片都是點擊範圍：按鈕的連結用偽元素撐滿卡片 */
+.cta__card { cursor: pointer; transition: transform .25s, box-shadow .25s; }
+.cta__card .cta__row .btn { position: static; }
+.cta__card .cta__row .btn::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.cta__card .cta__row .btn:focus-visible::after { outline: 3px solid #fff; outline-offset: -6px; }
+.cta__res-link { position: relative; z-index: 3; }
+.cta__card:hover { transform: translateY(-2px); box-shadow: 0 36px 80px -24px rgba(40,48,110,0.65); }
+.cta__card .arrow { display: inline-block; transition: transform .2s; }
+.cta__card:hover .arrow { transform: translateX(4px); }
+.cta__card .cta__row, .cta__card .cta__main { position: static; z-index: auto; }
