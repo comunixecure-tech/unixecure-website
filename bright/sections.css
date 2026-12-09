@@ -792,3 +792,19 @@ section[id] { scroll-margin-top: 128px; }
 @media (max-width: 900px) { .cta__card .cta__row { justify-content: flex-start; } }
 .cta { margin-bottom: -56px; }
 .footer { padding-top: 104px; }
+
+/* 頁尾對齊：各欄上緣（Logo／標題）與下緣（標章／最後一列）對齊，列與列的位置橫向一致 */
+.footer__grid { align-items: stretch; }
+.footer__grid > div { display: flex; flex-direction: column; }
+.footer__grid > div:first-child { justify-content: space-between; }
+.footer__grid > div:first-child .footer__logo { margin-bottom: 0; }
+.footer__col h4 { line-height: 24px; margin: 0 0 16px; }
+.footer__col ul, .footer__col--contact .footer__contact { flex: 1; display: grid; align-content: space-between; }
+.footer__col ul:not(.footer__list--2) { grid-auto-rows: 24px; }
+.footer__list--2 { grid-template-rows: repeat(4, 24px); }
+.footer__col--contact .footer__contact > .footer__contact-row { min-height: 24px; }
+.footer__socials { margin-top: 0; }
+.footer__sgs-wrap { position: relative; display: inline-block; align-self: flex-start; cursor: help; outline: none; margin-top: 12px; }
+.footer__sgs-wrap .footer__sgs { width: 112px !important; margin-top: 0 !important; }
+.footer__sgs-wrap::after { content: attr(data-tip); position: absolute; left: 0; bottom: calc(100% + 8px); width: 240px; padding: 8px 12px; border-radius: 4px; background: #fff; color: #222; font-size: 12px; line-height: 20px; opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .2s, transform .2s; z-index: 5; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.footer__sgs-wrap:hover::after, .footer__sgs-wrap:focus::after { opacity: 1; transform: none; }

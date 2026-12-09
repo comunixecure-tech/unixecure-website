@@ -51,7 +51,7 @@
     <div class="wrap">
       <div class="footer__grid">
         <div>
-          <img class="footer__logo" src="ds/unixecure-logo-white.png" alt="uniXecure" style="height:56px;width:auto;display:block;margin-left:-10px;" />
+          <img class="footer__logo" src="ds/unixecure-logo-white.png" alt="uniXecure" style="height:72px;width:auto;display:block;margin-left:-12px;" />
           <div class="footer__socials">
             <a class="footer__social" href="https://www.youtube.com/@unixecure3203" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
             <a class="footer__social" href="https://www.facebook.com/uniXecure/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
@@ -59,7 +59,7 @@
             <a class="footer__social footer__social--104" href="https://www.104.com.tw/company/1a2x6bmeqd" target="_blank" rel="noopener" aria-label="104 人力銀行">104</a>
             <a class="footer__social" href="mailto:servicedesk@unixecure.com.tw" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
           </div>
-          <img src="uploads/pasted-1781768676078-0.png" alt="SGS ISO/IEC 27001 · ISO/IEC 27701 · ISO 20000 認證" class="footer__sgs" />
+          <span class="footer__sgs-wrap" tabindex="0" data-tip="SGS 認證標章：ISO/IEC 27001 資訊安全管理、ISO/IEC 27701 隱私資訊管理、ISO 20000 資訊技術服務管理"><img src="uploads/pasted-1781768676078-0.png" alt="SGS ISO/IEC 27001 · ISO/IEC 27701 · ISO 20000 認證" class="footer__sgs" /></span>
         </div>
         <div class="footer__col">
           <h4>產品與服務</h4>
