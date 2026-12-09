@@ -542,6 +542,7 @@ function currentData() {
    這就是拿來示範多語系 fallback 概念的地方。 */
 const cardFrame = framePreview(document.getElementById('cardPreview'), '../newsroom.html?tab=cases&preview=1', { height: 260 });
 const articleFrame = framePreview(document.getElementById('articlePreview'), '../cases-detail.html?preview=1');
+['f_intro', 'f_need', 'f_solution', 'f_value'].forEach(id => mountRichText(id, { minHeight: 100 }));
 function renderPreview() {
   const d = buildItemData();
   const lang = activeLang;

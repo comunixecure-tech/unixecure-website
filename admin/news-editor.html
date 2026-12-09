@@ -63,13 +63,6 @@
           <div class="ff">
             <label>內文</label>
             <div class="ff-control">
-              <div class="md-toolbar">
-                <button type="button" class="btn btn-sm btn-secondary md-btn" id="btnBold">粗體</button>
-                <button type="button" class="btn btn-sm btn-secondary md-btn" id="btnLink">連結</button>
-                <button type="button" class="btn btn-sm btn-secondary md-btn" id="btnList">列點</button>
-                <button type="button" class="btn btn-sm btn-secondary md-btn" id="btnIndent">縮排</button>
-                <button type="button" class="btn btn-sm btn-secondary md-btn" id="btnImage">插入圖片</button>
-              </div>
               <textarea class="input" id="f_body" style="min-height:220px" placeholder="空行分段，可用上方工具列插入粗體、連結、列點、圖片"></textarea>
             </div>
           </div>
@@ -274,28 +267,8 @@ function bindCharCount(inputId, countId, max) {
 bindCharCount('f_seoTitle', 'seoTitleCount', 60);
 bindCharCount('f_seoDesc', 'seoDescCount', 160);
 
-/* Markdown 工具列綁定 */
-const bodyTa = document.getElementById('f_body');
-document.getElementById('btnBold').addEventListener('click', () => mdInsertAtCursor(bodyTa, '**', '**', '粗體文字'));
-document.getElementById('btnLink').addEventListener('click', () => {
-  const url = prompt('請輸入連結網址', 'https://');
-  if (!url) return;
-  mdInsertAtCursor(bodyTa, '[', `](${url})`, '連結文字');
-});
-document.getElementById('btnList').addEventListener('click', () => {
-  mdPrefixLines(bodyTa, line => line.trim() === '' ? line : (/^\s*-\s+/.test(line) ? line : '- ' + line.replace(/^\s+/, '')));
-});
-document.getElementById('btnIndent').addEventListener('click', () => {
-  mdPrefixLines(bodyTa, line => line.trim() === '' ? line : '  ' + line);
-});
-document.getElementById('btnImage').addEventListener('click', () => {
-  /* 從媒體庫挑圖，說明文字用媒體庫裡填的替代文字 */
-  const pos = [bodyTa.selectionStart, bodyTa.selectionEnd];
-  openMediaPicker({ title: '插入圖片', onPick: m => {
-    bodyTa.focus(); bodyTa.setSelectionRange(pos[0], pos[1]);
-    mdInsertAtCursor(bodyTa, `\n![${m.alt || ''}](${m.path})\n`, '', '');
-  } });
-});
+/* 內文工具列：共用元件（app.js 的 mountRichText） */
+mountRichText('f_body', { minHeight: 220 });
 
 const fields = ['f_title','f_eventLoc','f_publishAt','f_desc','f_cover','f_body','f_ctaText','f_ctaUrl','f_slug','f_seoTitle','f_seoDesc'];
 

@@ -36,6 +36,7 @@
 <site-footer></site-footer>
 
 <script src="catalog-data.js"></script>
+<script src="md-lite.js"></script>
 <script src="catalog.js"></script>
 <script>
 function bootProduct(draft) {
@@ -99,7 +100,7 @@ function bootProduct(draft) {
       '<h2 class="it-head__name">' + esc(it.name) + ' － ' + esc(it.sub) + '</h2>' + (d && d.lede ? '<p class="it-head__lede">' + esc(d.lede) + '</p>' : '') + '</div>';
     if (!d) return html + '<p class="it-soon">完整介紹準備中，想先了解可以直接<a href="contact.html">聯絡我們</a></p>';
     return html +
-      '<h3 class="pd-h3">產品簡介</h3><p class="pd-desc">' + esc(d.intro) + '</p>' +
+      '<h3 class="pd-h3">產品簡介</h3><div class="pd-desc">' + UXMD.render(d.intro) + '</div>' +
       '<h3 class="pd-h3">核心功能</h3><p class="it-lead">' + esc(d.featuresLead) + '</p>' +
       '<div class="prod-features__grid">' + d.features.map(function (f) {
         return '<div class="prod-feat"><h4 class="prod-feat__title">' + esc(f.title) + '</h4><p class="prod-feat__desc">' + esc(f.desc) + '</p></div>';

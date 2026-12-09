@@ -292,6 +292,7 @@ setTimeout(initProductPage,4000);
 </script>
 <site-back-to-top></site-back-to-top>
 <script src="site-chrome.js"></script>
+<script src="md-lite.js"></script>
 <script src="product-sheet.js"></script>
 <script>(function(){var nav=document.querySelector('.page-tabs');if(!nav)return;function onScroll(){nav.classList.toggle('is-stuck',nav.getBoundingClientRect().top<=72);}onScroll();window.addEventListener('scroll',onScroll,{passive:true});var tabs=document.querySelectorAll('.page-tab');tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('is-active');});t.classList.add('is-active');});});var sections=Array.from(tabs).map(function(t){return document.querySelector(t.getAttribute('href'));}).filter(Boolean);var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){tabs.forEach(function(t){t.classList.remove('is-active');});var a=document.querySelector('.page-tab[href="#'+e.target.id+'"]');if(a)a.classList.add('is-active');}});},{rootMargin:'-140px 0px -50% 0px',threshold:0});sections.forEach(function(s){io.observe(s);});})();</script>
 </body>

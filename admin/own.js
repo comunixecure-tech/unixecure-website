@@ -124,6 +124,7 @@ function initOwnEditor() {
       <label>${label}</label>
       <div class="ff-control">${rows > 1 ? `<textarea class="input" id="f_${k}" rows="${rows}"></textarea>` : `<input class="input" type="text" id="f_${k}" />`}<p class="help">${hint}</p></div>
     </div>`).join('');
+  mountRichText('f_intro', { minHeight: 140 });
   const BASIC = ['code', 'nameZh', 'nameEn', 'href'];
   if (existing) {
     document.title = 'uniXecure 後台｜編輯自有產品';

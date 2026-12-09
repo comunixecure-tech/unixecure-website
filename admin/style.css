@@ -227,3 +227,9 @@ tr.drop-after > td { box-shadow: inset 0 -2px 0 var(--btn-default); }
 .step-card__row{display:flex;align-items:center;gap:var(--space-xs)}
 .step-card__row select{flex:1}
 .step-add{align-self:flex-start}
+#addStep{margin-top:var(--space-m)}
+
+/* 側欄「文案試算表（初期上稿）」標醒目 */
+.sidebar .menu-hl{background:var(--secondary-100,#fff4e0);color:var(--secondary-700,#8a5300);font-weight:600}
+.sidebar .menu-hl *{color:inherit}
+.help a{color:var(--text-link)}

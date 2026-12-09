@@ -1469,3 +1469,35 @@ function framePreview(host, url, opts) {
 const feDate = s => '<i class="fa-regular fa-calendar"></i>' + (formatDateTime(s) || '尚未設定日期').replace(/-/g, ' / ');
 const feTags = tags => sortTags(tags).map(t => `<a class="tag tag--outline" href="#">#${escapeHtml(t)}</a>`).join('');
 const feCta = (text, url) => text && url ? `<a class="nav__cta" href="#">${escapeHtml(text)} <i class="fa-solid fa-arrow-right"></i></a>` : '';
+
+/* ───── 內文編輯元件（工具列＋文字框）─────
+   所有「複雜內文」都用這一組：新聞內文、成功案例、代理產品簡介、自有產品簡介…
+   要改工具列（加按鈕、改樣式）只改這裡，用到的地方都會跟著變。
+   用法：把原本的 <textarea id="f_xxx"> 留著，呼叫 mountRichText('f_xxx') 就會在上方補上工具列。
+   前台用 ../md-lite.js 的 UXMD.render() 轉成 HTML */
+function mountRichText(id, opts) {
+  opts = opts || {};
+  const ta = typeof id === 'string' ? document.getElementById(id) : id;
+  if (!ta || ta.dataset.rich) return null;
+  ta.dataset.rich = '1';
+  const bar = document.createElement('div');
+  bar.className = 'md-toolbar';
+  bar.innerHTML = ['bold:粗體', 'link:連結', 'list:列點', 'indent:縮排', 'image:插入圖片'].map(x => { const [k, t] = x.split(':'); return `<button type="button" class="btn btn-sm btn-secondary md-btn" data-md="${k}">${t}</button>`; }).join('');
+  ta.parentNode.insertBefore(bar, ta);
+  if (!ta.style.minHeight) ta.style.minHeight = (opts.minHeight || 160) + 'px';
+  if (!ta.placeholder) ta.placeholder = '空行分段，可用上方工具列插入粗體、連結、列點、圖片';
+  const act = {
+    bold: () => mdInsertAtCursor(ta, '**', '**', '粗體文字'),
+    link: () => { const url = prompt('請輸入連結網址', 'https://'); if (url) mdInsertAtCursor(ta, '[', `](${url})`, '連結文字'); },
+    list: () => mdPrefixLines(ta, l => l.trim() === '' ? l : (/^\s*-\s+/.test(l) ? l : '- ' + l.replace(/^\s+/, ''))),
+    indent: () => mdPrefixLines(ta, l => l.trim() === '' ? l : '  ' + l),
+    image: () => {
+      const pos = [ta.selectionStart, ta.selectionEnd];
+      openMediaPicker({ title: '插入圖片', onPick: m => { ta.focus(); ta.setSelectionRange(pos[0], pos[1]); mdInsertAtCursor(ta, `\n![${m.alt || ''}](${m.path})\n`, '', ''); } });
+    },
+  };
+  bar.addEventListener('click', e => { const b = e.target.closest('[data-md]'); if (b && !b.disabled) act[b.dataset.md](); });
+  return {
+    setDisabled(on) { ta.disabled = on; bar.querySelectorAll('button').forEach(b => { b.disabled = on; }); },
+  };
+}

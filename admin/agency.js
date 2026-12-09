@@ -344,6 +344,17 @@ function initAgencyItemEditor() {
   const brands = loadAgency().filter(b => !b.trashed);
   const curBrand = existing ? existing.brand : (qs.get('brand') || '');
   $('f_brand').innerHTML = '<option value="">選擇品牌</option>' + brands.map(b => `<option value="${escapeHtml(b.id)}"${b.id === curBrand ? ' selected' : ''}>${escapeHtml(b.title)}</option>`).join('');
+  const GROUPS = ['行動安全管理', '社群威脅惡意攻擊', '核心資料安全', '網路傳遞安全', '終端資料安全', '雲端虛擬安全', 'Cybersecurity+ 護雲'];
+  const INTRO_SOON = '完整介紹準備中';
+  const curGroup = existing ? (existing.group || '') : '';
+  $('f_group').innerHTML = '<option value="">選擇分類</option>' + GROUPS.concat(curGroup && !GROUPS.includes(curGroup) ? [curGroup] : []).map(g => `<option${g === curGroup ? ' selected' : ''}>${escapeHtml(g)}</option>`).join('');
+  const introRich = mountRichText('f_intro', { minHeight: 140 });
+  const ledeEl = $('f_lede'), flEl = $('f_featuresLead'), featEl = $('f_features');
+  const isSoon = () => { const v = $('f_intro').value.trim(); return !v || v === INTRO_SOON; };
+  function syncIntroState() {
+    const soon = isSoon();
+    [ledeEl, flEl, featEl].forEach(el => { el.disabled = soon; });
+  }
   if (existing) {
     document.title = 'uniXecure 後台｜編輯代理產品';
     $('formTitle').textContent = '編輯代理產品';
@@ -352,6 +363,10 @@ function initAgencyItemEditor() {
     $('storyNote').hidden = !existing.storyHtml;
     if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}`;
   }
+  if (!$('f_intro').value.trim()) $('f_intro').value = INTRO_SOON;
+  $('f_intro').addEventListener('input', syncIntroState);
+  $('f_intro').addEventListener('blur', () => { if (!$('f_intro').value.trim()) { $('f_intro').value = INTRO_SOON; } syncIntroState(); $('f_intro').dispatchEvent(new Event('change', { bubbles: true })); });
+  syncIntroState();
   const langField = createLangField($('langField'), existing ? existing.langs : null);
   function currentData() {
     const features = $('f_features').value.split('\n').map(x => x.trim()).filter(Boolean).map(line => {
@@ -359,6 +374,8 @@ function initAgencyItemEditor() {
     });
     const d = { ...(existing || {}), brand: $('f_brand').value, features, langs: langField.get() };
     ['name', 'sub', 'group', 'tag', 'lede', 'intro', 'featuresLead'].forEach(k => { d[k] = $('f_' + k).value.trim(); });
+    /* 簡介維持預設文字或沒填：視為還沒有完整介紹，導言和核心功能一起清空 */
+    if (isSoon()) { d.intro = ''; d.lede = ''; d.featuresLead = ''; d.features = []; }
     return d;
   }
   const articleFrame = framePreview($('articlePreview'), '../product.html?preview=1&id=' + encodeURIComponent(curBrand || 'draft'), { height: 760 });

@@ -22,7 +22,7 @@
     { child: true, label: '影音專區', page: 'videos', href: 'videos.html' },
     { child: true, label: '報告書專區', page: 'reports', href: 'reports.html' },
     { child: true, label: '共同供應契約', page: 'contracts', href: 'contracts.html' },
-    { icon: 'fa-table', label: '文案試算表', chevron: 'up' },
+    { icon: 'fa-table', label: '文案試算表（暫用）', chevron: 'up' },
     { child: true, label: '自有產品文案', href: SHEET + '?gid=2037813989#gid=2037813989' },
     { child: true, label: '代理產品文案', href: SHEET + '?gid=3101#gid=3101' }
   ];
@@ -40,4 +40,20 @@
     pages: pages,
     footer: { left: 'uniXecure 官網內容管理後台　智慧資安科技股份有限公司 © 2026', showTime: true }
   };
+  /* 初期上稿暫時走試算表，之後會有獨立的產品上稿專區：側欄這一組標醒目 */
+  function mark() {
+    var sb = document.querySelector('.sidebar'); if (!sb) return;
+    sb.querySelectorAll('*').forEach(function (el) {
+      if (el.children.length === 0 && /^文案試算表/.test(el.textContent.trim())) {
+        var row = el.closest('li,a,.menu-item,div') || el;
+        if (row) row.classList.add('menu-hl');
+        var wrap = el.closest('.menu-group,li') ; if (wrap) wrap.classList.add('menu-hl-group');
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    mark(); var sb = document.querySelector('.sidebar');
+    if (sb) new MutationObserver(mark).observe(sb, { childList: true, subtree: true });
+    setTimeout(mark, 300); setTimeout(mark, 1200);
+  });
 })();

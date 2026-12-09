@@ -80,8 +80,8 @@
       '<h1 class="pd-head__name">' + esc(s.name) + '</h1></div>' +
     '</div></header>' +
     '<section class="cat-sec cat-sec--wash"><div class="wrap">' +
-      '<div class="sf-pain"><span class="sf-pain__ic"><i class="fa-solid fa-triangle-exclamation"></i></span><div><p class="sf-label">客戶痛點</p><p class="sf-text">' + esc(s.pain) + '</p></div></div>' +
       descHtml(s.desc) +
+      '<div class="sf-pain"><span class="sf-pain__ic"><i class="fa-solid fa-triangle-exclamation"></i></span><div><p class="sf-label">客戶痛點</p><p class="sf-text">' + esc(s.pain) + '</p></div></div>' +
       '<div class="sf-vrow sf-vrow--in">' + conn('v') + '</div>' +
       '<div class="sf-steps">' + s.steps.map(function (st, n) {
         return '<div class="sf-step"><span class="sf-step__no">STEP ' + (n + 1) + '</span><h2 class="sf-step__title">' + esc(st.title) + '</h2>' + st.products.map(prod).join('') + '</div>';

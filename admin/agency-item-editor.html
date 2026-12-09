@@ -38,8 +38,7 @@
           <div class="ff">
             <label>分類</label>
             <div class="ff-control">
-              <input class="input" type="text" id="f_group" placeholder="例如 雲端安全" />
-              <p class="help">品牌頁用來分組篩選，同一品牌有兩種以上分類才會出現篩選按鈕</p>
+              <select class="input input-native" id="f_group"></select>
             </div>
           </div>
           <div class="ff">
@@ -55,10 +54,10 @@
             <div class="ff-control"><textarea class="input" id="f_lede" rows="3" placeholder="1 到 2 句，放在產品名稱下面"></textarea></div>
           </div>
           <div class="ff">
-            <label>產品簡介</label>
+            <label>產品簡介 <span class="req">*</span></label>
             <div class="ff-control">
               <textarea class="input" id="f_intro" rows="5"></textarea>
-              <p class="help">沒填的話，官網這個產品會顯示「完整介紹準備中」</p>
+              <p class="help" id="introHint">維持「完整介紹準備中」時，導言和核心功能會停用，官網顯示準備中</p>
             </div>
           </div>
           <div class="ff">

@@ -110,7 +110,13 @@
     var wrap = $('.wrap', s);
     wrap.textContent = '';
     if (h2) { var h = document.createElement('h2'); h.className = 'prod-h2'; h.textContent = h2; wrap.appendChild(h); }
-    body.forEach(function (x) {
+    if (window.UXMD) {
+      /* 簡介可以用後台內文元件的標記（粗體、連結、列點、圖片） */
+      var box = document.createElement('div');
+      box.className = 'prod-section__lead';
+      box.innerHTML = window.UXMD.render(body.map(function (x) { return x.join('\n'); }).join('\n\n'));
+      wrap.appendChild(box);
+    } else body.forEach(function (x) {
       var el = document.createElement('p');
       el.className = 'prod-section__lead';
       el.textContent = x.join(' ');
