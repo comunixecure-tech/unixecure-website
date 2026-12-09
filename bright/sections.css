@@ -779,7 +779,7 @@ section[id] { scroll-margin-top: 128px; }
 @media (prefers-reduced-motion: reduce) { .cta__card { animation: none; } }
 
 /* CTA 方案 B：沒有自己的底色，卡片壓在頁面與頁尾交界 */
-.cta { background: none !important; padding: 64px 0 0; margin-bottom: -72px; }
+.cta { background: none; padding: 64px 0 0; margin-bottom: -72px; }
 .footer { padding-top: 120px; }
 /* 頁尾文字統一：字級 14、行高 24、每列間距 8 */
 .footer__col a, .footer__contact-row, .footer__contact-row a, .footer__contact-row span { font-size: 14px !important; line-height: 24px !important; }
@@ -808,3 +808,6 @@ section[id] { scroll-margin-top: 128px; }
 .footer__sgs-wrap .footer__sgs { width: 112px !important; margin-top: 0 !important; }
 .footer__sgs-wrap::after { content: attr(data-tip); position: absolute; left: 0; bottom: calc(100% + 8px); width: 240px; padding: 8px 12px; border-radius: 4px; background: #fff; color: #222; font-size: 12px; line-height: 20px; opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .2s, transform .2s; z-index: 5; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
 .footer__sgs-wrap:hover::after, .footer__sgs-wrap:focus::after { opacity: 1; transform: none; }
+
+.footer__logo { align-self: flex-start; width: auto !important; object-fit: contain; }
+.cta__deco { right: -96px; top: -176px; margin-top: 0; width: 360px; height: 360px; color: rgba(255,255,255,0.22); }

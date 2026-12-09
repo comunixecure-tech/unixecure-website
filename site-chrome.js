@@ -41,6 +41,22 @@
       </div>
     </div>
   </section>`;
+      /* CTA 沒有自己的底色：沿用上方區塊的底色，不管上面是什麼頁面都不會被白底切斷 */
+      requestAnimationFrame(() => {
+        const sec = document.getElementById(sectionId);
+        let prev = sec && sec.previousElementSibling;
+        while (prev && ['SCRIPT', 'STYLE', 'LINK'].includes(prev.tagName)) prev = prev.previousElementSibling;
+        if (!sec || !prev) return;
+        const cs = getComputedStyle(prev);
+        const clear = (v) => !v || /rgba\(0, 0, 0, 0\)|transparent/.test(v);
+        let c = cs.backgroundColor;
+        if (clear(c)) {
+          const g = (cs.backgroundImage.match(/(?:rgba?|oklch)\([^)]+\)/g) || []).filter((v) => !clear(v) && !/,\s*0\)$/.test(v));
+          c = g.length ? g[g.length - 1] : '';
+        }
+        if (clear(c)) return;
+        sec.style.background = c;
+      });
     }
   }
 
