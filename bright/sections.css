@@ -811,3 +811,6 @@ section[id] { scroll-margin-top: 128px; }
 
 .footer__logo { align-self: flex-start; width: auto !important; object-fit: contain; }
 .cta__deco { right: -96px; top: -176px; margin-top: 0; width: 360px; height: 360px; color: rgba(255,255,255,0.22); }
+
+/* CTA：上半沿用上方底色，下半（跟頁尾重疊的那段）透明，讓卡片真的跨在交界上 */
+.cta { --cta-overlap: 56px; margin-bottom: calc(-1 * var(--cta-overlap)) !important; background: linear-gradient(var(--cta-bg, transparent), var(--cta-bg, transparent)) top / 100% calc(100% - var(--cta-overlap)) no-repeat; }

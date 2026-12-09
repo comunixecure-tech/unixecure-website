@@ -55,7 +55,7 @@
           c = g.length ? g[g.length - 1] : '';
         }
         if (clear(c)) return;
-        sec.style.background = c;
+        sec.style.setProperty('--cta-bg', c);
       });
     }
   }
