@@ -64,6 +64,7 @@
             <a class="footer__social footer__social--104" href="https://www.104.com.tw/company/1a2x6bmeqd" target="_blank" rel="noopener" aria-label="104 人力銀行">104</a>
             <a class="footer__social" href="mailto:servicedesk@unixecure.com.tw" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
           </div>
+          <img src="uploads/pasted-1781768676078-0.png" alt="SGS ISO/IEC 27001 · ISO/IEC 27701 · ISO 20000 認證" class="footer__sgs" />
         </div>
         <div class="footer__col">
           <h4>產品與服務</h4>
@@ -93,9 +94,8 @@
             <div class="footer__contact-row"><span>營業據點</span><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%87%BA%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%B8%AF%E5%A2%98%E9%87%8C%E7%91%9E%E5%85%89%E8%B7%AF318%E8%99%9F" target="_blank" rel="noopener">臺北市內湖區港墘里瑞光路318號</a></div>
             <div class="footer__contact-row"><span>服務專線</span><a href="tel:+886424523928">04-2452-3928 分機 300、301、302</a></div>
             <div class="footer__contact-row"><span>服務信箱</span><a href="mailto:servicedesk@unixecure.com.tw">servicedesk@unixecure.com.tw</a></div>
-            <div class="footer__contact-row"><span>服務時間</span><span>週一至週五 09:00–17:00（不含國定假日）</span></div>
+            <div class="footer__contact-row"><span>服務時間</span><span>週一至週五 09:00–17:00</span></div>
           </div>
-          <img src="uploads/pasted-1781768676078-0.png" alt="SGS ISO/IEC 27001 · ISO/IEC 27701 · ISO 20000 認證" class="footer__sgs" />
         </div>
       </div>
       <div class="footer__base">

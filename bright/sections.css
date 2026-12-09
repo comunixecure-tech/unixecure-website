@@ -777,3 +777,13 @@ section[id] { scroll-margin-top: 128px; }
 
 @keyframes ctaFlow { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { .cta__card { animation: none; } }
+
+/* CTA 方案 B：沒有自己的底色，卡片壓在頁面與頁尾交界 */
+.cta { background: none !important; padding: 64px 0 0; margin-bottom: -72px; }
+.footer { padding-top: 120px; }
+/* 頁尾文字統一：字級 14、行高 24、每列間距 8 */
+.footer__col a, .footer__contact-row, .footer__contact-row a, .footer__contact-row span { font-size: 14px !important; line-height: 24px !important; }
+.footer__col ul, .footer__list--2 { gap: 8px 32px !important; }
+.footer__col--contact .footer__contact { gap: 8px; }
+.footer__col a { display: block; }
+.footer__sgs { width: 168px !important; margin-top: 16px !important; }
