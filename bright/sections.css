@@ -552,7 +552,10 @@
   -webkit-mask-image: radial-gradient(ellipse 60% 90% at 0% 0%, #000, transparent 70%);
   pointer-events: none;
 }
-.cta__deco { position: absolute; right: -64px; top: -72px; width: 360px; height: 360px; color: rgba(255,255,255,0.08); pointer-events: none; }
+.cta__deco { position: absolute; right: -40px; top: 50%; width: 400px; height: 400px; margin-top: -200px; color: rgba(255,255,255,0.26); pointer-events: none; }
+.cta__ring { transform-box: fill-box; transform-origin: center; animation: ctaRipple 3.6s ease-out infinite; animation-delay: var(--d, 0s); opacity: 0; }
+@keyframes ctaRipple { 0% { transform: scale(.32); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cta__ring { animation: none; opacity: .3; } }
 .cta__main, .cta__side { position: relative; z-index: 1; }
 .cta__side { display: flex; flex-direction: column; gap: 12px; }
 .cta__tile { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 12px; background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; transition: background .2s, transform .2s; }
@@ -581,10 +584,10 @@ a.cta__tile:hover { background: rgba(255,255,255,0.14); transform: translateX(4p
 .footer {
   background: #0a0c14;
   color: #aeb4c6;
-  padding: 80px 0 32px;
+  padding: 48px 0 24px;
   border-top: none;
 }
-.footer__grid { display: grid; grid-template-columns: 1.6fr 1.2fr .8fr; gap: 56px; align-items: start; }
+.footer__grid { display: grid; grid-template-columns: .9fr 1.3fr .7fr 1.5fr; gap: 48px; align-items: start; }
 @media (max-width: 900px) { .footer__grid { grid-template-columns: 1fr 1fr; gap: 36px; } }
 @media (max-width: 520px) { .footer__grid { grid-template-columns: 1fr; } }
 .footer__logo { height: 90px; width: auto; margin-bottom: 18px; }
@@ -758,3 +761,14 @@ section[id] { scroll-margin-top: 128px; }
 [data-theme="dark"] .card-hover:hover { box-shadow: none; filter: brightness(1.18); }
 
 .footer__list--2 { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px 32px !important; }
+
+/* 頁尾壓扁：四欄一排，聯絡資訊獨立一欄 */
+.footer__col--contact .footer__contact { margin-top: 0; gap: 8px; }
+.footer__col--contact .footer__sgs { width: 168px; margin-top: 16px; }
+.footer__col h4 { margin-bottom: 12px; }
+.footer__col ul { gap: 8px; }
+.footer__list--2 { gap: 8px 32px !important; }
+.footer__socials { margin-top: 12px; }
+@media (max-width: 1100px) { .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+@media (max-width: 520px) { .footer__grid { grid-template-columns: 1fr; } }
+.footer__base { margin-top: 32px; padding-top: 20px; }

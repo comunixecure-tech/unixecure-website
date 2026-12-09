@@ -29,7 +29,7 @@
   <section class="cta" id="${sectionId}">
     <div class="wrap">
       <div class="cta__card">
-        <svg class="cta__deco" viewBox="0 0 320 320" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M160 16l124 72v144l-124 72-124-72V88z"/><path d="M160 72l76 44v88l-76 44-76-44v-88z"/><path d="M160 128l28 16v32l-28 16-28-16v-32z"/></g></svg>
+        <svg class="cta__deco" viewBox="0 0 320 320" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path class="cta__ring" style="--d:0s" d="M160 16l124 72v144l-124 72-124-72V88z"/><path class="cta__ring" style="--d:1.2s" d="M160 16l124 72v144l-124 72-124-72V88z"/><path class="cta__ring" style="--d:2.4s" d="M160 16l124 72v144l-124 72-124-72V88z"/><path d="M160 112l44 26v52l-44 26-44-26v-52z" opacity=".9"/></g></svg>
         <div class="cta__main">
           <h2 class="cta__title" style="margin-top:0">${g('title-pre')}<span class="amber">${g('title-amber')}</span></h2>
           <p class="cta__sub">${g('sub')}</p>
@@ -56,7 +56,7 @@
     <div class="wrap">
       <div class="footer__grid">
         <div>
-          <img class="footer__logo" src="ds/unixecure-logo-white.png" alt="uniXecure" style="height:90px;width:auto;display:block;margin-left:-18px;" />
+          <img class="footer__logo" src="ds/unixecure-logo-white.png" alt="uniXecure" style="height:56px;width:auto;display:block;margin-left:-10px;" />
           <div class="footer__socials">
             <a class="footer__social" href="https://www.youtube.com/@unixecure3203" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
             <a class="footer__social" href="https://www.facebook.com/uniXecure/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
@@ -64,13 +64,6 @@
             <a class="footer__social footer__social--104" href="https://www.104.com.tw/company/1a2x6bmeqd" target="_blank" rel="noopener" aria-label="104 人力銀行">104</a>
             <a class="footer__social" href="mailto:servicedesk@unixecure.com.tw" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
           </div>
-          <div class="footer__contact">
-            <div class="footer__contact-row"><span>營業據點</span><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%87%BA%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%B8%AF%E5%A2%98%E9%87%8C%E7%91%9E%E5%85%89%E8%B7%AF318%E8%99%9F" target="_blank" rel="noopener">臺北市內湖區港墘里瑞光路318號</a></div>
-            <div class="footer__contact-row"><span>服務專線</span><a href="tel:+886424523928">04-2452-3928 分機 300、301、302</a></div>
-            <div class="footer__contact-row"><span>服務信箱</span><a href="mailto:servicedesk@unixecure.com.tw">servicedesk@unixecure.com.tw</a></div>
-            <div class="footer__contact-row"><span>服務時間</span><span>週一至週五 09:00–17:00（不含國定假日）</span></div>
-          </div>
-          <img src="uploads/pasted-1781768676078-0.png" alt="SGS ISO/IEC 27001 · ISO/IEC 27701 · ISO 20000 認證" class="footer__sgs" />
         </div>
         <div class="footer__col">
           <h4>產品與服務</h4>
@@ -93,6 +86,16 @@
             <li><a href="solutions.html">解決方案</a></li>
             <li><a href="newsroom.html">最新消息</a></li>
           </ul>
+        </div>
+        <div class="footer__col footer__col--contact">
+          <h4>聯絡我們</h4>
+          <div class="footer__contact">
+            <div class="footer__contact-row"><span>營業據點</span><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%87%BA%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%B8%AF%E5%A2%98%E9%87%8C%E7%91%9E%E5%85%89%E8%B7%AF318%E8%99%9F" target="_blank" rel="noopener">臺北市內湖區港墘里瑞光路318號</a></div>
+            <div class="footer__contact-row"><span>服務專線</span><a href="tel:+886424523928">04-2452-3928 分機 300、301、302</a></div>
+            <div class="footer__contact-row"><span>服務信箱</span><a href="mailto:servicedesk@unixecure.com.tw">servicedesk@unixecure.com.tw</a></div>
+            <div class="footer__contact-row"><span>服務時間</span><span>週一至週五 09:00–17:00（不含國定假日）</span></div>
+          </div>
+          <img src="uploads/pasted-1781768676078-0.png" alt="SGS ISO/IEC 27001 · ISO/IEC 27701 · ISO 20000 認證" class="footer__sgs" />
         </div>
       </div>
       <div class="footer__base">
