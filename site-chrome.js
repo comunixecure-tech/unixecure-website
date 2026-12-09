@@ -29,13 +29,20 @@
   <section class="cta" id="${sectionId}">
     <div class="wrap">
       <div class="cta__card">
-        <h2 class="cta__title" style="margin-top:0">${g('title-pre')}<span class="amber">${g('title-amber')}</span></h2>
-        <p class="cta__sub">${g('sub')}</p>
-        <div class="cta__row">
-          <a class="btn btn--white" href="${g('btn-href')}">${g('btn-label')} <span class="arrow">→</span></a>
-          <a class="btn btn--outline-w" href="mailto:servicedesk@unixecure.com.tw">servicedesk@unixecure.com.tw</a>
+        <svg class="cta__deco" viewBox="0 0 320 320" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M160 16l124 72v144l-124 72-124-72V88z"/><path d="M160 72l76 44v88l-76 44-76-44v-88z"/><path d="M160 128l28 16v32l-28 16-28-16v-32z"/></g></svg>
+        <div class="cta__main">
+          <h2 class="cta__title" style="margin-top:0">${g('title-pre')}<span class="amber">${g('title-amber')}</span></h2>
+          <p class="cta__sub">${g('sub')}</p>
+          <div class="cta__row">
+            <a class="btn btn--white" href="${g('btn-href')}">${g('btn-label')} <span class="arrow">→</span></a>
+          </div>
+          ${resources}
         </div>
-        ${resources}
+        <div class="cta__side">
+          <a class="cta__tile" href="mailto:servicedesk@unixecure.com.tw"><i class="fa-solid fa-envelope"></i><span><b>服務信箱</b>servicedesk@unixecure.com.tw</span></a>
+          <a class="cta__tile" href="tel:+886424523928"><i class="fa-solid fa-phone"></i><span><b>服務專線</b>04-2452-3928</span></a>
+          <div class="cta__tile cta__tile--plain"><i class="fa-regular fa-clock"></i><span><b>服務時間</b>週一至週五 09:00–17:00</span></div>
+        </div>
       </div>
     </div>
   </section>`;
@@ -63,33 +70,29 @@
             <div class="footer__contact-row"><span>服務信箱</span><a href="mailto:servicedesk@unixecure.com.tw">servicedesk@unixecure.com.tw</a></div>
             <div class="footer__contact-row"><span>服務時間</span><span>週一至週五 09:00–17:00（不含國定假日）</span></div>
           </div>
-        </div>
-        <div class="footer__col">
-          <div class="footer__nav-group">
-            <h4>資安法專區</h4>
-            <ul>
-              <li><a href="raven.html">RAVEN</a></li>
-              <li><a href="heis.html">HEIS 資安意識人因分析系統</a></li>
-              <li><a href="srmas.html">SRMAS 系統資源監控暨告警系統</a></li>
-              <li><a href="lucas.html">LUCAS 跡證保存系統</a></li>
-            </ul>
-          </div>
-          <div class="footer__nav-group">
-            <h4>資安服務</h4>
-            <ul>
-              <li><a href="sesc.html">SESC 次世代郵件安全雲</a></li>
-              <li><a href="health.html">資安健診</a></li>
-              <li><a href="source-code.html">原始碼檢測</a></li>
-              <li><a href="soc-mssp.html">SOC／MSSP 資安監控託管服務</a></li>
-              <li><a href="agency.html">所有代理產品</a></li>
-              <li><a href="own.html">所有產品與服務</a></li>
-              <li><a href="products.html">所有產品組合</a></li>
-              <li><a href="solutions.html">解決方案</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="footer__col">
           <img src="uploads/pasted-1781768676078-0.png" alt="SGS ISO/IEC 27001 · ISO/IEC 27701 · ISO 20000 認證" class="footer__sgs" />
+        </div>
+        <div class="footer__col">
+          <h4>產品與服務</h4>
+          <ul class="footer__list--2">
+            <li><a href="raven.html">RAVEN</a></li>
+            <li><a href="heis.html">HEIS</a></li>
+            <li><a href="srmas.html">SRMAS</a></li>
+            <li><a href="lucas.html">LUCAS</a></li>
+            <li><a href="sesc.html">SESC</a></li>
+            <li><a href="health.html">資安健診</a></li>
+            <li><a href="source-code.html">原始碼檢測</a></li>
+            <li><a href="soc-mssp.html">SOC／MSSP</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>探索更多</h4>
+          <ul>
+            <li><a href="products.html">所有產品組合</a></li>
+            <li><a href="agency.html">代理產品</a></li>
+            <li><a href="solutions.html">解決方案</a></li>
+            <li><a href="newsroom.html">最新消息</a></li>
+          </ul>
         </div>
       </div>
       <div class="footer__base">
