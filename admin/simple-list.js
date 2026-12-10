@@ -20,7 +20,7 @@ function initSimpleList(store, cfg) {
     $('dragHint').hidden = true;
     $('table').querySelector('thead').innerHTML = tab === 'trash'
       ? '<tr><th>名稱</th><th style="width:150px">刪除時間</th><th class="col-actions sticky-r" style="width:140px">操作</th></tr>'
-      : `<tr>${cfg.sortable === false ? '' : '<th style="width:40px" aria-label="拖曳排序"></th><th class="num-col" style="width:64px">順序</th>'}${cfg.head}<th class="col-actions sticky-r" style="width:112px">操作</th></tr>`;
+      : `<tr>${cfg.sortable === false ? '' : '<th style="width:40px" aria-label="拖曳排序"></th><th class="num-col" style="width:64px">順序</th>'}${cfg.head}<th class="col-actions sticky-r" style="width:152px">操作</th></tr>`;
     $('table').querySelector('tbody').innerHTML = rows.length ? rows.map(d => {
       if (tab === 'trash') return `<tr><td><span class="cell-title">${escapeHtml(cfg.title(d))}</span></td><td>${escapeHtml(listDate((d.trashedAt || '').slice(0, 16)))}</td>
         <td class="col-actions sticky-r"><div class="row-actions"><span class="row-action action" data-act="restore" data-id="${d.id}">還原</span><span class="row-action danger" data-act="purge" data-id="${d.id}">永久刪除</span></div></td></tr>`;
