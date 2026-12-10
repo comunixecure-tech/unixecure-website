@@ -93,8 +93,8 @@
     n.className = 'unwired-note';
     n.setAttribute('role', 'alert');
     n.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><span><strong>這裡還沒有接資料庫，請不要在這裡編輯存檔</strong>，在這裡改的內容不會出現在官網，也只存在這台電腦的瀏覽器，' + tip + '</span>';
-    document.body.insertBefore(n, document.body.firstChild);
-    document.documentElement.classList.add('has-unwired-note');
+    var nav = document.querySelector('.main > .nav');
+    if (nav) nav.insertAdjacentElement('afterend', n); else document.body.insertBefore(n, document.body.firstChild);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
 })();

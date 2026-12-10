@@ -234,11 +234,8 @@ tr.drop-after > td { box-shadow: inset 0 -2px 0 var(--btn-default); }
 .sidebar .menu-hl *{color:inherit}
 .help a{color:var(--text-link)}
 
-/* 尚未接資料庫的頁面提示：固定在畫面最上方，紅底白字 */
-.unwired-note { position: fixed; top: 0; left: 0; right: 0; z-index: 70; display: flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: var(--space-xs) var(--space-m); background: var(--btn-danger); color: #fff; font: var(--weight-regular) var(--text-caption); line-height: 24px; text-align: center; }
+/* 尚未接資料庫的頁面提示：放在頂部導覽列正下方，捲動時黏在導覽列下，紅底白字 */
+.unwired-note { position: sticky; top: 52px; z-index: 4; display: flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: var(--space-xs) var(--space-m); background: var(--btn-danger); color: #fff; font: var(--weight-regular) var(--text-caption); line-height: 24px; text-align: center; }
 .unwired-note > i { font-size: var(--text-body); }
 .unwired-note strong { font-weight: var(--weight-semibold); }
 .unwired-note a { color: #fff; font-weight: var(--weight-semibold); text-decoration: underline; }
-html.has-unwired-note body { padding-top: 48px; }
-html.has-unwired-note .nav { top: 48px; }
-html.has-unwired-note .sidebar { top: 48px; height: calc(100vh - 48px); }
