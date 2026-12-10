@@ -70,11 +70,11 @@
     own: { gid: '2037813989', name: '新產品文案', live: 1 },
     agency: { gid: '3101', name: '代理品牌', live: 1 },
     'agency-items': { gid: '3102', name: '代理產品', live: 1 },
-    news: { gid: '1622945071', name: '新聞中心' },
-    cases: { gid: '782254366', name: '成功案例' },
-    videos: { gid: '2038325726', name: '影音專區' },
-    reports: { gid: '459761755', name: '報告書專區' },
-    contracts: { gid: '591711112', name: '共同供應契約' },
+    news: { gid: '1622945071', name: '新聞中心', live: 1 },
+    cases: { gid: '782254366', name: '成功案例', live: 1 },
+    videos: { gid: '2038325726', name: '影音專區', live: 1 },
+    reports: { gid: '459761755', name: '報告書專區', live: 1 },
+    contracts: { gid: '591711112', name: '共同供應契約', live: 1 },
     slides: { gid: '2015434168', name: '首頁輪播', live: 1 },
     solutions: { gid: '1581824273', name: '解決方案', live: 1 }
   };
