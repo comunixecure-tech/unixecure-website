@@ -24,7 +24,13 @@
     { child: true, label: '共同供應契約', page: 'contracts', href: 'contracts.html' },
     { icon: 'fa-table', label: '文案試算表（暫用）', chevron: 'up' },
     { child: true, label: '自有產品文案', href: SHEET + '?gid=2037813989#gid=2037813989' },
-    { child: true, label: '代理產品文案', href: SHEET + '?gid=3101#gid=3101' }
+    { child: true, label: '代理品牌文案', href: SHEET + '?gid=3101#gid=3101' },
+    { child: true, label: '代理產品文案', href: SHEET + '?gid=3102#gid=3102' },
+    { child: true, label: '新聞中心文案', href: SHEET + '?gid=1622945071#gid=1622945071' },
+    { child: true, label: '成功案例文案', href: SHEET + '?gid=782254366#gid=782254366' },
+    { child: true, label: '影音專區文案', href: SHEET + '?gid=2038325726#gid=2038325726' },
+    { child: true, label: '報告書專區文案', href: SHEET + '?gid=459761755#gid=459761755' },
+    { child: true, label: '共同供應契約文案', href: SHEET + '?gid=591711112#gid=591711112' }
   ];
   var label = '', parent = '';
   MENU.forEach(function (m) { if (!m.child) { if (m.page === page) { label = m.label; parent = ''; } else if (!label) parent = m.label; } else if (m.page === page) label = m.label; });
