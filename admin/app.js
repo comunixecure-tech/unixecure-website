@@ -957,7 +957,7 @@ function createAdminList(cfg) {
   try { hidden = JSON.parse(localStorage.getItem(store('hidden_v2'))); } catch (e) { hidden = null; }
   if (!Array.isArray(hidden)) hidden = cfg.columns.filter(c => c.hidden).map(c => c.key);
 
-  const actionsCol = { key: 'actions', label: '操作', width: tab === 'trash' ? 140 : 112, locked: true, sticky: 'r', isActions: true };
+  const actionsCol = { key: 'actions', label: '操作', width: tab === 'trash' ? 140 : (cfg.onCopy ? 136 : 112), locked: true, sticky: 'r', isActions: true };
   const trashedCol = { key: 'trashedAt', label: '刪除時間', width: 150, sort: d => d.trashedAt || '', filter: 'kw', text: d => listDate((d.trashedAt || '').slice(0, 16)), cell: d => escapeHtml(listDate((d.trashedAt || '').slice(0, 16))) };
   cfg.columns.forEach(c => { if (c.key === 'trashedAt') Object.assign(trashedCol, c); });
 

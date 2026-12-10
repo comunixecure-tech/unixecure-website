@@ -20,7 +20,7 @@ function initSlideList() {
     $('count').textContent = `共 ${pool.length} 張`;
     const head = tab === 'trash'
       ? '<th>標題</th><th style="width:150px">刪除時間</th><th class="col-actions sticky-r" style="width:140px">操作</th>'
-      : '<th style="width:40px" aria-label="拖曳排序"></th><th class="num-col" style="width:64px">順序</th><th>標題</th><th style="width:160px">底色</th><th style="width:96px">右側插圖</th><th style="width:220px">播放期間</th><th style="width:96px">語系</th><th style="width:96px">狀態</th><th class="col-actions sticky-r" style="width:152px">操作</th>';
+      : '<th style="width:40px" aria-label="拖曳排序"></th><th class="num-col" style="width:64px">順序</th><th>標題</th><th style="width:160px">底色</th><th style="width:96px">右側插圖</th><th style="width:220px">播放期間</th><th style="width:96px">語系</th><th style="width:96px">狀態</th><th class="col-actions sticky-r" style="width:136px">操作</th>';
     $('table').querySelector('thead').innerHTML = `<tr>${head}</tr>`;
     const title = d => escapeHtml(d.title) + (d.em ? ' ' + escapeHtml(d.em) : '');
     $('table').querySelector('tbody').innerHTML = pool.length ? pool.map((d, i) => {
