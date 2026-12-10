@@ -240,3 +240,4 @@ tr.drop-after > td { box-shadow: inset 0 -2px 0 var(--btn-default); }
 .unwired-note > i { font-size: var(--text-body); line-height: 24px; }
 .unwired-note strong { display: block; font: var(--weight-semibold) var(--text-body); line-height: 24px; }
 .unwired-note span { display: block; font: var(--weight-regular) var(--text-caption); line-height: 24px; }
+.unwired-note a { color: var(--text-link); font-weight: var(--weight-semibold); text-decoration: underline; }

@@ -27,6 +27,7 @@
         <span class="count-note" id="count"></span>
       </div>
       <div class="toolbar-actions" id="actions">
+        <button class="btn btn-secondary btn-sm" id="exportSlides" type="button"><i class="fa-solid fa-download"></i>匯出給前台</button>
         <a class="btn btn-primary btn-sm" href="slides-editor.html"><i class="fa-solid fa-plus"></i>新增輪播</a>
       </div>
     </div>
@@ -37,10 +38,25 @@
 <script src="shell-config.js"></script>
 <script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/shell.js"></script>
 <script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
+<script src="../slides-data.js"></script>
 <script src="../home-slides.js"></script>
 <script src="app.js"></script>
 <script src="library.js"></script>
 <script src="slides.js"></script>
 <script>initSlideList();</script>
+<script>
+/* 匯出給前台：已發布、未刪除的輪播，存成 slides-data.js，放進官網根目錄取代同名檔即上線 */
+document.getElementById('exportSlides').addEventListener('click', () => {
+  let media = []; try { media = JSON.parse(localStorage.getItem('ux_admin_media_v1') || '[]'); } catch (e) {}
+  const out = UX_SLIDES.load().filter(s => !s.trashed && s.status === 'published').map(s => {
+    const o = { ...s }; delete o.trashed; delete o.trashedAt;
+    const m = media.find(x => x.path === s.art && x.data); if (m) o.art = m.data;
+    return o;
+  });
+  const text = '/* 首頁輪播資料（由後台「匯出給前台」產生，' + new Date().toISOString().slice(0, 16) + '） */\nwindow.UX_SLIDES_DATA = ' + JSON.stringify(out, null, 1) + ';\n';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/javascript' }));
+  a.download = 'slides-data.js'; a.click(); URL.revokeObjectURL(a.href);
+});
+</script>
 </body>
 </html>

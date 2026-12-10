@@ -16,7 +16,9 @@
   ];
   function load() {
     try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(v)) return v; } catch (e) {}
-    return SEED.map(function (s) { var o = {}; for (var k in s) o[k] = s[k]; return o; });
+    /* 沒有後台草稿時，先用後台匯出的 slides-data.js，再用預設 */
+    var src = (window.UX_SLIDES_DATA && window.UX_SLIDES_DATA.length) ? window.UX_SLIDES_DATA : SEED;
+    return src.map(function (s) { var o = {}; for (var k in s) o[k] = s[k]; return o; });
   }
   function nowLocal() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); }
   function live(s, lang) {
