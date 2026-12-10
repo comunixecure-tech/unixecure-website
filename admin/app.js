@@ -1511,3 +1511,41 @@ function mountRichText(id, opts) {
     setDisabled(on) { ta.disabled = on; bar.querySelectorAll('button').forEach(b => { b.disabled = on; }); },
   };
 }
+
+/* ── 欄位太擠時允許列表左右捲動，名稱欄（連同它左邊的拖曳、順序欄）凍結在左，操作欄凍結在右 ──
+   適用 #table.table.cols-fixed 的簡單列表，內容重畫時自動重新套用 */
+(function autoScrollTables() {
+  function apply(wrap) {
+    const table = wrap.querySelector('table'), row = table.querySelector('tbody tr[data-id], tbody tr');
+    if (!row || row.children.length < 2) return;
+    const cells = [...row.children];
+    let nameIdx = cells.findIndex(c => c.querySelector('.cell-title'));
+    if (nameIdx < 0) nameIdx = 0;
+    const ths = [...table.querySelectorAll('thead th')];
+    const widths = ths.map(th => parseFloat(th.style.width) || 0);
+    table.style.minWidth = widths.reduce((s, w) => s + (w || 240), 0) + 'px';
+    let left = 0;
+    for (let i = 0; i <= nameIdx && i < ths.length; i++) {
+      const w = widths[i] || 240;
+      [ths[i], ...[...table.querySelectorAll('tbody tr')].map(r => r.children[i]).filter(Boolean)].forEach(c => {
+        if (c.colSpan > 1) return;
+        c.classList.add('sticky-l'); c.style.left = left + 'px';
+        if (!widths[i]) c.style.minWidth = '240px';
+      });
+      left += w;
+    }
+    wrap.classList.add('scroll-x');
+    const sync = () => {
+      wrap.classList.toggle('at-l', wrap.scrollLeft <= 0);
+      wrap.classList.toggle('at-r', wrap.scrollLeft >= wrap.scrollWidth - wrap.clientWidth - 1);
+    };
+    if (!wrap._scrollBound) { wrap._scrollBound = true; wrap.addEventListener('scroll', sync); window.addEventListener('resize', sync); }
+    sync();
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.table.cols-fixed[id="table"]').forEach(wrap => {
+      new MutationObserver(() => apply(wrap)).observe(wrap, { childList: true, subtree: true });
+      apply(wrap);
+    });
+  });
+})();
