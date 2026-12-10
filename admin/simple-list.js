@@ -17,7 +17,7 @@ function initSimpleList(store, cfg) {
     const rows = pool.filter(d => qm(d) && (!kw || cfg.hay(d).toLowerCase().includes(kw)));
     const canDrag = tab === 'active' && !kw && cfg.sortable !== false;
     $('count').textContent = `共 ${rows.length} 筆`;
-    $('dragHint').hidden = tab !== 'active' || !kw || cfg.sortable === false;
+    $('dragHint').hidden = true;
     $('table').querySelector('thead').innerHTML = tab === 'trash'
       ? '<tr><th>名稱</th><th style="width:150px">刪除時間</th><th class="col-actions sticky-r" style="width:140px">操作</th></tr>'
       : `<tr>${cfg.sortable === false ? '' : '<th style="width:40px" aria-label="拖曳排序"></th><th class="num-col" style="width:64px">順序</th>'}${cfg.head}<th class="col-actions sticky-r" style="width:112px">操作</th></tr>`;

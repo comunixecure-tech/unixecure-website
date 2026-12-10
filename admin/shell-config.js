@@ -67,7 +67,7 @@
 })();
 
 /* 還沒接資料庫的頁面：醒目提示不要在這裡編輯存檔（內容不會出現在官網，也只存在這台瀏覽器）。
-   只在前台完全沒有讀取來源的頁面顯示（首頁輪播、解決方案、自有與代理產品前台已讀試算表，不顯示）。有對應試算表的頁面，提示裡附連結 */
+   所有上稿頁都顯示（內容要到試算表編輯，後台只是示意）。有對應試算表的頁面，提示裡附連結 */
 (function () {
   var BASE = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/edit';
   var SHEETS = {
@@ -78,9 +78,11 @@
     cases: { gid: '782254366', name: '成功案例' },
     videos: { gid: '2038325726', name: '影音專區' },
     reports: { gid: '459761755', name: '報告書專區' },
-    contracts: { gid: '591711112', name: '共同供應契約' }
+    contracts: { gid: '591711112', name: '共同供應契約' },
+    slides: { gid: '2015434168', name: '首頁輪播', live: 1 },
+    solutions: { gid: '1581824273', name: '解決方案', live: 1 }
   };
-  var NOT_WIRED = ['news', 'cases', 'videos', 'reports', 'contracts', 'library'];
+  var NOT_WIRED = ['own', 'agency', 'agency-items', 'slides', 'solutions', 'news', 'cases', 'videos', 'reports', 'contracts', 'library'];
   var page = document.body.dataset.page || '';
   if (NOT_WIRED.indexOf(page) < 0) return;
   function add() {

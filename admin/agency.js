@@ -38,7 +38,7 @@ function initAgencyList() {
     const rows = pool.filter(d => qm(d) && (!kw || hay(d).includes(kw)));
     const canDrag = tab === 'active' && !kw;
     $('count').textContent = `共 ${rows.length} 筆`;
-    $('dragHint').hidden = tab !== 'active' || !kw;
+    $('dragHint').hidden = true;
     const head = tab === 'trash'
       ? '<th style="width:112px">Logo</th><th>品牌名稱</th><th style="width:150px">刪除時間</th><th class="col-actions sticky-r" style="width:140px">操作</th>'
       : '<th style="width:40px" aria-label="拖曳排序"></th><th class="num-col" style="width:64px">順序</th><th style="width:112px">Logo</th><th style="width:160px">品牌名稱</th><th>產品／方案</th><th style="width:150px">防護領域</th><th class="num-col" style="width:80px">產品數</th><th style="width:120px">語系</th><th style="width:96px">狀態</th><th class="col-actions sticky-r" style="width:112px">操作</th>';
@@ -265,10 +265,9 @@ function initAgencyItemList() {
     const all = loadAgencyItems();
     const pool = all.filter(d => (tab === 'trash' ? d.trashed : !d.trashed) && (!brand || d.brand === brand));
     const rows = pool.filter(d => qm(d) && (!kw || hay(d).includes(kw)));
-    const canDrag = tab === 'active' && !kw && !!brand;
+    const canDrag = tab === 'active' && !kw;
     $('count').textContent = `共 ${rows.length} 筆`;
-    $('dragHint').hidden = tab !== 'active' || canDrag;
-    $('dragHint').textContent = kw ? '搜尋時不能拖曳排序，清空關鍵字再調整' : '先選一個品牌，才能拖曳調整該品牌內的產品順序';
+    $('dragHint').hidden = true;
     const head = tab === 'trash'
       ? '<th>產品名稱</th><th style="width:160px">品牌</th><th style="width:150px">刪除時間</th><th class="col-actions sticky-r" style="width:140px">操作</th>'
       : '<th style="width:40px" aria-label="拖曳排序"></th><th class="num-col" style="width:64px">順序</th><th style="width:200px">產品名稱</th><th style="width:140px">品牌</th><th>一句話說明</th><th style="width:120px">分類</th><th style="width:96px">完整介紹</th><th style="width:96px">語系</th><th style="width:96px">狀態</th><th class="col-actions sticky-r" style="width:112px">操作</th>';
@@ -302,7 +301,8 @@ function initAgencyItemList() {
   tbody.addEventListener('drop', e => {
     const tr = e.target.closest('tr[data-id]'); if (!tr || !dragId) return; e.preventDefault();
     const before = tr.classList.contains('drop-before'), targetId = tr.dataset.id;
-    if (targetId !== dragId) {
+    const dragBrand = (loadAgencyItems().find(x => x.id === dragId) || {}).brand, targetBrand = (loadAgencyItems().find(x => x.id === targetId) || {}).brand;
+    if (targetId !== dragId && dragBrand === targetBrand) {
       const list = loadAgencyItems(), from = list.findIndex(x => x.id === dragId), [item] = list.splice(from, 1);
       let to = list.findIndex(x => x.id === targetId); if (!before) to += 1;
       list.splice(to, 0, item); saveAgencyItems(list);
