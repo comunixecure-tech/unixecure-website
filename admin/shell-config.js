@@ -57,3 +57,21 @@
     setTimeout(mark, 300); setTimeout(mark, 1200);
   });
 })();
+
+/* 還沒接資料庫的頁面：醒目提示不要在這裡編輯存檔（內容不會出現在官網，也只存在這台瀏覽器）。
+   解決方案可以「匯出給前台」，總覽不用提示 */
+(function () {
+  var NOT_WIRED = ['slides', 'own', 'agency', 'agency-items', 'news', 'cases', 'videos', 'reports', 'contracts', 'library'];
+  if (NOT_WIRED.indexOf(document.body.dataset.page || '') < 0) return;
+  function add() {
+    var sheet = document.querySelector('.sheet');
+    if (!sheet || sheet.querySelector('.unwired-note')) return;
+    var n = document.createElement('div');
+    n.className = 'unwired-note';
+    n.setAttribute('role', 'alert');
+    n.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><div><strong>這裡還沒有接資料庫，請不要在這裡編輯存檔</strong>' +
+      '<span>在這裡改的內容不會出現在官網，也只存在這台電腦的瀏覽器，請自己開一個 Excel 儲存資料</span></div>';
+    sheet.insertBefore(n, sheet.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();

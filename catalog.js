@@ -1,6 +1,8 @@
 /* 產品總覽、產品介紹、解決方案共用的小工具，資料來自 catalog-data.js */
 (function () {
   var D = window.UX_CATALOG;
+  /* 後台匯出的解決方案資料（solutions-data.js）有內容就取代 catalog-data.js 的 scenarios */
+  if (window.UX_SOLUTIONS && window.UX_SOLUTIONS.length) D.scenarios = window.UX_SOLUTIONS;
   var CAT = {}, DOM = {}, PROD = {};
 
   /* 代理品牌與產品：上線前以 Google 試算表的「代理品牌」「代理產品」分頁為準（2026-12-08 決定）。

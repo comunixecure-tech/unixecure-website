@@ -233,3 +233,10 @@ tr.drop-after > td { box-shadow: inset 0 -2px 0 var(--btn-default); }
 .sidebar .menu-hl{background:var(--secondary-100,#fff4e0);color:var(--secondary-700,#8a5300);font-weight:600}
 .sidebar .menu-hl *{color:inherit}
 .help a{color:var(--text-link)}
+
+/* 尚未接資料庫的頁面提示 */
+.unwired-note { display: flex; align-items: flex-start; gap: var(--space-s); padding: var(--space-s) var(--space-m); margin-bottom: var(--space-m); border-radius: var(--radius-card); background: var(--warning-100); color: var(--text-color); }
+.unwired-note > i { color: var(--tag-yellow-text); }
+.unwired-note > i { font-size: var(--text-body); line-height: 24px; }
+.unwired-note strong { display: block; font: var(--weight-semibold) var(--text-body); line-height: 24px; }
+.unwired-note span { display: block; font: var(--weight-regular) var(--text-caption); line-height: 24px; }
