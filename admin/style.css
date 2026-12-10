@@ -234,10 +234,11 @@ tr.drop-after > td { box-shadow: inset 0 -2px 0 var(--btn-default); }
 .sidebar .menu-hl *{color:inherit}
 .help a{color:var(--text-link)}
 
-/* 尚未接資料庫的頁面提示 */
-.unwired-note { display: flex; align-items: flex-start; gap: var(--space-s); padding: var(--space-s) var(--space-m); margin-bottom: var(--space-m); border-radius: var(--radius-card); background: var(--warning-100); color: var(--text-color); }
-.unwired-note > i { color: var(--tag-yellow-text); }
-.unwired-note > i { font-size: var(--text-body); line-height: 24px; }
-.unwired-note strong { display: block; font: var(--weight-semibold) var(--text-body); line-height: 24px; }
-.unwired-note span { display: block; font: var(--weight-regular) var(--text-caption); line-height: 24px; }
-.unwired-note a { color: var(--text-link); font-weight: var(--weight-semibold); text-decoration: underline; }
+/* 尚未接資料庫的頁面提示：固定在畫面最上方，紅底白字 */
+.unwired-note { position: fixed; top: 0; left: 0; right: 0; z-index: 70; display: flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: var(--space-xs) var(--space-m); background: var(--btn-danger); color: #fff; font: var(--weight-regular) var(--text-caption); line-height: 24px; text-align: center; }
+.unwired-note > i { font-size: var(--text-body); }
+.unwired-note strong { font-weight: var(--weight-semibold); }
+.unwired-note a { color: #fff; font-weight: var(--weight-semibold); text-decoration: underline; }
+html.has-unwired-note body { padding-top: 48px; }
+html.has-unwired-note .nav { top: 48px; }
+html.has-unwired-note .sidebar { top: 48px; height: calc(100vh - 48px); }

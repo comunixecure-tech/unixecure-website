@@ -82,8 +82,7 @@
   var page = document.body.dataset.page || '';
   if (NOT_WIRED.indexOf(page) < 0) return;
   function add() {
-    var sheet = document.querySelector('.sheet');
-    if (!sheet || sheet.querySelector('.unwired-note')) return;
+    if (document.querySelector('.unwired-note')) return;
     var sh = SHEETS[page];
     var tip = sh
       ? '請改到試算表「<a href="' + BASE + '?gid=' + sh.gid + '#gid=' + sh.gid + '" target="_blank" rel="noopener">' + sh.name + '</a>」編輯' + (sh.live ? '，前台讀的是它' : '，目前只是上稿存放處，前台還沒讀取')
@@ -91,9 +90,9 @@
     var n = document.createElement('div');
     n.className = 'unwired-note';
     n.setAttribute('role', 'alert');
-    n.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><div><strong>這裡還沒有接資料庫，請不要在這裡編輯存檔</strong>' +
-      '<span>在這裡改的內容不會出現在官網，也只存在這台電腦的瀏覽器，' + tip + '</span></div>';
-    sheet.insertBefore(n, sheet.firstChild);
+    n.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><span><strong>這裡還沒有接資料庫，請不要在這裡編輯存檔</strong>，在這裡改的內容不會出現在官網，也只存在這台電腦的瀏覽器，' + tip + '</span>';
+    document.body.insertBefore(n, document.body.firstChild);
+    document.documentElement.classList.add('has-unwired-note');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
 })();
