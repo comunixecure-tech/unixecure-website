@@ -24,6 +24,13 @@
         <tbody id="types"></tbody>
       </table>
     </div>
+    <h2 class="section-title" style="margin-top:var(--space-big)">備份與還原</h2>
+    <p class="page-desc">把後台所有內容存成一個檔案，換瀏覽器或清快取前先匯出，需要時再匯入還原</p>
+    <div style="display:flex;gap:var(--space-xs);margin-top:var(--space-m)">
+      <button class="btn btn-secondary" id="bkExport"><i class="fa-solid fa-download"></i> 匯出全部內容</button>
+      <button class="btn btn-secondary" id="bkImport"><i class="fa-solid fa-upload"></i> 匯入還原</button>
+      <input type="file" id="bkFile" accept="application/json,.json" hidden>
+    </div>
   </div>
 </main>
 
@@ -43,6 +50,23 @@
 <script src="solutions-admin.js"></script>
 <script src="contracts-admin.js"></script>
 <script>
+/* 備份：把 ux_admin_ 開頭的 localStorage 全部存成 JSON，匯入時整批覆蓋 */
+document.getElementById('bkExport').addEventListener('click', () => {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.indexOf('ux_admin_') === 0) data[k] = localStorage.getItem(k); }
+  const blob = new Blob([JSON.stringify({ app: 'uniXecure-admin', exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'unixecure-admin-backup-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); URL.revokeObjectURL(a.href);
+});
+document.getElementById('bkImport').addEventListener('click', () => document.getElementById('bkFile').click());
+document.getElementById('bkFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let j; try { j = JSON.parse(await f.text()); } catch (err) { j = null; }
+  if (!j || j.app !== 'uniXecure-admin' || !j.data) { alert('這不是後台匯出的備份檔'); return; }
+  if (!await kitConfirm({ title: '確定要匯入還原嗎？', desc: '目前後台的內容會被備份檔取代，建議先匯出一份現況', okText: '匯入還原', danger: true })) return;
+  Object.keys(j.data).forEach(k => { if (k.indexOf('ux_admin_') === 0) localStorage.setItem(k, j.data[k]); });
+  location.reload();
+});
 const SHEET_URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/edit?gid=2037813989#gid=2037813989';
 const count = fn => { try { return fn(); } catch (e) { return 0; } };
 const TYPES = [
