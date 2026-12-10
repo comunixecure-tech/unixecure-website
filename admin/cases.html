@@ -55,6 +55,7 @@ createAdminList({
   columns: [C.cover, C.title, C.slug, industry, C.products, C.domains, solutions, C.tags, completion, C.langs, C.status, C.date],
   loadActive: () => casesStore.loadActive().sort((a, b) => (b.publishAt || '').localeCompare(a.publishAt || '')),
   loadTrashed: () => casesStore.loadTrashed(),
+  onCopy: id => { const src = casesStore.getById(id); return src ? casesStore.upsert(cloneForCopy(src)).id : null; },
   onTrash: id => casesStore.trashById(id), onRestore: id => casesStore.restoreById(id), onPurge: id => casesStore.purgeById(id),
   trashDesc: '垃圾桶裡的案例仍佔用原本的網址，避免還原後撞網址，確定不要了再永久刪除',
 });

@@ -35,6 +35,7 @@ createAdminList({
   columns: [C.cover, C.title, C.slug, C.tags, C.products, C.domains, C.langs, C.status, C.date],
   loadActive: () => loadActiveNews().sort((a, b) => (b.publishAt || '').localeCompare(a.publishAt || '')),
   loadTrashed: loadTrashedNews,
+  onCopy: id => { const src = loadNews().find(n => n.id === id); return src ? upsertNews(cloneForCopy(src)).id : null; },
   onTrash: trashNewsById, onRestore: restoreNewsById, onPurge: purgeNewsById,
   trashDesc: '垃圾桶裡的新聞仍佔用原本的網址，避免還原後撞網址，確定不要了再永久刪除',
 });

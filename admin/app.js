@@ -204,6 +204,15 @@ function upsertNews(item) {
   return item;
 }
 
+/* 複製一筆內容：標題加「（複製）」，網址代稱、發布時間清空，狀態回草稿；extra 可再清別的欄位 */
+function cloneForCopy(src, extra) {
+  const c = JSON.parse(JSON.stringify(src));
+  ['id', 'createdAt', 'updatedAt', 'trashed', 'trashedAt'].forEach(k => delete c[k]);
+  c.title = (src.title || '') + '（複製）';
+  c.slug = ''; c.publishAt = ''; c.status = 'draft';
+  return Object.assign(c, extra || {});
+}
+
 /* 目前時間,格式與 <input type=datetime-local> 的 value 一致(YYYY-MM-DDTHH:MM) */
 function nowLocalInputValue() {
   const d = new Date();
@@ -1079,7 +1088,7 @@ function createAdminList(cfg) {
   }
   function actionsHtml(d) {
     if (tab === 'trash') return `<span class="row-action action" data-act="restore" data-id="${d.id}">還原</span><span class="row-action danger" data-act="purge" data-id="${d.id}">永久刪除</span>`;
-    return `<a class="row-action action" href="${cfg.newHref}?id=${d.id}">編輯</a><span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span>`;
+    return `<a class="row-action action" href="${cfg.newHref}?id=${d.id}">編輯</a>${cfg.onCopy ? `<span class="row-action action" data-act="copy" data-id="${d.id}">複製</span>` : ''}<span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span>`;
   }
   function renderPager(total, pages) {
     const pager = $('pager');
@@ -1202,6 +1211,7 @@ function createAdminList(cfg) {
       const { act, id } = b.dataset;
       const item = [...cfg.loadActive(), ...cfg.loadTrashed()].find(x => x.id === id);
       const name = item ? item.title : '';
+      if (act === 'copy' && cfg.onCopy) { const nid = cfg.onCopy(id); if (nid) location.href = `${cfg.newHref}?id=${nid}`; return; }
       if (act === 'trash' && await kitConfirm({ title: `確定要刪除「${name}」嗎？`, desc: '會先移到垃圾桶，之後還可以還原', okText: '刪除', danger: true })) cfg.onTrash(id);
       if (act === 'restore') cfg.onRestore(id);
       if (act === 'purge' && await kitConfirm({ title: `確定要永久刪除「${name}」嗎？`, desc: '永久刪除後無法復原', okText: '永久刪除', danger: true })) cfg.onPurge(id);

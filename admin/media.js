@@ -67,6 +67,7 @@ function initMediaList(type) {
     columns: [C.cover, C.title, ...m.columns(C), C.products, C.domains, C.langs, C.status, ...(m.noDate ? [] : [C.date])],
     loadActive: () => store.loadActive().sort(byDate),
     loadTrashed: () => store.loadTrashed(),
+    onCopy: id => { const src = store.getById(id); return src ? store.upsert(cloneForCopy(src)).id : null; },
     onTrash: id => store.trashById(id), onRestore: id => store.restoreById(id), onPurge: id => store.purgeById(id),
     trashDesc: m.trashDesc,
   });

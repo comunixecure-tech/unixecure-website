@@ -34,7 +34,9 @@
 
 .form-ll .section + .section, .form-ll .section + .seo-details { margin-top: var(--space-big); }
 .ff-stack { display: flex; flex-direction: column; gap: var(--space-xs); }
-.md-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-xs); }
+.md-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-xxs); margin: 0; padding: var(--space-xxs) var(--space-xs); background: var(--bg-hover); border: 1px solid var(--border-default); border-bottom: 0; border-radius: var(--radius-card) var(--radius-card) 0 0; }
+/* 工具列和文字框黏在一起：文字框上方圓角拿掉 */
+.md-toolbar + textarea, .md-toolbar + .input { margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
 .cover-preview { display: block; margin-top: var(--space-xs); width: 100%; height: 120px; object-fit: cover; border: 1px solid var(--border-default); border-radius: var(--radius-card); }
 .slug-row__prefix { flex: none; color: var(--text-disable); }
 .slug-hint:empty { display: none; }

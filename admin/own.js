@@ -153,8 +153,9 @@ function initOwnEditor() {
     const d = currentData(), url = pageUrl(d);
     if (url !== frameUrl) { frameUrl = url; frame = framePreview($('articlePreview'), url, { height: 760 }); }
     if (/product\.html/.test(url)) {
-      const caps = lines(d.features).map(l => l.split('｜')[0]);
-      frame.post({ type: 'ux-product-draft', baseId: d.id, product: { name: d.code || '（尚未輸入代號）', sub: d.nameZh || d.nameEn, tag: d.hero, desc: d.meta || d.hero, caps, cat: d.cat, links: [] } });
+      let caps = lines(d.features).map(l => l.split('｜')[0]);
+      if (!caps.length) caps = ['範例功能一', '範例功能二', '範例功能三']; /* 還沒填時用範例撐住版面，只在預覽，不會存進資料 */
+      frame.post({ type: 'ux-product-draft', baseId: d.id, product: { name: d.code || '產品代號', sub: d.nameZh || d.nameEn || '產品中文名稱', tag: d.hero || '一句話說明這個產品解決什麼問題', desc: d.meta || d.hero || '產品簡介會顯示在這裡', caps, cat: d.cat, links: [] } });
     } else {
       const row = {};
       Object.keys(SHEET_KEYS).forEach(k => { row[SHEET_KEYS[k]] = d[k] || ''; });

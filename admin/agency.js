@@ -194,7 +194,7 @@ function initAgencyEditor() {
       <span class="mock-tile__sub">${escapeHtml(d.sub)}</span>
       <span class="mock-tile__doms">${escapeHtml(doms)}</span>
     </div>`;
-    articleFrame.post({ type: 'ux-product-draft', baseId: d.id || 'draft', product: { id: d.id || 'draft', cat: 'agency', name: d.title || '（尚未輸入品牌名稱）', sub: d.sub, logo: d.logo ? feSrc(d.logo) : '', logoDark: d.logoDark ? feSrc(d.logoDark) : '', tag: d.tag, desc: d.desc, caps: d.caps, links: d.links, dom: d.dom } });
+    articleFrame.post({ type: 'ux-product-draft', baseId: d.id || 'draft', product: { id: d.id || 'draft', cat: 'agency', name: d.title || '品牌名稱', sub: d.sub || '品牌一句話介紹', logo: d.logo ? feSrc(d.logo) : '', logoDark: d.logoDark ? feSrc(d.logoDark) : '', tag: d.tag || '品牌主視覺標語', desc: d.desc || '品牌介紹會顯示在這裡', caps: (d.caps && d.caps.length) ? d.caps : ['範例特色一', '範例特色二', '範例特色三'], links: d.links, dom: d.dom } });
   }
   ['f_title', 'f_sub', 'f_logo', 'f_logoDark', 'f_tag', 'f_desc', 'f_caps'].forEach(id => $(id).addEventListener('input', renderPreview));
   $('linksList').addEventListener('input', renderPreview);
@@ -381,7 +381,7 @@ function initAgencyItemEditor() {
   const articleFrame = framePreview($('articlePreview'), '../product.html?preview=1&id=' + encodeURIComponent(curBrand || 'draft'), { height: 760 });
   function renderPreview() {
     const d = currentData();
-    if (!d.brand) { articleFrame.post({ type: 'ux-product-draft', baseId: '', product: { id: 'draft', cat: 'agency', name: '（請先選擇品牌）' } }); return; }
+    if (!d.brand) { articleFrame.post({ type: 'ux-product-draft', baseId: '', product: { id: 'draft', cat: 'agency', name: '品牌名稱', sub: '請先在左側選擇品牌，預覽才會帶入品牌樣式', tag: '品牌主視覺標語', desc: '品牌介紹會顯示在這裡', caps: ['範例特色一', '範例特色二', '範例特色三'], links: [] } }); return; }
     articleFrame.post({ type: 'ux-product-draft', baseId: d.brand, item: { id: d.id, name: d.name, sub: d.sub, group: d.group, tag: d.tag, lede: d.lede, intro: d.intro, featuresLead: d.featuresLead, features: d.features, storyHtml: d.storyHtml } });
   }
   document.querySelector('form').addEventListener('input', renderPreview);

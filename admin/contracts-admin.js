@@ -11,7 +11,7 @@ function ctExpired(end) {
 
 function initContractList() {
   initSimpleList(CT_STORE, {
-    editor: 'contract-editor.html', empty: '找不到符合的契約',
+    editor: 'contract-editor.html', copyOf: d => d, empty: '找不到符合的契約',
     title: d => d.title, hay: d => [d.brand, d.title, d.no].join(' '),
     head: '<th style="width:110px">品牌</th><th>契約名稱</th><th style="width:110px">契約編號</th><th style="width:200px">契約期間</th><th style="width:96px">期間狀態</th><th style="width:96px">狀態</th>',
     row: d => `<td>${escapeHtml(d.brand || '')}</td>
@@ -26,7 +26,7 @@ function initContractList() {
 function initContractEditor() {
   const $ = id => document.getElementById(id);
   const ed = simpleEditor(CT_STORE, {
-    fields: ['brand', 'title', 'no', 'start', 'end', 'file', 'items'], listPage: 'contracts.html', idPrefix: 'contract', nameOf: d => d.title,
+    fields: ['brand', 'title', 'no', 'start', 'end', 'file', 'items'], listPage: 'contracts.html', idPrefix: 'contract', nameOf: d => d.title, copyOf: d => ({ ...d, title: (d.title || '') + '（複製）', no: '' }),
     fill: () => { $('formTitle').textContent = '編輯共同供應契約'; },
   });
   const frame = framePreview($('articlePreview'), '../contract.html?preview=1', { height: 760 });

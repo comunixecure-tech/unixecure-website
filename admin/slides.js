@@ -37,7 +37,7 @@ function initSlideList() {
         <td>${escapeHtml(period)}</td>
         <td>${cellTags(langChipsHtml(langsOf(d), LIST_TAG))}</td>
         <td><span class="tag tag-sm ${st[1]}">${st[0]}</span></td>
-        <td class="col-actions sticky-r"><div class="row-actions"><a class="row-action action" href="slides-editor.html?id=${encodeURIComponent(d.id)}">編輯</a><span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span></div></td>
+        <td class="col-actions sticky-r"><div class="row-actions"><a class="row-action action" href="slides-editor.html?id=${encodeURIComponent(d.id)}">編輯</a><a class="row-action action" href="slides-editor.html?copy=${encodeURIComponent(d.id)}">複製</a><span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span></div></td>
       </tr>`;
     }).join('') : `<tr><td colspan="9" class="empty-state">${tab === 'trash' ? '垃圾桶是空的' : '還沒有輪播，首頁會顯示預設的第一張'}</td></tr>`;
   }
@@ -85,16 +85,20 @@ function initSlideEditor() {
   const $ = id => document.getElementById(id);
   const editId = new URLSearchParams(location.search).get('id');
   const existing = editId ? loadSlides().find(x => x.id === editId) : null;
-  let theme = existing ? existing.theme : 'aurora';
+  const copyId = new URLSearchParams(location.search).get('copy');
+  const orig = !existing && copyId ? loadSlides().find(x => x.id === copyId) : null;
+  /* 複製：沿用內容，標題加「（複製）」，上下架時間清空 */
+  const source = existing || (orig ? { ...orig, title: (orig.title || '') + '（複製）', startAt: '', endAt: '' } : null);
+  let theme = source ? source.theme : 'aurora';
   $('themeField').innerHTML = Object.keys(SLIDES.THEMES).map(k => `<label class="theme-opt"><input type="radio" name="theme" value="${k}"${k === theme ? ' checked' : ''} /><span class="theme-opt__sw" style="background:${SLIDES.THEMES[k].bg}"></span><span>${escapeHtml(SLIDES.THEMES[k].name)}</span></label>`).join('');
   const F = ['title', 'em', 'sub', 'ctaText', 'ctaHref', 'art', 'startAt', 'endAt'];
   if (existing) {
     document.title = 'uniXecure 後台｜編輯輪播';
     $('formTitle').textContent = '編輯輪播';
     F.forEach(k => { $('f_' + k).value = existing[k] || ''; });
-  }
+  } else if (source) F.forEach(k => { $('f_' + k).value = source[k] || ''; });
   attachMediaPicker($('f_art'));
-  const langField = createLangField($('langField'), existing ? existing.langs : null);
+  const langField = createLangField($('langField'), source ? source.langs : null);
   function currentData() {
     const d = { ...(existing || {}), theme: (document.querySelector('input[name=theme]:checked') || {}).value || 'aurora', langs: langField.get() };
     F.forEach(k => { d[k] = $('f_' + k).value.trim(); });

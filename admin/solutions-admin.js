@@ -9,7 +9,7 @@ const solStepsText = steps => (steps || []).map(s => `${s.title}｜${s.products.
 
 function initSolutionList() {
   initSimpleList(SOL_STORE, {
-    editor: 'solution-editor.html', empty: '找不到符合的解決方案',
+    editor: 'solution-editor.html', copyOf: d => ({ ...d, name: (d.name || '') + '（複製）', status: 'draft' }), empty: '找不到符合的解決方案',
     title: d => d.name, hay: d => [d.name, d.pain, d.goal, solStepsText(d.steps)].join(' '),
     head: '<th style="width:200px">情境名稱</th><th>痛點</th><th style="width:300px">步驟</th><th style="width:96px">語系</th><th style="width:96px">狀態</th>',
     row: d => `<td><span class="cell-title"><i class="fa-solid ${escapeHtml(d.icon || 'fa-lightbulb')}"></i> ${escapeHtml(d.name)}</span></td>
@@ -45,11 +45,11 @@ function initSolutionEditor() {
     products: [...c.querySelectorAll('select')].map(s => s.value).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i),
   })).filter(s => s.title || s.products.length);
   const ed = simpleEditor(SOL_STORE, {
-    fields: ['name', 'icon', 'pain', 'goal', 'desc'], listPage: 'solutions.html', idPrefix: 'solution', nameOf: d => d.name,
+    fields: ['name', 'icon', 'pain', 'goal', 'desc'], listPage: 'solutions.html', idPrefix: 'solution', nameOf: d => d.name, copyOf: d => ({ ...d, name: (d.name || '') + '（複製）' }),
     fill: d => { $('formTitle').textContent = '編輯解決方案'; },
     collect: d => { d.steps = readSteps(); return d; },
   });
-  ((ed.existing && ed.existing.steps) || [{ title: '', products: [''] }]).forEach(s => list.appendChild(stepCard(s)));
+  ((ed.source && ed.source.steps) || [{ title: '', products: [''] }]).forEach(s => list.appendChild(stepCard(s)));
   renumber();
   $('addStep').addEventListener('click', () => { list.appendChild(stepCard({ title: '', products: [''] })); renumber(); send(); });
   list.addEventListener('click', e => {

@@ -27,7 +27,7 @@ function initSimpleList(store, cfg) {
       return `<tr data-id="${d.id}"${canDrag ? ' draggable="true"' : ''}>
         ${cfg.sortable === false ? '' : `<td class="drag-cell"${canDrag ? ' title="拖曳調整順序"' : ''}>${canDrag ? '<i class="fa-solid fa-grip-vertical"></i>' : ''}</td><td class="num-col order-num">${pool.indexOf(d) + 1}</td>`}
         ${cfg.row(d)}
-        <td class="col-actions sticky-r"><div class="row-actions"><a class="row-action action" href="${cfg.editor}?id=${encodeURIComponent(d.id)}">編輯</a><span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span></div></td>
+        <td class="col-actions sticky-r"><div class="row-actions"><a class="row-action action" href="${cfg.editor}?id=${encodeURIComponent(d.id)}">編輯</a>${cfg.copyOf ? `<a class="row-action action" href="${cfg.editor}?copy=${encodeURIComponent(d.id)}">複製</a>` : ''}<span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span></div></td>
       </tr>`;
     }).join('') : `<tr><td colspan="${cols}" class="empty-state">${tab === 'trash' && !pool.length ? '垃圾桶是空的' : cfg.empty}</td></tr>`;
   }
@@ -74,18 +74,26 @@ function initSimpleList(store, cfg) {
 }
 
 /* 編輯頁共用：讀現有資料、存檔（新增時用 slug 產生 id） */
-function simpleEditor(store, { fields, listPage, nameOf, idPrefix, collect, fill }) {
+function simpleEditor(store, { fields, listPage, nameOf, idPrefix, collect, fill, copyOf }) {
   const $ = id => document.getElementById(id);
-  const editId = new URLSearchParams(location.search).get('id');
+  const qs = new URLSearchParams(location.search), editId = qs.get('id'), copyId = qs.get('copy');
   const existing = editId ? store.load().find(x => x.id === editId) : null;
-  if (existing) {
-    fields.forEach(k => { if ($('f_' + k)) $('f_' + k).value = existing[k] || ''; });
-    if (fill) fill(existing);
-    if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}`;
+  /* ?copy=某筆：以那筆的內容當新增的起點，copyOf 負責清掉要重填的欄位（編號、代稱等） */
+  let source = existing;
+  if (!existing && copyId && copyOf) {
+    const orig = store.load().find(x => x.id === copyId);
+    if (orig) { source = copyOf(JSON.parse(JSON.stringify(orig))); ['id', 'createdAt', 'updatedAt', 'trashed', 'trashedAt'].forEach(k => delete source[k]); }
   }
-  const langField = createLangField($('langField'), existing ? existing.langs : null);
+  if (source) {
+    fields.forEach(k => { if ($('f_' + k)) $('f_' + k).value = source[k] || ''; });
+    if (existing) {
+      if (fill) fill(existing);
+      if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}`;
+    } else $('metaHint').textContent = '這是複製出來的內容，儲存後才會新增，請記得改掉編號、名稱這類不能重複的欄位';
+  }
+  const langField = createLangField($('langField'), source ? source.langs : null);
   function current() {
-    const d = { ...(existing || {}), langs: langField.get() };
+    const d = { ...(source || {}), langs: langField.get() };
     fields.forEach(k => { if ($('f_' + k)) d[k] = $('f_' + k).value.trim(); });
     return collect ? collect(d) : d;
   }
@@ -106,5 +114,5 @@ function simpleEditor(store, { fields, listPage, nameOf, idPrefix, collect, fill
   }
   $('draftBtn').addEventListener('click', () => save('draft'));
   $('publishBtn').addEventListener('click', () => save('published'));
-  return { existing, current };
+  return { existing, source, current };
 }
