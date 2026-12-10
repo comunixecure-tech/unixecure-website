@@ -23,6 +23,8 @@
     { child: true, label: '報告書專區', page: 'reports', href: 'reports.html' },
     { child: true, label: '共同供應契約', page: 'contracts', href: 'contracts.html' },
     { icon: 'fa-table', label: '文案試算表（暫用）', chevron: 'up' },
+    { child: true, label: '首頁輪播', href: SHEET + '?gid=2015434168#gid=2015434168' },
+    { child: true, label: '解決方案', href: SHEET + '?gid=1581824273#gid=1581824273' },
     { child: true, label: '自有產品', href: SHEET + '?gid=2037813989#gid=2037813989' },
     { child: true, label: '代理品牌', href: SHEET + '?gid=3101#gid=3101' },
     { child: true, label: '代理產品', href: SHEET + '?gid=3102#gid=3102' },
@@ -65,7 +67,7 @@
 })();
 
 /* 還沒接資料庫的頁面：醒目提示不要在這裡編輯存檔（內容不會出現在官網，也只存在這台瀏覽器）。
-   解決方案、首頁輪播可以「匯出給前台」，總覽不用提示。有對應試算表的頁面，提示裡附連結 */
+   只在前台完全沒有讀取來源的頁面顯示（首頁輪播、解決方案、自有與代理產品前台已讀試算表，不顯示）。有對應試算表的頁面，提示裡附連結 */
 (function () {
   var BASE = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/edit';
   var SHEETS = {
@@ -78,7 +80,7 @@
     reports: { gid: '459761755', name: '報告書專區' },
     contracts: { gid: '591711112', name: '共同供應契約' }
   };
-  var NOT_WIRED = ['own', 'agency', 'agency-items', 'news', 'cases', 'videos', 'reports', 'contracts', 'library'];
+  var NOT_WIRED = ['news', 'cases', 'videos', 'reports', 'contracts', 'library'];
   var page = document.body.dataset.page || '';
   if (NOT_WIRED.indexOf(page) < 0) return;
   function add() {
@@ -108,7 +110,7 @@
       var kids = [], n = h.nextElementSibling;
       while (n && n.classList.contains('child')) { kids.push(n); n = n.nextElementSibling; }
       if (!kids.length) return;
-      var open = kids.some(function (k) { return k.classList.contains('current'); });
+      var open = /^文案試算表/.test(h.textContent.trim()) || kids.some(function (k) { return k.classList.contains('current'); });
       function apply() {
         kids.forEach(function (k) { k.style.display = open ? '' : 'none'; });
         var c = h.querySelector('.chevron');

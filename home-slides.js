@@ -16,9 +16,7 @@
   ];
   function load() {
     try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(v)) return v; } catch (e) {}
-    /* 沒有後台草稿時，先用後台匯出的 slides-data.js，再用預設 */
-    var src = (window.UX_SLIDES_DATA && window.UX_SLIDES_DATA.length) ? window.UX_SLIDES_DATA : SEED;
-    return src.map(function (s) { var o = {}; for (var k in s) o[k] = s[k]; return o; });
+    return SEED.map(function (s) { var o = {}; for (var k in s) o[k] = s[k]; return o; });
   }
   function nowLocal() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); }
   function live(s, lang) {
@@ -43,32 +41,75 @@
       (s.ctaText ? '<div class="hero__cta-row"><a class="btn btn--primary" href="' + esc(s.ctaHref || '#') + '">' + esc(s.ctaText) + ' <span class="arrow">→</span></a></div>' : '') +
       '</div>' + (art ? '<div class="hs-slide__art"><img src="' + esc(art) + '" alt="" /></div>' : '') + '</div></div>';
   }
+  /* 前台輪播的資料來源：Google 試算表「首頁輪播」分頁（列順序＝輪播順序）。
+     讀到的內容先存在瀏覽器，下次開頁直接用，同時抓最新版，有變就原地更新；連不到就用上次的或預設 */
+  var SHEET_URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&gid=2015434168';
+  var SHEET_CACHE = 'ux_sheet_slides_v1';
+  var OK = ['待審核', '完成'];
+  function parseCsv(text) {
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (c !== '\r') cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function fromSheet(csv) {
+    var rows = parseCsv(csv || ''), head = (rows[0] || []).map(function (h) { return h.trim(); }), out = [];
+    rows.slice(1).forEach(function (r, i) {
+      var o = {}; head.forEach(function (h, k) { o[h] = (r[k] || '').trim(); });
+      if (!o['標題'] || OK.indexOf(o['狀態']) < 0 || (o['語系'] && o['語系'] !== '中')) return;
+      out.push({ id: 'row' + i, title: o['標題'], em: o['重點字'], sub: o['副標'], ctaText: o['按鈕文字'], ctaHref: o['按鈕連結'],
+        theme: o['底色主題'] || 'aurora', art: o['插圖網址'], langs: ['zh'], status: 'published', startAt: o['開始時間'], endAt: o['結束時間'] });
+    });
+    return out;
+  }
+  function frontList() {
+    try { var c = localStorage.getItem(SHEET_CACHE); if (c) { var l = fromSheet(c); if (l.length) return l; } } catch (e) {}
+    return SEED;
+  }
   function mount(root) {
-    var slides = load().filter(function (s) { return live(s, 'zh'); });
-    if (!slides.length) slides = [SEED[0]];
     var track = root.querySelector('.hs-track'), dots = root.querySelector('.hs-dots');
-    track.innerHTML = slides.map(function (s) { return slideHtml(s); }).join('');
-    var els = track.children, cur = 0, timer = null, frozen = false;
-    dots.innerHTML = slides.length > 1 ? slides.map(function (s, i) { return '<button type="button" class="hs-dot" aria-label="第 ' + (i + 1) + ' 張"></button>'; }).join('') : '';
-    root.querySelectorAll('.hs-arrow').forEach(function (b) { b.hidden = slides.length < 2; });
+    var els = [], cur = 0, timer = null, frozen = false;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function go(i) {
       cur = (i + els.length) % els.length;
       for (var k = 0; k < els.length; k++) { els[k].classList.toggle('is-on', k === cur); els[k].setAttribute('aria-hidden', k === cur ? 'false' : 'true'); }
       var ds = dots.children; for (var j = 0; j < ds.length; j++) ds[j].classList.toggle('is-on', j === cur);
     }
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function play() { stop(); if (!reduce && !frozen && els.length > 1) timer = setInterval(function () { go(cur + 1); }, 7000); }
     function stop() { if (timer) clearInterval(timer); timer = null; }
+    function render(list) {
+      var slides = list.filter(function (s) { return live(s, 'zh'); });
+      if (!slides.length) slides = [SEED[0]];
+      track.innerHTML = slides.map(function (s) { return slideHtml(s); }).join('');
+      els = track.children;
+      dots.innerHTML = slides.length > 1 ? slides.map(function (s, i) { return '<button type="button" class="hs-dot" aria-label="第 ' + (i + 1) + ' 張"></button>'; }).join('') : '';
+      root.querySelectorAll('.hs-arrow').forEach(function (b) { b.hidden = slides.length < 2; });
+      go(0); play();
+    }
     dots.addEventListener('click', function (e) { var b = e.target.closest('.hs-dot'); if (!b) return; go([].indexOf.call(dots.children, b)); play(); });
     root.addEventListener('click', function (e) { var a = e.target.closest('.hs-arrow'); if (!a) return; go(cur + (a.dataset.dir === 'next' ? 1 : -1)); play(); });
     root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', play);
-    go(0); play();
+    render(frontList());
+    if (window.fetch && !window.UX_IS_PREVIEW) {
+      fetch(SHEET_URL).then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (t) {
+        if (t === localStorage.getItem(SHEET_CACHE)) return;
+        localStorage.setItem(SHEET_CACHE, t);
+        if (!frozen) render(frontList());
+      }).catch(function () { /* 連不到試算表就用上次存的或預設 */ });
+    }
     /* 後台預覽（?preview=1）：只顯示後台正在編輯的這一張，不輪播 */
     if (window.UX_IS_PREVIEW) window.addEventListener('message', function (e) {
       var m = e.data;
       if (!m || m.type !== 'ux-slide-draft') return;
       frozen = true; stop();
-      track.innerHTML = slideHtml(m.slide);
+      track.innerHTML = slideHtml(m.slide); els = track.children;
       dots.innerHTML = ''; root.querySelectorAll('.hs-arrow').forEach(function (b) { b.hidden = true; });
       go(0);
     });

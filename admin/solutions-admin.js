@@ -1,6 +1,6 @@
 /* 解決方案維護：每個情境的痛點、目標與分步驟搭配的產品。種子取 catalog-data.js 的 scenarios。
    Demo 只存在這台電腦的瀏覽器（localStorage），前台目前仍讀 catalog-data.js。需先載入 ../catalog-data.js、app.js、simple-list.js */
-const SOL_STORE = simpleStore('ux_admin_solutions_v1', () => ((window.UX_SOLUTIONS && window.UX_SOLUTIONS.length ? window.UX_SOLUTIONS : (window.UX_CATALOG && window.UX_CATALOG.scenarios)) || []).map(s => ({
+const SOL_STORE = simpleStore('ux_admin_solutions_v1', () => ((window.UX_CATALOG && window.UX_CATALOG.scenarios) || []).map(s => ({
   ...JSON.parse(JSON.stringify(s)), langs: ['zh'], status: 'published', createdAt: '2026-11-01T09:00', updatedAt: '2026-11-01T09:00',
 })));
 const solProducts = () => getCatalogProducts();

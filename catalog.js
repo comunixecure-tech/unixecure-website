@@ -1,8 +1,6 @@
 /* 產品總覽、產品介紹、解決方案共用的小工具，資料來自 catalog-data.js */
 (function () {
   var D = window.UX_CATALOG;
-  /* 後台匯出的解決方案資料（solutions-data.js）有內容就取代 catalog-data.js 的 scenarios */
-  if (window.UX_SOLUTIONS && window.UX_SOLUTIONS.length) D.scenarios = window.UX_SOLUTIONS;
   var CAT = {}, DOM = {}, PROD = {};
 
   /* 代理品牌與產品：上線前以 Google 試算表的「代理品牌」「代理產品」分頁為準（2026-12-08 決定）。
@@ -10,7 +8,7 @@
      試算表沒有的品牌不顯示。讀到的內容先存在瀏覽器，下次開頁直接用，同時抓最新版，有變就重新整理一次。
      正式上線後改讀後台（admin/agency.html、agency-items.html），這段換成後台 API */
   var AG_SHEET = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&gid=';
-  var AG_GID = { brands: 3101, items: 3102 }, AG_CACHE = 'ux_sheet_agency_v1';
+  var AG_GID = { brands: 3101, items: 3102, solutions: 1581824273 }, AG_CACHE = 'ux_sheet_agency_v1';
   var OK = ['待審核', '完成'];
   function parseCsv(text) {
     var rows = [], row = [], cell = '', q = false;
@@ -93,12 +91,31 @@
     });
     if (out.length) D.products = D.products.filter(function (p) { return p.cat !== 'agency'; }).concat(out);
   }
+  /* 解決方案：同一份試算表的「解決方案」分頁，一列一個情境，列順序＝官網順序；步驟一行一步「步驟名稱｜產品代號、產品代號」 */
+  function applySolutions(csv) {
+    var ids = {}; D.products.forEach(function (p) { ids[p.id] = 1; });
+    var out = [];
+    table(parseCsv(csv || '')).forEach(function (r) {
+      if (!r['情境代號'] || !r['情境名稱'] || OK.indexOf(r['狀態']) < 0 || (r['語系'] && r['語系'] !== '中')) return;
+      var steps = lines(r['步驟']).map(function (l) {
+        var x = l.split('｜'), st = { title: (x[0] || '').trim(), products: (x[1] || '').split(/[、,，\s]+/).map(function (v) { return v.trim().toLowerCase(); }).filter(function (v) { return ids[v]; }) };
+        return st;
+      }).filter(function (st) { return st.title; });
+      var o = { id: r['情境代號'].toLowerCase(), name: r['情境名稱'], icon: r['圖示'] || 'fa-lightbulb', pain: r['痛點'], goal: r['目標'], steps: steps };
+      if (r['情境說明']) o.desc = r['情境說明'];
+      out.push(o);
+    });
+    if (out.length) D.scenarios = out;
+  }
   var agCached = null;
-  try { agCached = localStorage.getItem(AG_CACHE); if (agCached) applyAgency(JSON.parse(agCached)); } catch (e) { /* 讀不到就照原本資料 */ }
+  try {
+    agCached = localStorage.getItem(AG_CACHE);
+    if (agCached) { var agc = JSON.parse(agCached); applyAgency(agc); applySolutions(agc.solutions); }
+  } catch (e) { /* 讀不到就照原本資料 */ }
   if (window.fetch) {
     var get = function (gid) { return fetch(AG_SHEET + gid).then(function (r) { if (!r.ok) throw r; return r.text(); }); };
-    Promise.all([get(AG_GID.brands), get(AG_GID.items)]).then(function (t) {
-      var next = JSON.stringify({ brands: t[0], items: t[1] });
+    Promise.all([get(AG_GID.brands), get(AG_GID.items), get(AG_GID.solutions)]).then(function (t) {
+      var next = JSON.stringify({ brands: t[0], items: t[1], solutions: t[2] });
       if (next === agCached) return;
       localStorage.setItem(AG_CACHE, next);
       if (!window.UX_IS_PREVIEW && !sessionStorage.getItem('ux_ag_reloaded')) { sessionStorage.setItem('ux_ag_reloaded', '1'); location.reload(); }
