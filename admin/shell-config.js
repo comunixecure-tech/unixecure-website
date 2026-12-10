@@ -21,18 +21,7 @@
     { child: true, label: '成功案例', page: 'cases', href: 'cases.html' },
     { child: true, label: '影音專區', page: 'videos', href: 'videos.html' },
     { child: true, label: '報告書專區', page: 'reports', href: 'reports.html' },
-    { child: true, label: '共同供應契約', page: 'contracts', href: 'contracts.html' },
-    { icon: 'fa-table', label: '文案試算表（暫用）', chevron: 'up' },
-    { child: true, label: '首頁輪播', href: SHEET + '?gid=2015434168#gid=2015434168' },
-    { child: true, label: '解決方案', href: SHEET + '?gid=1581824273#gid=1581824273' },
-    { child: true, label: '自有產品', href: SHEET + '?gid=2037813989#gid=2037813989' },
-    { child: true, label: '代理品牌', href: SHEET + '?gid=3101#gid=3101' },
-    { child: true, label: '代理產品', href: SHEET + '?gid=3102#gid=3102' },
-    { child: true, label: '新聞中心', href: SHEET + '?gid=1622945071#gid=1622945071' },
-    { child: true, label: '成功案例', href: SHEET + '?gid=782254366#gid=782254366' },
-    { child: true, label: '影音專區', href: SHEET + '?gid=2038325726#gid=2038325726' },
-    { child: true, label: '報告書專區', href: SHEET + '?gid=459761755#gid=459761755' },
-    { child: true, label: '共同供應契約', href: SHEET + '?gid=591711112#gid=591711112' }
+    { child: true, label: '共同供應契約', page: 'contracts', href: 'contracts.html' }
   ];
   var label = '', parent = '';
   MENU.forEach(function (m) { if (!m.child) { if (m.page === page) { label = m.label; parent = ''; } else if (!label) parent = m.label; } else if (m.page === page) label = m.label; });
@@ -48,21 +37,28 @@
     pages: pages,
     footer: { left: 'uniXecure 官網內容管理後台　智慧資安科技股份有限公司 © 2026', showTime: true }
   };
-  /* 初期上稿暫時走試算表，之後會有獨立的產品上稿專區：側欄這一組標醒目 */
-  function mark() {
+  /* 初期上稿暫時走試算表：有對應試算表分頁的選單項，右邊放一個醒目的小圖示連到那個分頁（新分頁開啟） */
+  var SHEET_BY_LABEL = {
+    '首頁輪播': '2015434168', '解決方案': '1581824273', '自有產品': '2037813989', '代理品牌': '3101', '代理產品': '3102',
+    '新聞中心': '1622945071', '成功案例': '782254366', '影音專區': '2038325726', '報告書專區': '459761755', '共同供應契約': '591711112'
+  };
+  function addSheetTags() {
     var sb = document.querySelector('.sidebar'); if (!sb) return;
-    sb.querySelectorAll('*').forEach(function (el) {
-      if (el.children.length === 0 && /^文案試算表/.test(el.textContent.trim())) {
-        var row = el.closest('li,a,.menu-item,div') || el;
-        if (row) row.classList.add('menu-hl');
-        var wrap = el.closest('.menu-group,li') ; if (wrap) wrap.classList.add('menu-hl-group');
-      }
+    sb.querySelectorAll('.menu-item').forEach(function (el) {
+      var lab = el.querySelector('.label'), gid = lab && SHEET_BY_LABEL[lab.textContent.trim()];
+      if (!gid || el.querySelector('.sheet-tag')) return;
+      var t = document.createElement('span');
+      t.className = 'sheet-tag'; t.setAttribute('role', 'link'); t.tabIndex = 0;
+      t.title = '開啟對應的試算表分頁（目前暫用）'; t.setAttribute('aria-label', '開啟對應的試算表分頁');
+      t.innerHTML = '<i class="fa-solid fa-table"></i>';
+      function go(e) { e.preventDefault(); e.stopPropagation(); window.open(SHEET + '?gid=' + gid + '#gid=' + gid, '_blank', 'noopener'); }
+      t.addEventListener('click', go);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(e); });
+      el.appendChild(t);
     });
   }
   document.addEventListener('DOMContentLoaded', function () {
-    mark(); var sb = document.querySelector('.sidebar');
-    if (sb) new MutationObserver(mark).observe(sb, { childList: true, subtree: true });
-    setTimeout(mark, 300); setTimeout(mark, 1200);
+    var n = 0; (function wait() { if (document.querySelector('.sidebar .menu-item')) addSheetTags(); else if (n++ < 20) setTimeout(wait, 100); })();
   });
 })();
 
@@ -112,7 +108,7 @@
       var kids = [], n = h.nextElementSibling;
       while (n && n.classList.contains('child')) { kids.push(n); n = n.nextElementSibling; }
       if (!kids.length) return;
-      var open = /^文案試算表/.test(h.textContent.trim()) || kids.some(function (k) { return k.classList.contains('current'); });
+      var open = kids.some(function (k) { return k.classList.contains('current'); });
       function apply() {
         kids.forEach(function (k) { k.style.display = open ? '' : 'none'; });
         var c = h.querySelector('.chevron');

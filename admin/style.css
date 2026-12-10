@@ -239,3 +239,9 @@ tr.drop-after > td { box-shadow: inset 0 -2px 0 var(--btn-default); }
 .unwired-note > i { font-size: var(--text-body); }
 .unwired-note strong { font-weight: var(--weight-semibold); }
 .unwired-note a { color: #fff; font-weight: var(--weight-semibold); text-decoration: underline; }
+
+/* 側欄選單右邊的試算表小圖示 */
+.sidebar .menu-item { position: relative; }
+.sheet-tag { margin-left: auto; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: var(--radius-btn); background: var(--secondary-400); color: #fff; cursor: pointer; }
+.sheet-tag i { font-size: var(--text-caption2); }
+.sheet-tag:hover, .sheet-tag:focus-visible { filter: brightness(0.92); outline: none; }
