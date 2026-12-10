@@ -7,7 +7,8 @@
   var BASE = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&gid=';
   var GID = { news: 1622945071, cases: 782254366, videos: 2038325726, reports: 459761755 };
   var CACHE = 'ux_sheet_newsroom_v1';
-  var NR = window.UX_NEWSROOM; if (!NR) return;
+  var NR = window.UX_NEWSROOM = window.UX_NEWSROOM || { items: [] }; /* 內頁沒載入示範資料時也能用 */
+  var PLACEHOLDER = '（待補標題）';
   function parseCsv(text) {
     var rows = [], row = [], cell = '', q = false;
     for (var i = 0; i < text.length; i++) {
@@ -29,29 +30,31 @@
   function usable(r, dateKey) {
     if (!(r['狀態'] === '待審核' || r['狀態'] === '完成')) return false;
     if (r['語系'] && r['語系'] !== '中') return false;
-    if (!r['標題'] && !r['契約名稱']) return false;
     var d = (r[dateKey] || '').slice(0, 10);
     return !d || d <= today;
   }
   var ids = {};
-  (UXC.data.products || []).forEach(function (p) { ids[p.id] = 1; });
-  function prods(v) { return (v || '').split(/[、,，\s]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(function (x) { return ids[x]; }); }
+  ((window.UXC && UXC.data.products) || []).forEach(function (p) { ids[p.id] = 1; });
+  function prods(v) { return (v || '').split(/[、,，\s]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(function (x) { return x && (!window.UXC || ids[x]); }); }
+  function words(v) { return (v || '').split(/[、,，\n]+/).map(function (x) { return x.trim(); }).filter(Boolean); }
   function ytThumb(u) { var m = /(?:v=|youtu\.be\/)([\w-]{6,})/.exec(u || ''); return m ? 'https://img.youtube.com/vi/' + m[1] + '/hqdefault.jpg' : ''; }
   function base(r, type, i, dateKey) {
     var d = (r[dateKey] || '').slice(0, 10);
-    return { id: 's' + type[0] + i, type: type, date: d || '2000-01-01', title: r['標題'], desc: r['摘要'] || '', prods: prods(r['相關產品']), link: '#', __cover: r['封面圖網址'] || '' };
+    /* _d 是內頁（news-detail 等）要用的欄位；網址代稱有填就用它當 ?s= 的值，沒填用「類型＋第幾列」 */
+    return { id: (r['網址代稱'] || '').toLowerCase() || ('s' + type[0] + i), type: type, date: d || '2000-01-01', title: r['標題'] || PLACEHOLDER, desc: r['摘要'] || '', prods: prods(r['相關產品']), link: '#', __cover: r['封面圖網址'] || '',
+      _d: { body: r['內文'] || '', tags: words(r['標籤']), ctaText: r['按鈕文字'] || '', ctaUrl: r['按鈕連結'] || '', intro: r['說明'] || '', need: r['客戶需求'] || '', solution: r['解決方案'] || '', value: r['創造價值'] || '', solutions: words(r['導入方案']), points: (r['本報告內容'] || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean), file: r['報告檔案網址'] || '' } };
   }
   var MAP = {
     news: function (rows) {
       return rows.filter(function (r) { return usable(r, '發布時間'); }).map(function (r, i) {
-        var o = base(r, 'news', i, '發布時間'); o.link = 'news-detail.html';
+        var o = base(r, 'news', i, '發布時間'); o.link = 'news-detail.html?s=' + encodeURIComponent(o.id);
         if (r['類別'] === '活動') { o.event = true; o.loc = r['活動地點'] || ''; }
         return o;
       });
     },
     cases: function (rows) {
       return rows.filter(function (r) { return usable(r, '發布時間'); }).map(function (r, i) {
-        var o = base(r, 'case', i, '發布時間'); o.link = 'cases-detail.html'; o.ind = r['產業別'] || ''; return o;
+        var o = base(r, 'case', i, '發布時間'); o.link = 'cases-detail.html?s=' + encodeURIComponent(o.id); o.ind = r['產業別'] || ''; return o;
       });
     },
     videos: function (rows) {
@@ -62,7 +65,7 @@
     },
     reports: function (rows) {
       return rows.filter(function (r) { return usable(r, '發布時間'); }).map(function (r, i) {
-        var o = base(r, 'report', i, '發布時間'); o.link = r['報告檔案網址'] || 'reports-detail.html';
+        var o = base(r, 'report', i, '發布時間'); o.link = 'reports-detail.html?s=' + encodeURIComponent(o.id);
         o.rtype = r['文件類型'] || ''; o.year = r['年份'] || o.date.slice(0, 4); return o;
       });
     }
