@@ -63,9 +63,14 @@
 (function () {
   var BASE = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/edit';
   var SHEETS = {
-    own: { gid: '2037813989', name: '新產品文案' },
-    agency: { gid: '3101', name: '代理品牌' },
-    'agency-items': { gid: '3102', name: '代理產品' }
+    own: { gid: '2037813989', name: '新產品文案', live: 1 },
+    agency: { gid: '3101', name: '代理品牌', live: 1 },
+    'agency-items': { gid: '3102', name: '代理產品', live: 1 },
+    news: { gid: '1622945071', name: '新聞中心' },
+    cases: { gid: '782254366', name: '成功案例' },
+    videos: { gid: '2038325726', name: '影音專區' },
+    reports: { gid: '459761755', name: '報告書專區' },
+    contracts: { gid: '591711112', name: '共同供應契約' }
   };
   var NOT_WIRED = ['own', 'agency', 'agency-items', 'news', 'cases', 'videos', 'reports', 'contracts', 'library'];
   var page = document.body.dataset.page || '';
@@ -75,7 +80,7 @@
     if (!sheet || sheet.querySelector('.unwired-note')) return;
     var sh = SHEETS[page];
     var tip = sh
-      ? '請改到試算表「<a href="' + BASE + '?gid=' + sh.gid + '#gid=' + sh.gid + '" target="_blank" rel="noopener">' + sh.name + '</a>」編輯，前台讀的是它'
+      ? '請改到試算表「<a href="' + BASE + '?gid=' + sh.gid + '#gid=' + sh.gid + '" target="_blank" rel="noopener">' + sh.name + '</a>」編輯' + (sh.live ? '，前台讀的是它' : '，目前只是上稿存放處，前台還沒讀取')
       : '請自己開一個 Excel 儲存資料';
     var n = document.createElement('div');
     n.className = 'unwired-note';
