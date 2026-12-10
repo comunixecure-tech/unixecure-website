@@ -97,7 +97,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
 })();
 
-/* 側欄的分組預設收合（只展開目前所在頁的那一組），點大項可展開／收合 */
+/* 側欄的分組預設全部展開，點大項可收合／展開 */
 (function () {
   function setup() {
     var list = document.querySelector('.sidebar .menu-list');
@@ -108,7 +108,7 @@
       var kids = [], n = h.nextElementSibling;
       while (n && n.classList.contains('child')) { kids.push(n); n = n.nextElementSibling; }
       if (!kids.length) return;
-      var open = kids.some(function (k) { return k.classList.contains('current'); });
+      var open = true;
       function apply() {
         kids.forEach(function (k) { k.style.display = open ? '' : 'none'; });
         var c = h.querySelector('.chevron');
