@@ -105,7 +105,7 @@
           <h4>探索更多</h4>
           <ul>
             <li><a href="products.html">所有產品組合</a></li>
-            <li><a href="agency.html">代理產品</a></li>
+            <li><a href="products.html?scope=agency">代理產品</a></li>
             <li><a href="solutions.html">解決方案</a></li>
             <li><a href="newsroom.html">最新消息</a></li>
           </ul>
@@ -149,7 +149,8 @@
       const newsActive = newsGroup.includes(active);
       // 產品總覽同一頁，依網址帶的類別決定 Nav 亮「產品」還是「代理」
       const catParam = active === 'products' ? (new URLSearchParams(location.search).get('cat') || '') : '';
-      const agencyActive = active === 'agency' || active === 'partners' || (active === 'products' && catParam === 'agency');
+      const scopeParam = active === 'products' ? (new URLSearchParams(location.search).get('scope') || '') : '';
+      const agencyActive = active === 'agency' || active === 'partners' || (active === 'products' && (catParam === 'agency' || scopeParam === 'agency'));
       const svcActive = active === 'own' || (active === 'products' && !agencyActive);
       const dropLink = (key, href, label) => `<a class="nav__drop-link" href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
       this.outerHTML = `
@@ -213,11 +214,11 @@
     </a>
     <div class="nav__links">
       <div class="nav__item nav__item--drop">
-        <a class="nav__link" href="own.html" aria-haspopup="true"${svcActive ? ' aria-current="page"' : ''}>產品與服務</a>
+        <a class="nav__link" href="products.html?scope=own" aria-haspopup="true"${svcActive ? ' aria-current="page"' : ''}>產品與服務</a>
         <div class="nav__drop nav__drop--mega">
           <div class="nav__mega-groups">
           <div class="nav__mega-group">
-            <a class="nav__mega-title" href="own.html?cat=own">自研產品／檢測服務 <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="nav__mega-title" href="products.html?scope=own&cat=own">自研產品／檢測服務 <i class="fa-solid fa-arrow-right"></i></a>
             <div class="nav__mega-list">
               <a class="nav__mega-item" href="raven.html"><b>RAVEN</b><span>資安監控維運中心</span></a>
               <a class="nav__mega-item" href="heis.html"><b>HEIS</b><span>資安意識人因分析系統</span></a>
@@ -228,7 +229,7 @@
             </div>
           </div>
           <div class="nav__mega-group">
-            <a class="nav__mega-title" href="own.html?cat=service">自有資安服務 <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="nav__mega-title" href="products.html?scope=own&cat=service">自有資安服務 <i class="fa-solid fa-arrow-right"></i></a>
             <div class="nav__mega-list">
               <a class="nav__mega-item" href="soc-mssp.html"><b>SOC／MSSP</b><span>資安監控託管服務</span></a>
               <a class="nav__mega-item" href="health.html"><b>資安健診</b><span>弱點掃描與定期健檢</span></a>
@@ -237,7 +238,7 @@
             </div>
           </div>
           <div class="nav__mega-group">
-            <a class="nav__mega-title" href="own.html?cat=third">第三方平台／整合服務 <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="nav__mega-title" href="products.html?scope=own&cat=third">第三方平台／整合服務 <i class="fa-solid fa-arrow-right"></i></a>
             <div class="nav__mega-list">
               <a class="nav__mega-item" href="product.html?id=uberagent"><b>uberAgent</b><span>端點可觀測性</span></a>
               <a class="nav__mega-item" href="product.html?id=cortex"><b>Cortex XDR／XSIAM</b><span>AI 驅動 SOC</span></a>
@@ -245,7 +246,7 @@
             </div>
           </div>
           <div class="nav__mega-group">
-            <a class="nav__mega-title" href="own.html?cat=invest">投資事業 <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="nav__mega-title" href="products.html?scope=own&cat=invest">投資事業 <i class="fa-solid fa-arrow-right"></i></a>
             <div class="nav__mega-list">
               <a class="nav__mega-item" href="product.html?id=janus"><b>Janus 一安智能</b><span>零信任與微分段</span></a>
             </div>
@@ -255,7 +256,7 @@
           <div class="nav__mega-art" aria-hidden="true"><span>圖片預留區</span></div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="agency.html"${agencyActive ? ' aria-current="page"' : ''}>代理</a></div>
+      <div class="nav__item"><a class="nav__link" href="products.html?scope=agency"${agencyActive ? ' aria-current="page"' : ''}>代理</a></div>
       <div class="nav__item">${link('solutions', 'solutions.html', '解決方案')}</div>
       <div class="nav__item nav__item--drop">
         <a class="nav__link" href="newsroom.html" aria-haspopup="true"${newsActive ? ' aria-current="page"' : ''}>最新</a>
@@ -295,13 +296,13 @@
 </nav>
 <div class="nav__mobile" id="navMobile" aria-hidden="true">
   <div class="nav__mobile-body">
-    <a class="nav__m-label" href="own.html">產品與服務</a>
-    <a class="nav__m-link nav__m-sub" href="own.html?cat=own">自研產品／檢測服務</a>
-    <a class="nav__m-link nav__m-sub" href="own.html?cat=service">自有資安服務</a>
-    <a class="nav__m-link nav__m-sub" href="own.html?cat=third">第三方平台／整合服務</a>
-    <a class="nav__m-link nav__m-sub" href="own.html?cat=invest">投資事業</a>
+    <a class="nav__m-label" href="products.html?scope=own">產品與服務</a>
+    <a class="nav__m-link nav__m-sub" href="products.html?scope=own&cat=own">自研產品／檢測服務</a>
+    <a class="nav__m-link nav__m-sub" href="products.html?scope=own&cat=service">自有資安服務</a>
+    <a class="nav__m-link nav__m-sub" href="products.html?scope=own&cat=third">第三方平台／整合服務</a>
+    <a class="nav__m-link nav__m-sub" href="products.html?scope=own&cat=invest">投資事業</a>
     <div class="nav__m-divider"></div>
-    <a class="nav__m-link" href="agency.html">代理</a>
+    <a class="nav__m-link" href="products.html?scope=agency">代理</a>
     <a class="nav__m-link" href="solutions.html">解決方案</a>
     <a class="nav__m-label" href="newsroom.html">最新</a>
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=news">新聞中心</a>

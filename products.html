@@ -36,7 +36,7 @@
     <div class="agency-hero">
       <div class="agency-hero__copy">
         <div class="page-hero__titlerow">
-          <h1 class="page-hero__title">所有產品<em>組合</em></h1>
+          <h1 class="page-hero__title" id="pageTitle">所有產品<em>組合</em></h1>
           <span class="page-hero__count" id="resultCount"></span>
           <button class="cat-clear" id="clearBtn" type="button" hidden><i class="fa-solid fa-rotate-left"></i> 清除條件</button>
           <div class="ux-search ux-search--collapse" id="kwBox">
@@ -44,7 +44,7 @@
             <input type="text" id="kw" placeholder="例如：釣魚、GCB、PQC" aria-label="搜尋產品" />
           </div>
         </div>
-        <p class="page-hero__sub">自有產品、資安服務和代理品牌一起看，依產品類別或防護領域篩選，也能直接搜尋遇到的資安問題</p>
+        <p class="page-hero__sub" id="pageSub">自有產品、資安服務和代理品牌一起看，依產品類別或防護領域篩選，也能直接搜尋遇到的資安問題</p>
       </div>
       <div class="agency-hero__orbit">
         <div class="hero-art hero-art--home hero-orbit" role="group" aria-label="八大防護領域">
@@ -88,7 +88,7 @@
 <script src="catalog-list.js"></script>
 <script src="hero-orbit.js"></script>
 <script>
-  UXOrbit(document.querySelector('.agency-hero__orbit'), function (k) { return 'products.html?dom=' + k; }, function (k) {
+  UXOrbit(document.querySelector('.agency-hero__orbit'), function (k) { return 'products.html' + (location.search.indexOf('scope=') > -1 ? '?scope=' + new URLSearchParams(location.search).get('scope') + '&' : '?') + 'dom=' + k; }, function (k) {
     UXList.toggleDom(k);
     document.querySelector('.filter-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });

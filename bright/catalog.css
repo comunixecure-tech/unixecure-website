@@ -324,6 +324,8 @@ a.dom-pill:hover{background:var(--b-indigo);color:#fff}
 
 /* 產品類別列右側的「看更多類別」 */
 .cat-more{display:inline-flex;align-items:center;height:36px;padding:0 4px;font-size:14px;font-weight:600;color:var(--b-indigo);text-decoration:none;white-space:nowrap}
+button.cat-more{background:none;border:0;cursor:pointer;font-family:inherit}
+.cat-more[hidden]{display:none}
 .cat-more:hover{text-decoration:underline}
 [data-theme="dark"] .cat-more{color:#aab8f0}
 
