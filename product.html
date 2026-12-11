@@ -99,14 +99,23 @@ function bootProduct(draft) {
   function itemPanel(it) {
     var d = it.detail, html = '<div class="it-head"><span class="it-head__badge">' + esc(d && d.badge || it.tag) + '</span>' +
       '<h2 class="it-head__name">' + esc(it.name) + ' － ' + esc(it.sub) + '</h2>' + (d && d.lede ? '<p class="it-head__lede">' + esc(d.lede) + '</p>' : '') + '</div>';
-    if (!d) return html + '<p class="it-soon">完整介紹準備中，想先了解可以直接<a href="contact.html">聯絡我們</a></p>';
+    if (!d) return html + '<p class="it-soon">完整介紹準備中，想先了解可以直接<a href="contact.html">聯絡我們</a></p>' + otherItems(it);
     return html +
       '<h3 class="pd-h3">產品簡介</h3><div class="pd-desc">' + UXMD.render(d.intro) + '</div>' +
       '<h3 class="pd-h3">核心功能</h3><p class="it-lead">' + esc(d.featuresLead) + '</p>' +
       '<div class="prod-features__grid">' + d.features.map(function (f) {
         return '<div class="prod-feat"><h4 class="prod-feat__title">' + esc(f.title) + '</h4><p class="prod-feat__desc">' + esc(f.desc) + '</p></div>';
       }).join('') + '</div>' +
-      '<div class="prod-story it-story">' + d.storyHtml + '</div>';
+      '<div class="prod-story it-story">' + d.storyHtml + '</div>' + otherItems(it);
+  }
+  /* 同品牌其他產品：產品內容底部一列小卡，點了切到那個產品的頁籤 */
+  function otherItems(it) {
+    var rest = items.filter(function (x) { return x.id !== it.id; });
+    if (!rest.length) return '';
+    return '<div class="it-more"><h3 class="it-more__title">' + esc(p.name) + ' 其他產品</h3><div class="it-more__row">' +
+      rest.map(function (x) {
+        return '<a class="it-more__card" data-item="' + esc(x.id) + '" href="' + itemUrl(x) + '"><span class="it-head__badge">' + esc(x.tag) + '</span><b>' + esc(x.name) + '</b></a>';
+      }).join('') + '</div></div>';
   }
   var itemsBlock = items.length ?
     '<nav class="page-tabs page-tabs--light" id="itemTabs" aria-label="' + esc(p.name) + ' 旗下產品"><div class="wrap"><div class="page-tabs__links">' +
@@ -196,6 +205,23 @@ function bootProduct(draft) {
     tabsNav.querySelector('.pt-arrow--l').addEventListener('click', function () { tabsScroller.scrollBy({ left: -tabsScroller.clientWidth * 0.6, behavior: 'smooth' }); });
     tabsNav.querySelector('.pt-arrow--r').addEventListener('click', function () { tabsScroller.scrollBy({ left: tabsScroller.clientWidth * 0.6, behavior: 'smooth' }); });
   }
+  /* 從網址直接進到某個頁籤時，底線先停在「全部產品」再滑到目標頁籤，讓人看出上面的頁籤可以切換 */
+  function slideBar(id) {
+    var links = tabsNav && tabsNav.querySelector('.page-tabs__links');
+    var target = links && links.querySelector('[data-item="' + id + '"]'), first = links && links.querySelector('[data-item=""]');
+    if (!target || !first || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var bar = document.createElement('span');
+    bar.className = 'pt-bar';
+    links.appendChild(bar);
+    tabsNav.classList.add('is-sliding');
+    bar.style.width = first.offsetWidth + 'px';
+    bar.style.transform = 'translateX(' + first.offsetLeft + 'px)';
+    setTimeout(function () {
+      bar.style.width = target.offsetWidth + 'px';
+      bar.style.transform = 'translateX(' + target.offsetLeft + 'px)';
+    }, 600);
+    setTimeout(function () { tabsNav.classList.remove('is-sliding'); bar.remove(); }, 1600);
+  }
   window.__pd = { openItem: openItem, tabsNav: tabsNav };
   if (!window.__pdBound) {
     window.__pdBound = true;
@@ -212,7 +238,7 @@ function bootProduct(draft) {
     var startItem = draft ? (draft.startItem || '') : (UXC.param('item') || '');
     openItem(startItem, false);
     updateTabEdges();
-    if (startItem) requestAnimationFrame(function () { openItem(startItem, true); });
+    if (startItem) requestAnimationFrame(function () { openItem(startItem, true); slideBar(startItem); });
     var settle = function () { centerActiveTab(false); updateTabEdges(); };
     window.addEventListener('load', settle);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);

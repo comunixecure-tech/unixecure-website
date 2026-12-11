@@ -366,3 +366,14 @@ html[data-theme] .cat-hero--space::before{background-image:radial-gradient(rgba(
 .sf-desc{max-width:800px;margin:0 auto 48px;display:flex;flex-direction:column;gap:16px}
 .sf-desc p{margin:0;font-size:16px;line-height:1.8;color:var(--text-color)}
 .sf-step__desc{margin:0 0 12px;font-size:14px;line-height:1.6;color:var(--site-text-muted)}
+
+/* 代理產品頁籤：從網址直接進頁籤時底線滑動；產品底部「其他產品」小卡 */
+.page-tabs__links{position:relative}
+.pt-bar{position:absolute;left:0;bottom:0;height:2px;background:var(--text-link);transition:transform 800ms cubic-bezier(.4,0,.2,1),width 800ms cubic-bezier(.4,0,.2,1);pointer-events:none}
+.page-tabs.is-sliding .page-tab.is-active{border-bottom-color:transparent}
+.it-more{margin-top:48px;padding-top:32px}
+.it-more__title{font-size:18px;font-weight:600;margin:0 0 16px}
+.it-more__row{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 16px;scrollbar-width:thin}
+.it-more__card{flex:0 0 208px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px;border-radius:8px;background:var(--bg-default);box-shadow:0 2px 8px rgba(20,30,60,.08);color:var(--text-color);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.it-more__card:hover{transform:translateY(-4px);box-shadow:0 8px 16px rgba(20,30,60,.12)}
+.it-more__card b{font-size:16px;font-weight:600}
