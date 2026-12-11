@@ -20,7 +20,8 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="ds/colors_and_type.css" />
+<link rel="stylesheet" href="ds/tokens.css" />
+<link rel="stylesheet" href="ds/site-tokens.css" />
 <link rel="stylesheet" href="bright/bright.css" />
 <link rel="stylesheet" href="bright/sections.css" />
 <link rel="stylesheet" href="bright/back-to-top.css" />
@@ -125,8 +126,8 @@
   <div class="wrap">
     <h2 class="prod-h2">結合多項指標，聚焦真正該修補的威脅</h2>
     <div class="prod-stats__grid">
-      <div class="prod-stat reveal"><div class="prod-stat__num" style="font-size:32px">CVSS / EPSS / KEV</div><p class="prod-stat__label">結合多項指標建立弱點修補優先順序</p></div>
-      <div class="prod-stat reveal"><div class="prod-stat__num" style="font-size:32px">VANS</div><p class="prod-stat__label">AI 智慧對應引擎，自動化完成 CPE 對應與合規資料輸出</p></div>
+      <div class="prod-stat reveal"><div class="prod-stat__num" style="font-size:30px">CVSS / EPSS / KEV</div><p class="prod-stat__label">結合多項指標建立弱點修補優先順序</p></div>
+      <div class="prod-stat reveal"><div class="prod-stat__num" style="font-size:30px">VANS</div><p class="prod-stat__label">AI 智慧對應引擎，自動化完成 CPE 對應與合規資料輸出</p></div>
     </div>
     <p class="prod-stats__src">資料來源：產品功能</p>
   </div>
@@ -427,7 +428,7 @@ const observer = new IntersectionObserver(entries => {
 revealEls.forEach(el => {
   el.style.opacity = 0;
   el.style.transform = 'translateY(18px)';
-  el.style.transition = 'opacity .5s var(--b-ease), transform .5s var(--b-ease)';
+  el.style.transition = 'opacity .5s var(--site-ease), transform .5s var(--site-ease)';
   observer.observe(el);
 });
 }

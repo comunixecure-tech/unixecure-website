@@ -9,9 +9,9 @@ html[data-theme] .hero.hero--aurora{
 }
 .hero--aurora .hero__bg::before{background:radial-gradient(circle,rgba(124,138,255,.22),rgba(124,138,255,0) 68%)}
 .hero--aurora .hero__bg::after{background-image:radial-gradient(rgba(255,255,255,.10) 1.1px,transparent 1.1px);mask-image:radial-gradient(ellipse 75% 70% at 70% 30%,#000 0%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse 75% 70% at 70% 30%,#000 0%,transparent 72%)}
-.hero--aurora{padding-top:150px;padding-bottom:72px}
+.hero--aurora{padding-top:150px;padding-bottom:64px}
 .hero--aurora .hero__grid{grid-template-columns:.8fr 1.2fr;gap:32px}
-@media(max-width:980px){.hero--aurora{padding-top:132px;padding-bottom:64px}.hero--aurora .hero__grid{grid-template-columns:1fr;gap:40px}}
+@media(max-width:980px){.hero--aurora{padding-top:132px;padding-bottom:64px}.hero--aurora .hero__grid{grid-template-columns:1fr;gap:48px}}
 .hero--aurora .hero__title{color:#fff}
 .hero--aurora .hero__sub{color:rgba(255,255,255,.74)}
 .hero--aurora .hero__sub strong{color:#fff}
@@ -19,7 +19,7 @@ html[data-theme] .hero.hero--aurora{
 .hero--aurora .hero__trust-divider{background:rgba(255,255,255,.22)}
 .hero--aurora .hero__trust-cert{color:rgba(255,255,255,.88)}
 .hero--aurora .hero__trust-cert b{color:#9db2ff}
-.hero--aurora .btn--primary{background:#4f6bea;box-shadow:0 10px 30px -8px rgba(79,107,234,.6)}
+.hero--aurora .btn--primary{background:#4f6bea;box-shadow:var(--site-shadow-hover)}
 .hero--aurora .btn--primary:hover{background:#6b84f5}
 
 .hero-orbit{max-width:720px;margin:0 auto;aspect-ratio:1/1}
@@ -37,7 +37,7 @@ html[data-theme] .hero.hero--aurora{
 
 /* 中心：uniXecure logo */
 .ho__core{position:absolute;left:50%;top:50%;width:25%;aspect-ratio:1/1.1;transform:translate(-50%,-50%);display:grid;place-items:center}
-.ho__core::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:rgba(124,138,255,.28);filter:blur(26px);animation:hoPulse 4s ease-in-out infinite}
+.ho__core::before{content:"";position:absolute;inset:-14%;border-radius:999px;background:rgba(124,138,255,.28);filter:blur(26px);animation:hoPulse 4s ease-in-out infinite}
 .ho__hex{position:absolute;inset:0;background:linear-gradient(145deg,#93a8f4,#ad92e3 50%,#ffb415);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .ho__hex::after{content:"";position:absolute;inset:2px;background:linear-gradient(160deg,#1d2260,#0e1130);clip-path:inherit}
 .ho__core img{position:relative;width:68%;height:auto;display:block}
@@ -45,9 +45,9 @@ html[data-theme] .hero.hero--aurora{
 
 /* 八個領域節點 */
 .ho__node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(38px,11.5cqw,80px);aspect-ratio:1;text-decoration:none;color:#e6eaff}
-.ho__ic{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-size:clamp(14px,4.4cqw,30px);color:var(--nc);background:linear-gradient(150deg,color-mix(in srgb,var(--nc) 32%,transparent),color-mix(in srgb,var(--nc) 8%,transparent));border:1px solid color-mix(in srgb,var(--nc) 55%,transparent);box-shadow:0 8px 22px -8px rgba(0,0,0,.6);transition:transform .25s var(--b-ease),background .25s,border-color .25s,box-shadow .25s}
-.ho__name{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:clamp(64px,19cqw,130px);font-size:clamp(10.5px,2.6cqw,16px);font-weight:600;line-height:1.3;text-align:center;color:rgba(255,255,255,.88)}
-.ho__node:hover .ho__ic,.ho__node.is-lit .ho__ic{transform:scale(1.14);background:linear-gradient(150deg,color-mix(in srgb,var(--nc) 58%,transparent),color-mix(in srgb,var(--nc) 20%,transparent));border-color:var(--nc);box-shadow:0 0 30px color-mix(in srgb,var(--nc) 60%,transparent)}
+.ho__ic{width:100%;height:100%;border-radius:999px;display:grid;place-items:center;font-size:clamp(14px,4.4cqw,30px);color:var(--nc);background:linear-gradient(150deg,color-mix(in srgb,var(--nc) 32%,transparent),color-mix(in srgb,var(--nc) 8%,transparent));border:1px solid color-mix(in srgb,var(--nc) 55%,transparent);box-shadow:var(--shadow-normal);transition:transform .25s var(--site-ease),background .25s,border-color .25s,box-shadow .25s}
+.ho__name{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:clamp(64px,19cqw,130px);font-size:clamp(12px,2.6cqw,16px);font-weight:600;line-height:1.3;text-align:center;color:rgba(255,255,255,.88)}
+.ho__node:hover .ho__ic,.ho__node.is-lit .ho__ic{transform:scale(1.14);background:linear-gradient(150deg,color-mix(in srgb,var(--nc) 58%,transparent),color-mix(in srgb,var(--nc) 20%,transparent));border-color:var(--nc);box-shadow:var(--shadow-normal)}
 .ho__node:hover .ho__name,.ho__node.is-lit .ho__name{color:#fff}
 .ho__node:focus-visible .ho__ic{outline:2px solid var(--nc);outline-offset:3px}
 

@@ -12,11 +12,11 @@
 }
 .hero-art__stage {
   position: absolute; inset: 0;
-  border-radius: 16px;
+  border-radius: 8px;
   overflow: hidden;
   background:
     radial-gradient(130% 110% at 72% 12%, #262e74 0%, #161a3a 46%, #0a0d20 100%);
-  box-shadow: var(--b-shadow-lg);
+  box-shadow: var(--site-shadow-hover);
 }
 
 /* decorative dotted grid, masked toward upper-right */
@@ -29,7 +29,7 @@
 }
 
 /* soft colour glows */
-.hero-art__glow { position: absolute; border-radius: 50%; filter: blur(46px); pointer-events: none; }
+.hero-art__glow { position: absolute; border-radius: 999px; filter: blur(46px); pointer-events: none; }
 .hero-art__glow--indigo { width: 240px; height: 240px; background: #4453d8; top: -56px; right: -40px; opacity: .55; animation: heroBreath 9s ease-in-out infinite; }
 .hero-art__glow--amber  { width: 180px; height: 180px; background: #f5b731; bottom: -64px; left: -34px;  opacity: .30; animation: heroBreath 11s ease-in-out infinite reverse; }
 
@@ -37,7 +37,7 @@
 .hero-art__panes { position: absolute; inset: 0; }
 .hero-art__pane {
   position: absolute;
-  border-radius: 16px;
+  border-radius: 8px;
   background: linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,.025));
   border: 1px solid rgba(255,255,255,.18);
   box-shadow: 0 24px 60px -22px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.22);
@@ -65,7 +65,7 @@
   width: 46%; aspect-ratio: 1; position: relative;
   clip-path: polygon(50% 2%, 93% 26%, 93% 74%, 50% 98%, 7% 74%, 7% 26%);
   background: linear-gradient(160deg, #ffd479, #f5a623);
-  box-shadow: 0 0 30px rgba(245,166,35,.55);
+  box-shadow: var(--site-shadow-hover);
 }
 .hero-art__core::before {
   content: ""; position: absolute; inset: 22%;
@@ -76,24 +76,24 @@
 /* orbit ring with travelling dot */
 .hero-art__ring {
   position: absolute; top: 9%; right: 8%;
-  width: 30%; aspect-ratio: 1; border-radius: 50%;
+  width: 30%; aspect-ratio: 1; border-radius: 999px;
   border: 1.5px dashed rgba(255,255,255,.28);
   animation: heroSpin 26s linear infinite;
 }
 .hero-art__ring::after {
   content: ""; position: absolute; top: -6px; left: calc(50% - 6px);
-  width: 10px; height: 10px; border-radius: 50%;
-  background: #93a8f4; box-shadow: 0 0 14px #5b6fe0;
+  width: 10px; height: 10px; border-radius: 999px;
+  background: #93a8f4; box-shadow: var(--shadow-normal);
 }
 
 /* floating constellation nodes (micro-flicker) */
 .hero-art__node {
-  position: absolute; width: 8px; height: 8px; border-radius: 50%;
-  background: #6f82e8; box-shadow: 0 0 12px rgba(111,130,232,.8);
+  position: absolute; width: 8px; height: 8px; border-radius: 999px;
+  background: #6f82e8; box-shadow: var(--shadow-normal);
   animation: heroFlicker 3.2s ease-in-out infinite;
 }
 .hero-art__node--1 { top: 22%; left: 78%; }
-.hero-art__node--2 { top: 70%; left: 74%; width: 6px; height: 6px; background: #f5b731; box-shadow: 0 0 12px rgba(245,183,49,.8); animation-delay: .8s; }
+.hero-art__node--2 { top: 70%; left: 74%; width: 6px; height: 6px; background: #f5b731; box-shadow: var(--shadow-normal); animation-delay: .8s; }
 .hero-art__node--3 { top: 84%; left: 40%; width: 6px; height: 6px; animation-delay: 1.5s; }
 .hero-art__node--4 { top: 18%; left: 24%; width: 6px; height: 6px; animation-delay: 2.1s; }
 
@@ -137,7 +137,7 @@
 /* small glass fragments, tucked behind the gem, bleeding off the stage edge */
 .hn__pane {
   position: absolute;
-  border-radius: 14px;
+  border-radius: 8px;
   background: linear-gradient(150deg, rgba(255,255,255,.13), rgba(255,255,255,.02));
   border: 1px solid rgba(255,255,255,.16);
   box-shadow: 0 20px 46px -20px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.2);
@@ -150,7 +150,7 @@
 .hn__orbit {
   position: absolute;
   top: 55%; left: 50%;
-  border-radius: 50%;
+  border-radius: 999px;
   transform: translate(-50%, -50%);
 }
 .hn__orbit--a {
@@ -166,10 +166,10 @@
 .hn__orbit-spin { position: absolute; inset: 0; animation: hnSpin 42s linear infinite reverse; }
 .hn__orbit-dot {
   position: absolute; top: -4px; left: calc(50% - 4px);
-  width: 8px; height: 8px; border-radius: 50%;
-  background: #93a8f4; box-shadow: 0 0 14px #5b6fe0;
+  width: 8px; height: 8px; border-radius: 999px;
+  background: #93a8f4; box-shadow: var(--shadow-normal);
 }
-.hn__orbit-dot--amber { background: #ffcd4a; box-shadow: 0 0 14px rgba(245,183,49,.8); }
+.hn__orbit-dot--amber { background: #ffcd4a; box-shadow: var(--shadow-normal); }
 @keyframes hnSpin { to { transform: rotate(360deg); } }
 
 /* the gem: three hexagon facets layered for a faceted, jewel-like core */
@@ -180,7 +180,7 @@
 }
 .hn__core-glow {
   position: absolute; inset: -60%;
-  border-radius: 50%;
+  border-radius: 999px;
   background: radial-gradient(circle, rgba(60,73,186,.55), transparent 68%);
   filter: blur(20px);
   animation: hnCoreBreath 4.2s ease-in-out infinite;
@@ -190,17 +190,17 @@
   clip-path: polygon(50% 2%, 93% 26%, 93% 74%, 50% 98%, 7% 74%, 7% 26%);
 }
 .hn__facet--1 {
-  background: linear-gradient(150deg, var(--b-indigo-2), var(--b-indigo) 70%);
-  box-shadow: 0 0 30px rgba(60,73,186,.45);
+  background: linear-gradient(150deg, var(--btn-hover), var(--text-link) 70%);
+  box-shadow: var(--site-shadow-hover);
 }
 .hn__facet--2 {
-  background: linear-gradient(200deg, #DB4889, var(--b-indigo-2));
+  background: linear-gradient(200deg, #DB4889, var(--btn-hover));
   mix-blend-mode: screen; opacity: .5;
   transform: rotate(26deg) scale(.8);
   animation: hnFacetTurn 60s linear infinite;
 }
 .hn__facet--3 {
-  background: linear-gradient(135deg, #fff, var(--b-amber));
+  background: linear-gradient(135deg, #fff, var(--secondary-400));
   mix-blend-mode: screen; opacity: .8;
   transform: rotate(-16deg) scale(.42) translate(-14%, -14%);
   animation: hnFacetTurn 80s linear infinite reverse;
@@ -211,7 +211,7 @@
 @keyframes hnCoreBreath { 0%, 100% { transform: scale(1); opacity: .55; } 50% { transform: scale(1.16); opacity: .82; } }
 
 /* plain starfield, distinct from the coloured constellation nodes */
-.hn__star { position: absolute; border-radius: 50%; background: #fff; animation: heroFlicker 3.6s ease-in-out infinite; }
+.hn__star { position: absolute; border-radius: 999px; background: #fff; animation: heroFlicker 3.6s ease-in-out infinite; }
 .hn__star--1 { top: 14%; left: 46%; width: 4px; height: 4px; }
 .hn__star--2 { top: 66%; left: 20%; width: 2px; height: 2px; animation-delay: .9s; }
 .hn__star--3 { top: 40%; left: 84%; width: 2px; height: 2px; animation-delay: 1.8s; }

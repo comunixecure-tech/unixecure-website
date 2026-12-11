@@ -20,7 +20,8 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="ds/colors_and_type.css" />
+<link rel="stylesheet" href="ds/tokens.css" />
+<link rel="stylesheet" href="ds/site-tokens.css" />
 <link rel="stylesheet" href="bright/bright.css" />
 <link rel="stylesheet" href="bright/sections.css" />
 <link rel="stylesheet" href="bright/back-to-top.css" />
@@ -395,7 +396,7 @@ const observer = new IntersectionObserver(entries => {
 revealEls.forEach(el => {
   el.style.opacity = 0;
   el.style.transform = 'translateY(18px)';
-  el.style.transition = 'opacity .5s var(--b-ease), transform .5s var(--b-ease)';
+  el.style.transition = 'opacity .5s var(--site-ease), transform .5s var(--site-ease)';
   observer.observe(el);
 });
 }

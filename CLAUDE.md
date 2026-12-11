@@ -29,6 +29,17 @@
 - 卡片預設狀態下不要有任何邊框或邊緣色；hover 也不要靠 border-color 變化提示，只用 transform（位移）與 box-shadow
 - 新增卡片元件時直接套用這個原則，不要重新引入 `border: 1px solid ...`
 
+## 設計 token（2026-12-11 Aimi 拍板：方案 B）
+
+官網跟產品共用 UI Kit 的 token，盡量不要另做一套
+- `ds/tokens.css`：從 unixecure-ui-kit 複製，**不要直接改**，用 `bash tools/sync-kit-tokens.sh` 同步
+- `ds/site-tokens.css`：官網延伸層，只放 kit 沒有、官網一定要的值（深色深藍底、次要文字色、hover 陰影、區塊大間距 48／64／96、版寬、動態）。新增 `--site-*` 前先問 Aimi
+- 字體用 kit 的系統字 `var(--font-family)`（PingFang TC），不再載入台北黑體
+- 允許值：字級 12／14／16／20／24／30／36／50、字重 400／600、圓角 2／4／8／999px、陰影 `--shadow-normal`／`--shadow-nav`／`--site-shadow-hover`、間距 0／1／2／4／8／12／16／24／32／48／64／96
+- 改完跑 `node tools/check-tokens.mjs`，有不符合的值會列出來；真的要例外就在那一行加 `/* token-ok */`
+- 舊變數 `--b-*`、`--ux-*` 已停用；`ds/colors_and_type.css` 只剩後台編輯頁還在載入，後台拿掉後可以搬到 `_archive/`
+- 寫死的色碼目前多半在插圖與裝飾（hero、架構圖），還沒換成 token，`node tools/check-tokens.mjs --colors` 可以看每個檔還有多少
+
 ## 品牌
 - 品牌名：**uniXecure**（智慧資安科技）
 - 設計系統：Unixecure Design System（見附加 skill）
@@ -69,17 +80,18 @@
 ```
 
 - 標準 top padding：`148px`，bottom padding：`72px`（`--tabs` 變體為 `0`）
-- 標題字級：`clamp(36px, 5vw, 60px)`，統一由 `.page-hero__title` 控制，**不要在 page-slug CSS 中覆寫 font-size**
+- 標題字級：`clamp(36px, 5vw, 50px)`，統一由 `.page-hero__title` 控制，**不要在 page-slug CSS 中覆寫 font-size**
 - 副標用 `.page-hero__sub`（同理）
 - page-slug 專屬 CSS 只放背景色差異或裝飾圖層，不動 padding 與字級
 - 已套用此規範：`about.html`（--tabs）、`contract.html`
 
 ### 內頁 CSS 規範（新增頁面必讀）
 
-所有內頁**只載入下列三個共用 CSS**，不要再新增第四個全域 CSS：
+所有內頁**只載入下列共用 CSS**，不要再新增其他全域 CSS：
 
 ```html
-<link rel="stylesheet" href="ds/colors_and_type.css" />
+<link rel="stylesheet" href="ds/tokens.css" />
+<link rel="stylesheet" href="ds/site-tokens.css" />
 <link rel="stylesheet" href="bright/bright.css" />
 <link rel="stylesheet" href="bright/sections.css" />
 ```
@@ -114,13 +126,9 @@
 4. Detail 頁（news/events/cases/reports-detail）通用骨架已在 `bright/list-page.css`：`.detail-content`、`.article`（預設 760px）、`.btn-back`、`.detail-page .nav.is-scrolled` — 頁面 style 只需保留 `.detail-page{background:...}` 這種頁面專屬色差
 5. Nav active 樣式（`.nav__link[aria-current="page"]`、`.nav.is-scrolled`）已在 `bright/bright.css`，任何頁面都不需要再寫
 
-#### 字體大小規範（統一三段，不要再用中間值）
-| 用途 | Size |
-|------|------|
-| 標籤 / meta / 次要說明 | `14px` |
-| 一般內文 / 卡片內容 | `14px`–`16px` |
-| 導引文字（lead） | `18px` |
-| 標題由 `page-hero__title` 或 `arch__title` 控制，不另設 |
+#### 字級
+- 只能用 kit 的字級：12／14／16／20／24／30／36／50（標籤與 meta 14、內文 16、導引文字 20），18px 已停用
+- 標題由 `page-hero__title` 或 `arch__title` 控制，不另設
 
 #### 內頁 Hero 裝飾規則
 `.page-hero::before`（點格紋）**所有內頁自動出現**，不需處理。

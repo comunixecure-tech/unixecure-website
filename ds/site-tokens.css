@@ -1,0 +1,56 @@
+/* =============================================================
+   官網延伸 token（site-tokens.css）
+   底層一律用 UI Kit 的 ds/tokens.css（色彩、字級、字重、圓角、陰影、間距）
+   這裡只補 kit 沒有、官網一定要的值，2026-12-11 Aimi 拍板（方案 B）
+   新增任何 --site-* 前先跟 Aimi 確認，並同步寫回 kit 規範
+
+   官網允許的值（tools/check-tokens.mjs 會檢查）
+   - 字級：12／14／16／20／24／30／36／50（kit 的 --text-* 九級，8 不用）
+   - 字重：400／600
+   - 圓角：2（按鈕、輸入框）／4（tag）／8（卡片、圖框）／999px（膠囊、圓形）
+   - 陰影：var(--shadow-normal)、var(--shadow-nav)、var(--site-shadow-hover)
+   - 間距：0／1／2／4／8／12／16／24／32／48／64／96
+   ============================================================= */
+
+:root {
+  /* 底色：淺色跟 kit 一樣白，深色保留官網的深藍（kit 深色是灰） */
+  --site-bg:      #ffffff;
+  --site-bg-alt:  var(--primary-50);   /* 交替區塊的淡底 */
+  --site-card:    #ffffff;
+
+  /* 次要文字：kit 只有 --text-disable（#aaa），當說明文字對比不夠 */
+  --site-text-muted: var(--gray-700);
+
+  /* 卡片 hover 浮起（官網規範：卡片不用框，靠陰影和位移） */
+  --site-shadow-hover: 0 12px 32px -8px rgba(60, 73, 186, 0.24);
+
+  /* 區塊之間的大留白（kit 最大只有 32） */
+  --site-space-section-s: 48px;
+  --site-space-section-m: 64px;
+  --site-space-section-l: 96px;
+
+  /* 內容欄寬 */
+  --site-maxw: 1200px;
+
+  /* 動態 */
+  --site-ease: cubic-bezier(.22, .61, .36, 1);
+  --site-dur-fast: 120ms;
+  --site-dur: 200ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --site-bg:      #0a1128;
+  --site-bg-alt:  #152140;
+  --site-card:    #202e50;
+  --site-text-muted: #c3c5d4;   /* kit 深色 Grayscale 100 */
+  --site-shadow-hover: 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--text-color);
+  background: var(--site-bg);
+}
