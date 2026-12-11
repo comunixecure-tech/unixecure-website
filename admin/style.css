@@ -29,7 +29,7 @@
 .preview-stage + .preview-stage { margin-top: var(--space-m); }
 .preview-stage__label { margin-bottom: var(--space-xs); font: var(--weight-semibold) var(--text-caption2); color: var(--text-disable); }
 /* 模擬官網的白底，深色模式也維持官網淺色 */
-.preview-box { background: #fff; border: 1px solid var(--border-default); border-radius: var(--radius-card); padding: var(--space-m); color: var(--ink); font-family: var(--ux-font-sans, inherit); }
+.preview-box { background: #fff; border: 1px solid var(--border-default); border-radius: var(--radius-card); padding: var(--space-m); color: var(--ink); font-family: var(--font-family); }
 .drawer-body .preview-box { padding: var(--space-big); }
 
 .form-ll .section + .section, .form-ll .section + .seo-details { margin-top: var(--space-big); }
