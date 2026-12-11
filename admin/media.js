@@ -81,7 +81,6 @@ function initMediaEditor(type) {
   const existing = editId ? store.getById(editId) : null;
   let slugTouched = !!existing;
   if (type === 'reports') $('f_reportType').insertAdjacentHTML('beforeend', REPORT_TYPES.map(v => `<option>${v}</option>`).join(''));
-  const langField = createLangField($('langField'), existing ? existing.langs : null);
   const domainPicker = createDomainPicker($('domainPicker'), existing ? existing.domains : [], () => renderPreview());
   attachMediaPicker($('f_cover'));
   const productPicker = createProductPicker($('productPicker'), existing ? existing.productIds : [], ids => { domainPicker.setDerived(derivedDomains(ids)); renderPreview(); });
@@ -97,12 +96,17 @@ function initMediaEditor(type) {
   function currentData() {
     const d = { ...(existing || {}) };
     m.fields.forEach(f => { d[f] = f === 'highlights' ? $('f_' + f).value : $('f_' + f).value.trim(); });
-    d.langs = langField.get();
     d.productIds = productPicker.getProducts();
     d.domains = domainPicker.getDomains();
     return d;
   }
 
+  const i18n = createI18n({
+    existing,
+    fields: (type === 'videos' ? ['title'] : ['title', 'desc', 'highlights', 'fileUrl', 'seoTitle', 'seoDesc']).map(f => ({ id: 'f_' + f, path: f })),
+    hide: (type === 'videos' ? ['f_videoUrl', 'f_cover'] : ['f_publishAt', 'f_year', 'f_reportType', 'f_cover', 'f_slug']).concat(['productPicker', 'domainPicker']),
+    slugId: type === 'reports' ? 'f_slug' : null, previewId: type === 'reports' ? 'articlePreview' : 'cardPreview', onSwitch: () => renderPreview(),
+  });
   const cardFrame = framePreview($('cardPreview'), `../newsroom.html?tab=${type === 'videos' ? 'videos' : 'reports'}&preview=1`, { height: type === 'videos' ? 340 : 400 });
   const articleFrame = type === 'reports' ? framePreview($('articlePreview'), '../reports-detail.html?preview=1') : null;
   function renderPreview() {
@@ -142,7 +146,7 @@ function initMediaEditor(type) {
     return r.status;
   }
   if (type === 'reports') {
-    $('f_title').addEventListener('input', () => { if (!slugTouched) { $('f_slug').value = slugify($('f_title').value); checkSlug(); } });
+    $('f_title').addEventListener('input', () => { if (!slugTouched && i18n.isBase()) { $('f_slug').value = slugify($('f_title').value); checkSlug(); } });
     $('f_slug').addEventListener('input', () => { slugTouched = true; checkSlug(); });
     /* 年份留空時跟著發布日期帶入 */
     $('f_publishAt').addEventListener('change', () => { if (!$('f_year').value) { $('f_year').value = $('f_publishAt').value.slice(0, 4); renderPreview(); } });
@@ -157,9 +161,8 @@ function initMediaEditor(type) {
   m.fields.forEach(f => $('f_' + f).addEventListener('input', renderPreview));
 
   function save(status) {
-    const d = currentData();
+    const d = i18n.collect(currentData());
     if (!d.title) { alert('請至少輸入標題再儲存'); return; }
-    if (!langsOk(d.langs)) return;
     if (m.noDate) delete d.publishAt;
     else if (status === 'published' && !d.publishAt) d.publishAt = nowLocalInputValue();
     if (type === 'reports') {
@@ -168,7 +171,7 @@ function initMediaEditor(type) {
       const s = checkSlug();
       if (s === 'live' || s === 'trash') { alert('這個網址(slug)已經被使用，請先修改再儲存'); return; }
     }
-    d.status = status;
+    i18n.applyStatus(d, status);
     store.upsert(d);
     location.href = list;
   }

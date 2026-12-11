@@ -26,7 +26,7 @@ function initContractList() {
 function initContractEditor() {
   const $ = id => document.getElementById(id);
   const ed = simpleEditor(CT_STORE, {
-    fields: ['brand', 'title', 'no', 'start', 'end', 'file', 'items'], listPage: 'contracts.html', idPrefix: 'contract', nameOf: d => d.title, copyOf: d => ({ ...d, title: (d.title || '') + '（複製）', no: '' }),
+    fields: ['brand', 'title', 'no', 'start', 'end', 'file', 'items'], listPage: 'contracts.html', idPrefix: 'contract', trFields: ['title', 'items'], trHide: ['f_brand', 'f_no', 'f_start', 'f_end', 'f_file'], nameOf: d => d.title, copyOf: d => ({ ...d, title: (d.title || '') + '（複製）', no: '' }),
     fill: () => { $('formTitle').textContent = '編輯共同供應契約'; },
   });
   const frame = framePreview($('articlePreview'), '../contract.html?preview=1', { height: 760 });

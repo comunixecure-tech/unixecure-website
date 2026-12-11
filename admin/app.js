@@ -419,6 +419,28 @@ function createLangField(root, initial, onChange) {
   function get() { return [picked]; }
   return { get };
 }
+const I18N_ORDER = ['zh', 'en', 'ja'];
+/* 列表用：這筆資料每個語系的狀態（舊資料沒有 langStatus 就用整筆狀態推） */
+function langStatusOf(item) {
+  if (item && item.langStatus && Object.keys(item.langStatus).length) return item.langStatus;
+  const base = langsOf(item)[0];
+  return { [base]: item && item.status === 'draft' ? 'draft' : 'published' };
+}
+function langStateChipsHtml(item) {
+  const st = langStatusOf(item);
+  return I18N_ORDER.filter(c => st[c]).map(c =>
+    `<span class="tag tag-gray">${escapeHtml(langLabel(c))}<span class="tag-dot ${st[c] === 'published' ? 'success' : 'off'}"></span></span>`).join('');
+}
+/* 列表左上語系篩選的額外選項：缺英文版、缺日文版 */
+function langQuickValues(item) {
+  const have = Object.keys(langStatusOf(item));
+  const v = langsOf(item).slice();
+  ['en', 'ja'].forEach(c => { if (!have.includes(c)) v.push('no-' + c); });
+  return v;
+}
+const LANG_QUICK_OPTIONS = () => CONTENT_LANGS.map(l => ({ value: l.code, label: l.label }))
+  .concat([{ value: 'no-en', label: '缺英文版' }, { value: 'no-ja', label: '缺日文版' }]);
+
 /* 存檔前檢查:沒勾任何語系就擋下 */
 function langsOk(langs) {
   if (langs && langs.length) return true;
@@ -892,7 +914,7 @@ const STATUS_DOT = { published: 'success', scheduled: 'warning', draft: 'off' };
 function quickFilterGroups(opts) {
   const o = Object.assign({ langs: true, statuses: ['published', 'draft'], statusOf: d => (d.status === 'draft' ? 'draft' : 'published') }, opts || {});
   const g = [];
-  if (o.langs) g.push({ key: 'langs', label: '語系', options: CONTENT_LANGS.map(l => ({ value: l.code, label: l.label })), values: d => langsOf(d) });
+  if (o.langs) g.push({ key: 'langs', label: '語系', options: LANG_QUICK_OPTIONS(), values: langQuickValues });
   if (o.statuses) g.push({ key: 'status', label: '狀態', options: o.statuses.map(v => ({ value: v, label: STATUS_LABEL[v] })), values: d => [o.statusOf(d)] });
   return g;
 }
@@ -1255,8 +1277,8 @@ function commonColumns(opts) {
       options: () => [...getProtectionDomains().map(x => ({ value: x.key, label: x.name })), { value: NONE_VALUE, label: '（未設定）' }], values: d => effectiveDomains(d),
       text: d => effectiveDomains(d).map(domainLabel).join(' '), cell: d => cellTags(domainChipsHtml(effectiveDomains(d), 1, LIST_TAG, LIST_DASH)) },
     langs: { key: 'langs', label: '語系', width: 120, sort: d => langsOf(d).join(','), quick: true,
-      options: () => CONTENT_LANGS.map(l => ({ value: l.code, label: l.label })), values: d => langsOf(d),
-      text: d => langsOf(d).map(langLabel).join(' '), cell: d => cellTags(langChipsHtml(langsOf(d), LIST_TAG)) },
+      options: LANG_QUICK_OPTIONS, values: langQuickValues,
+      text: d => langsOf(d).map(langLabel).join(' '), cell: d => cellTags(langStateChipsHtml(d)) },
     status: { key: 'status', label: '狀態', width: 96, sort: d => o.statusOrder.indexOf(o.statusOf(d)), quick: true,
       options: () => o.statusOrder.map(v => ({ value: v, label: STATUS_LABEL[v] })), values: d => [o.statusOf(d)], cell: d => statusTagHtml(o.statusOf(d)) },
     date: { key: 'date', label: '發布時間', width: 140, sort: d => d.publishAt || '', filter: 'kw', text: d => listDate(d.publishAt), cell: d => d.publishAt ? escapeHtml(listDate(d.publishAt)) : LIST_DASH },

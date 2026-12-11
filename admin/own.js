@@ -68,7 +68,7 @@ function initOwnList() {
         <td>${escapeHtml(OWN_CAT[d.cat] || '')}</td>
         <td>${d.href ? `<a class="row-action detail" href="../${escapeHtml(d.href)}" target="_blank" rel="noopener">${escapeHtml(d.href)}</a>` : LIST_DASH}</td>
         <td class="num-col">${filled(d)} / ${OWN_FIELDS.length}</td>
-        <td>${cellTags(langChipsHtml(langsOf(d), LIST_TAG))}</td>
+        <td>${cellTags(langStateChipsHtml(d))}</td>
         <td>${statusTagHtml(d.status === 'draft' ? 'draft' : 'published')}</td>
         <td class="col-actions sticky-r"><div class="row-actions"><a class="row-action action" href="own-editor.html?id=${encodeURIComponent(d.id)}">編輯</a><a class="row-action action" href="own-editor.html?copy=${encodeURIComponent(d.id)}">複製</a><span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span></div></td>
       </tr>`;
@@ -140,10 +140,13 @@ function initOwnEditor() {
     if (existing && existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}`;
     else if (copySrc) $('metaHint').textContent = '這是複製出來的內容，儲存後才會新增，請記得改掉產品代號';
   }
-  const langField = createLangField($('langField'), src ? src.langs : null);
+  const i18n = createI18n({
+    existing, copy: existing ? null : src, fields: OWN_FIELDS.map(f => ({ id: 'f_' + f[0], path: f[0] })),
+    hide: ['f_cat', 'f_code', 'f_nameZh', 'f_nameEn', 'f_href'], onSwitch: () => renderPreview(),
+  });
   const lines = v => (v || '').split('\n').map(x => x.trim()).filter(Boolean);
   function currentData() {
-    const d = { ...(src || {}), cat: $('f_cat').value, langs: langField.get() };
+    const d = { ...(src || {}), cat: $('f_cat').value };
     BASIC.concat(OWN_FIELDS.map(f => f[0])).forEach(k => { d[k] = $('f_' + k).value.trim(); });
     return d;
   }
@@ -171,10 +174,9 @@ function initOwnEditor() {
   }
   document.querySelector('form').addEventListener('input', renderPreview);
   function save(status) {
-    const d = currentData();
+    const d = i18n.collect(i18n.baseData(currentData));
     if (!d.code) { alert('請先輸入產品代號'); return; }
-    if (!langsOk(d.langs)) return;
-    d.status = status; d.updatedAt = new Date().toISOString();
+    i18n.applyStatus(d, status); d.updatedAt = new Date().toISOString();
     const list = loadOwn();
     if (existing) list[list.findIndex(x => x.id === existing.id)] = d;
     else {

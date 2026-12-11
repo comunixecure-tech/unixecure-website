@@ -19,13 +19,6 @@
       <p class="page-desc" id="metaHint">填寫左側欄位，右側會即時預覽官網呈現的樣子</p>
     </div>
 
-    <!-- 2026-12-08 改成每個語系各自一篇，翻譯頁籤先收起來（程式保留，之後要恢復拿掉 hidden 即可） -->
-    <div class="page-tabs" id="langTabs" hidden>
-      <button type="button" class="page-tab lang-tab active" data-lang="zh">繁中</button>
-      <button type="button" class="page-tab lang-tab" data-lang="en">EN<span class="lang-tab__dot" style="display:none"></span></button>
-      <button type="button" class="page-tab lang-tab" data-lang="ja">日本語<span class="lang-tab__dot" style="display:none"></span></button>
-    </div>
-
     <div class="col-split editor-split">
       <form class="form-ll" onsubmit="return false">
         <div class="section">
@@ -112,13 +105,6 @@
 
         <div class="section" id="classifySection">
           <div class="section-title">分類</div>
-          <div class="ff mid">
-            <label>語系 <span class="req">*</span></label>
-            <div class="ff-control">
-              <div id="langField"></div>
-              <p class="help">這篇只會出現在選的語系，其他語系的版本要另外新增一篇</p>
-            </div>
-          </div>
           <div class="ff" id="solutionsField">
             <label>導入方案</label>
             <div class="ff-control">
@@ -241,6 +227,7 @@
 <script src="../catalog-data.js"></script>
 <script src="app.js"></script>
 <script src="library.js"></script>
+<script src="i18n.js"></script>
 <script>
 const casesStore = createContentStore('ux_admin_cases_v1', SEED_CASES, 'c');
 
@@ -252,10 +239,6 @@ const params = new URLSearchParams(location.search);
 const editId = params.get('id');
 const existing = editId ? casesStore.getById(editId) : null;
 let slugTouched = !!existing;
-const langField = createLangField(document.getElementById('langField'), existing ? existing.langs : null, langs => {
-  /* 網址前綴跟著這篇的語系 */
-  document.getElementById('slugPrefix').textContent = `/${SLUG_LANG_PREFIX[langs[0]]}/cases/`;
-});
 attachMediaPicker(document.getElementById('f_cover'));
 const tagPicker = createTagPicker(document.getElementById('tagPicker'), existing ? existing.tags : [], () => renderPreview());
 const domainPicker = createDomainPicker(document.getElementById('domainPicker'), existing ? existing.domains : []);
@@ -321,96 +304,22 @@ document.getElementById('addSolutionBtn').addEventListener('click', () => {
 });
 renderSolutions();
 
-/* ── 多語系:content[lang] 存自由文案欄位的值,表單欄位只是目前語言分頁的畫面。
-   繁中一定存在(基礎內容);en/ja 只存有翻的欄位,沒填的欄位就是空字串。
-   實際顯示邏輯統一交給 app.js 的 getLocalizedField() 處理(有翻用翻譯,沒翻 fallback 回繁中),
-   跟真的存檔後、未來公開頁要顯示時的邏輯完全一致。
-   有限選項欄位(產業別、標籤、導入方案的產品名稱)不在這裡處理,那些是翻譯字典,不分文章,
-   見 app.js 的 CASE_INDUSTRIES_I18N / getSolutionDisplayName。──────────────────────── */
-let activeLang = 'zh';
-const TRANSLATABLE_FIELDS = [
-  { id: 'f_title', path: 'title', placeholder: '請輸入案例標題' },
-  { id: 'f_desc', path: 'desc', placeholder: '請輸入摘要，約 1–2 句話' },
-  { id: 'f_intro', path: 'body.intro', placeholder: '客戶背景與面臨的情境概述' },
-  { id: 'f_need', path: 'body.need', placeholder: '客戶原本遇到的問題與痛點' },
-  { id: 'f_solution', path: 'body.solution', placeholder: 'uniXecure 導入了什麼方案來解決問題' },
-  { id: 'f_value', path: 'body.value', placeholder: '導入後帶來的具體成效' },
-  { id: 'f_ctaText', path: 'ctaText', placeholder: '按鈕文字，例如：了解更多' },
-  { id: 'f_seoTitle', path: 'seoTitle', placeholder: '搜尋結果顯示的標題' },
-  { id: 'f_seoDesc', path: 'seoDesc', placeholder: '搜尋結果顯示的描述文字' },
-];
-/* 不分語言的欄位(含網址代稱:同一篇文章各語言網址只差語系代碼,slug 本身不翻譯):
-   切到 en/ja 分頁時直接隱藏整個欄位,不用文字說明,UI 本身就是引導。 */
-const LANG_LOCKED_FIELDS = ['industryField', 'publishAtField', 'coverField', 'classifySection', 'ctaUrlField', 'slugField'];
+/* ── 多語系與發布列：共用 i18n.js。有限選項欄位(產業別、標籤、導入方案的產品名稱)是翻譯字典,
+   不分文章,見 app.js 的 CASE_INDUSTRIES_I18N / getSolutionDisplayName。──────────────────── */
 const SLUG_LANG_PREFIX = { zh: 'tw', en: 'en', ja: 'jp' };
-
-function getAtPath(obj, path) { return path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj); }
-function setAtPath(obj, path, value) {
-  const keys = path.split('.');
-  let o = obj;
-  for (let i = 0; i < keys.length - 1; i++) { if (!o[keys[i]]) o[keys[i]] = {}; o = o[keys[i]]; }
-  o[keys[keys.length - 1]] = value;
-}
-function cloneTranslation(t) {
-  return {
-    title: (t && t.title) || '', desc: (t && t.desc) || '',
-    body: {
-      intro: (t && t.body && t.body.intro) || '', need: (t && t.body && t.body.need) || '',
-      solution: (t && t.body && t.body.solution) || '', value: (t && t.body && t.body.value) || '',
-    },
-    ctaText: (t && t.ctaText) || '',
-    seoTitle: (t && t.seoTitle) || '', seoDesc: (t && t.seoDesc) || '',
-  };
-}
-
-const content = {
-  zh: cloneTranslation(existing),
-  en: cloneTranslation(existing && existing.translations ? existing.translations.en : null),
-  ja: cloneTranslation(existing && existing.translations ? existing.translations.ja : null),
-};
-
-function populateFieldsForLang(lang) {
-  TRANSLATABLE_FIELDS.forEach(f => {
-    const el = document.getElementById(f.id);
-    el.value = getAtPath(content[lang], f.path) || '';
-    el.placeholder = lang === 'zh' ? f.placeholder : '尚未翻譯，畫面會自動顯示繁中內容';
-  });
-  document.getElementById('slugPrefix').textContent = `/${SLUG_LANG_PREFIX[lang]}/cases/`;
-}
-
-function updateLangTabDots() {
-  ['en', 'ja'].forEach(lang => {
-    const has = TRANSLATABLE_FIELDS.some(f => getAtPath(content[lang], f.path));
-    const dot = document.querySelector(`.lang-tab[data-lang="${lang}"] .lang-tab__dot`);
-    if (dot) dot.style.display = has ? 'inline-block' : 'none';
-  });
-}
-
-function switchLang(lang) {
-  activeLang = lang;
-  document.querySelectorAll('.lang-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
-  populateFieldsForLang(lang);
-  const locked = lang !== 'zh';
-  LANG_LOCKED_FIELDS.forEach(id => { document.getElementById(id).style.display = locked ? 'none' : ''; });
-  renderPreview();
-}
-document.getElementById('langTabs').addEventListener('click', e => {
-  const btn = e.target.closest('.lang-tab');
-  if (!btn) return;
-  switchLang(btn.dataset.lang);
+const i18n = createI18n({
+  existing, fields: [
+    { id: 'f_title', path: 'title' }, { id: 'f_desc', path: 'desc' },
+    { id: 'f_intro', path: 'body.intro' }, { id: 'f_need', path: 'body.need' },
+    { id: 'f_solution', path: 'body.solution' }, { id: 'f_value', path: 'body.value' },
+    { id: 'f_ctaText', path: 'ctaText' }, { id: 'f_seoTitle', path: 'seoTitle' }, { id: 'f_seoDesc', path: 'seoDesc' },
+  ],
+  hide: ['f_industry', 'f_publishAt', 'f_cover', 'f_ctaUrl', 'f_ctaUrlPreset', 'f_slug', '#classifySection'],
+  slugId: 'f_slug', previewId: 'articlePreview',
+  onSwitch: lang => { document.getElementById('slugPrefix').textContent = `/${SLUG_LANG_PREFIX[lang]}/cases/`; renderPreview(); },
 });
-
-TRANSLATABLE_FIELDS.forEach(f => {
-  document.getElementById(f.id).addEventListener('input', e => {
-    setAtPath(content[activeLang], f.path, e.target.value);
-    updateLangTabDots();
-    renderPreview();
-  });
-});
-
-populateFieldsForLang('zh');
-document.getElementById('slugPrefix').textContent = `/${SLUG_LANG_PREFIX[langField.get()[0]]}/cases/`;
-updateLangTabDots();
+document.getElementById('slugPrefix').textContent = '/tw/cases/';
+['f_title','f_desc','f_intro','f_need','f_solution','f_value','f_ctaText','f_seoTitle','f_seoDesc'].forEach(id => document.getElementById(id).addEventListener('input', () => renderPreview()));
 
 /* 編輯模式帶入既有資料(不分語言的共用欄位;可翻譯欄位已經由上面的 content 帶入) */
 if (existing) {
@@ -453,8 +362,8 @@ function checkSlugAndRender() {
 /* 標題變動時自動帶出 slug(除非使用者已手動編輯過 slug);網址欄位在非繁中分頁本來就隱藏,
    這裡只需要在繁中分頁生效。 */
 document.getElementById('f_title').addEventListener('input', () => {
-  if (activeLang !== 'zh' || slugTouched) return;
-  document.getElementById('f_slug').value = slugify(content.zh.title);
+  if (!i18n.isBase() || slugTouched) return;
+  document.getElementById('f_slug').value = slugify(document.getElementById('f_title').value);
   checkSlugAndRender();
 });
 document.getElementById('f_slug').addEventListener('input', () => {
@@ -492,45 +401,21 @@ document.querySelectorAll('.md-toolbar[data-target]').forEach(bar => {
   });
 });
 
-function buildTranslationPayload(lang) {
-  const t = content[lang];
-  const out = {};
-  if (t.title) out.title = t.title;
-  if (t.desc) out.desc = t.desc;
-  if (t.ctaText) out.ctaText = t.ctaText;
-  if (t.seoTitle) out.seoTitle = t.seoTitle;
-  if (t.seoDesc) out.seoDesc = t.seoDesc;
-  const body = {};
-  ['intro', 'need', 'solution', 'value'].forEach(k => { if (t.body[k]) body[k] = t.body[k]; });
-  if (Object.keys(body).length) out.body = body;
-  return out;
-}
-
 function buildItemData() {
-  return {
-    title: content.zh.title.trim(),
+  const d = {
     industry: document.getElementById('f_industry').value,
     publishAt: document.getElementById('f_publishAt').value,
-    desc: content.zh.desc.trim(),
     cover: document.getElementById('f_cover').value.trim(),
-    body: {
-      intro: content.zh.body.intro,
-      need: content.zh.body.need,
-      solution: content.zh.body.solution,
-      value: content.zh.body.value,
-    },
     solutions: solutions.filter(s => s.name.trim()).map(s => ({ name: s.name.trim(), url: s.url.trim() })),
-    ctaText: content.zh.ctaText.trim(),
     ctaUrl: document.getElementById('f_ctaUrl').value.trim(),
-    langs: langField.get(),
     tags: autoTagsFromProducts(productPicker.getProducts()),
     productIds: productPicker.getProducts(),
     domains: domainPicker.getDomains(),
     slug: document.getElementById('f_slug').value.trim(),
-    seoTitle: content.zh.seoTitle.trim(),
-    seoDesc: content.zh.seoDesc.trim(),
-    translations: { en: buildTranslationPayload('en'), ja: buildTranslationPayload('ja') },
   };
+  i18n.collect(d);
+  d.title = (d.title || '').trim(); d.desc = (d.desc || '').trim();
+  return d;
 }
 
 function currentData() {
@@ -545,7 +430,7 @@ const articleFrame = framePreview(document.getElementById('articlePreview'), '..
 ['f_intro', 'f_need', 'f_solution', 'f_value'].forEach(id => mountRichText(id, { minHeight: 100 }));
 function renderPreview() {
   const d = buildItemData();
-  const lang = activeLang;
+  const lang = i18n.active();
   const title = getLocalizedField(d, lang, 'title');
   const desc = getLocalizedField(d, lang, 'desc');
   const introText = getLocalizedField(d, lang, 'body.intro');
@@ -582,7 +467,7 @@ function renderPreview() {
     { sel: '.case-product', html: '<div class="case-product__label">導入方案</div>' + solutionsHtml, hide: !d.solutions.length },
     { sel: '.article__promo', hide: true },
     { sel: '.article__promo-cta', html: feCta(ctaTextLocalized, d.ctaUrl), hide: !(ctaTextLocalized && d.ctaUrl) },
-    { sel: '.article__tags', html: feTags(d.tags) || '<span style="color:var(--b-ink-4);font-size:14px">(尚未輸入標籤)</span>' },
+    { sel: '.article__tags', html: feTags(d.tags) || '<span style="color:var(--text-disable);font-size:14px">(尚未輸入標籤)</span>' },
     { sel: '.article__pagenav,.more-sec', hide: true },
   ]);
 }
@@ -612,11 +497,10 @@ document.getElementById('f_ctaUrlPreset').addEventListener('change', function ()
 document.getElementById('draftBtn').addEventListener('click', () => {
   const d = currentData();
   if (!d.title) { alert('請至少輸入標題再儲存'); return; }
-  if (!langsOk(d.langs)) return;
   if (!d.slug) { d.slug = 'c' + Date.now(); }
   const slugStatus = checkSlugAndRender();
   if (slugStatus === 'live' || slugStatus === 'trash') { alert('這個網址(slug)已經被使用，請先修改再儲存'); return; }
-  d.status = 'draft';
+  i18n.applyStatus(d, 'draft');
   casesStore.upsert(d);
   location.href = 'cases.html';
 });
@@ -625,12 +509,11 @@ document.getElementById('draftBtn').addEventListener('click', () => {
 document.getElementById('publishBtn').addEventListener('click', () => {
   const d = currentData();
   if (!d.title) { alert('請至少輸入標題再儲存'); return; }
-  if (!langsOk(d.langs)) return;
   if (!d.publishAt) { d.publishAt = nowLocalInputValue(); }
   if (!d.slug) { d.slug = 'c' + Date.now(); }
   const slugStatus = checkSlugAndRender();
   if (slugStatus === 'live' || slugStatus === 'trash') { alert('這個網址(slug)已經被使用，請先修改再儲存'); return; }
-  d.status = 'published';
+  i18n.applyStatus(d, 'published');
   casesStore.upsert(d);
   location.href = 'cases.html';
 });

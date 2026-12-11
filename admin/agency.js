@@ -56,7 +56,7 @@ function initAgencyList() {
         <td>${d.sub ? escapeHtml(d.sub) : LIST_DASH}</td>
         <td>${cellTags(domainChipsHtml(d.domains, 1, LIST_TAG, LIST_DASH))}</td>
         <td class="num-col">${itemCount(d.id) ? `<a class="row-action detail" href="agency-items.html?brand=${encodeURIComponent(d.id)}">${itemCount(d.id)}</a>` : LIST_DASH}</td>
-        <td>${cellTags(langChipsHtml(langsOf(d), LIST_TAG))}</td>
+        <td>${cellTags(langStateChipsHtml(d))}</td>
         <td>${statusTagHtml(agencyStatus(d))}</td>
         <td class="col-actions sticky-r"><div class="row-actions"><a class="row-action action" href="agency-editor.html?id=${encodeURIComponent(d.id)}">編輯</a><a class="row-action action" href="agency-editor.html?copy=${encodeURIComponent(d.id)}">複製</a><span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span></div></td>
       </tr>`;
@@ -161,7 +161,11 @@ function initAgencyEditor() {
   }
   attachMediaPicker($('f_logo'));
   attachMediaPicker($('f_logoDark'));
-  const langField = createLangField($('langField'), src ? src.langs : null);
+  const i18n = createI18n({
+    existing, copy: existing ? null : src,
+    fields: [{ id: 'f_title', path: 'title' }, { id: 'f_sub', path: 'sub' }, { id: 'f_tag', path: 'tag' }, { id: 'f_desc', path: 'desc' }, { id: 'f_caps', path: 'caps', derived: true }],
+    hide: ['f_logo', 'f_logoDark', 'linksList', 'domainPicker'], onSwitch: () => renderPreview(),
+  });
   const domainPicker = createDomainPicker($('domainPicker'), src ? src.domains : [], () => renderPreview());
 
   function renderLinks() {
@@ -187,7 +191,7 @@ function initAgencyEditor() {
       logo: $('f_logo').value.trim(), logoDark: $('f_logoDark').value.trim(),
       tag: $('f_tag').value.trim(), desc: $('f_desc').value.trim(), caps,
       links: links.filter(l => l.url.trim()).map(l => ({ type: l.type, label: l.label.trim() || AGENCY_LINK_TYPES.find(t => t.value === l.type).label, url: l.url.trim() })),
-      domains: domainPicker.getDomains(), dom: domainPicker.getDomains(), langs: langField.get(), cat: 'agency',
+      domains: domainPicker.getDomains(), dom: domainPicker.getDomains(), cat: 'agency',
     };
   }
 
@@ -211,10 +215,9 @@ function initAgencyEditor() {
   $('addLinkBtn').addEventListener('click', renderPreview);
 
   function save(status) {
-    const d = currentData();
+    const d = i18n.collect(i18n.baseData(currentData));
     if (!d.title) { alert('請先輸入品牌名稱'); return; }
-    if (!langsOk(d.langs)) return;
-    d.status = status;
+    i18n.applyStatus(d, status);
     d.updatedAt = new Date().toISOString();
     const list = loadAgency();
     if (existing) list[list.findIndex(x => x.id === existing.id)] = d;
@@ -293,7 +296,7 @@ function initAgencyItemList() {
         <td>${d.sub ? escapeHtml(d.sub) : LIST_DASH}</td>
         <td>${d.group ? escapeHtml(d.group) : LIST_DASH}</td>
         <td>${d.intro ? '<span class="tag tag-sm tag-green">已填</span>' : '<span class="tag tag-sm tag-gray">準備中</span>'}</td>
-        <td>${cellTags(langChipsHtml(langsOf(d), LIST_TAG))}</td>
+        <td>${cellTags(langStateChipsHtml(d))}</td>
         <td>${statusTagHtml(d.status === 'draft' ? 'draft' : 'published')}</td>
         <td class="col-actions sticky-r"><div class="row-actions"><a class="row-action action" href="agency-item-editor.html?id=${encodeURIComponent(d.id)}">編輯</a><a class="row-action action" href="agency-item-editor.html?copy=${encodeURIComponent(d.id)}">複製</a><span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span></div></td>
       </tr>`;
@@ -385,12 +388,17 @@ function initAgencyItemEditor() {
   $('f_intro').addEventListener('input', syncIntroState);
   $('f_intro').addEventListener('blur', () => { if (!$('f_intro').value.trim()) { $('f_intro').value = INTRO_SOON; } syncIntroState(); $('f_intro').dispatchEvent(new Event('change', { bubbles: true })); });
   syncIntroState();
-  const langField = createLangField($('langField'), src ? src.langs : null);
+  const i18n = createI18n({
+    existing, copy: existing ? null : src,
+    fields: [{ id: 'f_name', path: 'name' }, { id: 'f_sub', path: 'sub' }, { id: 'f_lede', path: 'lede', derived: true }, { id: 'f_intro', path: 'intro', derived: true },
+      { id: 'f_featuresLead', path: 'featuresLead', derived: true }, { id: 'f_features', path: 'features', derived: true }],
+    hide: ['f_brand', 'f_group'], onSwitch: () => renderPreview(),
+  });
   function currentData() {
     const features = $('f_features').value.split('\n').map(x => x.trim()).filter(Boolean).map(line => {
       const i = line.indexOf('｜'); return i < 0 ? { title: line, desc: '' } : { title: line.slice(0, i).trim(), desc: line.slice(i + 1).trim() };
     });
-    const d = { ...(src || {}), brand: $('f_brand').value, features, langs: langField.get() };
+    const d = { ...(src || {}), brand: $('f_brand').value, features };
     ['name', 'sub', 'group', 'lede', 'intro', 'featuresLead'].forEach(k => { d[k] = $('f_' + k).value.trim(); });
     /* 簡介維持預設文字或沒填：視為還沒有完整介紹，導言和核心功能一起清空 */
     if (isSoon()) { d.intro = ''; d.lede = ''; d.featuresLead = ''; d.features = []; }
@@ -405,11 +413,10 @@ function initAgencyItemEditor() {
   document.querySelector('form').addEventListener('input', renderPreview);
   document.querySelector('form').addEventListener('change', renderPreview);
   function save(status) {
-    const d = currentData();
+    const d = i18n.collect(i18n.baseData(currentData));
     if (!d.brand) { alert('請先選擇品牌'); return; }
     if (!d.name) { alert('請先輸入產品名稱'); return; }
-    if (!langsOk(d.langs)) return;
-    d.status = status; d.updatedAt = new Date().toISOString();
+    i18n.applyStatus(d, status); d.updatedAt = new Date().toISOString();
     const list = loadAgencyItems();
     if (existing) list[list.findIndex(x => x.id === existing.id)] = d;
     else {

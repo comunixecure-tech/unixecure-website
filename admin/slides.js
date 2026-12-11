@@ -35,7 +35,7 @@ function initSlideList() {
         <td>${themeSwatch(d.theme)}</td>
         <td>${d.art ? `<img class="logo-cell" src="${escapeHtml(mediaSrc(d.art))}" alt="" />` : LIST_DASH}</td>
         <td>${escapeHtml(period)}</td>
-        <td>${cellTags(langChipsHtml(langsOf(d), LIST_TAG))}</td>
+        <td>${cellTags(langStateChipsHtml(d))}</td>
         <td><span class="tag tag-sm ${st[1]}">${st[0]}</span></td>
         <td class="col-actions sticky-r"><div class="row-actions"><a class="row-action action" href="slides-editor.html?id=${encodeURIComponent(d.id)}">編輯</a><a class="row-action action" href="slides-editor.html?copy=${encodeURIComponent(d.id)}">複製</a><span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span></div></td>
       </tr>`;
@@ -98,9 +98,12 @@ function initSlideEditor() {
     F.forEach(k => { $('f_' + k).value = existing[k] || ''; });
   } else if (source) F.forEach(k => { $('f_' + k).value = source[k] || ''; });
   attachMediaPicker($('f_art'));
-  const langField = createLangField($('langField'), source ? source.langs : null);
+  const i18n = createI18n({
+    existing, copy: existing ? null : source, fields: ['title', 'em', 'sub', 'ctaText'].map(k => ({ id: 'f_' + k, path: k })),
+    hide: ['f_ctaHref', 'f_art', 'f_startAt', 'f_endAt', 'themeField'], onSwitch: () => renderPreview(),
+  });
   function currentData() {
-    const d = { ...(existing || {}), theme: (document.querySelector('input[name=theme]:checked') || {}).value || 'aurora', langs: langField.get() };
+    const d = { ...(existing || {}), theme: (document.querySelector('input[name=theme]:checked') || {}).value || 'aurora' };
     F.forEach(k => { d[k] = $('f_' + k).value.trim(); });
     return d;
   }
@@ -111,11 +114,10 @@ function initSlideEditor() {
   $('f_art').addEventListener('change', renderPreview);
   new MutationObserver(renderPreview).observe($('f_art'), { attributes: true });
   function save(status) {
-    const d = currentData();
+    const d = i18n.collect(i18n.baseData(currentData));
     if (!d.title) { alert('請先輸入標題'); return; }
     if (d.startAt && d.endAt && d.endAt <= d.startAt) { alert('下架時間要晚於上架時間'); return; }
-    if (!langsOk(d.langs)) return;
-    d.status = status; d.updatedAt = new Date().toISOString();
+    i18n.applyStatus(d, status); d.updatedAt = new Date().toISOString();
     const list = loadSlides();
     if (existing) list[list.findIndex(x => x.id === existing.id)] = d;
     else { d.id = 'slide-' + Date.now().toString(36); d.createdAt = d.updatedAt; list.push(d); }
