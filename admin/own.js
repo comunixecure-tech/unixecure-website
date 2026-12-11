@@ -55,7 +55,7 @@ function initOwnList() {
     $('dragHint').hidden = tab !== 'active' || !kw;
     const head = tab === 'trash'
       ? '<th>代號</th><th style="width:150px">刪除時間</th><th class="col-actions sticky-r" style="width:140px">操作</th>'
-      : '<th style="width:40px" aria-label="拖曳排序"></th><th class="num-col" style="width:64px">順序</th><th style="width:180px">代號</th><th>中文名稱</th><th style="width:110px">類別</th><th style="width:150px">產品頁</th><th class="num-col" style="width:110px">文案填寫</th><th style="width:96px">語系</th><th style="width:96px">狀態</th><th class="col-actions sticky-r" style="width:112px">操作</th>';
+      : '<th style="width:40px" aria-label="拖曳排序"></th><th class="num-col" style="width:64px">順序</th><th style="width:180px">代號</th><th>中文名稱</th><th style="width:110px">類別</th><th style="width:150px">產品頁</th><th class="num-col" style="width:110px">文案填寫</th><th style="width:96px">語系</th><th style="width:96px">狀態</th><th class="col-actions sticky-r" style="width:136px">操作</th>';
     $('table').querySelector('thead').innerHTML = `<tr>${head}</tr>`;
     $('table').querySelector('tbody').innerHTML = rows.length ? rows.map(d => {
       if (tab === 'trash') return `<tr><td><span class="cell-title">${escapeHtml(d.code)}</span></td><td>${escapeHtml(listDate((d.trashedAt || '').slice(0, 16)))}</td>
@@ -70,7 +70,7 @@ function initOwnList() {
         <td class="num-col">${filled(d)} / ${OWN_FIELDS.length}</td>
         <td>${cellTags(langChipsHtml(langsOf(d), LIST_TAG))}</td>
         <td>${statusTagHtml(d.status === 'draft' ? 'draft' : 'published')}</td>
-        <td class="col-actions sticky-r"><div class="row-actions"><a class="row-action action" href="own-editor.html?id=${encodeURIComponent(d.id)}">編輯</a><span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span></div></td>
+        <td class="col-actions sticky-r"><div class="row-actions"><a class="row-action action" href="own-editor.html?id=${encodeURIComponent(d.id)}">編輯</a><a class="row-action action" href="own-editor.html?copy=${encodeURIComponent(d.id)}">複製</a><span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span></div></td>
       </tr>`;
     }).join('') : `<tr><td colspan="10" class="empty-state">${tab === 'trash' && !pool.length ? '垃圾桶是空的' : '找不到符合的產品'}</td></tr>`;
   }
@@ -120,23 +120,30 @@ function initOwnEditor() {
   const $ = id => document.getElementById(id);
   const editId = new URLSearchParams(location.search).get('id');
   const existing = editId ? loadOwn().find(x => x.id === editId) : null;
+  const copyId = new URLSearchParams(location.search).get('copy');
+  /* 複製：以那一筆的內容當新增的起點，名稱加「（複製）」，儲存後才會新增 */
+  const copySrc = !existing && copyId ? (() => { const o = loadOwn().find(x => x.id === copyId); if (!o) return null; const c = JSON.parse(JSON.stringify(o)); ['id', 'createdAt', 'updatedAt', 'trashed', 'trashedAt'].forEach(k => delete c[k]); c.code = (c.code || '') + '（複製）'; return c; })() : null;
+  const src = existing || copySrc;
   $('copyFields').innerHTML = OWN_FIELDS.map(([k, label, , rows, hint]) => `<div class="ff">
       <label>${label}</label>
       <div class="ff-control">${rows > 1 ? `<textarea class="input" id="f_${k}" rows="${rows}"></textarea>` : `<input class="input" type="text" id="f_${k}" />`}<p class="help">${hint}</p></div>
     </div>`).join('');
   mountRichText('f_intro', { minHeight: 140 });
   const BASIC = ['code', 'nameZh', 'nameEn', 'href'];
-  if (existing) {
+  if (src) {
+    if (existing) {
     document.title = 'uniXecure 後台｜編輯自有產品';
     $('formTitle').textContent = '編輯自有產品';
-    BASIC.concat(OWN_FIELDS.map(f => f[0])).forEach(k => { $('f_' + k).value = existing[k] || ''; });
-    $('f_cat').value = existing.cat || 'own';
-    if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}`;
+    }
+    BASIC.concat(OWN_FIELDS.map(f => f[0])).forEach(k => { $('f_' + k).value = src[k] || ''; });
+    $('f_cat').value = src.cat || 'own';
+    if (existing && existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}`;
+    else if (copySrc) $('metaHint').textContent = '這是複製出來的內容，儲存後才會新增，請記得改掉產品代號';
   }
-  const langField = createLangField($('langField'), existing ? existing.langs : null);
+  const langField = createLangField($('langField'), src ? src.langs : null);
   const lines = v => (v || '').split('\n').map(x => x.trim()).filter(Boolean);
   function currentData() {
-    const d = { ...(existing || {}), cat: $('f_cat').value, langs: langField.get() };
+    const d = { ...(src || {}), cat: $('f_cat').value, langs: langField.get() };
     BASIC.concat(OWN_FIELDS.map(f => f[0])).forEach(k => { d[k] = $('f_' + k).value.trim(); });
     return d;
   }

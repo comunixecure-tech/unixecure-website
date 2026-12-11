@@ -18,7 +18,8 @@
     });
   }
   var date = (it.date || '').replace(/-/g, ' / ');
-  var tags = (d.tags || []).map(function (t) { return '<a class="tag tag--outline" href="newsroom.html?tag=' + encodeURIComponent(t) + '">#' + esc(t) + '</a>'; }).join('');
+  /* 標籤由相關產品自動帶入，連到該產品頁 */
+  var tags = (it.prods || []).map(function (id) { var p = window.UXC && UXC.data.products.filter(function (x) { return x.id === id; })[0]; return p ? '<a class="tag tag--outline" href="' + esc(UXC.href(p)) + '">#' + esc(p.name) + '</a>' : ''; }).join('');
   var cta = d.ctaText && d.ctaUrl ? '<a class="nav__cta" href="' + esc(d.ctaUrl) + '">' + esc(d.ctaText) + ' <i class="fa-solid fa-arrow-right"></i></a>' : '';
   var banner = it.__cover ? '<img src="' + esc(it.__cover) + '" alt="" style="width:100%;height:100%;object-fit:cover" />' : '';
   document.title = it.title + ' | uniXecure';

@@ -653,6 +653,11 @@ function sortTags(tags) {
   return [...PRODUCT_TAGS.filter(p => uniq.includes(p)), ...uniq.filter(t => !PRODUCT_TAGS.includes(t))];
 }
 
+/* 標籤改成由「相關產品」自動帶入（2026-12-11 她定），不再手動輸入 */
+function autoTagsFromProducts(ids) {
+  return (ids || []).map(id => { const p = productById(id); return p ? p.name : ''; }).filter(Boolean);
+}
+
 /* 輸入的標籤若和既有標籤只差大小寫,一律用既有寫法(避免 Raven / RAVEN 變兩個) */
 function canonicalTag(raw) {
   const t = (raw || '').trim().replace(/^#+/, '').trim();

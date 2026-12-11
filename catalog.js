@@ -73,11 +73,10 @@
           if (OK.indexOf(it['狀態']) < 0) return old[it['產品代號']] ? o : null;
           o.id = it['產品代號']; o.name = it['產品名稱'] || o.name || o.id;
           if (it['一句話說明']) o.sub = it['一句話說明'];
-          if (it['分類']) { o.group = it['分類']; if (groups.indexOf(it['分類']) < 0) groups.push(it['分類']); }
-          if (it['標籤']) o.tag = it['標籤'];
+          if (it['分類']) { o.tag = it['分類']; o.group = it['分類']; if (groups.indexOf(it['分類']) < 0) groups.push(it['分類']); }
           if (it['產品簡介']) {
             var d = o.detail || {};
-            d.badge = it['標籤'] || d.badge || ''; d.lede = it['產品導言'] || d.lede || ''; d.intro = it['產品簡介'];
+            d.badge = it['分類'] || d.badge || ''; d.lede = it['產品導言'] || d.lede || ''; d.intro = it['產品簡介'];
             d.featuresLead = it['核心功能導言'] || d.featuresLead || '';
             d.features = lines(it['核心功能']).map(function (l) { var i = l.indexOf('｜'); return i < 0 ? { title: l, desc: '' } : { title: l.slice(0, i).trim(), desc: l.slice(i + 1).trim() }; });
             d.storyHtml = d.storyHtml || '';

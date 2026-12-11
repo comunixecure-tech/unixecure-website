@@ -141,7 +141,7 @@
               <p class="help">反灰的是產品帶入的，沒有對應產品的內容再手動勾選</p>
             </div>
           </div>
-          <div class="ff" id="tagPickerField">
+          <div class="ff" id="tagPickerField" hidden>
             <label>標籤</label>
             <div class="ff-control">
               <div id="tagPicker"></div>
@@ -523,7 +523,7 @@ function buildItemData() {
     ctaText: content.zh.ctaText.trim(),
     ctaUrl: document.getElementById('f_ctaUrl').value.trim(),
     langs: langField.get(),
-    tags: tagPicker.getTags(),
+    tags: autoTagsFromProducts(productPicker.getProducts()),
     productIds: productPicker.getProducts(),
     domains: domainPicker.getDomains(),
     slug: document.getElementById('f_slug').value.trim(),

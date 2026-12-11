@@ -91,12 +91,9 @@
               <p class="help">反灰的是產品帶入的，沒有對應產品的內容再手動勾選</p>
             </div>
           </div>
-          <div class="ff">
+          <div class="ff" hidden>
             <label>標籤</label>
-            <div class="ff-control">
-              <div id="tagPicker"></div>
-              <p class="help">一般關鍵字，產品請在「相關產品」選</p>
-            </div>
+            <div class="ff-control"><div id="tagPicker"></div></div>
           </div>
         </div>
 
@@ -283,7 +280,7 @@ function currentData() {
     ctaText: document.getElementById('f_ctaText').value.trim(),
     ctaUrl: document.getElementById('f_ctaUrl').value.trim(),
     langs: langField.get(),
-    tags: tagPicker.getTags(),
+    tags: autoTagsFromProducts(productPicker.getProducts()),
     productIds: productPicker.getProducts(),
     domains: domainPicker.getDomains(),
     eventLoc: document.getElementById('f_eventLoc').value.trim(),
