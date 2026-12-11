@@ -1,0 +1,6 @@
+# 測試站台：上線前請依正式網域調整，並把 Sitemap 換成正式網址
+User-agent: *
+Disallow: /admin/
+Disallow: /_archive/
+Disallow: /docs/
+Sitemap: https://comunixecure-tech.github.io/unixecure-website/sitemap.xml
