@@ -247,3 +247,12 @@ tr.drop-after > td { box-shadow: inset 0 -2px 0 var(--btn-default); }
 .sheet-tag { margin-left: auto; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: var(--radius-btn); background: var(--secondary-400); color: #fff; cursor: pointer; }
 .sheet-tag i { font-size: var(--text-caption2); }
 .sheet-tag:hover, .sheet-tag:focus-visible { filter: brightness(0.92); outline: none; }
+
+/* 多語系頁籤與上方發布列（i18n.js） */
+.i18n-tabs { margin-bottom: 0; }
+.pub-bar { position: sticky; top: 52px; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-s); margin: 0 0 var(--space-m); padding: var(--space-xs) var(--space-s); background: var(--bg-actived); border-radius: var(--radius-card); }
+.pub-bar__state { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); font: var(--weight-semibold) var(--text-caption); }
+.pub-bar__note { font: var(--weight-regular) var(--text-caption2); color: var(--text-disable); }
+.pub-bar__actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.slug-lock { margin-top: var(--space-xxs); font: var(--weight-regular) var(--text-caption2); color: var(--text-disable); }
+.slug-lock .btn-link { min-height: 0; padding: 0 var(--space-xs); }

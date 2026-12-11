@@ -74,7 +74,7 @@ function initSimpleList(store, cfg) {
 }
 
 /* 編輯頁共用：讀現有資料、存檔（新增時用 slug 產生 id） */
-function simpleEditor(store, { fields, listPage, nameOf, idPrefix, collect, fill, copyOf }) {
+function simpleEditor(store, { fields, listPage, nameOf, idPrefix, collect, fill, copyOf, trFields, trHide }) {
   const $ = id => document.getElementById(id);
   const qs = new URLSearchParams(location.search), editId = qs.get('id'), copyId = qs.get('copy');
   const existing = editId ? store.load().find(x => x.id === editId) : null;
@@ -91,17 +91,20 @@ function simpleEditor(store, { fields, listPage, nameOf, idPrefix, collect, fill
       if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}`;
     } else $('metaHint').textContent = '這是複製出來的內容，儲存後才會新增，請記得改掉編號、名稱這類不能重複的欄位';
   }
-  const langField = createLangField($('langField'), source ? source.langs : null);
+  /* 多語系：trFields 是各語系各自要填的欄位名稱，trHide 是切到其他語系時要藏起來的共用欄位 id */
+  const i18n = createI18n({
+    existing, copy: existing ? null : source, fields: (trFields || []).map(k => ({ id: 'f_' + k, path: k })),
+    hide: trHide || [], onSwitch: () => { const f = document.querySelector('form'); if (f) f.dispatchEvent(new Event('input', { bubbles: true })); },
+  });
   function current() {
-    const d = { ...(source || {}), langs: langField.get() };
+    const d = { ...(source || {}) };
     fields.forEach(k => { if ($('f_' + k)) d[k] = $('f_' + k).value.trim(); });
     return collect ? collect(d) : d;
   }
   function save(status) {
-    const d = current();
+    const d = i18n.collect(current());
     if (!nameOf(d)) { alert('請先填寫名稱'); return; }
-    if (!langsOk(d.langs)) return;
-    d.status = status; d.updatedAt = new Date().toISOString();
+    i18n.applyStatus(d, status); d.updatedAt = new Date().toISOString();
     const list = store.load();
     if (existing) list[list.findIndex(x => x.id === existing.id)] = d;
     else {
@@ -114,5 +117,5 @@ function simpleEditor(store, { fields, listPage, nameOf, idPrefix, collect, fill
   }
   $('draftBtn').addEventListener('click', () => save('draft'));
   $('publishBtn').addEventListener('click', () => save('published'));
-  return { existing, source, current };
+  return { existing, source, current, i18n };
 }

@@ -15,7 +15,7 @@ function initSolutionList() {
     row: d => `<td><span class="cell-title"><i class="fa-solid ${escapeHtml(d.icon || 'fa-lightbulb')}"></i> ${escapeHtml(d.name)}</span></td>
       <td>${d.pain ? escapeHtml(d.pain) : LIST_DASH}</td>
       <td>${(d.steps || []).map(s => escapeHtml(s.title)).join(' → ') || LIST_DASH}</td>
-      <td>${cellTags(langChipsHtml(langsOf(d), LIST_TAG))}</td>
+      <td>${cellTags(langStateChipsHtml(d))}</td>
       <td>${statusTagHtml(d.status === 'draft' ? 'draft' : 'published')}</td>`,
   });
 }
@@ -45,7 +45,7 @@ function initSolutionEditor() {
     products: [...c.querySelectorAll('select')].map(s => s.value).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i),
   })).filter(s => s.title || s.products.length);
   const ed = simpleEditor(SOL_STORE, {
-    fields: ['name', 'icon', 'pain', 'goal', 'desc'], listPage: 'solutions.html', idPrefix: 'solution', nameOf: d => d.name, copyOf: d => ({ ...d, name: (d.name || '') + '（複製）' }),
+    fields: ['name', 'icon', 'pain', 'goal', 'desc'], listPage: 'solutions.html', idPrefix: 'solution', trFields: ['name', 'pain', 'goal', 'desc'], trHide: ['f_icon', 'stepList'], nameOf: d => d.name, copyOf: d => ({ ...d, name: (d.name || '') + '（複製）' }),
     fill: d => { $('formTitle').textContent = '編輯解決方案'; },
     collect: d => { d.steps = readSteps(); return d; },
   });

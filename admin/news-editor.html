@@ -70,13 +70,6 @@
 
         <div class="section">
           <div class="section-title">分類</div>
-          <div class="ff mid">
-            <label>語系 <span class="req">*</span></label>
-            <div class="ff-control">
-              <div id="langField"></div>
-              <p class="help">這篇只會出現在選的語系，其他語系的版本要另外新增一篇</p>
-            </div>
-          </div>
           <div class="ff" id="productField">
             <label>相關產品</label>
             <div class="ff-control">
@@ -187,12 +180,12 @@
 <script src="../catalog-data.js"></script>
 <script src="app.js"></script>
 <script src="library.js"></script>
+<script src="i18n.js"></script>
 <script>
 const params = new URLSearchParams(location.search);
 const editId = params.get('id');
 const existing = editId ? getNewsById(editId) : null;
 let slugTouched = !!existing;
-const langField = createLangField(document.getElementById('langField'), existing ? existing.langs : null);
 attachMediaPicker(document.getElementById('f_cover'));
 const tagPicker = createTagPicker(document.getElementById('tagPicker'), existing ? existing.tags : [], () => renderPreview());
 const domainPicker = createDomainPicker(document.getElementById('domainPicker'), existing ? existing.domains : []);
@@ -245,7 +238,7 @@ function checkSlugAndRender() {
 
 /* 標題變動時自動帶出 slug(除非使用者已手動編輯過 slug)*/
 document.getElementById('f_title').addEventListener('input', () => {
-  if (slugTouched) return;
+  if (slugTouched || (typeof i18n !== 'undefined' && !i18n.isBase())) return;
   const s = slugify(document.getElementById('f_title').value);
   document.getElementById('f_slug').value = s;
   checkSlugAndRender();
@@ -279,7 +272,6 @@ function currentData() {
     body: document.getElementById('f_body').value,
     ctaText: document.getElementById('f_ctaText').value.trim(),
     ctaUrl: document.getElementById('f_ctaUrl').value.trim(),
-    langs: langField.get(),
     tags: autoTagsFromProducts(productPicker.getProducts()),
     productIds: productPicker.getProducts(),
     domains: domainPicker.getDomains(),
@@ -291,6 +283,14 @@ function currentData() {
   };
 }
 
+const i18n = createI18n({
+  existing, fields: [
+    { id: 'f_title', path: 'title' }, { id: 'f_desc', path: 'desc' }, { id: 'f_body', path: 'body' },
+    { id: 'f_ctaText', path: 'ctaText' }, { id: 'f_seoTitle', path: 'seoTitle' }, { id: 'f_seoDesc', path: 'seoDesc' },
+  ],
+  hide: ['f_publishAt', 'f_cover', 'f_eventLoc', 'f_slug', 'f_ctaUrl', 'f_ctaUrlPreset', '#productField', '#domainField'],
+  slugId: 'f_slug', previewId: 'articlePreview', onSwitch: () => renderPreview(),
+});
 const cardFrame = framePreview(document.getElementById('cardPreview'), '../newsroom.html?tab=news&preview=1', { height: 260 });
 const articleFrame = framePreview(document.getElementById('articlePreview'), '../news-detail.html?preview=1');
 function renderPreview() {
@@ -315,7 +315,7 @@ function renderPreview() {
     { sel: '.article__body', html: bodyHtml || '<p>(尚未輸入內文)</p>' },
     { sel: '.article__promo', hide: true },
     { sel: '.article__promo-cta', html: feCta(d.ctaText, d.ctaUrl), hide: !(d.ctaText && d.ctaUrl) },
-    { sel: '.article__tags', html: feTags(d.tags) || '<span style="color:var(--b-ink-4);font-size:14px">(尚未輸入標籤)</span>' },
+    { sel: '.article__tags', html: feTags(d.tags) || '<span style="color:var(--text-disable);font-size:14px">(尚未輸入標籤)</span>' },
     { sel: '.article__pagenav,.more-sec', hide: true },
   ]);
 }
@@ -344,11 +344,10 @@ document.getElementById('f_ctaUrlPreset').addEventListener('change', function ()
 document.getElementById('draftBtn').addEventListener('click', () => {
   const d = currentData();
   if (!d.title) { alert('請至少輸入標題再儲存'); return; }
-  if (!langsOk(d.langs)) return;
   if (!d.slug) { d.slug = 'n' + Date.now(); }
   const slugStatus = checkSlugAndRender();
   if (slugStatus === 'live' || slugStatus === 'trash') { alert('這個網址(slug)已經被使用，請先修改再儲存'); return; }
-  d.status = 'draft';
+  i18n.collect(d); i18n.applyStatus(d, 'draft');
   upsertNews(d);
   location.href = 'news.html';
 });
@@ -357,12 +356,11 @@ document.getElementById('draftBtn').addEventListener('click', () => {
 document.getElementById('publishBtn').addEventListener('click', () => {
   const d = currentData();
   if (!d.title) { alert('請至少輸入標題再儲存'); return; }
-  if (!langsOk(d.langs)) return;
   if (!d.publishAt) { d.publishAt = nowLocalInputValue(); }
   if (!d.slug) { d.slug = 'n' + Date.now(); }
   const slugStatus = checkSlugAndRender();
   if (slugStatus === 'live' || slugStatus === 'trash') { alert('這個網址(slug)已經被使用，請先修改再儲存'); return; }
-  d.status = 'published';
+  i18n.collect(d); i18n.applyStatus(d, 'published');
   upsertNews(d);
   location.href = 'news.html';
 });
