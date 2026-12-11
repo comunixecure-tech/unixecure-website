@@ -37,7 +37,10 @@ const RULES = [
   ['color', /(?<![-\w])([a-z-]+\s*:\s*[^;"{}\n]*?#[0-9a-fA-F]{3,8}\b)/g, v => (v.match(/#[0-9a-fA-F]{3,8}\b/g) || []).every(h => KIT_HEX.has(normHex(h))), '顏色用 kit 變數、--site-*，或 kit 色票裡的色碼'],
   ['rgba', /(rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+[^)]*\))/g, v => /^rgba?\(\s*(255\s*,\s*255\s*,\s*255|0\s*,\s*0\s*,\s*0)\b/.test(v), '半透明色只留白、黑；其他用 color-mix(in srgb, kit 色碼 N%, transparent)'],
   ['line-height', /(?<![-\w])line-height\s*:\s*([^;}"\n\\]+)/g, v => /^(1|1\.3|1\.5|1\.75|normal|inherit|var\(.*)$/.test(v.trim().replace(/\s*!important/, '')) || (/px/.test(v) && pxs(v).every(n => LH.includes(n))), '行高用 1／1.3／1.5／1.75 或 kit 行高 ' + LH.join('／') + 'px'],
-  ['letter-spacing', /(?<![-\w])letter-spacing\s*:\s*([^;}"\n\\]+)/g, v => /^(0|normal|inherit|-0\.01em)$/.test(v.trim()), '字距只能用 0 或標題用的 -0.01em'],
+  ['letter-spacing', /(?<![-\w])letter-spacing\s*:\s*([^;}"\n\\]+)/g, v => /^(0|normal|inherit)$/.test(v.trim()), '字距一律 0'],
+  ['transition', /(?<![-\w])transition(?:-duration|-delay)?\s*:\s*([^;}"\n\\]+)/g, v => !/(?<![\w.-])(?!0m?s\b)\d*\.?\d+m?s\b/.test(v), '動畫時間用 var(--site-dur-fast／--site-dur／--site-dur-slow／--site-dur-reveal)'],
+  ['z-index', /(?<![-\w])z-index\s*:\s*([^;}"\n\\]+)/g, v => /^(-1|0|1|2|3|auto|var\(--site-z-[\w-]+\))$/.test(v.trim()), '圖層元件內用 -1～3，整頁用 var(--site-z-*)'],
+  ['odd-size', /(?<![-\w])((?:min-|max-)?(?:width|height)|top|left|right|bottom|inset|transform)\s*:\s*[^;}"\n\\]*?(?<![\d.])(\d*[13579](?:\.\d+)?)px/g, (v, m) => m[2] === '1', '尺寸、位移一律偶數（1px 細線除外）'],
   ['old-token', /var\((--(?:b|ux)-[\w-]+)/g, () => false, '舊變數 --b-*／--ux-* 已停用，改用 kit 或 --site-*'],
 ];
 
@@ -48,7 +51,7 @@ for (const f of files) {
     if (line.includes('token-ok')) return;
     for (const [name, re, ok, msg] of RULES) {
       for (const m of line.matchAll(re)) {
-        if (!ok(m[1])) { bad++; console.log(`${f}:${i + 1}  ${name}: ${m[1].trim().slice(0, 60)}  → ${msg}`); }
+        if (!ok(m[1], m)) { bad++; console.log(`${f}:${i + 1}  ${name}: ${m[1].trim().slice(0, 60)}  → ${msg}`); }
       }
     }
   });

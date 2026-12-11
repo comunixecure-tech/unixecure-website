@@ -1,8 +1,8 @@
 /* 首頁輪播（home-slides.js 產生內容）。底色由各張的 theme 決定，文字一律白色 */
 .hero.hero--slides{position:relative;padding:0;min-height:640px;overflow:hidden;background:#0d0d0d;color:#fff}
 .hs-track{position:absolute;inset:0}
-.hs-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s;display:flex;align-items:center}
-.hs-slide.is-on{opacity:1;visibility:visible;transition:opacity .8s ease}
+.hs-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity var(--site-dur-reveal) ease,visibility 0s linear var(--site-dur-reveal);display:flex;align-items:center}
+.hs-slide.is-on{opacity:1;visibility:visible;transition:opacity var(--site-dur-reveal) ease}
 .hs-slide::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(ellipse 76% 70% at 70% 30%,#000 0%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse 76% 70% at 70% 30%,#000 0%,transparent 72%)}
 .hs-slide__inner{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:1fr;gap:48px;align-items:center;padding-top:148px;padding-bottom:148px}
 .hs-slide.has-art .hs-slide__inner{grid-template-columns:1fr 1fr}
@@ -17,7 +17,7 @@
 .hero--slides .hero__trust{margin:0;color:rgba(255,255,255,.62)}
 .hs-ctrl{display:flex;align-items:center;gap:12px}
 .hs-dots{display:flex;gap:8px}
-.hs-dot{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:rgba(255,255,255,.36);cursor:pointer;transition:width .3s,background .3s}
+.hs-dot{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:rgba(255,255,255,.36);cursor:pointer;transition:width var(--site-dur),background var(--site-dur)}
 .hs-dot.is-on{width:28px;background:#fff}
 .hs-arrow{width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .hs-arrow:hover{background:rgba(255,255,255,.12)}

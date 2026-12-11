@@ -13,7 +13,10 @@
    - 顏色：文字、底色、框線用 kit 語意變數或 --site-*；插圖、裝飾要固定色（深色模式不換）時，只能寫 kit 色票裡的色碼
    - 半透明色：只留白、黑的 rgba；其他寫 color-mix(in srgb, kit 色碼 N%, transparent)
    - 行高：1／1.3／1.5／1.75（不帶單位），或 kit 各字級的行高 18／24／28／32／36／40／48／70px
-   - 字距：0，標題要收緊時用 -0.01em
+   - 字距：一律不設（0）
+   - 動畫時間：transition 只用 var(--site-dur-fast／--site-dur／--site-dur-slow／--site-dur-reveal)；循環的裝飾動畫（animation）不限
+   - 圖層：z-index 元件內部只用 -1～3，整頁層級用 var(--site-z-*)
+   - 尺寸、位移一律偶數（1px 細線除外）
    ============================================================= */
 
 :root {
@@ -46,6 +49,16 @@
   --site-ease: cubic-bezier(.22, .61, .36, 1);
   --site-dur-fast: 120ms;
   --site-dur: 200ms;
+  --site-dur-slow: 400ms;     /* 較大的位移、展開 */
+  --site-dur-reveal: 800ms;   /* 進場顯現、輪播淡入淡出、進度條 */
+
+  /* 圖層（z-index）：元件內部只用 -1／0／1／2／3，整頁層級用下面這些 */
+  --site-z-sticky: 90;        /* 黏頂的頁籤、閱讀子導覽 */
+  --site-z-nav-panel: 99;     /* 手機版選單面板（在導覽列下面） */
+  --site-z-nav: 100;          /* 導覽列 */
+  --site-z-dropdown: 200;     /* 導覽列下拉、語系選單 */
+  --site-z-float: 900;        /* 回到頂端等浮動按鈕 */
+  --site-z-top: 1000;         /* 自訂下拉選單、預覽提示，最上層 */
 }
 
 :root[data-theme="dark"] {

@@ -45,9 +45,9 @@
     .lc-card--row .lc-thumb { width: 188px; flex-shrink: 0; }
     .lc-card--row .lc-body { flex: 1; padding: 16px 24px; display: flex; flex-direction: column; gap: 8px; justify-content: center; min-width: 0; }
     @media (max-width: 640px) { .lc-card--row .lc-thumb { width: 100%; height: 160px; } }
-    .lc-playbtn { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.18); transition: background .2s; }
+    .lc-playbtn { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.18); transition: background var(--site-dur); }
     .lc-card:hover .lc-playbtn { background: rgba(0,0,0,.28); }
-    .lc-playbtn i { width: 48px; height: 48px; border-radius: 999px; background: rgba(255,255,255,.22); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; padding-left: 4px; transition: background .15s, transform .15s; }
+    .lc-playbtn i { width: 48px; height: 48px; border-radius: 999px; background: rgba(255,255,255,.22); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; padding-left: 4px; transition: background var(--site-dur-fast), transform var(--site-dur-fast); }
     .lc-card:hover .lc-playbtn i { background: var(--text-link); transform: scale(1.1); }
     .sec-head-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
     .sec-head-row .btn { flex-shrink: 0; }

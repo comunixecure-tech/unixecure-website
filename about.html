@@ -62,7 +62,7 @@
 }
 @media (max-width: 900px) { .about-stat { grid-column: span 3; } }
 @media (max-width: 520px) { .about-stat { grid-column: span 6; } }
-.about-stat__num { font-family: var(--font-family); font-size: 50px; font-weight: 600; letter-spacing: -0.01em; color: var(--text-link); line-height: 1; }
+.about-stat__num { font-family: var(--font-family); font-size: 50px; font-weight: 600; letter-spacing: 0; color: var(--text-link); line-height: 1; }
 .about-stat__num small { font-size: 24px; }
 .about-stat__label { font-size: 16px; color: var(--site-text-muted); margin-top: 12px; line-height: 1.5; }
 .about-stat--feature { grid-column: span 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
@@ -78,7 +78,7 @@
   background: var(--site-card); border: none;
   box-shadow: none;
   border-radius: 8px; overflow: hidden;
-  transition: transform .3s var(--site-ease), box-shadow .3s var(--site-ease);
+  transition: transform var(--site-dur) var(--site-ease), box-shadow var(--site-dur) var(--site-ease);
 }
 .team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-normal); }
 .team-card__photo {
@@ -110,7 +110,7 @@
 .org-card::before { content: none !important; display: none !important; }
 .org-card__num {
   font-family: var(--font-family); font-size: 50px; font-weight: 600;
-  color: var(--oc-color, var(--text-link)); letter-spacing: -0.01em; line-height: 1;
+  color: var(--oc-color, var(--text-link)); letter-spacing: 0; line-height: 1;
 }
 .org-card__num small { font-size: 30px; }
 .org-card__label { font-size: 14px; font-weight: 600; color: var(--text-color); margin-top: 12px; margin-bottom: 16px; }
@@ -125,7 +125,7 @@
   box-shadow: none;
   border-radius: 8px; padding: 32px 24px;
   display: flex; gap: 16px; align-items: flex-start;
-  transition: transform .3s var(--site-ease), box-shadow .3s var(--site-ease);
+  transition: transform var(--site-dur) var(--site-ease), box-shadow var(--site-dur) var(--site-ease);
 }
 .iso-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-normal); }
 .iso-seal {

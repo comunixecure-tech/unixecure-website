@@ -97,7 +97,7 @@
 .hero-art__node--3 { top: 84%; left: 40%; width: 6px; height: 6px; animation-delay: 1.5s; }
 .hero-art__node--4 { top: 18%; left: 24%; width: 6px; height: 6px; animation-delay: 2.1s; }
 
-@keyframes heroFloat  { 0%,100% { transform: translateY(0) rotate(var(--r,0)); } 50% { transform: translateY(-9px) rotate(var(--r,0)); } }
+@keyframes heroFloat  { 0%,100% { transform: translateY(0) rotate(var(--r,0)); } 50% { transform: translateY(-8px) rotate(var(--r,0)); } }
 .hero-art__pane--a { --r: -7deg; }
 .hero-art__pane--b { --r: 5deg; }
 .hero-art__pane--c { --r: -3deg; }

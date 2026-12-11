@@ -44,7 +44,7 @@
   font-size: clamp(30px, 3.6vw, 36px);
   font-weight: 600;
   line-height: 1.3;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: var(--text-color);
 }
 .arch__title .ink-indigo { color: var(--text-link); }
@@ -92,7 +92,7 @@
   font-weight: 600;
   color: var(--text-color);
   line-height: 1.3;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 .arch-layer__tag-en {
   font-family: var(--font-family);
@@ -161,7 +161,7 @@
 .arch-flow--converge .arch-flow__cue { top: 0; }
 .arch-flow--diverge  .arch-flow__cue { bottom: 0; }
 .arch-flow__cue i { animation: arch-bob 2s var(--site-ease) infinite; }
-@keyframes arch-bob { 0%,100%{ transform: translateY(1.5px);} 50%{ transform: translateY(-1.5px);} }
+@keyframes arch-bob { 0%,100%{ transform: translateY(2px);} 50%{ transform: translateY(-2px);} }
 
 /* ── Product card ──────────────────────────────────────────── */
 .pcard {
@@ -171,7 +171,7 @@
   border-radius: 8px;
   padding: 16px 16px 16px;
   box-shadow: none;
-  transition: transform .3s var(--site-ease), box-shadow .3s var(--site-ease), border-color .3s;
+  transition: transform var(--site-dur) var(--site-ease), box-shadow var(--site-dur) var(--site-ease), border-color var(--site-dur);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -211,7 +211,7 @@
   font-weight: 600;
   color: var(--text-color);
   margin-top: 8px;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 .pcard__en {
   font-family: var(--font-family);
@@ -300,7 +300,7 @@
   height: var(--h, 30%);
   transform: scaleY(0);
   transform-origin: bottom;
-  transition: transform .9s var(--site-ease);
+  transition: transform var(--site-dur-reveal) var(--site-ease);
 }
 .arch-layer.is-in .hbar__fill { transform: scaleY(1); }
 .hbar--hi .hbar__fill { background: var(--danger-500); }
@@ -345,8 +345,8 @@
   height: var(--h, 40%);
   transform: scaleY(0);
   transform-origin: bottom;
-  transition: transform .6s var(--site-ease);
-  transition-delay: calc(var(--i, 0) * 22ms);
+  transition: transform var(--site-dur-slow) var(--site-ease);
+  transition-delay: calc(var(--i, 0) * var(--site-dur-fast));
 }
 .arch-layer.is-in .logbars span { transform: scaleY(1); }
 
@@ -395,7 +395,7 @@
   font-size: 12px; letter-spacing: 0; text-transform: uppercase;
   color: var(--secondary-300);
 }
-.core__title { font-size: 20px; font-weight: 600; margin-top: 8px; letter-spacing: -0.01em; }
+.core__title { font-size: 20px; font-weight: 600; margin-top: 8px; letter-spacing: 0; }
 .core__title-en { font-size: 14px; font-weight: 400; font-family: inherit; opacity: 0.5; margin-left: 8px; letter-spacing: 0; }
 .core__chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .core__chip {

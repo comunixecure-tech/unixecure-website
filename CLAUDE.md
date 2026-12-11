@@ -39,7 +39,10 @@
 - 改完跑 `node tools/check-tokens.mjs`，有不符合的值會列出來；真的要例外就在那一行加 `/* token-ok */`
 - 舊變數 `--b-*`、`--ux-*` 已停用；`ds/colors_and_type.css` 只剩後台編輯頁還在載入，後台拿掉後可以搬到 `_archive/`
 - 顏色：文字、底色、框線用 kit 語意變數或 `--site-*`；插圖、裝飾要固定色時只能寫 kit 色票裡的色碼（kit 的 primary、gray、狀態色變數在深色模式會換色，插圖不要用），kit 找不到相近色的用 `--site-art-*`（12/11 已把插圖色碼全部吸到 kit 最近的顏色）。inline SVG 的 `stop-color` 等屬性不能用變數，保留色碼
-- 半透明色只留白、黑的 rgba，其他寫 `color-mix(in srgb, kit 色碼 N%, transparent)`；行高用 1／1.3／1.5／1.75 或 kit 字級的行高（18／24／28／32／36／40／48／70px）；字距只用 0 和標題的 -0.01em（12/11 已全部收斂）
+- 半透明色只留白、黑的 rgba，其他寫 `color-mix(in srgb, kit 色碼 N%, transparent)`；行高用 1／1.3／1.5／1.75 或 kit 字級的行高（18／24／28／32／36／40／48／70px）；字距一律不設（0）（12/11 已全部收斂）
+- 動畫時間：transition 只用 `--site-dur-fast`（120ms）／`--site-dur`（200ms）／`--site-dur-slow`（400ms）／`--site-dur-reveal`（800ms，進場、輪播、進度條）；循環的裝飾動畫不限
+- 圖層：z-index 元件內部只用 -1～3，整頁層級用 `--site-z-*`（sticky 90、手機選單 99、導覽列 100、下拉 200、浮動按鈕 900、最上層 1000）
+- 尺寸、位移（寬高、top／left、translate）一律偶數，1px 細線除外
 - 首頁輪播的底色主題（home-slides.js 的 THEMES）是暫定，先標 `token-ok` 例外，等 Aimi 設計
 
 ## 品牌
@@ -81,7 +84,7 @@
 </header>
 ```
 
-- 標準 top padding：`148px`，bottom padding：`72px`（`--tabs` 變體為 `0`）
+- 標準 padding：上 `148px`、下 `64px`（`--tabs` 變體下方為 `0`），由 `.page-hero` 控制
 - 標題字級：`clamp(36px, 5vw, 50px)`，統一由 `.page-hero__title` 控制，**不要在 page-slug CSS 中覆寫 font-size**
 - 副標用 `.page-hero__sub`（同理）
 - page-slug 專屬 CSS 只放背景色差異或裝飾圖層，不動 padding 與字級
@@ -169,14 +172,11 @@
 - `::before` / `::after` 偽元素製作的左側色條（`width: 3px`、`width: 5px` 等）
 - `border-top`、`border-left` 使用品牌色或自訂 CSS 變數製作的彩色邊框
 
-卡片只允許使用中性色邊框（`border: 1px solid var(--b-line)` 或類似的低對比線條）與陰影來建立層次感。
+卡片只用填色對比與陰影建立層次感，不用邊框（見上方「卡片與按鈕禁止邊框」）
 
-### 卡片 hover：非連結卡片不得出現線條
-- **沒有超連結（非 `<a>`、不可點擊）的卡片，hover 後一律不得出現任何邊框／線條裝飾**。
-  - 例：首頁 `.stat`（30+、7×24、91%）、`.cert`（ISO 卡片）、`.pcard`（產品卡）、`about` 的 `.iso-card` 等資訊型卡片
-  - hover 可保留輕微位移（transform）與陰影，但**不要 `border-color` 變化**
-  - 只有真正可點擊的卡片（`<a>` 包裹）才允許 hover 浮現邊框
-- 延伸原則：**減少 outline／硬邊界的使用**，卡片以填色對比與陰影界定，避免靠邊框
+### 卡片 hover
+- 卡片 hover 只用位移（transform）與陰影，不浮現邊框、不變 `border-color`（可點擊、不可點擊都一樣）
+- 延伸原則：減少 outline／硬邊界的使用，卡片以填色對比與陰影界定
 
 ### 文案結尾不加句號
 - 短句、標題、卡片內文的結尾**一律不加句號**（顯得破碎）；只有多句連續的段落文才用句號。

@@ -203,7 +203,7 @@
     it.id = 'draft'; it.link = '#'; it.type = m.kind; it.__cover = m.cover || '';
     it._prods = (m.prods || []).map(function (id) { return UXC.PROD[id]; }).filter(Boolean);
     var box = document.getElementById('cardDraftBox');
-    if (!box) { box = document.createElement('div'); box.id = 'cardDraftBox'; box.style.cssText = 'position:fixed;inset:0;z-index:9999;overflow:auto;background:#fff;padding:32px 48px'; document.body.appendChild(box); }
+    if (!box) { box = document.createElement('div'); box.id = 'cardDraftBox'; box.style.cssText = 'position:fixed;inset:0;z-index:var(--site-z-top);overflow:auto;background:#fff;padding:32px 48px'; document.body.appendChild(box); }
     var one = CARD[m.kind](it, 0);
     box.innerHTML = m.kind === 'report' ? '<div class="rep-grid">' + one + '</div>' : m.kind === 'video' ? '<div class="lc-grid lc-grid--3 nr-cols">' + one + '</div>' : '<div class="lc-grid lc-grid--1 nr-rows">' + one + '</div>';
   });

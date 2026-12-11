@@ -7,7 +7,7 @@
   padding: 24px 32px;
   display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 24px;
   position: relative; overflow: hidden;
-  transition: transform .3s var(--site-ease), box-shadow .3s var(--site-ease);
+  transition: transform var(--site-dur) var(--site-ease), box-shadow var(--site-dur) var(--site-ease);
 }
 .office-card__city { flex: 0 0 auto; width: 140px; }
 .office-card__org { flex: 1 1 100%; }

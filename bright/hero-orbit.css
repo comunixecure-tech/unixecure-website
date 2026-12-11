@@ -45,7 +45,7 @@ html[data-theme] .hero.hero--aurora{
 
 /* 八個領域節點 */
 .ho__node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(38px,11.5cqw,80px);aspect-ratio:1;text-decoration:none;color:#e1e7f8}
-.ho__ic{width:100%;height:100%;border-radius:999px;display:grid;place-items:center;font-size:clamp(14px,4.4cqw,30px);color:var(--nc);background:linear-gradient(150deg,color-mix(in srgb,var(--nc) 32%,transparent),color-mix(in srgb,var(--nc) 8%,transparent));border:1px solid color-mix(in srgb,var(--nc) 55%,transparent);box-shadow:var(--shadow-normal);transition:transform .25s var(--site-ease),background .25s,border-color .25s,box-shadow .25s}
+.ho__ic{width:100%;height:100%;border-radius:999px;display:grid;place-items:center;font-size:clamp(14px,4.4cqw,30px);color:var(--nc);background:linear-gradient(150deg,color-mix(in srgb,var(--nc) 32%,transparent),color-mix(in srgb,var(--nc) 8%,transparent));border:1px solid color-mix(in srgb,var(--nc) 55%,transparent);box-shadow:var(--shadow-normal);transition:transform var(--site-dur) var(--site-ease),background var(--site-dur),border-color var(--site-dur),box-shadow var(--site-dur)}
 .ho__name{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:clamp(64px,19cqw,130px);font-size:clamp(12px,2.6cqw,16px);font-weight:600;line-height:1.3;text-align:center;color:rgba(255,255,255,.88)}
 .ho__node:hover .ho__ic,.ho__node.is-lit .ho__ic{transform:scale(1.14);background:linear-gradient(150deg,color-mix(in srgb,var(--nc) 58%,transparent),color-mix(in srgb,var(--nc) 20%,transparent));border-color:var(--nc);box-shadow:var(--shadow-normal)}
 .ho__node:hover .ho__name,.ho__node.is-lit .ho__name{color:#fff}

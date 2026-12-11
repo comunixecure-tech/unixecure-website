@@ -43,7 +43,7 @@
   padding: 24px 24px 16px;
   display: flex; flex-direction: column; gap: 8px;
   position: relative; overflow: hidden;
-  transition: transform .28s var(--site-ease), box-shadow .28s var(--site-ease);
+  transition: transform var(--site-dur) var(--site-ease), box-shadow var(--site-dur) var(--site-ease);
   text-decoration: none; color: inherit;
 }
 .c-card::before { content: none !important; display: none !important; }
@@ -60,7 +60,7 @@
   display: inline-flex; align-items: center; gap: 8px;
   margin-top: 12px; padding: 8px 16px; width: fit-content;
   border: 1px solid var(--primary-100); border-radius: 8px;
-  text-decoration: none; transition: background .2s, gap .2s;
+  text-decoration: none; transition: background var(--site-dur), gap var(--site-dur);
 }
 .c-card__dl:hover { background: var(--bg-actived); gap: 12px; }
 [data-theme="dark"] .c-card__dl { border-color: rgba(255,255,255,.16); }

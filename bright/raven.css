@@ -94,7 +94,7 @@
 
 .raven-hero__title {
   font-size: clamp(24px, 3vw, 36px); font-weight: 600;
-  line-height: 1.3; letter-spacing: -0.01em;
+  line-height: 1.3; letter-spacing: 0;
   color: var(--text-color); margin: 0 0 32px;
 }
 [data-theme="dark"] .raven-hero__title { color: #fff; }
@@ -108,7 +108,7 @@
   background: var(--btn-default); color: #fff;
   font: inherit; font-size: 16px; font-weight: 600; border: none;
   cursor: pointer; text-decoration: none;
-  transition: background .15s, transform .15s;
+  transition: background var(--site-dur-fast), transform var(--site-dur-fast);
 }
 .raven-hero__cta:hover { background: var(--btn-hover); transform: translateY(-2px); }
 
@@ -195,7 +195,7 @@
 .raven-desc__inner { max-width: 720px; margin: 0 auto; text-align: center; }
 .raven-desc__title {
   font-size: clamp(20px, 2.8vw, 30px); font-weight: 600;
-  color: var(--text-color); line-height: 1.3; letter-spacing: -0.01em;
+  color: var(--text-color); line-height: 1.3; letter-spacing: 0;
   margin: 0 0 32px;
 }
 .raven-desc__body {
@@ -226,7 +226,7 @@
 .raven-features__title {
   font-size: clamp(20px, 2.5vw, 24px); font-weight: 600;
   color: var(--text-color); text-align: center;
-  margin: 0 0 48px; letter-spacing: -0.01em;
+  margin: 0 0 48px; letter-spacing: 0;
   position: relative; z-index: 1;
 }
 .raven-feat-grid {
@@ -247,7 +247,7 @@
 .raven-feat-card::before { content: none !important; display: none !important; }
 .raven-feat-card__num {
   font-family: var(--font-family);
-  font-size: clamp(50px, 7vw, 80px); font-weight: 600; letter-spacing: -0.01em;
+  font-size: clamp(50px, 7vw, 80px); font-weight: 600; letter-spacing: 0;
   line-height: 1; color: var(--text-link); opacity: .13;
   display: block; margin-bottom: -4px;
 }
@@ -270,7 +270,7 @@
 .raven-arch__title {
   font-size: clamp(20px, 2.5vw, 24px); font-weight: 600;
   color: var(--text-color); text-align: center;
-  margin: 0 0 64px; letter-spacing: -0.01em;
+  margin: 0 0 64px; letter-spacing: 0;
 }
 .raven-arch__diagram {
   display: flex; flex-direction: column; gap: 0; align-items: center;
@@ -326,10 +326,10 @@
   box-shadow: var(--shadow-normal);
   text-align: center; min-width: 140px;
   border-top: none;
-  transition: transform .35s var(--site-ease), box-shadow .35s var(--site-ease);
+  transition: transform var(--site-dur-slow) var(--site-ease), box-shadow var(--site-dur-slow) var(--site-ease);
 }
 .raven-arch__card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   box-shadow: var(--site-shadow-hover);
 }
 [data-theme="dark"] .raven-arch__card { background: var(--site-card); }
@@ -379,7 +379,7 @@
   box-shadow: none;
   display: flex; align-items: center; gap: 16px;
   text-decoration: none; color: inherit;
-  transition: border-color .2s, box-shadow .2s, transform .2s var(--site-ease);
+  transition: border-color var(--site-dur), box-shadow var(--site-dur), transform var(--site-dur) var(--site-ease);
 }
 .raven-rel-card:hover { box-shadow: var(--site-shadow-hover); transform: translateY(-4px); }
 .raven-rel-card img,
