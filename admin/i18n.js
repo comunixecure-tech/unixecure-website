@@ -86,7 +86,6 @@ function createI18n(opts) {
     if (st === 'published') { draftBtn.textContent = '改回草稿'; pubBtn.textContent = '更新'; }
     else { draftBtn.textContent = '儲存草稿'; pubBtn.textContent = /排程/.test(label) ? '排程發布' : '發布'; }
     bar.querySelector('[data-act=copyzh]').hidden = active === base || has(active);
-    bar.querySelector('.pub-bar__note').textContent = active === base ? '' : '共用欄位（網址、封面、相關產品等）請在中文頁籤填寫';
     if (!opts.previewId || !el(opts.previewId)) bar.querySelector('[data-act=preview]').hidden = true;
   }
   const pb = el('publishBtn');
@@ -100,9 +99,26 @@ function createI18n(opts) {
       t.value = content[lang][f.path] || '';
       t.placeholder = lang === base ? t.dataset.ph0 : '尚未翻譯，前台會顯示中文內容';
     });
+    lockShared(lang !== base);
+  }
+  /* 共用欄位：其他語系頁籤裡一樣顯示在表單上，但停用並用 Tooltip 提示要回中文頁籤改 */
+  function lockShared(on) {
+    const ctrls = new Set();
     (opts.hide || []).forEach(id => {
-      const target = id.startsWith('#') ? el(id.slice(1)) : (el(id) && (el(id).closest('.ff') || el(id)));
-      if (target) target.style.display = lang === base ? '' : 'none';
+      const t = id.startsWith('#') ? el(id.slice(1)) : el(id);
+      if (!t) return;
+      const ff = t.closest('.ff');
+      if (id.startsWith('#') || !ff) t.querySelectorAll('.ff-control').forEach(c => ctrls.add(c));
+      if (ff) { const c = ff.querySelector('.ff-control'); if (c) ctrls.add(c); }
+      if (!ff && !id.startsWith('#')) ctrls.add(t);
+    });
+    ctrls.forEach(c => {
+      c.classList.toggle('tip', on); c.classList.toggle('tip-left', on); c.classList.toggle('i18n-locked', on);
+      if (on) c.dataset.tip = '共用欄位，請到「' + I18N_TAB_LABEL[base] + '」頁籤修改'; else delete c.dataset.tip;
+      c.querySelectorAll('input, select, textarea, button').forEach(x => {
+        if (on) { if (!x.disabled) { x.disabled = true; x.dataset.i18nDis = '1'; } }
+        else if (x.dataset.i18nDis) { x.disabled = false; delete x.dataset.i18nDis; }
+      });
     });
   }
   function sync() { opts.fields.forEach(f => { const t = el(f.id); if (t) content[active][f.path] = t.value; }); }

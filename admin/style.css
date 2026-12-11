@@ -237,7 +237,7 @@ tr.drop-after > td { box-shadow: inset 0 -2px 0 var(--btn-default); }
 .help a{color:var(--text-link)}
 
 /* 尚未接資料庫的頁面提示：放在頂部導覽列正下方，捲動時黏在導覽列下，紅底白字 */
-.unwired-note { position: sticky; top: 52px; z-index: 4; display: flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: var(--space-xs) var(--space-m); background: var(--btn-danger); color: #fff; font: var(--weight-regular) var(--text-caption); line-height: 24px; text-align: center; }
+.unwired-note { position: sticky; top: 52px; z-index: 8; display: flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: var(--space-xs) var(--space-m); background: var(--btn-danger); color: #fff; font: var(--weight-regular) var(--text-caption); line-height: 24px; text-align: center; }
 .unwired-note > i { font-size: var(--text-body); }
 .unwired-note strong { font-weight: var(--weight-semibold); }
 .unwired-note a { color: #fff; font-weight: var(--weight-semibold); text-decoration: underline; }
@@ -250,9 +250,17 @@ tr.drop-after > td { box-shadow: inset 0 -2px 0 var(--btn-default); }
 
 /* 多語系頁籤與上方發布列（i18n.js） */
 .i18n-tabs { margin-bottom: 0; }
-.pub-bar { position: sticky; top: 52px; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-s); margin: 0 0 var(--space-m); padding: var(--space-xs) var(--space-s); background: var(--bg-actived); border-radius: var(--radius-card); }
+.pub-bar { position: sticky; top: 52px; z-index: 7; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-s); margin: 0 0 var(--space-m); padding: var(--space-xs) var(--space-s); background: var(--bg-actived); border-radius: var(--radius-card); }
 .pub-bar__state { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); font: var(--weight-semibold) var(--text-caption); }
 .pub-bar__note { font: var(--weight-regular) var(--text-caption2); color: var(--text-disable); }
 .pub-bar__actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .slug-lock { margin-top: var(--space-xxs); font: var(--weight-regular) var(--text-caption2); color: var(--text-disable); }
 .slug-lock .btn-link { min-height: 0; padding: 0 var(--space-xs); }
+
+/* 其他語系頁籤裡的共用欄位：停用，hover 出現 Tooltip */
+.ff-control.i18n-locked { display: block; }
+.i18n-locked > :not(.help):not(.slug-lock) { pointer-events: none; }
+.i18n-locked :is(.tag-field, .prod-picker, .cover-preview, .repeat-list) { opacity: .6; }
+/* 圖層：提示橫幅 8 > 發布列 7 > 導覽列 5；有橫幅時發布列與預覽往下讓出橫幅高度 */
+body:has(.unwired-note) .pub-bar { top: calc(52px + 48px); }
+body:has(.unwired-note) .editor-preview { top: calc(52px + 48px + var(--space-m)); }
