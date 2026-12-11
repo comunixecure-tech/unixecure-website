@@ -23,8 +23,8 @@
 @media(max-width:640px){.cat-filter{flex-direction:column;gap:8px}.cat-filter__label{line-height:1.4;flex:none}}
 
 /* logo 區：深色模式比照代理產品頁，有白色版就換白色版，沒有就轉成白色 */
-.logo-plate{display:flex;align-items:center;justify-content:center;background:var(--site-card);border-radius:8px;border:1px solid var(--border-table)}
-[data-theme="dark"] .logo-plate{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08)}
+.logo-plate{display:flex;align-items:center;justify-content:center;background:var(--site-card);border-radius:8px;box-shadow:var(--shadow-normal)}
+[data-theme="dark"] .logo-plate{background:rgba(255,255,255,.03)}
 .logo-plate img{max-width:78%;max-height:64%;object-fit:contain}
 img.logo-d{display:none}
 [data-theme="dark"] img.logo-l{display:none}
@@ -75,17 +75,17 @@ img.logo-d{display:none}
 .pt .b-tile__logo-slot img{object-position:left center}
 .pt__name{display:block;font-size:20px;font-weight:600;color:var(--text-color);line-height:1.4;letter-spacing:.01em}
 .pt__sub{display:block;font-size:16px;font-weight:600;color:var(--text-color);line-height:1.5;margin-top:4px}
-.pt__doms{margin-top:16px;font-size:12px;color:var(--text-disable);line-height:1.5}
+.pt__doms{margin-top:16px;font-size:12px;color:var(--site-text-muted);line-height:1.5}
 
 /* 品牌旗下產品卡：沿用舊品牌頁格式 */
 .bp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 @media(max-width:640px){.bp-grid{grid-template-columns:1fr}}
-.bp-card{display:flex;flex-direction:column;gap:12px;padding:24px;background:#fff;border:1px solid var(--border-table);border-radius:8px;text-decoration:none;color:inherit}
-[data-theme="dark"] .bp-card{background:var(--site-card)}
-.bp-card__brand{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--text-disable)}
+.bp-card{display:flex;flex-direction:column;gap:12px;padding:24px;background:var(--site-bg-alt);border-radius:8px;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
+a.bp-card:hover{transform:translateY(-4px);box-shadow:var(--site-shadow-hover)}
+.bp-card__brand{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--site-text-muted)}
 .bp-card__name{font-size:16px;font-weight:600;color:var(--text-link);margin:0;line-height:1.4}
 .bp-card__foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
-.bp-card__tag{font-size:12px;color:var(--text-disable);background:var(--site-bg-alt);border-radius:4px;padding:4px 12px}
+.bp-card__tag{font-size:12px;color:var(--site-text-muted);background:var(--site-card);border-radius:4px;padding:4px 12px}
 [data-theme="dark"] .bp-card__tag{background:rgba(255,255,255,.06)}
 .bp-card__arrow{color:var(--text-link);font-size:12px;opacity:0;transition:opacity .2s}
 a.bp-card:hover .bp-card__arrow{opacity:1}
@@ -128,7 +128,7 @@ a.dom-pill:hover{background:var(--text-link);color:#fff}
 .pd-link__ic--site{background:var(--text-link)}
 .pd-link__ic--media{background:var(--site-text-muted)}
 .pd-link__text{flex:1;min-width:0}
-.pd-link__host{display:block;font-size:12px;color:var(--text-disable);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd-link__host{display:block;font-size:12px;color:var(--site-text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pd-link > .fa-arrow-up-right-from-square{color:var(--text-disable);font-size:12px}
 .pd-link--soon{background:transparent;box-shadow:none;border:1px dashed var(--border-default);color:var(--site-text-muted);cursor:default}
 .pd-link--soon:hover{box-shadow:none;transform:none}
@@ -145,7 +145,7 @@ a.dom-pill:hover{background:var(--text-link);color:#fff}
 .sc-card__name{font-size:20px;font-weight:600;color:var(--text-color);margin:0}
 .sc-card__pain{font-size:14px;color:var(--text-color);line-height:1.7;margin:0}
 .sc-card__steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--site-text-muted);margin-top:auto;padding-top:12px;border-top:1px solid var(--border-table)}
-.sc-card__steps i{font-size:12px;color:var(--text-disable)}
+.sc-card__steps i{font-size:12px;color:var(--site-text-muted)}
 .sc-card__more{font-size:14px;font-weight:600;color:var(--text-link)}
 
 /* 解決方案內頁：痛點 → 四步 → 目標 */
@@ -374,6 +374,7 @@ html[data-theme] .cat-hero--space::before{background-image:radial-gradient(rgba(
 .it-more{margin-top:48px;padding-top:32px}
 .it-more__title{font-size:20px;font-weight:600;margin:0 0 16px}
 .it-more__row{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 16px;scrollbar-width:thin}
-.it-more__card{flex:0 0 208px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px;border-radius:8px;background:var(--bg-default);box-shadow:var(--shadow-normal);color:var(--text-color);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.it-more__card{flex:0 0 208px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px;border-radius:8px;background:var(--site-bg-alt);color:var(--text-color);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .it-more__card:hover{transform:translateY(-4px);box-shadow:var(--site-shadow-hover)}
 .it-more__card b{font-size:16px;font-weight:600}
+.it-more__card .it-head__badge{background:var(--site-card)}
