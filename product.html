@@ -172,7 +172,9 @@ function bootProduct(draft) {
   function openItem(id, scroll) {
     if (!tabsNav) return;
     var it = items.filter(function (x) { return x.id === id; })[0];
+    var prevTab = tabsNav.querySelector('.page-tab.is-active');
     tabsNav.querySelectorAll('[data-item]').forEach(function (a) { a.classList.toggle('is-active', a.dataset.item === (it ? it.id : '')); });
+    if (window.__pdReady) slide(prevTab, tabsNav.querySelector('.page-tab.is-active'), 30);
     var panel = document.getElementById('itemPanel');
     panel.innerHTML = it ? itemPanel(it) : overviewPanel();
     document.title = it ? it.name + '｜' + p.name + ' · uniXecure 智慧資安科技' : baseTitle;
@@ -205,22 +207,29 @@ function bootProduct(draft) {
     tabsNav.querySelector('.pt-arrow--l').addEventListener('click', function () { tabsScroller.scrollBy({ left: -tabsScroller.clientWidth * 0.6, behavior: 'smooth' }); });
     tabsNav.querySelector('.pt-arrow--r').addEventListener('click', function () { tabsScroller.scrollBy({ left: tabsScroller.clientWidth * 0.6, behavior: 'smooth' }); });
   }
-  /* 從網址直接進到某個頁籤時，底線先停在「全部產品」再滑到目標頁籤，讓人看出上面的頁籤可以切換 */
-  function slideBar(id) {
+  /* 頁籤底線滑動：每次切換頁籤（點頁籤、點卡片、從網址直接進入）底線都從原本的頁籤滑到新的頁籤，讓人看出上面的頁籤可以切換 */
+  var slideTimer = 0;
+  function slide(from, to, delay) {
     var links = tabsNav && tabsNav.querySelector('.page-tabs__links');
-    var target = links && links.querySelector('[data-item="' + id + '"]'), first = links && links.querySelector('[data-item=""]');
-    if (!target || !first || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    if (!links || !from || !to || from === to || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var old = links.querySelector('.pt-bar');
+    if (old) old.remove();
+    clearTimeout(slideTimer);
     var bar = document.createElement('span');
     bar.className = 'pt-bar';
     links.appendChild(bar);
     tabsNav.classList.add('is-sliding');
-    bar.style.width = first.offsetWidth + 'px';
-    bar.style.transform = 'translateX(' + first.offsetLeft + 'px)';
+    bar.style.width = from.offsetWidth + 'px';
+    bar.style.transform = 'translateX(' + from.offsetLeft + 'px)';
     setTimeout(function () {
-      bar.style.width = target.offsetWidth + 'px';
-      bar.style.transform = 'translateX(' + target.offsetLeft + 'px)';
-    }, 600);
-    setTimeout(function () { tabsNav.classList.remove('is-sliding'); bar.remove(); }, 1600);
+      bar.style.width = to.offsetWidth + 'px';
+      bar.style.transform = 'translateX(' + to.offsetLeft + 'px)';
+    }, delay || 30);
+    slideTimer = setTimeout(function () { tabsNav.classList.remove('is-sliding'); bar.remove(); }, (delay || 30) + 1000);
+  }
+  function slideBar(id) {
+    var links = tabsNav && tabsNav.querySelector('.page-tabs__links');
+    if (links) slide(links.querySelector('[data-item=""]'), links.querySelector('[data-item="' + id + '"]'), 600);
   }
   window.__pd = { openItem: openItem, tabsNav: tabsNav };
   if (!window.__pdBound) {
@@ -239,6 +248,7 @@ function bootProduct(draft) {
     openItem(startItem, false);
     updateTabEdges();
     if (startItem) requestAnimationFrame(function () { openItem(startItem, true); slideBar(startItem); });
+    setTimeout(function () { window.__pdReady = true; }, 200);
     var settle = function () { centerActiveTab(false); updateTabEdges(); };
     window.addEventListener('load', settle);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
