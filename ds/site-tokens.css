@@ -31,10 +31,6 @@
   /* 卡片 hover 浮起（官網規範：卡片不用框，靠陰影和位移） */
   --site-shadow-hover: 0 12px 32px -8px rgba(60, 73, 186, 0.24);
 
-  /* 區塊之間的大留白（kit 最大只有 32） */
-  --site-space-section-s: 48px;
-  --site-space-section-m: 64px;
-  --site-space-section-l: 96px;
 
   /* 插圖專用色：kit 色票裡找不到相近的顏色，只給插圖、裝飾用，不要拿來當文字或按鈕色 */
   --site-art-pink: #f2a3c4;

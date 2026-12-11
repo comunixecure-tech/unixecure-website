@@ -33,7 +33,7 @@
 
 官網跟產品共用 UI Kit 的 token，盡量不要另做一套
 - `ds/tokens.css`：從 unixecure-ui-kit 複製，**不要直接改**，用 `bash tools/sync-kit-tokens.sh` 同步
-- `ds/site-tokens.css`：官網延伸層，只放 kit 沒有、官網一定要的值（深色深藍底、次要文字色、hover 陰影、區塊大間距 48／64／96、版寬、動態）。新增 `--site-*` 前先問 Aimi
+- `ds/site-tokens.css`：官網延伸層，只放 kit 沒有、官網一定要的值（深色深藍底、次要文字色、hover 陰影、版寬、動態）。新增 `--site-*` 前先問 Aimi
 - 字體用 kit 的系統字 `var(--font-family)`（PingFang TC），不再載入台北黑體
 - 允許值：字級 12／14／16／20／24／30／36／50、字重 400／600、圓角 2／4／8／999px、陰影 `--shadow-normal`／`--shadow-nav`／`--site-shadow-hover`、間距 0／1／2／4／8／12／16／24／32／48／64／96
 - 改完跑 `node tools/check-tokens.mjs`，有不符合的值會列出來；真的要例外就在那一行加 `/* token-ok */`
