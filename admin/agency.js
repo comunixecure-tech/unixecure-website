@@ -145,6 +145,7 @@ function initAgencyEditor() {
     $('f_logoDark').value = existing.logoDark || '';
     $('f_tag').value = existing.tag || '';
     $('f_desc').value = existing.desc || '';
+    $('f_seoTitle').value = existing.seoTitle || ''; $('f_seoDesc').value = existing.seoDesc || '';
     $('f_caps').value = (existing.caps || []).join('\n');
     if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}，目前狀態：${STATUS_LABEL[agencyStatus(existing)]}`;
     const items = loadAgencyItems().filter(x => x.brand === existing.id && !x.trashed);
@@ -156,14 +157,14 @@ function initAgencyEditor() {
   }
   if (copySrc) {
     $('f_title').value = copySrc.title || ''; $('f_sub').value = copySrc.sub || ''; $('f_logo').value = copySrc.logo || ''; $('f_logoDark').value = copySrc.logoDark || '';
-    $('f_tag').value = copySrc.tag || ''; $('f_desc').value = copySrc.desc || ''; $('f_caps').value = (copySrc.caps || []).join('\n');
+    $('f_tag').value = copySrc.tag || ''; $('f_desc').value = copySrc.desc || ''; $('f_seoTitle').value = copySrc.seoTitle || ''; $('f_seoDesc').value = copySrc.seoDesc || ''; $('f_caps').value = (copySrc.caps || []).join('\n');
     $('metaHint').textContent = '這是複製出來的內容，儲存後才會新增，請記得改掉品牌名稱';
   }
   attachMediaPicker($('f_logo'));
   attachMediaPicker($('f_logoDark'));
   const i18n = createI18n({
     existing, copy: existing ? null : src,
-    fields: [{ id: 'f_title', path: 'title' }, { id: 'f_sub', path: 'sub' }, { id: 'f_tag', path: 'tag' }, { id: 'f_desc', path: 'desc' }, { id: 'f_caps', path: 'caps', derived: true }],
+    fields: [{ id: 'f_title', path: 'title' }, { id: 'f_sub', path: 'sub' }, { id: 'f_tag', path: 'tag' }, { id: 'f_desc', path: 'desc' }, { id: 'f_seoTitle', path: 'seoTitle' }, { id: 'f_seoDesc', path: 'seoDesc' }, { id: 'f_caps', path: 'caps', derived: true }],
     hide: ['f_logo', 'f_logoDark', 'linksList', 'domainPicker'], onSwitch: () => renderPreview(),
   });
   const domainPicker = createDomainPicker($('domainPicker'), src ? src.domains : [], () => renderPreview());
@@ -189,7 +190,7 @@ function initAgencyEditor() {
       ...(src || {}),
       title: $('f_title').value.trim(), name: $('f_title').value.trim(), sub: $('f_sub').value.trim(),
       logo: $('f_logo').value.trim(), logoDark: $('f_logoDark').value.trim(),
-      tag: $('f_tag').value.trim(), desc: $('f_desc').value.trim(), caps,
+      tag: $('f_tag').value.trim(), desc: $('f_desc').value.trim(), seoTitle: $('f_seoTitle').value.trim(), seoDesc: $('f_seoDesc').value.trim(), caps,
       links: links.filter(l => l.url.trim()).map(l => ({ type: l.type, label: l.label.trim() || AGENCY_LINK_TYPES.find(t => t.value === l.type).label, url: l.url.trim() })),
       domains: domainPicker.getDomains(), dom: domainPicker.getDomains(), cat: 'agency',
     };
@@ -374,13 +375,13 @@ function initAgencyItemEditor() {
   if (existing) {
     document.title = 'uniXecure 後台｜編輯代理產品';
     $('formTitle').textContent = '編輯代理產品';
-    ['name', 'sub', 'group', 'lede', 'intro', 'featuresLead'].forEach(k => { $('f_' + k).value = existing[k] || ''; });
+    ['name', 'sub', 'group', 'lede', 'intro', 'featuresLead', 'seoTitle', 'seoDesc'].forEach(k => { $('f_' + k).value = existing[k] || ''; });
     $('f_features').value = (existing.features || []).map(f => f.title + '｜' + f.desc).join('\n');
     $('storyNote').hidden = !existing.storyHtml;
     if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}`;
   }
   if (copySrc) {
-    ['name', 'sub', 'group', 'lede', 'intro', 'featuresLead'].forEach(k => { $('f_' + k).value = copySrc[k] || ''; });
+    ['name', 'sub', 'group', 'lede', 'intro', 'featuresLead', 'seoTitle', 'seoDesc'].forEach(k => { $('f_' + k).value = copySrc[k] || ''; });
     $('f_features').value = (copySrc.features || []).map(f => f.title + '｜' + f.desc).join('\n');
     $('metaHint').textContent = '這是複製出來的內容，儲存後才會新增，請記得改掉產品名稱';
   }
@@ -391,7 +392,7 @@ function initAgencyItemEditor() {
   const i18n = createI18n({
     existing, copy: existing ? null : src,
     fields: [{ id: 'f_name', path: 'name' }, { id: 'f_sub', path: 'sub' }, { id: 'f_lede', path: 'lede', derived: true }, { id: 'f_intro', path: 'intro', derived: true },
-      { id: 'f_featuresLead', path: 'featuresLead', derived: true }, { id: 'f_features', path: 'features', derived: true }],
+      { id: 'f_featuresLead', path: 'featuresLead', derived: true }, { id: 'f_seoTitle', path: 'seoTitle' }, { id: 'f_seoDesc', path: 'seoDesc' }, { id: 'f_features', path: 'features', derived: true }],
     hide: ['f_brand', 'f_group'], onSwitch: () => renderPreview(),
   });
   function currentData() {
@@ -399,7 +400,7 @@ function initAgencyItemEditor() {
       const i = line.indexOf('｜'); return i < 0 ? { title: line, desc: '' } : { title: line.slice(0, i).trim(), desc: line.slice(i + 1).trim() };
     });
     const d = { ...(src || {}), brand: $('f_brand').value, features };
-    ['name', 'sub', 'group', 'lede', 'intro', 'featuresLead'].forEach(k => { d[k] = $('f_' + k).value.trim(); });
+    ['name', 'sub', 'group', 'lede', 'intro', 'featuresLead', 'seoTitle', 'seoDesc'].forEach(k => { d[k] = $('f_' + k).value.trim(); });
     /* 簡介維持預設文字或沒填：視為還沒有完整介紹，導言和核心功能一起清空 */
     if (isSoon()) { d.intro = ''; d.lede = ''; d.featuresLead = ''; d.features = []; }
     return d;

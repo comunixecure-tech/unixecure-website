@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>uniXecure 後台｜頁面 SEO</title>
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/tokens.css" />
+<link rel="stylesheet" href="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.css" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+</head>
+<body data-page="seo">
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row"><h1>頁面 SEO</h1></div>
+      <p class="page-desc">官網固定頁面（首頁、產品頁、聯絡我們等）的搜尋結果標題、描述與分享圖。沒填的欄位，官網會自動用頁面本身的標題與內容。新聞、案例、報告書、產品與解決方案的 SEO 請到各自的編輯頁填寫</p>
+    </div>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="input input-sm toolbar-search"><input type="text" placeholder="關鍵字" aria-label="關鍵字" id="kw" /><i class="fa-solid fa-magnifying-glass"></i></div>
+        <span class="count-note" id="count"></span>
+      </div>
+      <div class="toolbar-actions"><button class="btn btn-primary btn-sm" id="saveAll"><i class="fa-solid fa-check"></i>儲存</button></div>
+    </div>
+    <div class="table cols-fixed" id="table"><table>
+      <thead><tr><th style="width:140px">頁面</th><th style="width:260px">標題（建議 30 字內）</th><th>描述（建議 70–110 字）</th><th style="width:240px">分享圖網址</th><th style="width:96px">標題字數</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+</main>
+
+<script src="shell-config.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/shell.js"></script>
+<script src="https://comunixecure-tech.github.io/unixecure-product-demo/assets/kit.js"></script>
+<script src="app.js"></script>
+<script>
+const SEO_PAGES = [
+  ['index', '首頁'], ['about', '關於我們'], ['products', '所有產品組合'], ['solutions', '解決方案'], ['newsroom', '最新消息'],
+  ['contract', '共同供應契約'], ['contact', '聯絡我們'], ['raven', 'RAVEN'], ['heis', 'HEIS'], ['srmas', 'SRMAS'],
+  ['lucas', 'LUCAS'], ['sesc', 'SESC'], ['soc-mssp', 'SOC／MSSP 服務'], ['health', '資安健診'], ['source-code', '原始碼檢測']
+];
+const KEY = 'ux_admin_pageseo_v1';
+const data = JSON.parse(localStorage.getItem(KEY) || '{}');
+const rows = document.getElementById('rows');
+rows.innerHTML = SEO_PAGES.map(([k, n]) => {
+  const d = data[k] || {};
+  return `<tr data-k="${k}" data-hay="${k} ${n}"><td><span class="cell-title">${n}</span><div class="cell-dash">${k}.html</div></td>
+    <td><input class="input input-sm" data-f="title" value="${escapeHtml(d.title || '')}" /></td>
+    <td><input class="input input-sm" data-f="desc" value="${escapeHtml(d.desc || '')}" /></td>
+    <td><input class="input input-sm" data-f="image" value="${escapeHtml(d.image || '')}" placeholder="https://…" /></td>
+    <td class="cnt"></td></tr>`;
+}).join('');
+function counts() { rows.querySelectorAll('tr').forEach(tr => { tr.querySelector('.cnt').textContent = tr.querySelector('[data-f=title]').value.length + ' 字'; }); }
+function filter() {
+  const q = document.getElementById('kw').value.trim().toLowerCase(); let n = 0;
+  rows.querySelectorAll('tr').forEach(tr => { const ok = !q || tr.dataset.hay.toLowerCase().includes(q); tr.hidden = !ok; if (ok) n++; });
+  document.getElementById('count').textContent = '共 ' + n + ' 筆';
+}
+document.getElementById('kw').addEventListener('input', filter);
+rows.addEventListener('input', counts);
+document.getElementById('saveAll').addEventListener('click', () => {
+  const out = {};
+  rows.querySelectorAll('tr').forEach(tr => { const o = {}; tr.querySelectorAll('[data-f]').forEach(i => { if (i.value.trim()) o[i.dataset.f] = i.value.trim(); }); if (Object.keys(o).length) out[tr.dataset.k] = o; });
+  localStorage.setItem(KEY, JSON.stringify(out));
+  if (window.showToast) showToast('已儲存'); 
+});
+counts(); filter();
+</script>
+</body>
+</html>

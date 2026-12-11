@@ -45,7 +45,7 @@ function initSolutionEditor() {
     products: [...c.querySelectorAll('select')].map(s => s.value).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i),
   })).filter(s => s.title || s.products.length);
   const ed = simpleEditor(SOL_STORE, {
-    fields: ['name', 'icon', 'pain', 'goal', 'desc'], listPage: 'solutions.html', idPrefix: 'solution', trFields: ['name', 'pain', 'goal', 'desc'], trHide: ['f_icon', 'stepList'], nameOf: d => d.name, copyOf: d => ({ ...d, name: (d.name || '') + '（複製）' }),
+    fields: ['name', 'icon', 'pain', 'goal', 'desc', 'seoTitle', 'seoDesc'], listPage: 'solutions.html', idPrefix: 'solution', trFields: ['name', 'pain', 'goal', 'desc', 'seoTitle', 'seoDesc'], trHide: ['f_icon', 'stepList'], nameOf: d => d.name, copyOf: d => ({ ...d, name: (d.name || '') + '（複製）' }),
     fill: d => { $('formTitle').textContent = '編輯解決方案'; },
     collect: d => { d.steps = readSteps(); return d; },
   });

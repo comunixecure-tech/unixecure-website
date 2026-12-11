@@ -9,6 +9,7 @@
     { icon: 'fa-arrow-up-right-from-square', label: '回官網', href: '../index.html' },
     { icon: 'fa-house', label: '總覽', page: 'home', href: 'index.html' },
     { icon: 'fa-images', label: '媒體庫', page: 'library', href: 'library.html' },
+    { icon: 'fa-magnifying-glass-chart', label: '頁面 SEO', page: 'seo', href: 'seo.html' },
     { icon: 'fa-display', label: '首頁', chevron: 'up' },
     { child: true, label: '首頁輪播', page: 'slides', href: 'slides.html' },
     { icon: 'fa-box', label: '產品', chevron: 'up' },
@@ -76,9 +77,10 @@
     reports: { gid: '459761755', name: '報告書專區', live: 1 },
     contracts: { gid: '591711112', name: '共同供應契約', live: 1 },
     slides: { gid: '2015434168', name: '首頁輪播', live: 1 },
-    solutions: { gid: '1581824273', name: '解決方案', live: 1 }
+    solutions: { gid: '1581824273', name: '解決方案', live: 1 },
+    seo: { gid: '1234220550', name: '頁面 SEO', live: 1 }
   };
-  var NOT_WIRED = ['own', 'agency', 'agency-items', 'slides', 'solutions', 'news', 'cases', 'videos', 'reports', 'contracts', 'library'];
+  var NOT_WIRED = ['own', 'agency', 'agency-items', 'slides', 'solutions', 'news', 'cases', 'videos', 'reports', 'contracts', 'library', 'seo'];
   var page = document.body.dataset.page || '';
   if (NOT_WIRED.indexOf(page) < 0) return;
   function add() {
