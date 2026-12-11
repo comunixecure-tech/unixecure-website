@@ -39,6 +39,7 @@
 - 改完跑 `node tools/check-tokens.mjs`，有不符合的值會列出來；真的要例外就在那一行加 `/* token-ok */`
 - 舊變數 `--b-*`、`--ux-*` 已停用；`ds/colors_and_type.css` 只剩後台編輯頁還在載入，後台拿掉後可以搬到 `_archive/`
 - 顏色：文字、底色、框線用 kit 語意變數或 `--site-*`；插圖、裝飾要固定色時只能寫 kit 色票裡的色碼（kit 的 primary、gray、狀態色變數在深色模式會換色，插圖不要用），kit 找不到相近色的用 `--site-art-*`（12/11 已把插圖色碼全部吸到 kit 最近的顏色）。inline SVG 的 `stop-color` 等屬性不能用變數，保留色碼
+- 半透明色只留白、黑的 rgba，其他寫 `color-mix(in srgb, kit 色碼 N%, transparent)`；行高用 1／1.3／1.5／1.75 或 kit 字級的行高（18／24／28／32／36／40／48／70px）；字距只用 0 和標題的 -0.01em（12/11 已全部收斂）
 - 首頁輪播的底色主題（home-slides.js 的 THEMES）是暫定，先標 `token-ok` 例外，等 Aimi 設計
 
 ## 品牌
