@@ -24,7 +24,7 @@
 .arch::after {
   content: "";
   position: absolute; bottom: -2px; left: 0; right: 0; height: 48px;
-  background: #0d1120;
+  background: #0d0d0d;
   clip-path: polygon(0 100%, 100% 100%, 100% 0%);
   pointer-events: none;
   z-index: 0;

@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // 官網 token 檢查：前台 CSS／HTML／JS 只能用 UI Kit＋site-tokens 允許的值
 // 用法：node tools/check-tokens.mjs        （有違規就列出並以代碼 1 結束）
-//       node tools/check-tokens.mjs --colors（另外列出寫死的色碼，只提醒不擋）
 // 允許值請看 ds/site-tokens.css 開頭的說明。真的需要例外時，在同一行加註解 /* token-ok */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -17,6 +16,10 @@ const files = [
 const FS = [12, 14, 16, 20, 24, 30, 36, 50];          // ≥80 視為裝飾大圖示
 const RADIUS = [0, 2, 4, 8, 999];
 const SPACE = [0, 1, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96]; // >96 視為版面定位
+// kit 色票（淺色模式的值）：插圖用固定色時只能挑這些
+const KIT_HEX = new Set(['#ffffff', '#000000', ...[...readFileSync(join(ROOT, 'ds/tokens.css'), 'utf8').split(':root[data-theme="dark"]')[0]
+  .matchAll(/--(?:primary|secondary|gray|success|info|warning|danger|critical|chart)-\d+:\s*(#[0-9a-fA-F]{6})/g)].map(m => m[1].toLowerCase())]);
+const normHex = h => (h.length === 4 ? '#' + [...h.slice(1)].map(c => c + c).join('') : h).toLowerCase();
 const pxs = v => [...v.matchAll(/(-?\d+(?:\.\d+)?)px/g)].map(m => Math.abs(parseFloat(m[1])));
 
 const RULES = [
@@ -30,10 +33,11 @@ const RULES = [
     }, '陰影只能用 var(--shadow-normal)、var(--shadow-nav)、var(--site-shadow-hover)'],
   ['spacing', /(?<![-\w])(?:padding|margin|(?:row-|column-)?gap)(?:-[a-z-]+)?\s*:\s*([^;}"\n\\]+)/g, v => pxs(v).every(n => SPACE.includes(n) || n > 96), '間距只能用 ' + SPACE.join('／')],
   ['font-family', /(?<![-\w])font-family\s*:\s*([^;}"\n\\]+)/g, v => /var\(--font-family\)|inherit|monospace|serif/.test(v), '字體一律 var(--font-family)'],
+  ['color', /(?<![-\w])([a-z-]+\s*:\s*[^;"{}\n]*?#[0-9a-fA-F]{3,8}\b)/g, v => (v.match(/#[0-9a-fA-F]{3,8}\b/g) || []).every(h => KIT_HEX.has(normHex(h))), '顏色用 kit 變數、--site-*，或 kit 色票裡的色碼'],
   ['old-token', /var\((--(?:b|ux)-[\w-]+)/g, () => false, '舊變數 --b-*／--ux-* 已停用，改用 kit 或 --site-*'],
 ];
 
-let bad = 0; const colors = {};
+let bad = 0;
 for (const f of files) {
   const lines = readFileSync(join(ROOT, f), 'utf8').split('\n');
   lines.forEach((line, i) => {
@@ -43,13 +47,7 @@ for (const f of files) {
         if (!ok(m[1])) { bad++; console.log(`${f}:${i + 1}  ${name}: ${m[1].trim().slice(0, 60)}  → ${msg}`); }
       }
     }
-    const hex = line.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![0-9a-fA-F])/g);
-    if (hex && f.endsWith('.css')) colors[f] = (colors[f] || 0) + hex.length;
   });
-}
-if (process.argv.includes('--colors')) {
-  console.log('\n寫死的色碼（只提醒，多數是插圖與裝飾）：');
-  for (const [f, n] of Object.entries(colors).sort((a, b) => b[1] - a[1])) console.log(`  ${n}\t${f}`);
 }
 console.log(bad ? `\n共 ${bad} 處不符合 token 規則` : '全部符合 token 規則');
 process.exit(bad ? 1 : 0);

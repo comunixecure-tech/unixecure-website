@@ -28,7 +28,7 @@
   transition: gap .15s;
 }
 .ux-more-link:hover { gap: 12px; }
-[data-theme="dark"] .ux-more-link { color: #93a8f4; }
+[data-theme="dark"] .ux-more-link { color: #a4bbec; }
 
 /* ── 影片卡片 ─────────────────────────────────────────────
    用法：搭配深色 section 背景（如 oklch(13% 0.06 266)）
@@ -87,7 +87,7 @@
 .ux-video-card__tag {
   font-family: var(--font-family); font-size: 12px; font-weight: 600;
   letter-spacing: .1em; text-transform: uppercase;
-  color: #93a8f4;
+  color: #a4bbec;
 }
 .ux-video-card__title {
   font-size: 14px; font-weight: 600; line-height: 1.5;
@@ -120,7 +120,7 @@
   border: 1px solid rgba(60,73,186,.15);
 }
 [data-theme="dark"] .ux-case-card__industry {
-  color: #93a8f4; background: rgba(60,73,186,.18); border-color: rgba(60,73,186,.3);
+  color: #a4bbec; background: rgba(60,73,186,.18); border-color: rgba(60,73,186,.3);
 }
 .ux-case-card__name {
   font-size: 20px; font-weight: 600; color: var(--text-color);
@@ -140,7 +140,7 @@
 [data-theme="dark"] .ux-case-card__meta { border-color: rgba(255,255,255,.07); color: rgba(255,255,255,.4); }
 .ux-case-card__meta span { display: flex; align-items: center; gap: 8px; }
 .ux-case-card__meta i { color: var(--text-link); opacity: .7; }
-[data-theme="dark"] .ux-case-card__meta i { color: #93a8f4; }
+[data-theme="dark"] .ux-case-card__meta i { color: #a4bbec; }
 
 .ux-cards-more { text-align: center; margin-top: 32px; }
 
@@ -182,7 +182,7 @@
   color: var(--text-link); font-size: 14px; flex-shrink: 0;
   opacity: 0; transition: opacity .15s, transform .15s;
 }
-[data-theme="dark"] .ux-news-card__arrow { color: #93a8f4; }
+[data-theme="dark"] .ux-news-card__arrow { color: #a4bbec; }
 .ux-news-card:hover .ux-news-card__arrow { opacity: 1; transform: translateX(3px); }
 
 /* ── 活動卡片 ────────────────────────────────────────────── */
@@ -228,7 +228,7 @@
   border: 1px solid rgba(60,73,186,.2);
 }
 [data-theme="dark"] .ux-event-card__badge--upcoming {
-  background: rgba(60,73,186,.2); color: #93a8f4; border-color: rgba(60,73,186,.35);
+  background: rgba(60,73,186,.2); color: #a4bbec; border-color: rgba(60,73,186,.35);
 }
 .ux-event-card__badge--past {
   background: rgba(0,0,0,.05); color: var(--site-text-muted);
@@ -247,7 +247,7 @@
 }
 [data-theme="dark"] .ux-event-card__meta { color: rgba(255,255,255,.4); }
 .ux-event-card__meta i { color: var(--text-link); font-size: 12px; opacity: .7; }
-[data-theme="dark"] .ux-event-card__meta i { color: #93a8f4; }
+[data-theme="dark"] .ux-event-card__meta i { color: #a4bbec; }
 
 /* ── 成功案例卡片 ────────────────────────────────────────── */
 .ux-case-grid {
@@ -276,7 +276,7 @@
   border: 1px solid rgba(60,73,186,.15);
 }
 [data-theme="dark"] .ux-case-card__industry {
-  color: #93a8f4; background: rgba(60,73,186,.18); border-color: rgba(60,73,186,.3);
+  color: #a4bbec; background: rgba(60,73,186,.18); border-color: rgba(60,73,186,.3);
 }
 .ux-case-card__name {
   font-size: 20px; font-weight: 600; color: var(--text-color);
@@ -296,7 +296,7 @@
 [data-theme="dark"] .ux-case-card__meta { border-color: rgba(255,255,255,.07); color: rgba(255,255,255,.4); }
 .ux-case-card__meta span { display: flex; align-items: center; gap: 8px; }
 .ux-case-card__meta i { color: var(--text-link); opacity: .7; }
-[data-theme="dark"] .ux-case-card__meta i { color: #93a8f4; }
+[data-theme="dark"] .ux-case-card__meta i { color: #a4bbec; }
 
 .ux-cards-more { text-align: center; margin-top: 32px; }
 
@@ -324,7 +324,7 @@
 .cc-news-card__date { font-family:var(--font-family); font-size:12px; color:var(--site-text-muted); white-space:nowrap; }
 [data-theme=dark] .cc-news-card__date { color:rgba(255,255,255,.35); }
 .cc-news-card__tag { font-family:var(--font-family); font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--text-link); background:rgba(60,73,186,.08); padding:2px 8px; border-radius:8px; width:fit-content; border:1px solid rgba(60,73,186,.15); flex-shrink:0; }
-[data-theme=dark] .cc-news-card__tag { color:#93a8f4; background:rgba(60,73,186,.2); border-color:rgba(60,73,186,.3); }
+[data-theme=dark] .cc-news-card__tag { color:#a4bbec; background:rgba(60,73,186,.2); border-color:rgba(60,73,186,.3); }
 .cc-news-card__title { font-size:14px; font-weight:600; color:var(--text-color); line-height:1.35; }
 [data-theme=dark] .cc-news-card__title { color:rgba(255,255,255,.88); }
 .cc-news-card__desc { font-size:14px; color:var(--site-text-muted); line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
@@ -343,18 +343,18 @@
 [data-theme=dark] .cc-event-card:hover { box-shadow:var(--site-shadow-hover); border-color:rgba(255,255,255,.28); }
 .cc-event-card__thumb { position:relative; height:130px; overflow:hidden; flex-shrink:0; }
 .cc-event-card__thumb image-slot { position:absolute; inset:0; width:100%; height:100%; }
-.cc-event-card__datebadge { position:absolute; top:10px; left:10px; z-index:3; background:var(--secondary-400,#f5b731); border-radius:8px; padding:4px 12px; display:flex; flex-direction:column; align-items:center; min-width:42px; box-shadow:var(--shadow-normal); }
+.cc-event-card__datebadge { position:absolute; top:10px; left:10px; z-index:3; background:var(--secondary-400,var(--secondary-400)); border-radius:8px; padding:4px 12px; display:flex; flex-direction:column; align-items:center; min-width:42px; box-shadow:var(--shadow-normal); }
 .cc-event-card__mon { font-family:var(--font-family); font-size:12px; font-weight:600; letter-spacing:.1em; color:oklch(22% .06 75); text-transform:uppercase; }
 .cc-event-card__day { font-family:var(--font-family); font-size:20px; font-weight:600; line-height:1.1; color:oklch(15% .06 75); }
 .cc-event-card__body { padding:12px 16px 12px; display:flex; flex-direction:column; gap:4px; flex:1; }
-.cc-event-card__type { font-family:var(--font-family); font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#93a8f4; margin:0; }
+.cc-event-card__type { font-family:var(--font-family); font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#a4bbec; margin:0; }
 [data-theme=dark] .cc-event-card__type { color:rgba(255,255,255,.42); }
 .cc-event-card__title { font-size:14px; font-weight:600; color:rgba(255,255,255,.9); line-height:1.35; margin:0; }
 [data-theme=dark] .cc-event-card__title { color:rgba(255,255,255,.88); }
 .cc-event-card__meta { font-size:12px; color:rgba(255,255,255,.5); display:flex; align-items:center; gap:8px; margin:auto 0 0 0; padding-top:8px; }
 [data-theme=dark] .cc-event-card__meta { color:rgba(255,255,255,.42); }
-.cc-event-card__meta i { color:var(--secondary-400,#f5b731); font-size:12px; }
-[data-theme=dark] .cc-event-card__meta i { color:var(--secondary-400,#f5b731); }
+.cc-event-card__meta i { color:var(--secondary-400,var(--secondary-400)); font-size:12px; }
+[data-theme=dark] .cc-event-card__meta i { color:var(--secondary-400,var(--secondary-400)); }
 
 /* ══════════════════════════════════════════════════════════
    佔位圖 — 各卡片預設視覺（科技感深色底）

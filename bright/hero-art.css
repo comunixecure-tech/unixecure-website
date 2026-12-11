@@ -15,7 +15,7 @@
   border-radius: 8px;
   overflow: hidden;
   background:
-    radial-gradient(130% 110% at 72% 12%, #262e74 0%, #161a3a 46%, #0a0d20 100%);
+    radial-gradient(130% 110% at 72% 12%, #303878 0%, #21234a 46%, #0d0d0d 100%);
   box-shadow: var(--site-shadow-hover);
 }
 
@@ -30,8 +30,8 @@
 
 /* soft colour glows */
 .hero-art__glow { position: absolute; border-radius: 999px; filter: blur(46px); pointer-events: none; }
-.hero-art__glow--indigo { width: 240px; height: 240px; background: #4453d8; top: -56px; right: -40px; opacity: .55; animation: heroBreath 9s ease-in-out infinite; }
-.hero-art__glow--amber  { width: 180px; height: 180px; background: #f5b731; bottom: -64px; left: -34px;  opacity: .30; animation: heroBreath 11s ease-in-out infinite reverse; }
+.hero-art__glow--indigo { width: 240px; height: 240px; background: #465aca; top: -56px; right: -40px; opacity: .55; animation: heroBreath 9s ease-in-out infinite; }
+.hero-art__glow--amber  { width: 180px; height: 180px; background: var(--secondary-400); bottom: -64px; left: -34px;  opacity: .30; animation: heroBreath 11s ease-in-out infinite reverse; }
 
 /* layered glass panes */
 .hero-art__panes { position: absolute; inset: 0; }
@@ -64,7 +64,7 @@
 .hero-art__core {
   width: 46%; aspect-ratio: 1; position: relative;
   clip-path: polygon(50% 2%, 93% 26%, 93% 74%, 50% 98%, 7% 74%, 7% 26%);
-  background: linear-gradient(160deg, #ffd479, #f5a623);
+  background: linear-gradient(160deg, #fecf66, var(--secondary-400));
   box-shadow: var(--site-shadow-hover);
 }
 .hero-art__core::before {
@@ -83,17 +83,17 @@
 .hero-art__ring::after {
   content: ""; position: absolute; top: -6px; left: calc(50% - 6px);
   width: 10px; height: 10px; border-radius: 999px;
-  background: #93a8f4; box-shadow: var(--shadow-normal);
+  background: #a4bbec; box-shadow: var(--shadow-normal);
 }
 
 /* floating constellation nodes (micro-flicker) */
 .hero-art__node {
   position: absolute; width: 8px; height: 8px; border-radius: 999px;
-  background: #6f82e8; box-shadow: var(--shadow-normal);
+  background: #7997e1; box-shadow: var(--shadow-normal);
   animation: heroFlicker 3.2s ease-in-out infinite;
 }
 .hero-art__node--1 { top: 22%; left: 78%; }
-.hero-art__node--2 { top: 70%; left: 74%; width: 6px; height: 6px; background: #f5b731; box-shadow: var(--shadow-normal); animation-delay: .8s; }
+.hero-art__node--2 { top: 70%; left: 74%; width: 6px; height: 6px; background: var(--secondary-400); box-shadow: var(--shadow-normal); animation-delay: .8s; }
 .hero-art__node--3 { top: 84%; left: 40%; width: 6px; height: 6px; animation-delay: 1.5s; }
 .hero-art__node--4 { top: 18%; left: 24%; width: 6px; height: 6px; animation-delay: 2.1s; }
 
@@ -124,7 +124,7 @@
 /* extra ambient colour, on top of the shared indigo/amber glows */
 .hero-art__glow--magenta {
   width: 210px; height: 210px; left: -30px; top: 46%;
-  background: #DB4889; opacity: .16;
+  background: var(--chart-4); opacity: .16;
   animation: heroBreath 10s ease-in-out infinite .4s;
 }
 
@@ -167,9 +167,9 @@
 .hn__orbit-dot {
   position: absolute; top: -4px; left: calc(50% - 4px);
   width: 8px; height: 8px; border-radius: 999px;
-  background: #93a8f4; box-shadow: var(--shadow-normal);
+  background: #a4bbec; box-shadow: var(--shadow-normal);
 }
-.hn__orbit-dot--amber { background: #ffcd4a; box-shadow: var(--shadow-normal); }
+.hn__orbit-dot--amber { background: var(--secondary-300); box-shadow: var(--shadow-normal); }
 @keyframes hnSpin { to { transform: rotate(360deg); } }
 
 /* the gem: three hexagon facets layered for a faceted, jewel-like core */
@@ -194,7 +194,7 @@
   box-shadow: var(--site-shadow-hover);
 }
 .hn__facet--2 {
-  background: linear-gradient(200deg, #DB4889, var(--btn-hover));
+  background: linear-gradient(200deg, var(--chart-4), var(--btn-hover));
   mix-blend-mode: screen; opacity: .5;
   transform: rotate(26deg) scale(.8);
   animation: hnFacetTurn 60s linear infinite;

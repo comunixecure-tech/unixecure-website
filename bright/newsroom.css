@@ -24,9 +24,9 @@
 [data-theme="dark"] .nr-logos .nr-logo img.logo-d{display:block}
 [data-theme="dark"] .nr-logos .nr-logo img.logo-auto{filter:brightness(0) invert(1)}
 .nr-type{position:absolute;top:12px;left:12px;z-index:2;font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--text-link);box-shadow:var(--shadow-normal)}
-[data-theme="dark"] .nr-type{background:rgba(10,17,40,.82);color:#c3cdf5}
-.nr-type--case{color:#2e7d16}.nr-type--video{color:#c0392b}.nr-type--report{color:#b45a02}
-[data-theme="dark"] .nr-type--case{color:#8fd474}[data-theme="dark"] .nr-type--video{color:#ff8a7a}[data-theme="dark"] .nr-type--report{color:#ffc766}
+[data-theme="dark"] .nr-type{background:rgba(10,17,40,.82);color:#c9d5f4}
+.nr-type--case{color:#1b7510}.nr-type--video{color:#e1251b}.nr-type--report{color:#b56201}
+[data-theme="dark"] .nr-type--case{color:#a0e375}[data-theme="dark"] .nr-type--video{color:#f69074}[data-theme="dark"] .nr-type--report{color:#fecf66}
 
 /* 新聞、案例：橫向卡片 */
 .nr-rows .lc-thumb{width:260px;flex-shrink:0}
