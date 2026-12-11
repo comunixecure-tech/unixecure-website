@@ -14,4 +14,4 @@
 .prod-hero .hero-art{width:min(440px,100%)}
 .prod-hero .hero-art__glow--amber{background:var(--pa)}
 /* 沒有標題的差異化優勢：說明文字直接當主文 */
-.prod-diff__row .prod-diff__desc:only-child{font-size:16px;color:#fff;line-height:1.8}
+.prod-diff__row .prod-diff__desc:only-child{font-size:16px;color:#fff;line-height:1.75}

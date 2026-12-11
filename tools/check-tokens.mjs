@@ -15,6 +15,7 @@ const files = [
 
 const FS = [12, 14, 16, 20, 24, 30, 36, 50];          // ≥80 視為裝飾大圖示
 const RADIUS = [0, 2, 4, 8, 999];
+const LH = [12, 18, 24, 28, 32, 36, 40, 48, 70];
 const SPACE = [0, 1, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96]; // >96 視為版面定位
 // kit 色票（淺色模式的值）：插圖用固定色時只能挑這些
 const KIT_HEX = new Set(['#ffffff', '#000000', ...[...readFileSync(join(ROOT, 'ds/tokens.css'), 'utf8').split(':root[data-theme="dark"]')[0]
@@ -34,6 +35,9 @@ const RULES = [
   ['spacing', /(?<![-\w])(?:padding|margin|(?:row-|column-)?gap)(?:-[a-z-]+)?\s*:\s*([^;}"\n\\]+)/g, v => pxs(v).every(n => SPACE.includes(n) || n > 96), '間距只能用 ' + SPACE.join('／')],
   ['font-family', /(?<![-\w])font-family\s*:\s*([^;}"\n\\]+)/g, v => /var\(--font-family\)|inherit|monospace|serif/.test(v), '字體一律 var(--font-family)'],
   ['color', /(?<![-\w])([a-z-]+\s*:\s*[^;"{}\n]*?#[0-9a-fA-F]{3,8}\b)/g, v => (v.match(/#[0-9a-fA-F]{3,8}\b/g) || []).every(h => KIT_HEX.has(normHex(h))), '顏色用 kit 變數、--site-*，或 kit 色票裡的色碼'],
+  ['rgba', /(rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+[^)]*\))/g, v => /^rgba?\(\s*(255\s*,\s*255\s*,\s*255|0\s*,\s*0\s*,\s*0)\b/.test(v), '半透明色只留白、黑；其他用 color-mix(in srgb, kit 色碼 N%, transparent)'],
+  ['line-height', /(?<![-\w])line-height\s*:\s*([^;}"\n\\]+)/g, v => /^(1|1\.3|1\.5|1\.75|normal|inherit|var\(.*)$/.test(v.trim().replace(/\s*!important/, '')) || (/px/.test(v) && pxs(v).every(n => LH.includes(n))), '行高用 1／1.3／1.5／1.75 或 kit 行高 ' + LH.join('／') + 'px'],
+  ['letter-spacing', /(?<![-\w])letter-spacing\s*:\s*([^;}"\n\\]+)/g, v => /^(0|normal|inherit|-0\.01em)$/.test(v.trim()), '字距只能用 0 或標題用的 -0.01em'],
   ['old-token', /var\((--(?:b|ux)-[\w-]+)/g, () => false, '舊變數 --b-*／--ux-* 已停用，改用 kit 或 --site-*'],
 ];
 
