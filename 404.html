@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>找不到這個頁面 · uniXecure 智慧資安科技</title>
+<link rel="icon" href="/unixecure-website/favicon.svg" type="image/svg+xml" />
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ux-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/unixecure-website/ds/tokens.css" />
+<link rel="stylesheet" href="/unixecure-website/ds/site-tokens.css" />
+<link rel="stylesheet" href="/unixecure-website/bright/bright.css" />
+<link rel="stylesheet" href="/unixecure-website/bright/sections.css" />
+<style>
+.nf { padding: 148px 0 96px; text-align: center; }
+.nf__code { font-size: 50px; font-weight: 600; color: var(--text-link); }
+.nf__title { font-size: 24px; font-weight: 600; margin: 8px 0; }
+.nf__sub { font-size: 16px; color: var(--site-text-muted); margin-bottom: 32px; }
+.nf__links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<main class="nf"><div class="wrap">
+  <div class="nf__code">404</div>
+  <h1 class="nf__title">找不到這個頁面</h1>
+  <p class="nf__sub">網址可能已經更換，或頁面已經下架</p>
+  <div class="nf__links">
+    <a class="btn btn--primary" href="/unixecure-website/index.html">回到首頁</a>
+    <a class="btn btn--ghost" href="/unixecure-website/products.html">看所有產品</a>
+    <a class="btn btn--ghost" href="/unixecure-website/contact.html">聯絡我們</a>
+  </div>
+</div></main>
+</body>
+</html>
