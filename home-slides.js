@@ -4,10 +4,10 @@
 (function () {
   var KEY = 'ux_admin_slides_v1';
   var THEMES = {
-    aurora: { name: '靛藍極光', bg: 'radial-gradient(ellipse 52% 72% at 80% 22%, rgba(68,83,216,.60), transparent 64%), radial-gradient(ellipse 42% 58% at 4% 92%, rgba(245,183,49,.34), transparent 64%), radial-gradient(ellipse 38% 52% at 20% 58%, rgba(219,72,137,.24), transparent 66%), radial-gradient(130% 110% at 72% 12%, #262e74 0%, #161a3a 46%, #0a0d20 100%)' },
-    ocean: { name: '深海藍綠', bg: 'radial-gradient(ellipse 52% 72% at 82% 24%, rgba(20,184,196,.48), transparent 64%), radial-gradient(ellipse 40% 56% at 6% 90%, rgba(60,73,186,.40), transparent 64%), radial-gradient(130% 110% at 72% 12%, #0f3a52 0%, #0b2236 46%, #06111e 100%)' },
-    violet: { name: '紫晶光暈', bg: 'radial-gradient(ellipse 52% 72% at 80% 20%, rgba(168,85,247,.48), transparent 64%), radial-gradient(ellipse 40% 56% at 6% 92%, rgba(236,72,153,.30), transparent 64%), radial-gradient(130% 110% at 72% 12%, #3a1f6e 0%, #1e1240 46%, #0c0820 100%)' },
-    ember: { name: '暗夜琥珀', bg: 'radial-gradient(ellipse 52% 72% at 82% 22%, rgba(245,158,11,.40), transparent 64%), radial-gradient(ellipse 40% 56% at 4% 90%, rgba(220,38,38,.26), transparent 64%), radial-gradient(130% 110% at 72% 12%, #3a2412 0%, #1f140c 46%, #0d0906 100%)' }
+    aurora: { name: '靛藍極光', bg: 'radial-gradient(ellipse 52% 72% at 80% 22%, rgba(68,83,216,.60), transparent 64%), radial-gradient(ellipse 42% 58% at 4% 92%, rgba(245,183,49,.34), transparent 64%), radial-gradient(ellipse 38% 52% at 20% 58%, rgba(219,72,137,.24), transparent 66%), radial-gradient(130% 110% at 72% 12%, #262e74 0%, #161a3a 46%, #0a0d20 100%)' }, /* token-ok：暫定底色主題，等 Aimi 設計 */
+    ocean: { name: '深海藍綠', bg: 'radial-gradient(ellipse 52% 72% at 82% 24%, rgba(20,184,196,.48), transparent 64%), radial-gradient(ellipse 40% 56% at 6% 90%, rgba(60,73,186,.40), transparent 64%), radial-gradient(130% 110% at 72% 12%, #0f3a52 0%, #0b2236 46%, #06111e 100%)' }, /* token-ok：暫定底色主題，等 Aimi 設計 */
+    violet: { name: '紫晶光暈', bg: 'radial-gradient(ellipse 52% 72% at 80% 20%, rgba(168,85,247,.48), transparent 64%), radial-gradient(ellipse 40% 56% at 6% 92%, rgba(236,72,153,.30), transparent 64%), radial-gradient(130% 110% at 72% 12%, #3a1f6e 0%, #1e1240 46%, #0c0820 100%)' }, /* token-ok：暫定底色主題，等 Aimi 設計 */
+    ember: { name: '暗夜琥珀', bg: 'radial-gradient(ellipse 52% 72% at 82% 22%, rgba(245,158,11,.40), transparent 64%), radial-gradient(ellipse 40% 56% at 4% 90%, rgba(220,38,38,.26), transparent 64%), radial-gradient(130% 110% at 72% 12%, #3a2412 0%, #1f140c 46%, #0d0906 100%)' } /* token-ok：暫定底色主題，等 Aimi 設計 */
   };
   var SEED = [
     { id: 'brand', title: '資訊安全治理', em: '首選廠商', sub: '智慧資安科技 uniXecure，具備首屈一指國內外資安產品、身經百戰資安專家團隊、高效合規的資訊安全流程', ctaText: '聯絡我們', ctaHref: 'contact.html', theme: 'aurora', art: '', langs: ['zh'], status: 'published', startAt: '', endAt: '' },

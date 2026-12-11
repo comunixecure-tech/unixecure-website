@@ -10,6 +10,7 @@
    - 圓角：2（按鈕、輸入框）／4（tag）／8（卡片、圖框）／999px（膠囊、圓形）
    - 陰影：var(--shadow-normal)、var(--shadow-nav)、var(--site-shadow-hover)
    - 間距：0／1／2／4／8／12／16／24／32／48／64／96
+   - 顏色：文字、底色、框線用 kit 語意變數或 --site-*；插圖、裝飾要固定色（深色模式不換）時，只能寫 kit 色票裡的色碼
    ============================================================= */
 
 :root {
@@ -28,6 +29,12 @@
   --site-space-section-s: 48px;
   --site-space-section-m: 64px;
   --site-space-section-l: 96px;
+
+  /* 插圖專用色：kit 色票裡找不到相近的顏色，只給插圖、裝飾用，不要拿來當文字或按鈕色 */
+  --site-art-pink: #f2a3c4;
+  --site-art-rose: #b8306b;
+  --site-art-teal: #0e7c93;
+  --site-art-mint: #86efac;
 
   /* 內容欄寬 */
   --site-maxw: 1200px;

@@ -38,7 +38,8 @@
 - 允許值：字級 12／14／16／20／24／30／36／50、字重 400／600、圓角 2／4／8／999px、陰影 `--shadow-normal`／`--shadow-nav`／`--site-shadow-hover`、間距 0／1／2／4／8／12／16／24／32／48／64／96
 - 改完跑 `node tools/check-tokens.mjs`，有不符合的值會列出來；真的要例外就在那一行加 `/* token-ok */`
 - 舊變數 `--b-*`、`--ux-*` 已停用；`ds/colors_and_type.css` 只剩後台編輯頁還在載入，後台拿掉後可以搬到 `_archive/`
-- 寫死的色碼目前多半在插圖與裝飾（hero、架構圖），還沒換成 token，`node tools/check-tokens.mjs --colors` 可以看每個檔還有多少
+- 顏色：文字、底色、框線用 kit 語意變數或 `--site-*`；插圖、裝飾要固定色時只能寫 kit 色票裡的色碼（kit 的 primary、gray、狀態色變數在深色模式會換色，插圖不要用），kit 找不到相近色的用 `--site-art-*`（12/11 已把插圖色碼全部吸到 kit 最近的顏色）。inline SVG 的 `stop-color` 等屬性不能用變數，保留色碼
+- 首頁輪播的底色主題（home-slides.js 的 THEMES）是暫定，先標 `token-ok` 例外，等 Aimi 設計
 
 ## 品牌
 - 品牌名：**uniXecure**（智慧資安科技）

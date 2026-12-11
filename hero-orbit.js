@@ -4,8 +4,8 @@ window.UXOrbit = function (root, hrefFor, onPick) {
   var D = window.UX_CATALOG, rings = root.querySelector('.ho__rings'), box = root.querySelector('.ho__nodes');
   if (!D || !rings || !box) return;
   var R = 36, R0 = 15.5, R1 = 6.2, ns = 'http://www.w3.org/2000/svg', nodes = [], flows = [];
-  // 八個領域沿圈依色相漸變，每個領域有自己的醒目色
-  var COLORS = { id: '#60a5fa', net: '#a78bfa', mail: '#e879f9', app: '#fb7185', ot: '#fb923c', pqc: '#facc15', ai: '#4ade80', soc: '#22d3ee' };
+  // 八個領域沿圈依色相漸變，每個領域有自己的醒目色（取自 kit 色票）
+  var COLORS = { id: '#7997e1', net: '#bd95e3', mail: 'var(--chart-3)', app: 'var(--chart-5)', ot: 'var(--chart-7)', pqc: 'var(--secondary-400)', ai: 'var(--chart-12)', soc: 'var(--chart-13)' };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   D.domains.forEach(function (d, i) {
     var a = -Math.PI / 2 + i * 2 * Math.PI / D.domains.length, x = 50 + R * Math.cos(a), y = 50 + R * Math.sin(a);

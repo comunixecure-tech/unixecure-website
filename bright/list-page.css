@@ -25,7 +25,7 @@
 .filter-bar__select:focus{border-color:var(--text-link);box-shadow:0 0 0 4px rgba(60,73,186,.12)}
 .filter-bar__select-icon{position:absolute;right:12px;pointer-events:none;color:var(--site-text-muted);font-size:12px}
 .filter-bar__count{font-size:14px;color:var(--text-disable);white-space:nowrap;display:block;text-align:right;margin-top:8px}
-[data-theme="dark"] .filter-bar__select{background:#1a1d2e;color:#c3c5d4;border-color:#2d3052}
+[data-theme="dark"] .filter-bar__select{background:#21234a;color:#cccccc;border-color:#21234a}
 [data-theme="dark"] .filter-bar__select-icon{color:rgba(255,255,255,.4)}
 
 /* ── 客製化下拉選單（漸進增強，見 custom-select.js）── */
@@ -42,10 +42,10 @@
 .cselect-option{padding:12px 12px;border-radius:4px;font-size:14px;color:var(--text-color);cursor:pointer;white-space:nowrap}
 .cselect-option:hover{background:var(--site-bg-alt)}
 .cselect-option.is-selected{color:var(--text-link);font-weight:600;background:rgba(60,73,186,.08)}
-[data-theme="dark"] .cselect-trigger{background:#1a1d2e;color:#c3c5d4;border-color:#2d3052}
-[data-theme="dark"] .cselect-menu{background:#1a1d2e;border-color:#2d3052}
-[data-theme="dark"] .cselect-option{color:#c3c5d4}
-[data-theme="dark"] .cselect-option:hover{background:#232748}
+[data-theme="dark"] .cselect-trigger{background:#21234a;color:#cccccc;border-color:#21234a}
+[data-theme="dark"] .cselect-menu{background:#21234a;border-color:#21234a}
+[data-theme="dark"] .cselect-option{color:#cccccc}
+[data-theme="dark"] .cselect-option:hover{background:#21234a}
 [data-theme="dark"] .cselect-option.is-selected{background:rgba(107,124,255,.16)}
 
 /* ── Hero variant: title+count row, full-width sub, filters inside hero ── */
