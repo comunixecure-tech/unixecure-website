@@ -82,13 +82,13 @@ function bootProduct(draft) {
 
   function itemUrl(it) { return 'product.html?id=' + encodeURIComponent(p.id) + (it ? '&item=' + encodeURIComponent(it.id) : ''); }
   function itemCard(it) {
-    return '<a class="bp-card card-hover" data-item="' + esc(it.id) + '" data-group="' + esc(it.group || '') + '" href="' + itemUrl(it) + '">' +
+    return '<a class="bp-card card-hover" data-item="' + esc(it.id) + '" href="' + itemUrl(it) + '">' +
       '<span class="bp-card__brand">' + esc(p.name.toUpperCase()) + '</span><h3 class="bp-card__name">' + esc(it.name) + '<br />' + esc(it.sub) + '</h3>' +
-      '<div class="bp-card__foot"><span class="bp-card__tag">' + esc(it.tag) + '</span><i class="fa-solid fa-arrow-right bp-card__arrow"></i></div></a>';
+      '<div class="bp-card__foot"><i class="fa-solid fa-arrow-right bp-card__arrow"></i></div></a>';
   }
   function groupTabs() {
+    return '';
     var gs = p.itemGroups || [];
-    if (gs.length < 2) return '';
     return '<div class="cat-chips" id="itemGroups" style="margin-bottom:24px"><button type="button" class="cat-chip is-on" data-g="">全部<span class="cat-chip__n">' + items.length + '</span></button>' +
       gs.map(function (g) {
         var n = items.filter(function (it) { return it.group === g.key; }).length;
@@ -99,8 +99,8 @@ function bootProduct(draft) {
     return '<h2 class="cat-sec__title">' + esc(p.name) + ' 旗下產品</h2>' + groupTabs() + '<div class="bp-grid" id="itemGrid">' + items.map(itemCard).join('') + '</div>';
   }
   function itemPanel(it) {
-    var d = it.detail, html = '<div class="it-head"><span class="it-head__badge">' + esc(d && d.badge || it.tag) + '</span>' +
-      '<h2 class="it-head__name">' + esc(it.name) + ' － ' + esc(it.sub) + '</h2>' + (d && d.lede ? '<p class="it-head__lede">' + esc(d.lede) + '</p>' : '') + '</div>';
+    var d = it.detail, html = '<div class="it-head">' +
+      '<h2 class="it-head__name" style="margin-top:0">' + esc(it.name) + ' － ' + esc(it.sub) + '</h2>' + (d && d.lede ? '<p class="it-head__lede">' + esc(d.lede) + '</p>' : '') + '</div>';
     if (!d) return html + '<p class="it-soon">完整介紹準備中，想先了解可以直接<a href="contact.html">聯絡我們</a></p>' + otherItems(it);
     return html +
       '<h3 class="pd-h3">產品簡介</h3><div class="pd-desc">' + UXMD.render(d.intro) + '</div>' +
@@ -116,7 +116,7 @@ function bootProduct(draft) {
     if (!rest.length) return '';
     return '<div class="it-more"><h3 class="it-more__title">' + esc(p.name) + ' 其他產品</h3><div class="it-more__row">' +
       rest.map(function (x) {
-        return '<a class="it-more__card" data-item="' + esc(x.id) + '" href="' + itemUrl(x) + '"><span class="it-head__badge">' + esc(x.tag) + '</span><b>' + esc(x.name) + '</b></a>';
+        return '<a class="it-more__card" data-item="' + esc(x.id) + '" href="' + itemUrl(x) + '"><b>' + esc(x.name) + '</b></a>';
       }).join('') + '</div></div>';
   }
   var itemsBlock = items.length ?
@@ -281,14 +281,12 @@ if (window.UX_IS_PREVIEW) window.addEventListener('message', function (e) {
   var start = '';
   if (m.item) {
     var d = m.item, items = (p.items || []).slice(), id = d.id || 'draft-item';
-    var o = { id: id, name: d.name || '（尚未輸入產品名稱）', sub: d.sub || '', group: d.group || '', tag: d.tag || d.group || '' };
-    if (d.intro) o.detail = { badge: o.tag, lede: d.lede || '', intro: d.intro, featuresLead: d.featuresLead || '', features: d.features || [], storyHtml: d.storyHtml || '' };
+    var o = { id: id, name: d.name || '（尚未輸入產品名稱）', sub: d.sub || ''};
+    if (d.intro) o.detail = { lede: d.lede || '', intro: d.intro, featuresLead: d.featuresLead || '', features: d.features || [], storyHtml: d.storyHtml || '' };
     var at = items.findIndex(function (x) { return x.id === id; });
     if (at < 0) items.push(o); else items[at] = o;
     p.items = items;
-    var gs = [], seen = {};
-    items.forEach(function (x) { if (x.group && !seen[x.group]) { seen[x.group] = 1; gs.push({ key: x.group, name: x.group }); } });
-    p.itemGroups = gs; start = id;
+    start = id;
   }
   bootProduct({ product: p, startItem: start });
 });

@@ -244,11 +244,10 @@ const AGENCY_ITEMS_KEY = 'ux_admin_agency_items_v1';
 function agencyItemsSeed() {
   const out = [];
   getCatalogProducts().filter(p => p.cat === 'agency').forEach(p => {
-    const groups = {}; (p.itemGroups || []).forEach(g => { groups[g.key] = g.name; });
     (p.items || []).forEach(it => {
       const d = it.detail || {};
       out.push({
-        id: it.id, brand: p.id, name: it.name, sub: it.sub || '', group: groups[it.group] || it.group || '', tag: '',
+        id: it.id, brand: p.id, name: it.name, sub: it.sub || '', tag: '',
         lede: d.lede || '', intro: d.intro || '', featuresLead: d.featuresLead || '', features: d.features || [],
         storyHtml: d.storyHtml || '', langs: ['zh'], status: 'published',
         createdAt: '2026-11-01T09:00', updatedAt: '2026-11-01T09:00',
@@ -272,7 +271,7 @@ function initAgencyItemList() {
   const $ = id => document.getElementById(id);
   const brands = loadAgency().filter(b => !b.trashed);
   $('brandSel').innerHTML = '<option value="">全部品牌</option>' + brands.map(b => `<option value="${escapeHtml(b.id)}"${b.id === brand ? ' selected' : ''}>${escapeHtml(b.title)}</option>`).join('');
-  const hay = d => [d.name, d.sub, d.group, d.lede, d.intro, brandName(d.brand)].join(' ').toLowerCase();
+  const hay = d => [d.name, d.sub, d.lede, d.intro, brandName(d.brand)].join(' ').toLowerCase();
 
   function render() {
     const all = loadAgencyItems();
@@ -283,7 +282,7 @@ function initAgencyItemList() {
     $('dragHint').hidden = true;
     const head = tab === 'trash'
       ? '<th>產品名稱</th><th style="width:160px">品牌</th><th style="width:150px">刪除時間</th><th class="col-actions sticky-r" style="width:140px">操作</th>'
-      : '<th style="width:40px" aria-label="拖曳排序"></th><th class="num-col" style="width:64px">順序</th><th style="width:200px">產品名稱</th><th style="width:140px">品牌</th><th>一句話說明</th><th style="width:120px">分類</th><th style="width:96px">完整介紹</th><th style="width:96px">語系</th><th style="width:96px">狀態</th><th class="col-actions sticky-r" style="width:136px">操作</th>';
+      : '<th style="width:40px" aria-label="拖曳排序"></th><th class="num-col" style="width:64px">順序</th><th style="width:200px">產品名稱</th><th style="width:140px">品牌</th><th>一句話說明</th><th style="width:96px">完整介紹</th><th style="width:96px">語系</th><th style="width:96px">狀態</th><th class="col-actions sticky-r" style="width:136px">操作</th>';
     $('table').querySelector('thead').innerHTML = `<tr>${head}</tr>`;
     $('table').querySelector('tbody').innerHTML = rows.length ? rows.map(d => {
       if (tab === 'trash') return `<tr><td><span class="cell-title">${escapeHtml(d.name)}</span></td><td>${escapeHtml(brandName(d.brand))}</td><td>${escapeHtml(listDate((d.trashedAt || '').slice(0, 16)))}</td>
@@ -295,13 +294,12 @@ function initAgencyItemList() {
         <td><span class="cell-title">${escapeHtml(d.name)}</span></td>
         <td>${escapeHtml(brandName(d.brand))}</td>
         <td>${d.sub ? escapeHtml(d.sub) : LIST_DASH}</td>
-        <td>${d.group ? escapeHtml(d.group) : LIST_DASH}</td>
         <td>${d.intro ? '<span class="tag tag-sm tag-green">已填</span>' : '<span class="tag tag-sm tag-gray">準備中</span>'}</td>
         <td>${cellTags(langStateChipsHtml(d))}</td>
         <td>${statusTagHtml(d.status === 'draft' ? 'draft' : 'published')}</td>
         <td class="col-actions sticky-r"><div class="row-actions"><a class="row-action action" href="agency-item-editor.html?id=${encodeURIComponent(d.id)}">編輯</a><a class="row-action action" href="agency-item-editor.html?copy=${encodeURIComponent(d.id)}">複製</a><span class="row-action danger" data-act="trash" data-id="${d.id}">刪除</span></div></td>
       </tr>`;
-    }).join('') : `<tr><td colspan="10" class="empty-state">${tab === 'trash' && !pool.length ? '垃圾桶是空的' : '找不到符合的代理產品'}</td></tr>`;
+    }).join('') : `<tr><td colspan="9" class="empty-state">${tab === 'trash' && !pool.length ? '垃圾桶是空的' : '找不到符合的代理產品'}</td></tr>`;
     $('addBtn').href = 'agency-item-editor.html' + (brand ? '?brand=' + encodeURIComponent(brand) : '');
   }
 
@@ -361,10 +359,7 @@ function initAgencyItemEditor() {
   const brands = loadAgency().filter(b => !b.trashed);
   const curBrand = src ? src.brand : (qs.get('brand') || '');
   $('f_brand').innerHTML = '<option value="">選擇品牌</option>' + brands.map(b => `<option value="${escapeHtml(b.id)}"${b.id === curBrand ? ' selected' : ''}>${escapeHtml(b.title)}</option>`).join('');
-  const GROUPS = ['行動安全管理', '社群威脅惡意攻擊', '核心資料安全', '網路傳遞安全', '終端資料安全', '雲端虛擬安全', 'Cybersecurity+ 護雲'];
   const INTRO_SOON = '完整介紹準備中';
-  const curGroup = src ? (src.group || '') : '';
-  $('f_group').innerHTML = '<option value="">選擇分類</option>' + GROUPS.concat(curGroup && !GROUPS.includes(curGroup) ? [curGroup] : []).map(g => `<option${g === curGroup ? ' selected' : ''}>${escapeHtml(g)}</option>`).join('');
   const introRich = mountRichText('f_intro', { minHeight: 140 });
   const ledeEl = $('f_lede'), flEl = $('f_featuresLead'), featEl = $('f_features');
   const isSoon = () => { const v = $('f_intro').value.trim(); return !v || v === INTRO_SOON; };
@@ -375,13 +370,13 @@ function initAgencyItemEditor() {
   if (existing) {
     document.title = 'uniXecure 後台｜編輯代理產品';
     $('formTitle').textContent = '編輯代理產品';
-    ['name', 'sub', 'group', 'lede', 'intro', 'featuresLead', 'seoTitle', 'seoDesc'].forEach(k => { $('f_' + k).value = existing[k] || ''; });
+    ['name', 'sub', 'lede', 'intro', 'featuresLead', 'seoTitle', 'seoDesc'].forEach(k => { $('f_' + k).value = existing[k] || ''; });
     $('f_features').value = (existing.features || []).map(f => f.title + '｜' + f.desc).join('\n');
     $('storyNote').hidden = !existing.storyHtml;
     if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}`;
   }
   if (copySrc) {
-    ['name', 'sub', 'group', 'lede', 'intro', 'featuresLead', 'seoTitle', 'seoDesc'].forEach(k => { $('f_' + k).value = copySrc[k] || ''; });
+    ['name', 'sub', 'lede', 'intro', 'featuresLead', 'seoTitle', 'seoDesc'].forEach(k => { $('f_' + k).value = copySrc[k] || ''; });
     $('f_features').value = (copySrc.features || []).map(f => f.title + '｜' + f.desc).join('\n');
     $('metaHint').textContent = '這是複製出來的內容，儲存後才會新增，請記得改掉產品名稱';
   }
@@ -393,14 +388,14 @@ function initAgencyItemEditor() {
     existing, copy: existing ? null : src,
     fields: [{ id: 'f_name', path: 'name' }, { id: 'f_sub', path: 'sub' }, { id: 'f_lede', path: 'lede', derived: true }, { id: 'f_intro', path: 'intro', derived: true },
       { id: 'f_featuresLead', path: 'featuresLead', derived: true }, { id: 'f_seoTitle', path: 'seoTitle' }, { id: 'f_seoDesc', path: 'seoDesc' }, { id: 'f_features', path: 'features', derived: true }],
-    hide: ['f_brand', 'f_group'], onSwitch: () => renderPreview(),
+    hide: ['f_brand'], onSwitch: () => renderPreview(),
   });
   function currentData() {
     const features = $('f_features').value.split('\n').map(x => x.trim()).filter(Boolean).map(line => {
       const i = line.indexOf('｜'); return i < 0 ? { title: line, desc: '' } : { title: line.slice(0, i).trim(), desc: line.slice(i + 1).trim() };
     });
     const d = { ...(src || {}), brand: $('f_brand').value, features };
-    ['name', 'sub', 'group', 'lede', 'intro', 'featuresLead', 'seoTitle', 'seoDesc'].forEach(k => { d[k] = $('f_' + k).value.trim(); });
+    ['name', 'sub', 'lede', 'intro', 'featuresLead', 'seoTitle', 'seoDesc'].forEach(k => { d[k] = $('f_' + k).value.trim(); });
     /* 簡介維持預設文字或沒填：視為還沒有完整介紹，導言和核心功能一起清空 */
     if (isSoon()) { d.intro = ''; d.lede = ''; d.featuresLead = ''; d.features = []; }
     return d;
@@ -409,7 +404,7 @@ function initAgencyItemEditor() {
   function renderPreview() {
     const d = currentData();
     if (!d.brand) { articleFrame.post({ type: 'ux-product-draft', baseId: '', product: { id: 'draft', cat: 'agency', name: '品牌名稱', sub: '請先在左側選擇品牌，預覽才會帶入品牌樣式', tag: '品牌主視覺標語', desc: '品牌介紹會顯示在這裡', caps: ['範例特色一', '範例特色二', '範例特色三'], links: [] } }); return; }
-    articleFrame.post({ type: 'ux-product-draft', baseId: d.brand, item: { id: d.id, name: d.name, sub: d.sub, group: d.group, tag: d.group, lede: d.lede, intro: d.intro, featuresLead: d.featuresLead, features: d.features, storyHtml: d.storyHtml } });
+    articleFrame.post({ type: 'ux-product-draft', baseId: d.brand, item: { id: d.id, name: d.name, sub: d.sub, lede: d.lede, intro: d.intro, featuresLead: d.featuresLead, features: d.features, storyHtml: d.storyHtml } });
   }
   document.querySelector('form').addEventListener('input', renderPreview);
   document.querySelector('form').addEventListener('change', renderPreview);
