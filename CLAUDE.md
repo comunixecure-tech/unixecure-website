@@ -2,7 +2,7 @@
 
 ## 產品清單（uniXecure 自研產品）
 
-僅以下 4 款為現行自研產品。**不要再提及 SIVAS、SOC 等其他舊產品名稱。**SESC 例外：產品總覽與首頁產品卡保留（2026-12-08 拍板），但不列入上表的自研產品；服務類的「SOC／MSSP 資安監控託管服務」是現行服務名稱，不算舊產品代號（2026-12-08）
+僅以下 5 款為現行自研產品（Q-Atlas 於 2026-12-14 加入）。**不要再提及 SIVAS、SOC 等其他舊產品名稱。**SESC 例外：產品總覽與首頁產品卡保留（2026-12-08 拍板），但不列入上表的自研產品；服務類的「SOC／MSSP 資安監控託管服務」是現行服務名稱，不算舊產品代號（2026-12-08）
 
 | 代號  | 中文名稱             | 英文全名                                                       | Logo 檔                           |
 | ----- | -------------------- | -------------------------------------------------------------- | --------------------------------- |
@@ -10,6 +10,7 @@
 | HEIS  | 資安意識人因分析系統 | Human Error Insight System                                     | `assets/products/HEIS.svg`        |
 | SRMAS | 系統資源監控暨告警系統 | Smart Resource Monitoring and Alerting System                  | `assets/products/SRMAS.svg`       |
 | LUCAS | 跡證保存系統         | Log Unified Central Analysis System                            | `assets/products/LUCAS.svg`       |
+| Q-Atlas | 量子韌性密碼資產盤點治理平台 | Quantum-Resilient Crypto Inventory & Governance | `assets/catalog/logos/qatlas.png`（深色底用 `logos-dark/`） |
 
 ### 使用規則
 - 在卡片 / 主視覺等版面，產品識別優先使用 logo（`assets/products/<CODE>.svg`），不要再用純文字代號。
