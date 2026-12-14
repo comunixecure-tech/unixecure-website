@@ -219,13 +219,16 @@ function bootProduct(draft) {
     clearTimeout(slideTimer);
     var bar = document.createElement('span');
     bar.className = 'pt-bar';
+    /* 先量好位置、設好起點樣式，最後才放進頁面，動畫才會從前一個頁籤起跑 */
+    var fw = from.offsetWidth, fl = from.offsetLeft, tw = to.offsetWidth, tl = to.offsetLeft;
+    bar.style.width = fw + 'px';
+    bar.style.transform = 'translateX(' + fl + 'px)';
     links.appendChild(bar);
     tabsNav.classList.add('is-sliding');
-    bar.style.width = from.offsetWidth + 'px';
-    bar.style.transform = 'translateX(' + from.offsetLeft + 'px)';
+    bar.getBoundingClientRect(); /* 先算出起點樣式，動畫才不會從最左邊起跑 */
     setTimeout(function () {
-      bar.style.width = to.offsetWidth + 'px';
-      bar.style.transform = 'translateX(' + to.offsetLeft + 'px)';
+      bar.style.width = tw + 'px';
+      bar.style.transform = 'translateX(' + tl + 'px)';
     }, delay || 30);
     slideTimer = setTimeout(function () { tabsNav.classList.remove('is-sliding'); bar.remove(); }, (delay || 30) + 1000);
   }
