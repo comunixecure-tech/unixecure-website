@@ -37,6 +37,7 @@
 - 字體用 kit 的系統字 `var(--font-family)`（PingFang TC），不再載入台北黑體
 - 允許值：字級 12／14／16／20／24／30／36／50、字重 400／600、圓角 2／4／8／999px、陰影 `--shadow-normal`／`--shadow-nav`／`--site-shadow-hover`、間距 0／1／2／4／8／12／16／24／32／48／64／96
 - 改完跑 `node tools/check-tokens.mjs`，有不符合的值會列出來；真的要例外就在那一行加 `/* token-ok */`
+- 後台頁面（`admin/`）的樣式讀 repo 內的固定版本：`ds/tokens.css` 與 `admin/vendor/`（kit.css、kit.js、shell.js），不再讀產品 Demo 站。kit 更新時跑 `bash tools/sync-kit-tokens.sh` 與 `bash tools/sync-kit-admin.sh` 同步，不要直接改 `admin/vendor/`
 - 舊變數 `--b-*`、`--ux-*` 已停用；舊樣式檔 `ds/colors_and_type.css` 與台北黑體字型檔（41 MB）已於 2026-12-11 刪除，後台編輯頁改用 kit
 - 顏色：文字、底色、框線用 kit 語意變數或 `--site-*`；插圖、裝飾要固定色時只能寫 kit 色票裡的色碼（kit 的 primary、gray、狀態色變數在深色模式會換色，插圖不要用），kit 找不到相近色的用 `--site-art-*`（12/11 已把插圖色碼全部吸到 kit 最近的顏色）。inline SVG 的 `stop-color` 等屬性不能用變數，保留色碼
 - 半透明色只留白、黑的 rgba，其他寫 `color-mix(in srgb, kit 色碼 N%, transparent)`；行高用 1／1.3／1.5／1.75 或 kit 字級的行高（18／24／28／32／36／40／48／70px）；字距一律不設（0）（12/11 已全部收斂）
