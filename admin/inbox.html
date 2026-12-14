@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>uniXecure 後台｜表單收件匣</title>
+<link rel="stylesheet" href="../ds/tokens.css" />
+<link rel="stylesheet" href="vendor/kit.css" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+</head>
+<body data-page="inbox">
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row"><h1>表單收件匣</h1></div>
+      <p class="page-desc">官網「聯絡我們」表單送出的諮詢，由業務或行銷追蹤處理狀態。<strong>目前是示意畫面</strong>，資料為假資料，表單還沒接後端</p>
+    </div>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="input input-sm toolbar-search"><input type="text" placeholder="關鍵字" aria-label="關鍵字" id="kw" /><i class="fa-solid fa-magnifying-glass"></i></div>
+        <div class="view-toggle multi-select" id="stFilter" role="group" aria-label="處理狀態">
+          <button type="button" class="btn btn-sm btn-secondary" data-view data-st="new">未處理</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-view data-st="doing">處理中</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-view data-st="done">已結案</button>
+        </div>
+        <span class="count-note" id="count"></span>
+      </div>
+      <div class="toolbar-actions"><button class="btn btn-secondary btn-sm" type="button" title="匯出 Excel" aria-label="匯出 Excel"><i class="fa-solid fa-download"></i></button></div>
+    </div>
+    <div class="table cols-fixed" id="table"><table>
+      <colgroup><col style="width:152px"><col style="width:200px"><col style="width:120px"><col style="width:220px"><col><col style="width:96px"><col style="width:152px"></colgroup>
+      <thead><tr><th>收件時間</th><th>公司</th><th>聯絡人</th><th>Email</th><th>諮詢項目</th><th>狀態</th><th class="col-actions sticky-r">操作</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+</main>
+
+<div class="overlay" id="detailOverlay">
+  <div class="drawer" role="dialog" aria-modal="true">
+    <div class="drawer-header"><span id="dTitle"></span><button class="close" data-close aria-label="關閉"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="drawer-body"><dl class="def-list" id="dBody"></dl></div>
+    <div class="drawer-footer"><div class="footer-right"><button class="btn btn-secondary" data-close type="button">關閉</button></div></div>
+  </div>
+</div>
+
+<div class="overlay" id="stOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">變更處理狀態</div>
+    <div class="modal-body">
+      <div class="choice-group" id="stChoice">
+        <label class="radio-row"><input type="radio" name="st" value="new" />未處理</label>
+        <label class="radio-row"><input type="radio" name="st" value="doing" />處理中</label>
+        <label class="radio-row"><input type="radio" name="st" value="done" />已結案</label>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" data-close type="button">取消</button><button class="btn btn-primary" id="stSave" type="button">儲存</button></div>
+  </div>
+</div>
+
+<script src="shell-config.js"></script>
+<script src="vendor/shell.js"></script>
+<script src="vendor/kit.js"></script>
+<script src="app.js"></script>
+<script>
+const TOPIC = { price: '詢問產品價格', info: '了解產品資訊', event: '索取相關活動', poc: '預約 POC', other: '其他' };
+const ST = { new: ['未處理', 'warning'], doing: ['處理中', 'info'], done: ['已結案', 'success'] };
+const KEY = 'ux_admin_inbox_demo_v1';
+const SEED = [
+  { id: 1, at: '2026-12-12 16:20', company: '範例科技股份有限公司', name: '王小明', dept: '資訊部', title: '資安主管', phone: '02-0000-0001', email: 'demo1@example.com', topics: ['price', 'poc'], message: '想了解 RAVEN 的授權方式，並預約下週的 POC 展示', st: 'new' },
+  { id: 2, at: '2026-12-12 10:05', company: '星河市政府', name: '林小華', dept: '資訊室', title: '承辦人', phone: '02-0000-0002', email: 'demo2@example.com', topics: ['info'], message: '', st: 'doing' },
+  { id: 3, at: '2026-12-11 14:48', company: '示範金融服務公司', name: '陳大文', dept: '風險管理部', title: '經理', phone: '02-0000-0003', email: 'demo3@example.com', topics: ['info', 'event'], message: '請寄送資安意識人因分析系統的簡介與近期活動資訊', st: 'done' },
+  { id: 4, at: '2026-12-10 09:30', company: '樣本製造股份有限公司', name: '張小美', dept: '資訊部', title: '工程師', phone: '', email: 'demo4@example.com', topics: ['other'], message: '想詢問工控環境的監控方案', st: 'new' },
+];
+let data = JSON.parse(localStorage.getItem(KEY) || 'null') || SEED;
+const $ = id => document.getElementById(id);
+const sel = new Set();
+function tagSt(k) { return `<span class="tag tag-gray">${ST[k][0]}<span class="tag-dot ${ST[k][1]}"></span></span>`; }
+function render() {
+  const q = $('kw').value.trim().toLowerCase();
+  const list = data.filter(d => (!sel.size || sel.has(d.st)) && (!q || [d.company, d.name, d.email, d.message].join(' ').toLowerCase().includes(q)));
+  $('count').textContent = '共 ' + list.length + ' 筆';
+  $('rows').innerHTML = list.length ? list.map(d => `<tr>
+    <td>${d.at}</td><td><span class="cell-title">${escapeHtml(d.company)}</span></td><td>${escapeHtml(d.name)}</td><td>${escapeHtml(d.email)}</td>
+    <td>${d.topics.map(t => `<span class="tag tag-sm tag-gray">${TOPIC[t]}</span>`).join(' ')}</td><td>${tagSt(d.st)}</td>
+    <td class="col-actions sticky-r"><div class="row-actions"><span class="row-action detail" data-act="view" data-id="${d.id}">詳細資訊</span><span class="row-action action" data-act="status" data-id="${d.id}">變更狀態</span></div></td></tr>`).join('')
+    : '<tr><td colspan="7" class="empty-state">找不到符合的收件</td></tr>';
+}
+let cur = null;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  cur = data.find(d => d.id === +b.dataset.id); if (!cur) return;
+  if (b.dataset.act === 'view') {
+    $('dTitle').textContent = cur.company;
+    const row = (k, v) => `<dt>${k}</dt><dd>${v ? escapeHtml(v) : '—'}</dd>`;
+    $('dBody').innerHTML = row('收件時間', cur.at) + row('聯絡人', cur.name) + row('部門', cur.dept) + row('職稱', cur.title) + row('電話', cur.phone) + row('Email', cur.email)
+      + `<dt>諮詢項目</dt><dd>${cur.topics.map(t => TOPIC[t]).join('、')}</dd>` + row('其他諮詢項目', cur.message) + `<dt>處理狀態</dt><dd>${tagSt(cur.st)}</dd>`;
+  } else {
+    document.querySelector(`#stChoice input[value="${cur.st}"]`).checked = true;
+    document.getElementById('stOverlay').classList.add('open');
+  }
+  if (b.dataset.act === 'view') openDrawer();
+});
+function openDrawer() { const ov = $('detailOverlay'); ov.classList.add('open'); requestAnimationFrame(() => ov.querySelector('.drawer').classList.add('open')); }
+$('stSave').addEventListener('click', () => {
+  cur.st = document.querySelector('#stChoice input:checked').value;
+  localStorage.setItem(KEY, JSON.stringify(data)); $('stOverlay').classList.remove('open'); render();
+});
+$('kw').addEventListener('input', render);
+document.addEventListener('click', e => { const b = e.target.closest('#stFilter [data-st]'); if (!b) return; sel.clear(); $('stFilter').querySelectorAll('.btn-primary').forEach(x => sel.add(x.dataset.st)); render(); }, true);
+render();
+</script>
+</body>
+</html>

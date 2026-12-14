@@ -122,7 +122,7 @@
       </div>
       <div class="footer__base">
         <span>智慧資安科技股份有限公司 © 2026 · 統一編號 90254779 · 版權所有</span>
-        <span><a href="#">著作權及隱私權聲明</a></span>
+        <span><a href="privacy.html">著作權及隱私權聲明</a></span>
       </div>
     </div>
   </footer>`;

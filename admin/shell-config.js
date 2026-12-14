@@ -9,6 +9,7 @@
     { icon: 'fa-arrow-up-right-from-square', label: '回官網', href: '../index.html' },
     { icon: 'fa-house', label: '總覽', page: 'home', href: 'index.html' },
     { icon: 'fa-images', label: '媒體庫', page: 'library', href: 'library.html' },
+    { icon: 'fa-inbox', label: '表單收件匣', page: 'inbox', href: 'inbox.html' },
     { icon: 'fa-magnifying-glass-chart', label: '頁面 SEO', page: 'seo', href: 'seo.html' },
     { icon: 'fa-display', label: '首頁', chevron: 'up' },
     { child: true, label: '首頁輪播', page: 'slides', href: 'slides.html' },
