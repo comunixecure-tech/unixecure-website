@@ -1,13 +1,24 @@
 /* 首頁輪播：底色預設、種子資料、前台輪播。後台（admin/slides.html）也讀這支檔案的 THEMES 和 SEED。
    資料存在 localStorage（ux_admin_slides_v1），Demo 階段只有同一個瀏覽器看得到後台改的內容。
-   底色是暫定的示意，之後換成設計定稿的底色，只要改 THEMES。 */
+   底色主題集中在 THEMES，只用 kit 色票。 */
 (function () {
   var KEY = 'ux_admin_slides_v1';
+  /* 底色主題：只用 kit 色票的固定色碼（輪播永遠是深底白字，不吃深淺色模式的變數）。
+     結構一致：右上主光暈、左下副光暈、左中點綴光暈，底層是 kit 深色到近黑的漸層。 */
+  function glow(c, pct) { return 'color-mix(in srgb, ' + c + ' ' + pct + '%, transparent)'; }
+  function theme(name, base, main, sub, accent) {
+    return { name: name, bg:
+      'radial-gradient(ellipse 52% 72% at 80% 22%, ' + glow(main, 56) + ', transparent 64%), ' +
+      'radial-gradient(ellipse 42% 58% at 4% 92%, ' + glow(sub, 36) + ', transparent 64%), ' +
+      'radial-gradient(ellipse 38% 52% at 20% 58%, ' + glow(accent, 22) + ', transparent 66%), ' +
+      'radial-gradient(130% 110% at 72% 12%, ' + base + ' 0%, color-mix(in srgb, ' + base + ' 40%, #0d0d0d) 52%, #0d0d0d 100%)' };
+  }
   var THEMES = {
-    aurora: { name: '靛藍極光', bg: 'radial-gradient(ellipse 52% 72% at 80% 22%, rgba(68,83,216,.60), transparent 64%), radial-gradient(ellipse 42% 58% at 4% 92%, rgba(245,183,49,.34), transparent 64%), radial-gradient(ellipse 38% 52% at 20% 58%, rgba(219,72,137,.24), transparent 66%), radial-gradient(130% 110% at 72% 12%, #262e74 0%, #161a3a 46%, #0a0d20 100%)' }, /* token-ok：暫定底色主題，等 Aimi 設計 */
-    ocean: { name: '深海藍綠', bg: 'radial-gradient(ellipse 52% 72% at 82% 24%, rgba(20,184,196,.48), transparent 64%), radial-gradient(ellipse 40% 56% at 6% 90%, rgba(60,73,186,.40), transparent 64%), radial-gradient(130% 110% at 72% 12%, #0f3a52 0%, #0b2236 46%, #06111e 100%)' }, /* token-ok：暫定底色主題，等 Aimi 設計 */
-    violet: { name: '紫晶光暈', bg: 'radial-gradient(ellipse 52% 72% at 80% 20%, rgba(168,85,247,.48), transparent 64%), radial-gradient(ellipse 40% 56% at 6% 92%, rgba(236,72,153,.30), transparent 64%), radial-gradient(130% 110% at 72% 12%, #3a1f6e 0%, #1e1240 46%, #0c0820 100%)' }, /* token-ok：暫定底色主題，等 Aimi 設計 */
-    ember: { name: '暗夜琥珀', bg: 'radial-gradient(ellipse 52% 72% at 82% 22%, rgba(245,158,11,.40), transparent 64%), radial-gradient(ellipse 40% 56% at 4% 90%, rgba(220,38,38,.26), transparent 64%), radial-gradient(130% 110% at 72% 12%, #3a2412 0%, #1f140c 46%, #0d0906 100%)' } /* token-ok：暫定底色主題，等 Aimi 設計 */
+    aurora: theme('靛藍極光', '#21234a', '#5a75d7', '#ffb415', '#db4889'),
+    ocean: theme('深海藍綠', '#072a78', '#54e5e9', '#3c49ba', '#2795fb'),
+    violet: theme('紫晶光暈', '#3d1657', '#8449ae', '#db4889', '#5a75d7'),
+    ember: theme('暗夜琥珀', '#461702', '#f99507', '#e1251b', '#ffb415'),
+    graphite: theme('石墨靜謐', '#333333', '#5a75d7', '#7997e1', '#a4bbec')
   };
   var SEED = [
     { id: 'brand', title: '資訊安全治理', em: '首選廠商', sub: '智慧資安科技 uniXecure，具備首屈一指國內外資安產品、身經百戰資安專家團隊、高效合規的資訊安全流程', ctaText: '聯絡我們', ctaHref: 'contact.html', theme: 'aurora', art: '', langs: ['zh'], status: 'published', startAt: '', endAt: '' },

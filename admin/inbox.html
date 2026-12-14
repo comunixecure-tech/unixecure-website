@@ -29,8 +29,7 @@
       <div class="toolbar-actions"><button class="btn btn-secondary btn-sm" type="button" title="匯出 Excel" aria-label="匯出 Excel"><i class="fa-solid fa-download"></i></button></div>
     </div>
     <div class="table cols-fixed" id="table"><table>
-      <colgroup><col style="width:152px"><col style="width:200px"><col style="width:120px"><col style="width:220px"><col><col style="width:96px"><col style="width:152px"></colgroup>
-      <thead><tr><th>收件時間</th><th>公司</th><th>聯絡人</th><th>Email</th><th>諮詢項目</th><th>狀態</th><th class="col-actions sticky-r">操作</th></tr></thead>
+      <thead><tr><th style="width:144px">收件時間</th><th style="width:200px">公司</th><th style="width:96px">聯絡人</th><th style="width:96px">狀態</th><th style="width:208px">Email</th><th>諮詢項目</th><th class="col-actions sticky-r" style="width:144px">操作</th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
   </div>
@@ -81,8 +80,8 @@ function render() {
   const list = data.filter(d => (!sel.size || sel.has(d.st)) && (!q || [d.company, d.name, d.email, d.message].join(' ').toLowerCase().includes(q)));
   $('count').textContent = '共 ' + list.length + ' 筆';
   $('rows').innerHTML = list.length ? list.map(d => `<tr>
-    <td>${d.at}</td><td><span class="cell-title">${escapeHtml(d.company)}</span></td><td>${escapeHtml(d.name)}</td><td>${escapeHtml(d.email)}</td>
-    <td>${d.topics.map(t => `<span class="tag tag-sm tag-gray">${TOPIC[t]}</span>`).join(' ')}</td><td>${tagSt(d.st)}</td>
+    <td>${d.at}</td><td><span class="cell-title">${escapeHtml(d.company)}</span></td><td>${escapeHtml(d.name)}</td><td>${tagSt(d.st)}</td><td>${escapeHtml(d.email)}</td>
+    <td>${d.topics.map(t => `<span class="tag tag-sm tag-gray">${TOPIC[t]}</span>`).join(' ')}</td>
     <td class="col-actions sticky-r"><div class="row-actions"><span class="row-action detail" data-act="view" data-id="${d.id}">詳細資訊</span><span class="row-action action" data-act="status" data-id="${d.id}">變更狀態</span></div></td></tr>`).join('')
     : '<tr><td colspan="7" class="empty-state">找不到符合的收件</td></tr>';
 }

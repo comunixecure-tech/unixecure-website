@@ -44,7 +44,7 @@
 - 動畫時間：transition 只用 `--site-dur-fast`（120ms）／`--site-dur`（200ms）／`--site-dur-slow`（400ms）／`--site-dur-reveal`（800ms，進場、輪播、進度條）；循環的裝飾動畫不限
 - 圖層：z-index 元件內部只用 -1～3，整頁層級用 `--site-z-*`（sticky 90、手機選單 99、導覽列 100、下拉 200、浮動按鈕 900、最上層 1000）
 - 尺寸、位移（寬高、top／left、translate）一律偶數，1px 細線除外
-- 首頁輪播的底色主題（home-slides.js 的 THEMES）是暫定，先標 `token-ok` 例外，等 Aimi 設計
+- 首頁輪播的底色主題（home-slides.js 的 THEMES）只用 kit 色票固定色碼，以 color-mix 組成光暈，輪播固定深底白字
 
 ## 品牌
 - 品牌名：**uniXecure**（智慧資安科技）
