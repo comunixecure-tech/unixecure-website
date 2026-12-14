@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="NIST 明定 2035 年後禁用 RSA、ECC，金融業需如期完成 PQC 遷移。Q-Atlas 整合密碼資產盤點、風險評估與治理報告，從盤點打底期持續治理至 2035，歡迎預約諮詢" />
+<title>Q-Atlas 量子韌性密碼資產盤點治理平台｜PQC 遷移</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script src="seo.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="preview-bridge.js"></script>
+<script src="https://kit.fontawesome.com/fb083deec1.js" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    try {
+      var k = 'ux-theme';
+      var saved = localStorage.getItem(k);
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="ds/tokens.css" />
+<link rel="stylesheet" href="ds/site-tokens.css" />
+<link rel="stylesheet" href="bright/bright.css" />
+<link rel="stylesheet" href="bright/sections.css" />
+<link rel="stylesheet" href="bright/back-to-top.css" />
+<link rel="stylesheet" href="bright/content-cards.css" />
+<link rel="stylesheet" href="bright/heis.css" />
+<link rel="stylesheet" href="bright/product.css?v=2" />
+<style>.prod-stats__grid[style*="--qa-num"] .prod-stat__num{font-size:50px;line-height:1.3;white-space:nowrap}</style>
+<link rel="stylesheet" href="bright/hero-art.css" />
+<link rel="stylesheet" href="bright/product-hero.css" />
+<script src="image-slot.js"></script>
+</head>
+<body data-sheet-product="Q-Atlas" style="--pa:#5a75d7;--pa2:#3c49ba;--pa-soft:#a4bbec">
+<site-nav></site-nav>
+
+<!-- ════════════ HERO ════════════ -->
+<header class="heis-hero prod-hero" id="top">
+  <div class="heis-hero__bg" aria-hidden="true">
+    <div class="heis-hero__grid"></div>
+    <div class="heis-hero__glow"></div>
+    <div class="heis-hero__glow2"></div>
+  </div>
+  <div class="heis-hero__row">
+  <div class="heis-hero__inner">
+    <div class="heis-hero__left">
+      <nav class="breadcrumb heis-hero__crumb" aria-label="麵包屑"><a href="index.html">首頁</a><span class="breadcrumb__sep">/</span><a href="products.html?scope=own">自有產品服務</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">Q-Atlas 量子韌性密碼資產盤點治理平台</span></nav>
+      <p class="heis-hero__tag">Quantum-Resilient Crypto Inventory &amp; Governance</p>
+      <h1 class="heis-hero__title">Q-Atlas<br /><em>量子韌性密碼資產盤點治理平台</em></h1>
+      <p class="heis-hero__lede">讓 PQC 遷移全面可視、精準排程、如期交付、長效治理</p>
+      <div class="heis-hero__actions">
+        <a class="heis-hero__cta" href="#contact">預約諮詢 <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="heis-hero__shot" aria-hidden="true">
+    <div class="hero-art">
+      <div class="hero-art__stage">
+        <div class="hero-art__grid"></div>
+        <div class="hero-art__glow hero-art__glow--indigo"></div>
+        <div class="hero-art__glow hero-art__glow--amber"></div>
+        <div class="hero-art__panes">
+          <div class="hero-art__pane hero-art__pane--a"></div>
+          <div class="hero-art__pane hero-art__pane--b"></div>
+          <div class="hero-art__pane hero-art__pane--c"></div>
+        </div>
+        <div class="hero-art__node hero-art__node--1"></div>
+        <div class="hero-art__node hero-art__node--2"></div>
+        <div class="hero-art__node hero-art__node--3"></div>
+        <div class="hero-art__node hero-art__node--4"></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</header>
+
+<nav class="page-tabs page-tabs--light" aria-label="頁面章節">
+  <div class="wrap">
+    <div class="page-tabs__links">
+    <a class="page-tab is-active" href="#top">產品簡介</a>
+    <a class="page-tab" href="#pains">企業挑戰</a>
+    <a class="page-tab" href="#features">核心功能</a>
+    </div>
+    <div class="page-tabs__brand"><span class="page-tabs__brand-name">Q-Atlas 量子韌性密碼資產盤點治理平台</span></div>
+  </div>
+</nav>
+
+<!-- ════════════ 產品簡介（試算表有填才顯示）════════════ -->
+<section class="page-section prod-intro" id="intro">
+  <div class="prod-intro__bg" aria-hidden="true">
+    <div class="prod-intro__glow prod-intro__glow--a"></div>
+    <div class="prod-intro__glow prod-intro__glow--b"></div>
+  </div>
+  <div class="wrap"><h2 class="prod-h2">PQC 已從技術議題走向有期限的合規工作</h2><p class="prod-section__lead">NIST IR 8547 明定 RSA、ECC 等演算法 2030 年後棄用、2035 年後禁用；金管會指引亦建議金融業於 2035 年前完成高風險系統遷移</p></div>
+</section>
+
+<!-- ════════════ 痛點 ════════════ -->
+<section class="page-section page-section--white prod-pains" id="pains">
+  <div class="wrap">
+    <h2 class="prod-h2">完成盤點，不等於完成遷移</h2>
+    <div class="prod-pains__grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-eye-slash"></i></div><h3 class="prod-pain__title">難以全面掌握</h3><p class="prod-pain__desc">密碼資產散落數百個系統，掃描結果、憑證平台與廠商資訊各自為政，難以掌握總量與盤點進度</p></div>
+      <div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-list-ol"></i></div><h3 class="prod-pain__title">缺乏排程依據</h3><p class="prod-pain__desc">預算與人力有限，各系統風險與改造難度差異極大，缺乏客觀依據決定遷移先後</p></div>
+      <div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-file-circle-check"></i></div><h3 class="prod-pain__title">進度難以交付</h3><p class="prod-pain__desc">向董事會與主管機關說明整備進度時，人工彙整耗時、口徑不一且難以稽核</p></div>
+      <div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-arrows-rotate"></i></div><h3 class="prod-pain__title">治理難以延續</h3><p class="prod-pain__desc">遷移期長達十年，系統與供應商持續變動，一次性盤點的清冊很快就會過時</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 關鍵數據 ════════════ -->
+<section class="page-section page-section--tint prod-stats">
+  <div class="wrap">
+    <h2 class="prod-h2">Q-Atlas 的三個重點</h2>
+    <div class="prod-stats__grid" style="grid-template-columns:repeat(3,1fr);--qa-num:1">
+      <div class="prod-stat reveal"><div class="prod-stat__num">多元來源</div><p class="prod-stat__label">盤點資料整合</p></div>
+      <div class="prod-stat reveal"><div class="prod-stat__num">雙軸評估</div><p class="prod-stat__label">量子風險 × 遷移難度</p></div>
+      <div class="prod-stat reveal"><div class="prod-stat__num">國際標準</div><p class="prod-stat__label">報告與 CBOM 產出</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 核心功能（沒有配圖，用橫排卡片）════════════ -->
+<section class="page-section prod-features" id="features">
+  <div class="prod-features__deco" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="prod-h2">Q-Atlas 核心功能</h2>
+    <div class="prod-features__grid">
+      <div class="prod-feat reveal"><i class="fa-solid fa-eye prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">讓密碼資產一目了然</h3><p class="prod-feat__desc">整合多元來源的盤點資料，集中納管組織內的密碼資產，隨時掌握盤點進度與完整性，與既有工具互補，建立單一可信的密碼資產清冊</p></div>
+      <div class="prod-feat reveal"><i class="fa-solid fa-ranking-star prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">讓遷移決策有所依據</h3><p class="prod-feat__desc">綜合評估量子風險與遷移難度，協助辨識需要優先處理的系統，規劃分階段的遷移步調，將有限資源投入最關鍵之處</p></div>
+      <div class="prod-feat reveal"><i class="fa-solid fa-file-lines prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">讓治理成果清楚呈現</h3><p class="prod-feat__desc">快速產出治理報告與符合國際標準的密碼物料清單（CBOM），支援管理層提報、主管機關溝通與稽核需求</p></div>
+      <div class="prod-feat reveal"><i class="fa-solid fa-rotate prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">讓治理持續跟上變化</h3><p class="prod-feat__desc">隨系統與環境變動持續更新，掌握各系統的遷移進度，讓清冊與規劃始終保持最新，陪伴企業走完長期遷移歷程</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CONTACT CTA ════════════ -->
+<site-cta title-pre="從盤點打底期起，" title-amber="持續治理至 2035" sub="掃描工具負責一次「找到」，Q-Atlas 負責持續「管好、排好、交代清楚」"></site-cta>
+
+<!-- ════════════ FOOTER ════════════ -->
+<site-footer></site-footer>
+
+<script>
+function initProductPage(){
+if(window.__productInited)return;window.__productInited=true;
+(() => {
+  const btn = document.getElementById('relatedMore');
+  const grid = document.getElementById('relatedGrid');
+  if (!btn || !grid) return;
+  const hiddenCards = [...grid.querySelectorAll('.prod-related__card.is-hidden')];
+  if (!hiddenCards.length) { btn.style.display = 'none'; return; }
+  let expanded = false;
+  btn.addEventListener('click', () => {
+    expanded = !expanded;
+    hiddenCards.forEach(c => { c.classList.toggle('is-hidden', !expanded); if (expanded) { c.style.opacity = 1; c.style.transform = 'translateY(0)'; } });
+    btn.innerHTML = expanded ? '收起 <i class="fa-solid fa-chevron-up"></i>' : '查看更多 <i class="fa-solid fa-chevron-down"></i>';
+  });
+})();
+
+(() => {
+  document.querySelectorAll('.prod-acc').forEach(acc => {
+  const items = Array.from(acc.querySelectorAll('.prod-acc__item'));
+  const wrap = acc.closest('.prod-features__split');
+  const shot = wrap && wrap.querySelector('.prod-feat-shot');
+  const img = shot && shot.querySelector('img');
+  const cap = wrap && wrap.querySelector('.prod-feat-shot__cap');
+  function activate(item) {
+    const row = item.querySelector('.prod-acc__row');
+    items.forEach(i => { i.classList.remove('is-active'); i.querySelector('.prod-acc__row').setAttribute('aria-expanded', 'false'); });
+    item.classList.add('is-active'); row.setAttribute('aria-expanded', 'true');
+    if (cap) cap.textContent = row.querySelector('.prod-acc__title').textContent;
+    const src = item.dataset.shot;
+    if (src && img && img.getAttribute('src') !== src) {
+      shot.classList.add('is-fading');
+      setTimeout(() => {
+        img.src = src;
+        img.onload = () => shot.classList.remove('is-fading');
+        if (img.complete) shot.classList.remove('is-fading');
+      }, 200);
+    }
+  }
+  items.forEach(item => {
+    const row = item.querySelector('.prod-acc__row');
+    row.addEventListener('click', () => {
+      if (!item.classList.contains('is-active')) activate(item);
+    });
+  });
+
+  const track = document.querySelector('.prod-features__pin-track');
+  if (!track) return;
+  let ticking = false;
+  function updateByScroll() {
+    ticking = false;
+    if (window.innerWidth <= 860) return;
+    const rect = track.getBoundingClientRect();
+    const total = rect.height - window.innerHeight;
+    if (total <= 0) return;
+    const scrolled = Math.min(Math.max(-rect.top, 0), total);
+    const progress = scrolled / total;
+    const idx = Math.min(items.length - 1, Math.floor(progress * items.length));
+    if (!items[idx].classList.contains('is-active')) activate(items[idx]);
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(updateByScroll); ticking = true; } }, { passive: true });
+  window.addEventListener('resize', updateByScroll);
+  updateByScroll();
+  });
+})();
+
+
+(() => {
+  const nums = document.querySelectorAll('.prod-stat__num');
+  if (!nums.length) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mainTextNode(el) { return Array.from(el.childNodes).find(n => n.nodeType === 3 && n.textContent.trim().length); }
+  function animate(el) {
+    const node = mainTextNode(el);
+    if (!node) return;
+    const raw = node.textContent.trim();
+    if (reduced) { node.textContent = raw; return; }
+    const isNumeric = /^[\d,]+(\.\d+)?$/.test(raw);
+    const start = performance.now();
+    if (isNumeric) {
+      const num = parseFloat(raw.replace(/,/g, ''));
+      const decimals = (raw.split('.')[1] || '').length;
+      const hasComma = raw.includes(',');
+      const duration = 1200;
+      (function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = num * eased;
+        let text = decimals ? val.toFixed(decimals) : Math.round(val).toString();
+        if (hasComma) text = Number(text).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+        node.textContent = text;
+        if (p < 1) requestAnimationFrame(tick); else node.textContent = raw;
+      })(start);
+    } else {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      const duration = 700;
+      (function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        let out = '';
+        for (let i = 0; i < raw.length; i++) {
+          const ch = raw[i];
+          if (ch === ' ' || ch === '/' || ch === '.') { out += ch; continue; }
+          out += (p > 0.7 && Math.random() < (p - 0.7) / 0.3) ? ch : chars[Math.floor(Math.random() * chars.length)];
+        }
+        node.textContent = out;
+        if (p < 1) requestAnimationFrame(tick); else node.textContent = raw;
+      })(start);
+    }
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { io.unobserve(entry.target); animate(entry.target); }
+    });
+  }, { threshold: 0.4 });
+  nums.forEach(el => io.observe(el));
+})();
+
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = 'translateY(0)'; } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => {
+  el.style.opacity = 0;
+  el.style.transform = 'translateY(18px)';
+  el.style.transition = 'opacity var(--site-dur-slow) var(--site-ease), transform var(--site-dur-slow) var(--site-ease)';
+  observer.observe(el);
+});
+}
+setTimeout(initProductPage,4000);
+</script>
+<site-back-to-top></site-back-to-top>
+<script src="site-chrome.js"></script>
+<script src="md-lite.js"></script>
+<script src="product-sheet.js"></script>
+<script>(function(){var nav=document.querySelector('.page-tabs');if(!nav)return;function onScroll(){nav.classList.toggle('is-stuck',nav.getBoundingClientRect().top<=72);}onScroll();window.addEventListener('scroll',onScroll,{passive:true});var tabs=document.querySelectorAll('.page-tab');tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('is-active');});t.classList.add('is-active');});});var sections=Array.from(tabs).map(function(t){return document.querySelector(t.getAttribute('href'));}).filter(Boolean);var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){tabs.forEach(function(t){t.classList.remove('is-active');});var a=document.querySelector('.page-tab[href="#'+e.target.id+'"]');if(a)a.classList.add('is-active');}});},{rootMargin:'-140px 0px -50% 0px',threshold:0});sections.forEach(function(s){io.observe(s);});})();</script>
+</body>
+</html>

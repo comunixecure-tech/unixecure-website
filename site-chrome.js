@@ -95,6 +95,7 @@
             <li><a href="heis.html">HEIS</a></li>
             <li><a href="srmas.html">SRMAS</a></li>
             <li><a href="lucas.html">LUCAS</a></li>
+            <li><a href="q-atlas.html">Q-Atlas</a></li>
             <li><a href="sesc.html">SESC</a></li>
             <li><a href="health.html">資安健診</a></li>
             <li><a href="source-code.html">原始碼檢測</a></li>
@@ -225,7 +226,7 @@
               <a class="nav__mega-item" href="srmas.html"><b>SRMAS</b><span>系統資源監控暨告警系統</span></a>
               <a class="nav__mega-item" href="lucas.html"><b>LUCAS</b><span>跡證保存系統</span></a>
               <a class="nav__mega-item" href="sesc.html"><b>SESC</b><span>次世代郵件安全雲</span></a>
-              <a class="nav__mega-item" href="product.html?id=qatlas"><b>Q-Atlas</b><span>後量子密碼遷移管理平台</span></a>
+              <a class="nav__mega-item" href="q-atlas.html"><b>Q-Atlas</b><span>量子韌性密碼資產盤點治理平台</span></a>
             </div>
           </div>
           <div class="nav__mega-group">

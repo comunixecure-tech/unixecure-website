@@ -1022,7 +1022,8 @@ window.UX_CATALOG = {
   {
    "id": "qatlas",
    "name": "Q-Atlas",
-   "sub": "後量子密碼遷移管理平台",
+   "sub": "量子韌性密碼資產盤點治理平台",
+   "href": "q-atlas.html",
    "cat": "own",
    "dom": [
     "pqc"
