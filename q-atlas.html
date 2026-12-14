@@ -31,19 +31,32 @@
 <link rel="stylesheet" href="bright/heis.css" />
 <link rel="stylesheet" href="bright/product.css?v=2" />
 <style>.prod-stats__grid[style*="--qa-num"] .prod-stat__num{font-size:50px;line-height:1.3;white-space:nowrap}</style>
-<link rel="stylesheet" href="bright/hero-art.css" />
-<link rel="stylesheet" href="bright/product-hero.css" />
 <script src="image-slot.js"></script>
 </head>
-<body data-sheet-product="Q-Atlas" style="--pa:#5a75d7;--pa2:#3c49ba;--pa-soft:#a4bbec">
+<body data-sheet-product="Q-Atlas">
 <site-nav></site-nav>
 
 <!-- ════════════ HERO ════════════ -->
-<header class="heis-hero prod-hero" id="top">
+<header class="heis-hero" id="top">
   <div class="heis-hero__bg" aria-hidden="true">
     <div class="heis-hero__grid"></div>
     <div class="heis-hero__glow"></div>
     <div class="heis-hero__glow2"></div>
+    <svg class="heis-hero__pentagons" viewBox="0 0 1440 760" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="hp-pg1" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+          <stop offset="0%" stop-color="#DB4889" />
+          <stop offset="100%" stop-color="#3C49BA" />
+        </linearGradient>
+        <linearGradient id="hp-pg2" x1="1" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+          <stop offset="0%" stop-color="#DB4889" />
+          <stop offset="100%" stop-color="#7B4FDB" />
+        </linearGradient>
+      </defs>
+      <polygon points="1200,-450 1580,-174 1435,274 965,274 820,-174" fill="url(#hp-pg1)" opacity="0.10" />
+      <polygon points="1390,310 1555,440 1490,650 1290,650 1225,440" fill="url(#hp-pg1)" opacity="0.06" />
+      <polygon points="-60,450 170,625 80,910 -220,910 -310,625" fill="url(#hp-pg2)" opacity="0.07" />
+    </svg>
   </div>
   <div class="heis-hero__row">
   <div class="heis-hero__inner">
@@ -59,44 +72,37 @@
     </div>
   </div>
   <div class="heis-hero__shot" aria-hidden="true">
-    <div class="hero-art">
-      <div class="hero-art__stage">
-        <div class="hero-art__grid"></div>
-        <div class="hero-art__glow hero-art__glow--indigo"></div>
-        <div class="hero-art__glow hero-art__glow--amber"></div>
-        <div class="hero-art__panes">
-          <div class="hero-art__pane hero-art__pane--a"></div>
-          <div class="hero-art__pane hero-art__pane--b"></div>
-          <div class="hero-art__pane hero-art__pane--c"></div>
-        </div>
-        <div class="hero-art__node hero-art__node--1"></div>
-        <div class="hero-art__node hero-art__node--2"></div>
-        <div class="hero-art__node hero-art__node--3"></div>
-        <div class="hero-art__node hero-art__node--4"></div>
+    <div class="heis-hero__device">
+      <div class="heis-hero__win">
+        <div class="heis-hero__winbar"><span class="heis-hero__dot heis-hero__dot--r"></span><span class="heis-hero__dot heis-hero__dot--y"></span><span class="heis-hero__dot heis-hero__dot--g"></span><span class="heis-hero__wintitle">Q-Atlas</span></div>
+        <div class="heis-hero__winscreen"><img src="assets/catalog/shots/pqc_map.jpg" alt="Q-Atlas 系統畫面" style="width:100%;height:100%;object-fit:cover" /></div>
       </div>
     </div>
   </div>
   </div>
 </header>
-
 <nav class="page-tabs page-tabs--light" aria-label="頁面章節">
   <div class="wrap">
     <div class="page-tabs__links">
     <a class="page-tab is-active" href="#top">產品簡介</a>
     <a class="page-tab" href="#pains">企業挑戰</a>
     <a class="page-tab" href="#features">核心功能</a>
+    <a class="page-tab" href="#related">相關資訊</a>
     </div>
     <div class="page-tabs__brand"><img class="page-tabs__brand-logo-img" src="assets/catalog/logos/qatlas.png" alt="Q-Atlas" /><span class="page-tabs__brand-name">Q-Atlas 量子韌性密碼資產盤點治理平台</span></div>
   </div>
 </nav>
 
-<!-- ════════════ 產品簡介（試算表有填才顯示）════════════ -->
+<!-- ════════════ 產品簡介 ════════════ -->
 <section class="page-section prod-intro" id="intro">
   <div class="prod-intro__bg" aria-hidden="true">
     <div class="prod-intro__glow prod-intro__glow--a"></div>
     <div class="prod-intro__glow prod-intro__glow--b"></div>
   </div>
-  <div class="wrap"><h2 class="prod-h2">PQC 已從技術議題走向有期限的合規工作</h2><p class="prod-section__lead">NIST IR 8547 明定 RSA、ECC 等演算法 2030 年後棄用、2035 年後禁用；金管會指引亦建議金融業於 2035 年前完成高風險系統遷移</p></div>
+  <div class="wrap">
+    <h2 class="prod-h2">PQC 已從技術議題走向有期限的合規工作</h2>
+    <p class="prod-section__lead">NIST IR 8547 明定 RSA、ECC 等演算法 2030 年後棄用、2035 年後禁用；金管會指引亦建議金融業於 2035 年前完成高風險系統遷移。</p>
+  </div>
 </section>
 
 <!-- ════════════ 痛點 ════════════ -->
@@ -124,17 +130,66 @@
   </div>
 </section>
 
-<!-- ════════════ 核心功能（沒有配圖，用橫排卡片）════════════ -->
-<section class="page-section prod-features" id="features">
+<!-- ════════════ 核心功能 ════════════ -->
+<section class="prod-features" id="features">
   <div class="prod-features__deco" aria-hidden="true"></div>
+  <div class="prod-features__pin-track">
+  <div class="prod-features__pin-inner">
   <div class="wrap">
     <h2 class="prod-h2">Q-Atlas 核心功能</h2>
-    <div class="prod-features__grid">
-      <div class="prod-feat reveal"><i class="fa-solid fa-eye prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">讓密碼資產一目了然</h3><p class="prod-feat__desc">整合多元來源的盤點資料，集中納管組織內的密碼資產，隨時掌握盤點進度與完整性，與既有工具互補，建立單一可信的密碼資產清冊</p></div>
-      <div class="prod-feat reveal"><i class="fa-solid fa-ranking-star prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">讓遷移決策有所依據</h3><p class="prod-feat__desc">綜合評估量子風險與遷移難度，協助辨識需要優先處理的系統，規劃分階段的遷移步調，將有限資源投入最關鍵之處</p></div>
-      <div class="prod-feat reveal"><i class="fa-solid fa-file-lines prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">讓治理成果清楚呈現</h3><p class="prod-feat__desc">快速產出治理報告與符合國際標準的密碼物料清單（CBOM），支援管理層提報、主管機關溝通與稽核需求</p></div>
-      <div class="prod-feat reveal"><i class="fa-solid fa-rotate prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">讓治理持續跟上變化</h3><p class="prod-feat__desc">隨系統與環境變動持續更新，掌握各系統的遷移進度，讓清冊與規劃始終保持最新，陪伴企業走完長期遷移歷程</p></div>
+    <p class="prod-features__lead">從盤點、排程到報告，一個平台持續管好密碼遷移</p>
+    <div class="prod-features__split">
+    <div class="prod-acc__card">
+    <div class="prod-acc">
+      <div class="prod-acc__item is-active" data-shot="assets/catalog/shots/pqc_map.jpg">
+        <button class="prod-acc__row" aria-expanded="true"><i class="fa-solid fa-eye prod-acc__icon"></i><span class="prod-acc__title">讓密碼資產一目了然</span><i class="fa-solid fa-chevron-down prod-acc__chev"></i></button>
+        <div class="prod-acc__panel"><p class="prod-acc__desc">整合多元來源的盤點資料，集中納管組織內的密碼資產，隨時掌握盤點進度與完整性。與既有工具互補，建立單一可信的密碼資產清冊。</p></div>
+      </div>
+      <div class="prod-acc__item" data-shot="assets/catalog/shots/pqc_map.jpg">
+        <button class="prod-acc__row" aria-expanded="false"><i class="fa-solid fa-ranking-star prod-acc__icon"></i><span class="prod-acc__title">讓遷移決策有所依據</span><i class="fa-solid fa-chevron-down prod-acc__chev"></i></button>
+        <div class="prod-acc__panel"><p class="prod-acc__desc">綜合評估量子風險與遷移難度，協助辨識需要優先處理的系統，規劃分階段的遷移步調。將有限資源投入最關鍵之處。</p></div>
+      </div>
+      <div class="prod-acc__item" data-shot="assets/catalog/shots/pqc_map.jpg">
+        <button class="prod-acc__row" aria-expanded="false"><i class="fa-solid fa-file-lines prod-acc__icon"></i><span class="prod-acc__title">讓治理成果清楚呈現</span><i class="fa-solid fa-chevron-down prod-acc__chev"></i></button>
+        <div class="prod-acc__panel"><p class="prod-acc__desc">快速產出治理報告與符合國際標準的密碼物料清單（CBOM），讓整備進度清楚可循。支援管理層提報、主管機關溝通與稽核需求。</p></div>
+      </div>
+      <div class="prod-acc__item" data-shot="assets/catalog/shots/pqc_map.jpg">
+        <button class="prod-acc__row" aria-expanded="false"><i class="fa-solid fa-rotate prod-acc__icon"></i><span class="prod-acc__title">讓治理持續跟上變化</span><i class="fa-solid fa-chevron-down prod-acc__chev"></i></button>
+        <div class="prod-acc__panel"><p class="prod-acc__desc">隨系統與環境變動持續更新，掌握各系統的遷移進度，讓清冊與規劃始終保持最新。陪伴企業走完長期遷移歷程。</p></div>
+      </div>
     </div>
+    </div>
+    <div class="prod-features__shotcol">
+      <figure class="prod-feat-shot" style="margin:0">
+        <img src="assets/catalog/shots/pqc_map.jpg" alt="Q-Atlas 功能畫面" />
+      </figure>
+      <p class="prod-feat-shot__cap">讓密碼資產一目了然</p>
+    </div>
+    </div>
+  </div>
+  </div>
+  </div>
+</section>
+
+<!-- ════════════ 相關資訊（新聞/活動/影片，CMS 依產品標籤混合抓取，無資料則整段不顯示）════════════ -->
+<section class="page-section page-section--tint prod-related" id="related" style="position:relative;overflow:hidden">
+  <div class="prod-related__dots" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="prod-related__head">
+      <h2 class="prod-h2">相關資訊</h2>
+      
+    </div>
+    <div class="prod-related__grid" id="relatedGrid">
+      <a class="prod-related__card card-hover reveal" href="https://www.ctee.com.tw/news/20260429701998-430502" target="_blank" rel="noopener">
+        <div class="prod-related__thumb"><img src="assets/catalog/shots/pqc_map.jpg" alt="" /></div>
+        <div class="prod-related__body">
+          <span class="prod-related__tag prod-related__tag--link">相關連結</span>
+          <h3 class="prod-related__title">智慧資安 × 池安 合作報導</h3>
+          <span class="prod-related__date"></span>
+        </div>
+      </a>
+    </div>
+    <div class="prod-related__foot"><button class="btn btn--ghost prod-related__more" type="button" id="relatedMore">查看更多 <i class="fa-solid fa-chevron-down"></i></button></div>
   </div>
 </section>
 
