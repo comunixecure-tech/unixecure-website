@@ -5,6 +5,7 @@ const SOL_STORE = simpleStore('ux_admin_solutions_v1', () => ((window.UX_CATALOG
 })));
 const solProducts = () => getCatalogProducts();
 const solProductName = id => { const p = solProducts().find(x => x.id === id); return p ? p.name : id; };
+const solMissing = d => [...new Set((d.steps || []).flatMap(s => s.products || []))].filter(id => !solProducts().some(x => x.id === id));
 const solStepsText = steps => (steps || []).map(s => `${s.title}｜${s.products.map(solProductName).join('、')}`).join('\n');
 
 function initSolutionList() {
@@ -14,7 +15,7 @@ function initSolutionList() {
     head: '<th style="width:200px">情境名稱</th><th>痛點</th><th style="width:300px">步驟</th><th style="width:96px">語系</th><th style="width:96px">狀態</th>',
     row: d => `<td><span class="cell-title"><i class="fa-solid ${escapeHtml(d.icon || 'fa-lightbulb')}"></i> ${escapeHtml(d.name)}</span></td>
       <td>${d.pain ? escapeHtml(d.pain) : LIST_DASH}</td>
-      <td>${(d.steps || []).map(s => escapeHtml(s.title)).join(' → ') || LIST_DASH}</td>
+      <td>${(d.steps || []).map(s => escapeHtml(s.title)).join(' → ') || LIST_DASH}${solMissing(d).length ? `<div><span class="tag tag-sm tag-danger tip tip-left" data-tip="引用的產品已下架或刪除，前台那一格會消失：${escapeHtml(solMissing(d).join('、'))}">缺產品</span></div>` : ''}</td>
       <td>${cellTags(langStateChipsHtml(d))}</td>
       <td>${statusTagHtml(d.status === 'draft' ? 'draft' : 'published')}</td>`,
   });
@@ -23,7 +24,7 @@ function initSolutionList() {
 function initSolutionEditor() {
   const $ = id => document.getElementById(id);
   const list = $('stepList');
-  const prodOpts = sel => '<option value="">選擇產品</option>' + solProducts().map(p => `<option value="${escapeHtml(p.id)}"${p.id === sel ? ' selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
+  const prodOpts = sel => '<option value="">選擇產品</option>' + (sel && !solProducts().some(p => p.id === sel) ? `<option value="${escapeHtml(sel)}" selected>（找不到產品：${escapeHtml(sel)}）</option>` : '') + solProducts().map(p => `<option value="${escapeHtml(p.id)}"${p.id === sel ? ' selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
   function prodRow(id) {
     return `<div class="step-card__row"><select class="input">${prodOpts(id)}</select><button type="button" class="btn btn-text btn-sm btn-icon" data-act="rm-prod" title="移除這個產品" aria-label="移除這個產品"><i class="fa-solid fa-xmark"></i></button></div>`;
   }

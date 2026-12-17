@@ -11,6 +11,7 @@
     { icon: 'fa-images', label: '媒體庫', page: 'library', href: 'library.html' },
     { icon: 'fa-inbox', label: '表單收件匣', page: 'inbox', href: 'inbox.html' },
     { icon: 'fa-magnifying-glass-chart', label: '頁面 SEO', page: 'seo', href: 'seo.html' },
+    { icon: 'fa-gear', label: '網站設定', page: 'site-settings', href: 'site-settings.html' },
     { icon: 'fa-display', label: '首頁', chevron: 'up' },
     { child: true, label: '首頁輪播', page: 'slides', href: 'slides.html' },
     { icon: 'fa-box', label: '產品', chevron: 'up' },
@@ -81,7 +82,7 @@
     solutions: { gid: '1581824273', name: '解決方案', live: 1 },
     seo: { gid: '1234220550', name: '頁面 SEO', live: 1 }
   };
-  var NOT_WIRED = ['own', 'agency', 'agency-items', 'slides', 'solutions', 'news', 'cases', 'videos', 'reports', 'contracts', 'library', 'seo'];
+  var NOT_WIRED = ['own', 'agency', 'agency-items', 'slides', 'solutions', 'news', 'cases', 'videos', 'reports', 'contracts', 'library', 'seo', 'site-settings'];
   var page = document.body.dataset.page || '';
   if (NOT_WIRED.indexOf(page) < 0) return;
   function add() {

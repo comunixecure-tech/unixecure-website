@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>uniXecure 後台｜網站設定</title>
+<link rel="stylesheet" href="../ds/tokens.css" />
+<link rel="stylesheet" href="vendor/kit.css" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+</head>
+<body data-page="site-settings">
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row"><h1>網站設定</h1></div>
+      <p class="page-desc">全站共用、目前寫死在程式裡的文字：頁尾與聯絡頁的聯絡資訊、首頁關鍵數字與認證、聯絡表單設定。這頁是示意版，儲存只存在這台瀏覽器，官網還沒有讀取</p>
+    </div>
+    <form class="form-ll" id="form" onsubmit="return false">
+      <div class="section">
+        <div class="section-title">聯絡資訊（頁尾、聯絡我們共用）</div>
+        <div class="ff"><label>營業據點</label><div class="ff-control"><input class="input" type="text" data-k="address" /></div></div>
+        <div class="ff"><label>服務專線</label><div class="ff-control"><input class="input" type="text" data-k="phone" /></div></div>
+        <div class="ff"><label>服務信箱</label><div class="ff-control"><input class="input" type="text" data-k="email" /></div></div>
+        <div class="ff"><label>服務時間</label><div class="ff-control"><input class="input" type="text" data-k="hours" /></div></div>
+        <div class="ff"><label>社群連結</label><div class="ff-control"><textarea class="input" rows="3" data-k="social" placeholder="一行一個「平台｜網址」"></textarea></div></div>
+      </div>
+      <div class="section">
+        <div class="section-title">首頁關鍵數字</div>
+        <div class="ff"><label>數字與說明</label><div class="ff-control"><textarea class="input" rows="4" data-k="stats" placeholder="一行一組「數字｜說明」"></textarea><p class="help">最多 3 組。數字要有依據，資料來源請寫在下一欄</p></div></div>
+        <div class="ff"><label>資料來源</label><div class="ff-control"><input class="input" type="text" data-k="statsSrc" placeholder="例如 uniXecure 2026 年內部統計" /></div></div>
+      </div>
+      <div class="section">
+        <div class="section-title">首頁認證</div>
+        <div class="ff"><label>認證列</label><div class="ff-control"><textarea class="input" rows="5" data-k="certs" placeholder="一行一個「簡稱｜名稱｜說明」"></textarea></div></div>
+      </div>
+      <div class="section">
+        <div class="section-title">聯絡表單</div>
+        <div class="ff"><label>收件信箱</label><div class="ff-control"><textarea class="input" rows="2" data-k="inbox" placeholder="一行一個，表單送出時通知這些信箱"></textarea></div></div>
+        <div class="ff"><label>諮詢項目</label><div class="ff-control"><textarea class="input" rows="6" data-k="topics" placeholder="一行一個選項"></textarea><p class="help">表單的複選項目，順序就是顯示順序</p></div></div>
+        <div class="ff"><label>送出後文案</label><div class="ff-control"><input class="input" type="text" data-k="thanks" /></div></div>
+      </div>
+      <div class="sheet-footer"><span></span><button class="btn btn-primary" id="save"><i class="fa-solid fa-check"></i>儲存</button></div>
+    </form>
+  </div>
+</main>
+<script src="shell-config.js"></script>
+<script src="vendor/shell.js"></script>
+<script src="vendor/kit.js"></script>
+<script src="app.js"></script>
+<script>
+const KEY = 'ux_admin_site_v1';
+/* 種子＝官網現在寫死的內容 */
+const SEED = {
+  address: '臺北市內湖區港墘里瑞光路318號',
+  phone: '04-2452-3928 分機 300、301、302',
+  email: 'servicedesk@unixecure.com.tw',
+  hours: '週一至週五 09:00–17:00',
+  social: '',
+  stats: '30+｜家自有／代理資安工具\n7×24｜小時全天候資安監控\n91%｜資安監控續約率',
+  statsSrc: '',
+  certs: '20K｜ISO 20000｜服務管理\n27K｜ISO 27001｜資訊安全\n27701｜ISO 27701｜隱私資訊\nG2.0｜G-SOC 2.0｜聯防監控',
+  inbox: '',
+  topics: '詢問產品價格\n了解產品資訊\n索取相關活動\n預約 POC\n其他',
+  thanks: '送出後將由專人於 1–2 個工作天內與您聯繫',
+};
+const cur = Object.assign({}, SEED, JSON.parse(localStorage.getItem(KEY) || '{}'));
+document.querySelectorAll('[data-k]').forEach(i => { i.value = cur[i.dataset.k] || ''; });
+document.getElementById('save').addEventListener('click', () => {
+  const o = {}; document.querySelectorAll('[data-k]').forEach(i => { o[i.dataset.k] = i.value.trim(); });
+  localStorage.setItem(KEY, JSON.stringify(o));
+  if (window.showToast) showToast('已儲存');
+});
+</script>
+</body>
+</html>

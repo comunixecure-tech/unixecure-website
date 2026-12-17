@@ -42,7 +42,8 @@
 
 /* ── Intro ───────────────────────────────────── */
 .intro-about { display: grid; grid-template-columns: 1fr 380px; gap: 64px; align-items: center; }
-@media (max-width: 900px) { .intro-about { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .intro-about { grid-template-columns: minmax(0, 1fr); } }
+.intro-about > * { min-width: 0; }
 .intro-about__photo { width: 100%; height: 340px; }
 .intro-about__lead { font-size: 16px; line-height: 1.75; color: var(--text-color); margin-top: 32px; }
 .intro-about__sub { font-size: 16px; line-height: 1.75; color: var(--site-text-muted); margin-top: 16px; }

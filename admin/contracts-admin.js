@@ -23,8 +23,18 @@ function initContractList() {
   });
 }
 
+/* 品牌下拉：代理品牌清單加上已建立契約用過的品牌，新品牌請先到「代理品牌」建立 */
+function ctBrandNames(extra) {
+  const set = new Set();
+  getCatalogProducts().filter(p => p.cat === 'agency').forEach(p => set.add(p.name));
+  CT_STORE.load().forEach(d => d.brand && set.add(d.brand));
+  if (extra) set.add(extra);
+  return [...set].sort((a, b) => a.localeCompare(b, 'en'));
+}
 function initContractEditor() {
   const $ = id => document.getElementById(id);
+  const fillBrands = cur => { $('f_brand').innerHTML = '<option value="">選擇品牌</option>' + ctBrandNames(cur).map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join(''); if (cur) $('f_brand').value = cur; };
+  fillBrands('');
   const ed = simpleEditor(CT_STORE, {
     fields: ['brand', 'title', 'no', 'start', 'end', 'file', 'items'], listPage: 'contracts.html', idPrefix: 'contract', trFields: ['title', 'items'], trHide: ['f_brand', 'f_no', 'f_start', 'f_end', 'f_file'], nameOf: d => d.title, copyOf: d => ({ ...d, title: (d.title || '') + '（複製）', no: '' }),
     fill: () => { $('formTitle').textContent = '編輯共同供應契約'; },
