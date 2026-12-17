@@ -23,6 +23,7 @@
   var SEED = [
     { id: 'brand', title: '資訊安全治理', em: '首選廠商', sub: '智慧資安科技 uniXecure，具備首屈一指國內外資安產品、身經百戰資安專家團隊、高效合規的資訊安全流程', ctaText: '聯絡我們', ctaHref: 'contact.html', theme: 'aurora', art: '', langs: ['zh'], status: 'published', startAt: '', endAt: '' },
     { id: 'new-pages', title: '新產品頁上線', em: 'SRMAS、LUCAS', sub: '系統資源監控與跡證保存，產品介紹與核心功能一次看清楚', ctaText: '看 LUCAS', ctaHref: 'lucas.html', theme: 'ocean', art: '', langs: ['zh'], status: 'published', startAt: '', endAt: '' },
+    { id: 'qatlas', title: '新產品上線', em: 'Q-Atlas', sub: '量子韌性密碼資產盤點治理平台，從盤點打底期持續治理至 2035', ctaText: '看 Q-Atlas', ctaHref: 'q-atlas.html', theme: 'graphite', art: '', langs: ['zh'], status: 'published', startAt: '', endAt: '' },
     { id: 'agency', title: '國際資安品牌', em: '一站整合', sub: '依八大防護領域找到合適的代理產品', ctaText: '看代理產品', ctaHref: 'products.html?scope=agency', theme: 'violet', art: 'assets/hero-office.jpg', langs: ['zh'], status: 'published', startAt: '', endAt: '' }
   ];
   function load() {

@@ -30,16 +30,6 @@
 <link rel="stylesheet" href="bright/content-cards.css" />
 <link rel="stylesheet" href="bright/heis.css" />
 <link rel="stylesheet" href="bright/product.css?v=2" />
-<style>
-.qa-pains{grid-template-columns:repeat(4,1fr)}
-.qa-stats{grid-template-columns:repeat(3,1fr)}
-.qa-stats .prod-stat__num{font-size:50px;line-height:1.3;white-space:nowrap}
-@media (max-width:1080px){.qa-pains{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:760px){.qa-pains,.qa-stats{grid-template-columns:1fr}}
-.qa-logo--dark{display:none}
-[data-theme="dark"] .qa-logo--light{display:none}
-[data-theme="dark"] .qa-logo--dark{display:block}
-</style>
 <script src="image-slot.js"></script>
 </head>
 <body data-sheet-product="Q-Atlas">
@@ -118,23 +108,10 @@
 <section class="page-section page-section--white prod-pains" id="pains">
   <div class="wrap">
     <h2 class="prod-h2">完成盤點，不等於完成遷移</h2>
-    <div class="prod-pains__grid qa-pains">
-      <div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-eye-slash"></i></div><h3 class="prod-pain__title">難以全面掌握</h3><p class="prod-pain__desc">密碼資產散落數百個系統，掃描結果、憑證平台與廠商資訊各自為政，難以掌握總量與盤點進度</p></div>
-      <div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-list-ol"></i></div><h3 class="prod-pain__title">缺乏排程依據</h3><p class="prod-pain__desc">預算與人力有限，各系統風險與改造難度差異極大，缺乏客觀依據決定遷移先後</p></div>
+    <div class="prod-pains__grid">
+      <div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-eye-slash"></i></div><h3 class="prod-pain__title">難以全面掌握</h3><p class="prod-pain__desc">密碼資產散落數百個系統，各工具資訊各自為政，難以掌握總量與盤點進度</p></div>
+      <div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-list-ol"></i></div><h3 class="prod-pain__title">缺乏排程依據</h3><p class="prod-pain__desc">預算人力有限、各系統風險與改造難度差異極大，缺乏客觀依據決定遷移先後</p></div>
       <div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-file-circle-check"></i></div><h3 class="prod-pain__title">進度難以交付</h3><p class="prod-pain__desc">向董事會與主管機關說明整備進度時，人工彙整耗時、口徑不一且難以稽核</p></div>
-      <div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-arrows-rotate"></i></div><h3 class="prod-pain__title">治理難以延續</h3><p class="prod-pain__desc">遷移期長達十年，系統與供應商持續變動，一次性盤點的清冊很快就會過時</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════ 關鍵數據 ════════════ -->
-<section class="page-section page-section--tint prod-stats">
-  <div class="wrap">
-    <h2 class="prod-h2">Q-Atlas 的三個重點</h2>
-    <div class="prod-stats__grid qa-stats">
-      <div class="prod-stat reveal"><div class="prod-stat__num">多元來源</div><p class="prod-stat__label">盤點資料整合</p></div>
-      <div class="prod-stat reveal"><div class="prod-stat__num">雙軸評估</div><p class="prod-stat__label">量子風險 × 遷移難度</p></div>
-      <div class="prod-stat reveal"><div class="prod-stat__num">國際標準</div><p class="prod-stat__label">報告與 CBOM 產出</p></div>
     </div>
   </div>
 </section>
@@ -146,25 +123,24 @@
   <div class="prod-features__pin-inner">
   <div class="wrap">
     <h2 class="prod-h2">Q-Atlas 核心功能</h2>
-    <p class="prod-features__lead">從盤點、排程到報告，一個平台持續管好密碼遷移</p>
     <div class="prod-features__split">
     <div class="prod-acc__card">
     <div class="prod-acc">
       <div class="prod-acc__item is-active" data-shot="assets/catalog/shots/pqc_map.jpg">
         <button class="prod-acc__row" aria-expanded="true"><i class="fa-solid fa-eye prod-acc__icon"></i><span class="prod-acc__title">讓密碼資產一目了然</span><i class="fa-solid fa-chevron-down prod-acc__chev"></i></button>
-        <div class="prod-acc__panel"><p class="prod-acc__desc">整合多元來源的盤點資料，集中納管組織內的密碼資產，隨時掌握盤點進度與完整性。與既有工具互補，建立單一可信的密碼資產清冊</p></div>
+        <div class="prod-acc__panel"><p class="prod-acc__desc">整合多元來源的盤點資料，集中納管密碼資產，建立單一可信的清冊</p></div>
       </div>
       <div class="prod-acc__item" data-shot="assets/catalog/shots/pqc_map.jpg">
         <button class="prod-acc__row" aria-expanded="false"><i class="fa-solid fa-ranking-star prod-acc__icon"></i><span class="prod-acc__title">讓遷移決策有所依據</span><i class="fa-solid fa-chevron-down prod-acc__chev"></i></button>
-        <div class="prod-acc__panel"><p class="prod-acc__desc">綜合評估量子風險與遷移難度，協助辨識需要優先處理的系統，規劃分階段的遷移步調。將有限資源投入最關鍵之處</p></div>
+        <div class="prod-acc__panel"><p class="prod-acc__desc">綜合評估量子風險與遷移難度，辨識優先處理的系統，規劃分階段遷移步調</p></div>
       </div>
       <div class="prod-acc__item" data-shot="assets/catalog/shots/pqc_map.jpg">
         <button class="prod-acc__row" aria-expanded="false"><i class="fa-solid fa-file-lines prod-acc__icon"></i><span class="prod-acc__title">讓治理成果清楚呈現</span><i class="fa-solid fa-chevron-down prod-acc__chev"></i></button>
-        <div class="prod-acc__panel"><p class="prod-acc__desc">快速產出治理報告與符合國際標準的密碼物料清單（CBOM），讓整備進度清楚可循。支援管理層提報、主管機關溝通與稽核需求</p></div>
+        <div class="prod-acc__panel"><p class="prod-acc__desc">快速產出治理報告與國際標準 CBOM，支援管理層提報、主管機關溝通與稽核</p></div>
       </div>
       <div class="prod-acc__item" data-shot="assets/catalog/shots/pqc_map.jpg">
         <button class="prod-acc__row" aria-expanded="false"><i class="fa-solid fa-rotate prod-acc__icon"></i><span class="prod-acc__title">讓治理持續跟上變化</span><i class="fa-solid fa-chevron-down prod-acc__chev"></i></button>
-        <div class="prod-acc__panel"><p class="prod-acc__desc">隨系統與環境變動持續更新，掌握各系統的遷移進度，讓清冊與規劃始終保持最新。陪伴企業走完長期遷移歷程</p></div>
+        <div class="prod-acc__panel"><p class="prod-acc__desc">隨系統與環境變動持續更新，掌握各系統遷移進度，讓清冊與規劃始終最新</p></div>
       </div>
     </div>
     </div>

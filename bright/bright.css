@@ -928,3 +928,8 @@ body { transition: background-color var(--site-dur-slow) var(--site-ease), color
 .is-preview .page-hero{padding-top:64px}
 .is-preview .nav,.is-preview .nav__mobile,.is-preview .cta,.is-preview .footer,.is-preview .back-to-top,.is-preview #backToTop{display:none!important}
 .is-preview .c-card--draft{box-shadow:var(--shadow-normal)}
+
+/* 帶深淺兩版 logo 的產品（Q-Atlas） */
+.qa-logo--dark { display: none; }
+[data-theme="dark"] .qa-logo--light { display: none; }
+[data-theme="dark"] .qa-logo--dark { display: block; }
