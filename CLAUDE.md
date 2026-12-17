@@ -17,7 +17,7 @@
 - 產品 logo 一律保留原始 SVG 配色，直接用 `<img>` 呈現，**不要用 CSS mask 重新上色**（過去的彩色/灰色 mask 版本是錯誤）。代理產品 logo 同樣保留原廠配色，不另外填色。
 - 中文名稱、英文全名以本表為準；不要自行翻譯或縮寫。
 - RAVEN 中文名稱使用者會再補；在此之前**不要編造中文名**，只用「RAVEN」代號即可。
-- 任何位置出現 SIVAS / SOC 等舊代號都應視為錯誤，刪除或替換為上表 4 款之一（SESC、SOC／MSSP 服務見上方例外）
+- 任何位置出現 SIVAS / SOC 等舊代號都應視為錯誤，刪除或替換為上表 5 款之一（SESC、SOC／MSSP 服務見上方例外）
 
 ### 尺寸與字體一律偶數（或 4 的倍數）
 - 全站所有 CSS 數值（font-size、line-height、padding、margin、gap、width/height、border-radius、top/left/right/bottom、box-shadow 偏移等）一律使用偶數，理想上是 4 的倍數
