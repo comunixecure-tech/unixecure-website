@@ -55,7 +55,7 @@
 ## 資安檢測服務與 MOC（2026-12-24 Aimi 拍板）
 - 資安健診、原始碼檢測、滲透測試、弱點掃描、第三方元件、AI Agent 六項併成一張卡片「資安檢測服務」，頁面 `security-assessment.html`，頁內用頁籤切換，每項有自己的網址 `?item=`；舊的 `health.html`、`source-code.html` 只負責轉址
 - 內容讀試算表「服務子項目」分頁（gid 3103，`service-group.js`），一列一個子服務，列順序就是頁籤順序，空白欄位整段不顯示。之後別的服務底下也有多個小服務時，盡量沿用這個做法，不另開版面
-- MOC 是產品之上的一層，不做成卡片，放在 `products.html?scope=own` 上方（`moc-hero.js`，讀「MOC 區塊」分頁 gid 3104），只放重點；狀態改「下架」就會回到環繞圖
+- MOC 是產品之上的一層，不做成卡片，放在 `products.html?scope=own` 上方（`moc-hero.js`，讀「MOC 區塊」分頁 gid 3104），只放重點。這時不放標題和篩選區塊，改放困境、成效、認證、產業情境四段介紹（同一個分頁的欄位，留空不顯示），產品卡片夾在中間；網址帶類別（`&cat=`）或狀態改「下架」時回到一般的篩選列表
 
 ## 品牌
 - 品牌名：**uniXecure**（智慧資安科技）
@@ -124,7 +124,8 @@
 | Hero 標題 | `page-hero__title`（禁止在頁面 CSS 覆寫 font-size）|
 | Hero 副標 | `page-hero__sub` |
 | 內頁 Section | `page-section` |
-| Section 背景 | `page-section--tint` / `--white` / `--dark` |
+| Section 背景 | `page-section--tint` / `--white` / `--dark`；區塊多的頁面盡量用 `site-blocks.js` 的 5 款背景（glow／white／amber／dark／dots，沿用產品頁設計），避免藍白純色一直交錯 |
+| 展開收合（常見問題等） | `fold-list` ＞ `fold`（`details`），載入 `site-blocks.js` 就有動畫，不另外寫 |
 | 麵包屑 | `breadcrumb` / `breadcrumb__sep` / `breadcrumb__current` |
 | 卡片 hover 動畫 | `card-hover`（搭配任何卡片元素） |
 | 容器寬度 | `wrap` |

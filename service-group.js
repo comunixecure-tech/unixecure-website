@@ -41,9 +41,7 @@
       return '<div class="sg-card"><h3>' + t(p[0]) + '</h3>' + (p[1] ? '<p>' + t(p.slice(1).join('｜')) + '</p>' : '') + '</div>';
     }).join('') + '</div>';
   }
-  function fold(title, body, open) {
-    return '<details class="sg-fold"' + (open ? ' open' : '') + '><summary>' + t(title) + '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="sg-fold__body">' + body + '</div></details>';
-  }
+  function fold(title, body, open) { return UXBlocks.fold(t(title), body, open); }
   function flow(v) {
     return '<ol class="sg-flow">' + parts(v).map(function (p, i) {
       return '<li><span class="sg-flow__n">' + (i + 1) + '</span><h3>' + t(p[0]) + '</h3>' + (p[1] ? '<p>' + t(p[1]) + '</p>' : '') + '</li>';
@@ -63,54 +61,50 @@
       if (!by[x[0]]) groups.push(by[x[0]] = { name: x[0], items: [] });
       by[x[0]].items.push(x);
     });
-    return '<div class="sg-folds">' + groups.map(function (g, i) {
+    return UXBlocks.folds(groups.map(function (g, i) {
       return fold(g.name, g.items.map(function (x) {
         return '<div><h4>' + t(x[1]) + '</h4><p>' + t(x[2]) + '</p>' + (x[3] ? '<p class="sg-ask"><i class="fa-regular fa-circle-question" aria-hidden="true"></i> ' + t(x[3]) + '</p>' : '') + '</div>';
       }).join(''), i === 0);
-    }).join('') + '</div>';
+    }));
   }
   function url(id) { return location.pathname.split('/').pop() + (id ? '?item=' + encodeURIComponent(id) : ''); }
 
   function overview() {
     var o = data.home || {};
     return [
-      h2(o['大標'] || '服務項目') + '<div class="sg-grid">' + data.subs.map(function (s) {
+      ['amber', h2(o['大標'] || '服務項目') + '<div class="sg-grid">' + data.subs.map(function (s) {
         return '<a class="sg-card" data-item="' + esc(s.id) + '" href="' + url(s.id) + '"><i class="fa-solid ' + (ICON[s.id] || 'fa-shield-halved') + ' sg-card__icon" aria-hidden="true"></i>' +
           (s['分類'] ? '<span class="sg-card__cat">' + t(s['分類']) + '</span>' : '') + '<h3>' + t(s['子服務名稱']) + '</h3><p>' + t(s['一句話說明']) + '</p><span class="sg-card__more">查看內容 →</span></a>';
-      }).join('') + '</div>',
-      o['服務流程'] && h2('服務流程') + flow(o['服務流程'])
+      }).join('') + '</div>'],
+      ['dots', o['服務流程'] && h2('服務流程') + flow(o['服務流程'])]
     ];
   }
   function detail(s) {
     /* 服務效益、檢測前準備都是一小段話，並排成兩張卡 */
     var out = parts(s['報告內容']), extra = [['服務效益', s['服務效益']], ['檢測前準備', s['檢測前準備']]].filter(function (x) { return x[1]; });
     return [
-      h2(s['大標'] || s['子服務名稱']) + lines(s['服務說明']).map(function (l) { return '<p class="sg-lead">' + t(l) + '</p>'; }).join(''),
-      s['檢測項目'] && h2('檢測項目') + checks(s['檢測項目']),
-      s['情境示例'] && h2('情境示例') + either(s['情境示例']),
-      s['服務流程'] && h2('服務流程') + flow(s['服務流程']),
-      out.length && h2('報告內容') + either(s['報告內容']),
-      extra.length === 1 ? h2(extra[0][0]) + either(extra[0][1]) : extra.length && '<div class="sg-grid sg-grid--2">' + extra.map(function (x) {
+      ['glow', h2(s['大標'] || s['子服務名稱']) + lines(s['服務說明']).map(function (l) { return '<p class="sg-lead">' + t(l) + '</p>'; }).join('')],
+      ['white', s['檢測項目'] && h2('檢測項目') + checks(s['檢測項目'])],
+      ['amber', s['情境示例'] && h2('情境示例') + either(s['情境示例'])],
+      ['dark', s['服務流程'] && h2('服務流程') + flow(s['服務流程'])],
+      ['white', out.length && h2('報告內容') + either(s['報告內容'])],
+      ['dots', extra.length === 1 ? h2(extra[0][0]) + either(extra[0][1]) : extra.length && '<div class="sg-grid sg-grid--2">' + extra.map(function (x) {
         return '<div class="sg-card"><h3>' + x[0] + '</h3>' + lines(x[1]).map(function (l) { return '<p>' + t(l.replace('｜', '：')) + '</p>'; }).join('') + '</div>';
-      }).join('') + '</div>',
-      s['常見問題'] && h2('常見問題') + '<div class="sg-folds">' + parts(s['常見問題']).map(function (p) { return fold(p[0], '<p>' + t(p.slice(1).join('｜')) + '</p>'); }).join('') + '</div>',
-      s['補充說明'] && h2('補充說明') + either(s['補充說明'])
+      }).join('') + '</div>'],
+      ['white', s['常見問題'] && h2('常見問題') + UXBlocks.folds(parts(s['常見問題']).map(function (p) { return fold(p[0], '<p>' + t(p.slice(1).join('｜')) + '</p>'); }))],
+      ['dots', s['補充說明'] && h2('補充說明') + either(s['補充說明'])]
     ];
   }
 
   function current() { return new URLSearchParams(location.search).get('item') || ''; }
   function open(id, scroll) {
     var s = data.subs.filter(function (x) { return x.id === id; })[0];
-    box.innerHTML = (s ? detail(s) : overview()).filter(Boolean).map(function (h, i) {
-      return '<section class="page-section sg-sec page-section--' + (i % 2 ? 'tint' : 'white') + '"><div class="wrap">' + h + '</div></section>';
-    }).join('');
+    box.innerHTML = UXBlocks.sections(s ? detail(s) : overview());
     var from = $('.page-tab.is-active', links), to = null;
     links.querySelectorAll('.page-tab').forEach(function (a) { var on = a.dataset.item === (s ? s.id : ''); a.classList.toggle('is-active', on); if (on) to = a; });
     document.title = (s ? s['子服務名稱'] + '｜' : '') + (svcName || '資安檢測服務') + '｜uniXecure 智慧資安科技';
     $('.breadcrumb__current').textContent = (svcName || '資安檢測服務') + (s ? '／' + s['子服務名稱'] : '');
-    /* 上方區塊是動態的，把 CTA 上緣底色對齊最後一段 */
-    var cta = $('.cta'), last = box.lastElementChild;
-    if (cta && last) cta.style.setProperty('--cta-bg', getComputedStyle(last).backgroundColor);
+    UXBlocks.ctaBg(box.lastElementChild);
     if (scroll) { slide(from, to); window.scrollTo({ top: box.offsetTop - 72 - nav.offsetHeight, behavior: 'smooth' }); }
     if (to) scroller.scrollTo({ left: to.offsetLeft - (scroller.clientWidth - to.offsetWidth) / 2, behavior: scroll ? 'smooth' : 'auto' });
     edges();

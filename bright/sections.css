@@ -825,3 +825,23 @@ section[id] { scroll-margin-top: 128px; }
 .cta__card .arrow { display: inline-block; transition: transform var(--site-dur); }
 .cta__card:hover .arrow { transform: translateX(4px); }
 .cta__card .cta__row, .cta__card .cta__main { position: static; z-index: auto; }
+
+/* 展開收合（常見問題、檢測項目這類清單），動畫在 site-blocks.js，用法見該檔開頭 */
+.fold-list{display:flex;flex-direction:column;gap:12px;max-width:960px;margin:0 auto}
+.fold{border-radius:8px;background:var(--site-card);box-shadow:var(--shadow-normal)}
+.page-section--white .fold{background:var(--site-bg-alt);box-shadow:none}
+.fold summary{display:flex;align-items:center;gap:16px;padding:16px 24px;border-radius:8px;cursor:pointer;list-style:none;font-size:16px;font-weight:600;line-height:1.75;color:var(--text-color);transition:color var(--site-dur)}
+.fold summary:hover{color:var(--text-link)}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary :is(i,svg){flex:0 0 auto;margin-left:auto;font-size:14px;color:var(--text-link);transition:transform var(--site-dur-slow) var(--site-ease)}
+.fold[open]:not(.is-shut) summary :is(i,svg){transform:rotate(180deg)}
+.fold__body{display:grid;grid-template-rows:minmax(0,1fr);transition:grid-template-rows var(--site-dur-slow) var(--site-ease),opacity var(--site-dur-slow) var(--site-ease)}
+.fold.is-shut .fold__body{grid-template-rows:minmax(0,0fr);opacity:0}
+.fold__inner{display:flex;flex-direction:column;gap:24px;min-height:0;overflow:hidden;padding:0 24px}
+.fold__inner::after{content:"";display:block}
+.fold__inner h4{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--text-color)}
+.fold__inner p{margin:0;font-size:16px;line-height:1.75;color:var(--site-text-muted);text-wrap:pretty}
+.page-section--dark .fold{background:rgba(255,255,255,.06);box-shadow:none}
+.page-section--dark .fold :is(summary,h4){color:#fff}
+.page-section--dark .fold summary :is(i,svg){color:#a4bbec}
+@media (prefers-reduced-motion:reduce){.fold__body,.fold summary :is(i,svg){transition:none}}

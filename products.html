@@ -27,6 +27,8 @@
 <link rel="stylesheet" href="bright/sections.css" />
 <link rel="stylesheet" href="bright/back-to-top.css" />
 <link rel="stylesheet" href="bright/list-page.css" />
+<link rel="stylesheet" href="bright/product.css?v=3" />
+<link rel="stylesheet" href="bright/service-group.css" />
 <link rel="stylesheet" href="bright/catalog.css" />
 <link rel="stylesheet" href="bright/hero-art.css" />
 <link rel="stylesheet" href="bright/hero-orbit.css" />
@@ -77,12 +79,17 @@
   </div>
 </header>
 
+<!-- MOC 介紹區塊，由 moc-hero.js 產生 -->
+<div id="mocBefore"></div>
 <section class="list-main list-main--plain">
   <div class="wrap">
+    <h2 class="prod-h2 moc-only">產品與服務</h2>
     <div class="b-grid" id="grid"></div>
+    <p class="moc-only moc-all"><a href="products.html">看所有產品組合 →</a></p>
     <!-- 解決方案暫時隱藏（2026-12-24）：<p class="cat-note">想從遇到的問題找起，可以看看<a href="solutions.html">解決方案</a></p> -->
   </div>
 </section>
+<div id="mocAfter"></div>
 
 <site-cta></site-cta>
 <site-footer></site-footer>
@@ -90,6 +97,7 @@
 <script src="catalog-data.js"></script>
 <script src="catalog.js"></script>
 <script src="catalog-list.js"></script>
+<script src="site-blocks.js"></script>
 <script src="moc-hero.js"></script>
 <script src="hero-orbit.js"></script>
 <script>

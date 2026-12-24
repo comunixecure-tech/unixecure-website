@@ -1,9 +1,18 @@
 /* 一個服務底下有多個子服務的頁面（security-assessment.html），內容由 service-group.js 產生 */
 .sg-sec .prod-h2{margin-bottom:32px}
 .sg-sec{padding:64px 0}
+/* 背景款式由 site-blocks.js 產生，這裡只補深底的文字色與圖層 */
+.sg-dots{position:relative;overflow:hidden}
+.sg-dots .wrap{position:relative;z-index:1}
+.page-section--dark .sg-card{background:rgba(255,255,255,.06);box-shadow:none}
+.page-section--dark :is(.sg-card,.sg-flow) h3{color:#fff}
+.page-section--dark :is(.sg-lead,.sg-card p,.sg-flow p){color:rgba(255,255,255,.7)}
+.page-section--dark .sg-flow li::before{background:rgba(255,255,255,.2)}
+.page-section--dark .sg-card__icon{color:#a4bbec}
 .sg-lead{max-width:800px;margin:0 auto;font-size:16px;line-height:1.75;color:var(--site-text-muted);text-wrap:pretty}
 .sg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .sg-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sg-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sg-grid--1{grid-template-columns:minmax(0,1fr)}
 .sg-card{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:8px;background:var(--site-card);box-shadow:var(--shadow-normal);color:inherit;text-decoration:none}
 .page-section--white .sg-card{background:var(--site-bg-alt);box-shadow:none}
@@ -13,7 +22,7 @@
 a.sg-card{padding:32px 24px;transition:transform var(--site-dur),box-shadow var(--site-dur)}
 a.sg-card:hover{transform:translateY(-4px);box-shadow:var(--site-shadow-hover)}
 a.sg-card h3{font-size:20px}
-.sg-card__icon{font-size:24px;color:var(--text-link);margin-bottom:8px}
+.sg-card__icon{align-self:flex-start;font-size:24px;color:var(--text-link);margin-bottom:8px}
 .sg-card__cat{font-size:14px;color:var(--site-text-muted)}
 .sg-card__more{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--text-link)}
 /* 流程 */
@@ -24,22 +33,12 @@ a.sg-card h3{font-size:20px}
 .sg-flow__n{position:absolute;top:0;left:0;display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--btn-default);color:#fff;font-size:14px;font-weight:600}
 .sg-flow h3{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--text-color)}
 .sg-flow p{margin:0;font-size:14px;line-height:1.75;color:var(--site-text-muted)}
-/* 檢測項目分組、常見問題：可收合 */
-.sg-folds{display:flex;flex-direction:column;gap:12px;max-width:960px;margin:0 auto}
-.sg-fold{border-radius:8px;background:var(--site-card);box-shadow:var(--shadow-normal)}
-.page-section--white .sg-fold{background:var(--site-bg-alt);box-shadow:none}
-.sg-fold summary{display:flex;align-items:center;gap:16px;padding:16px 24px;cursor:pointer;list-style:none;font-size:16px;font-weight:600;line-height:1.75;color:var(--text-color)}
-.sg-fold summary::-webkit-details-marker{display:none}
-.sg-fold summary i,.sg-fold summary svg{margin-left:auto;font-size:14px;color:var(--text-link);transition:transform var(--site-dur)}
-.sg-fold[open] summary i,.sg-fold[open] summary svg{transform:rotate(180deg)}
-.sg-fold__body{display:flex;flex-direction:column;gap:24px;padding:0 24px 24px}
-.sg-fold__body h4{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--text-color)}
-.sg-fold__body p{margin:0;font-size:16px;line-height:1.75;color:var(--site-text-muted);text-wrap:pretty}
-.sg-fold__body .sg-ask{margin-top:4px;font-size:14px;color:var(--text-link)}
+.fold__inner .sg-ask{margin-top:4px;font-size:14px;color:var(--text-link)}
 .sg-note{text-align:center;padding:48px 0;color:var(--site-text-muted)}
+@media (max-width:1100px){.sg-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
   .sg-sec{padding:48px 0}
-  .sg-grid,.sg-grid--2{grid-template-columns:minmax(0,1fr)}
+  .sg-grid,.sg-grid--2,.sg-grid--4{grid-template-columns:minmax(0,1fr)}
   .sg-flow{grid-auto-flow:row;grid-auto-columns:auto}
   .sg-flow li{padding:0 0 0 48px}
   .sg-flow li::before{top:32px;bottom:-24px;left:16px;right:auto;width:1px;height:auto}
