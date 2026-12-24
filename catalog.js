@@ -8,7 +8,7 @@
      試算表沒有的品牌不顯示。讀到的內容先存在瀏覽器，下次開頁直接用，同時抓最新版，有變就重新整理一次。
      正式上線後改讀後台（admin/agency.html、agency-items.html），這段換成後台 API */
   var AG_SHEET = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&headers=1&gid=';
-  var AG_GID = { brands: 3101, items: 3102, solutions: 1581824273 }, AG_CACHE = 'ux_sheet_agency_v1';
+  var AG_GID = { brands: 3101, items: 3102, solutions: 1581824273, copy: 2037813989 }, AG_CACHE = 'ux_sheet_agency_v1';
   var OK = ['待審核', '完成'];
   function parseCsv(text) {
     var rows = [], row = [], cell = '', q = false;
@@ -105,15 +105,34 @@
     });
     if (out.length) D.scenarios = out;
   }
+  /* 「產品文案」分頁裡、官網還沒有專屬頁面的代號，自動加進產品清單，頁面用 product-new.html */
+  function applyNew(csv) {
+    if (!csv) return;
+    var domKey = {}; D.domains.forEach(function (d) { domKey[d.name] = d.key; });
+    var have = {};
+    D.products.forEach(function (p) { have[p.id] = 1; if (p.href) have[p.href.replace(/\.html.*$/, '')] = 1; });
+    ['資安健診', '原始碼檢測'].forEach(function (k) { have[k] = 1; });
+    table(parseCsv(csv)).forEach(function (r) {
+      var id = (r['產品代號'] || '').toLowerCase(), name = lines(r['產品中文名稱']);
+      if (!id || have[id] || !name.length || OK.indexOf(r['狀態']) < 0 || (r['語系'] && r['語系'] !== '中')) return;
+      have[id] = 1;
+      var t = r['類別'] || '';
+      var cat = /服務/.test(t) ? 'service' : /第三方/.test(t) ? 'third' : /投資/.test(t) ? 'invest' : /代理/.test(t) ? 'agency' : 'own';
+      D.products.push({ id: id, name: name.length > 1 ? name[0] : r['產品代號'], sub: name.length > 1 ? name.slice(1).join(' ') : name[0], cat: cat,
+        href: 'product-new.html?id=' + encodeURIComponent(id), logo: 'ds/unixecure-logo-black.png',
+        dom: (r['防護領域'] || '').split(/[、,，\n]+/).map(function (n) { return domKey[n.trim()]; }).filter(Boolean),
+        tag: lines(r['Hero 一句話價值主張'])[0] || '', desc: lines(r['Hero 一句話價值主張']).join(''), caps: [], links: [] });
+    });
+  }
   var agCached = null;
   try {
     agCached = localStorage.getItem(AG_CACHE);
-    if (agCached) { var agc = JSON.parse(agCached); applyAgency(agc); applySolutions(agc.solutions); }
+    if (agCached) { var agc = JSON.parse(agCached); applyNew(agc.copy); applyAgency(agc); applySolutions(agc.solutions); }
   } catch (e) { /* 讀不到就照原本資料 */ }
   if (window.fetch) {
     var get = function (gid) { return fetch(AG_SHEET + gid).then(function (r) { if (!r.ok) throw r; return r.text(); }); };
-    Promise.all([get(AG_GID.brands), get(AG_GID.items), get(AG_GID.solutions)]).then(function (t) {
-      var next = JSON.stringify({ brands: t[0], items: t[1], solutions: t[2] });
+    Promise.all([get(AG_GID.brands), get(AG_GID.items), get(AG_GID.solutions), get(AG_GID.copy)]).then(function (t) {
+      var next = JSON.stringify({ brands: t[0], items: t[1], solutions: t[2], copy: t[3] });
       if (next === agCached) return;
       localStorage.setItem(AG_CACHE, next);
       /* 資料有變就重新整理一次套用；3 秒內不重複，避免一直重整 */

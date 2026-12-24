@@ -378,4 +378,57 @@
   customElements.define('site-footer', SiteFooter);
   customElements.define('site-back-to-top', SiteBackToTop);
   customElements.define('site-nav', SiteNav);
+
+  /* 試算表「產品文案」分頁新增的產品，自動加進導覽下拉和頁尾（已有專屬頁面或固定項目的代號除外） */
+  const KNOWN = ['raven', 'heis', 'srmas', 'lucas', 'q-atlas', 'qatlas', 'soc-mssp', 'socmdr', 'health', '資安健診', 'source-code', 'sourcecode', '原始碼檢測',
+    'xdr-mdr', 'xdrmdr', 'pentest', 'uberagent', 'cortex', 'xsoar', 'janus'];
+  const COPY_URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&headers=1&gid=2037813989';
+  function parseCsv(text) {
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (c !== '\r') cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function addSheetProducts(csv) {
+    const rows = parseCsv(csv || ''), head = (rows[0] || []).map(h => h.trim()), seen = {};
+    document.querySelectorAll('[data-sheet-item]').forEach(e => e.remove());
+    rows.slice(1).forEach(r => {
+      const f = n => (r[head.indexOf(n)] || '').trim();
+      const id = f('產品代號').toLowerCase(), name = f('產品中文名稱').split('\n').map(x => x.trim()).filter(Boolean);
+      if (!id || seen[id] || KNOWN.indexOf(id) > -1 || !name.length || !/^(待審核|完成)$/.test(f('狀態')) || (f('語系') && f('語系') !== '中')) return;
+      seen[id] = 1;
+      const t = f('類別'), cat = /服務/.test(t) ? 'service' : /第三方/.test(t) ? 'third' : /投資/.test(t) ? 'invest' : /代理/.test(t) ? '' : 'own';
+      const short = name.length > 1 ? name[0] : f('產品代號'), long = name.length > 1 ? name.slice(1).join(' ') : name[0];
+      const href = 'product-new.html?id=' + encodeURIComponent(id);
+      const title = cat && document.querySelector('.nav__mega-title[href$="cat=' + cat + '"]');
+      if (title) {
+        const a = document.createElement('a'), b = document.createElement('b'), sp = document.createElement('span');
+        a.className = 'nav__mega-item'; a.href = href; a.setAttribute('data-sheet-item', '');
+        b.textContent = short; sp.textContent = long; a.append(b, sp);
+        title.parentNode.querySelector('.nav__mega-list').appendChild(a);
+      }
+      const list = document.querySelector('.footer__list--2');
+      if (list) {
+        const li = document.createElement('li'), a = document.createElement('a');
+        li.setAttribute('data-sheet-item', ''); a.href = href; a.textContent = short; li.appendChild(a); list.appendChild(li);
+      }
+    });
+  }
+  function loadSheetProducts() {
+    const KEY = 'ux_sheet_nav_v1';
+    try { addSheetProducts(localStorage.getItem(KEY)); } catch (e) {}
+    if (window.fetch && !window.UX_IS_PREVIEW) fetch(COPY_URL).then(r => { if (!r.ok) throw r; return r.text(); }).then(t => {
+      try { localStorage.setItem(KEY, t); } catch (e) {}
+      addSheetProducts(t);
+    }).catch(() => {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadSheetProducts);
+  else loadSheetProducts();
 })();
