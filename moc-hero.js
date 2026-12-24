@@ -46,15 +46,54 @@
     return '<svg class="moc__flow" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true">' + out + '</svg>';
   }
   var before = document.getElementById('mocBefore'), after = document.getElementById('mocAfter');
-  /* 第一行沒有「｜」就是標題，其餘一行一張卡「重點｜說明」 */
-  function block(v, tone, cols, icons) {
-    var p = parts(v), title = p.length && p[0].length === 1 ? p.shift()[0] : '';
-    if (!p.length) return '';
-    return UXBlocks.section(tone, (title ? '<h2 class="prod-h2">' + esc(title) + '</h2>' : '') +
-      '<div class="sg-grid sg-grid--' + cols + '">' + p.map(function (x, i) {
-        return '<div class="sg-card"><i class="fa-solid ' + icons[i % icons.length] + ' sg-card__icon" aria-hidden="true"></i><h3>' + esc(x[0]) + '</h3>' + (x[1] ? '<p>' + esc(x[1]) + '</p>' : '') + '</div>';
-      }).join('') + '</div>');
+  /* 開頭沒有「｜」的行：第一行標題、第二行導言；其餘一行一項 */
+  function read(v) {
+    var p = parts(v), o = { title: '', lead: '' };
+    if (p.length && p[0].length === 1) o.title = p.shift()[0];
+    if (p.length && p[0].length === 1) o.lead = p.shift()[0];
+    o.items = p;
+    return o;
   }
+  function h2(o) { return o.title ? '<h2 class="prod-h2">' + esc(o.title) + '</h2>' : ''; }
+  function ic(name) { return '<i class="fa-solid ' + name + '" aria-hidden="true"></i>'; }
+  /* 四段刻意用不同版型，避免整頁都是卡片 */
+  function pains(v) { /* 左標題、右清單 */
+    var o = read(v), IC = ['fa-virus', 'fa-user-clock', 'fa-diagram-project', 'fa-scale-balanced'];
+    return !o.items.length ? '' : UXBlocks.section('glow', '<div class="moc-pains"><div class="moc-pains__head">' + h2(o) + (o.lead ? '<p>' + esc(o.lead) + '</p>' : '') + '</div><ul class="moc-pains__list">' + o.items.map(function (x, i) {
+      return '<li>' + ic(IC[i % 4]) + '<div><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></div></li>';
+    }).join('') + '</ul></div>');
+  }
+  function gains(v, nums) { /* 大數字＋一排短句 */
+    var o = read(v), n = parts(nums).slice(0, 3);
+    return !o.items.length ? '' : UXBlocks.section('amber', h2(o) + (n.length ? '<dl class="moc-nums">' + n.map(function (x) {
+      return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>';
+    }).join('') + '</dl>' : '') + '<ul class="moc-gains">' + o.items.map(function (x) {
+      return '<li><h3>' + ic('fa-circle-check') + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></li>';
+    }).join('') + '</ul>');
+  }
+  function certs(v) { /* 左說明、右圓形徽章 */
+    var o = read(v);
+    return !o.items.length ? '' : UXBlocks.section('dark', h2(o) + '<ul class="moc-seals">' + o.items.map(function (x) {
+      return '<li><div><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></div><div class="moc-seals__row">' + (x[2] || '').split(/[、,，]+/).filter(Boolean).map(function (b) {
+        var w = b.trim().split(/\s+/), last = w.length > 1 ? w.pop() : '';
+        return '<span class="moc-seal"><span>' + (last ? '<small>' + esc(w.join(' ')) + '</small>' + esc(last) : esc(w[0])) + '</span></span>';
+      }).join('') + '</div></li>';
+    }).join('') + '</ul>');
+  }
+  function trades(v) { /* 照片橫幅，滑過或點選展開 */
+    var o = read(v), IMG = ['07', '12', '13', '08'];
+    return !o.items.length ? '' : UXBlocks.section('white', h2(o) + '<div class="moc-trades">' + o.items.map(function (x, i) {
+      var src = /^https:\/\//.test(x[2] || '') ? x[2] : 'assets/placeholder/ph-' + IMG[i % 4] + '.avif';
+      return '<button type="button" class="moc-trade' + (i ? '' : ' is-on') + '" aria-expanded="' + !i + '"><img src="' + esc(src) + '" alt="" loading="lazy" /><span class="moc-trade__txt"><b>' + esc(x[0]) + '</b><span class="moc-trade__more"><span>' + esc(x[1]) + '</span></span></span></button>';
+    }).join('') + '</div>');
+  }
+  function pick(e) {
+    var b = e.target.closest && e.target.closest('.moc-trade');
+    if (!b || b.classList.contains('is-on')) return;
+    b.parentNode.querySelectorAll('.moc-trade').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-expanded', x === b); });
+  }
+  ['click', 'focusin'].forEach(function (n) { after.addEventListener(n, pick); });
+  if (matchMedia('(hover: hover)').matches) after.addEventListener('mouseover', pick);
   function render(csv) {
     var f = {};
     parseCsv(csv || '').forEach(function (r) { f[(r[0] || '').trim()] = (r[1] || '').trim(); });
@@ -63,10 +102,8 @@
     document.body.classList.toggle('is-moc', !!ok);
     before.innerHTML = after.innerHTML = '';
     if (!ok) return;
-    before.innerHTML = block(f['企業困境'], 'glow', 4, ['fa-virus', 'fa-user-clock', 'fa-diagram-project', 'fa-scale-balanced']) +
-      block(f['服務成效'], 'amber', 4, ['fa-bolt', 'fa-gauge-high', 'fa-tower-broadcast', 'fa-arrows-rotate']);
-    after.innerHTML = block(f['認證說明'], 'dark', 3, ['fa-certificate', 'fa-shield-halved', 'fa-laptop']) +
-      block(f['產業情境'], 'dots', 2, ['fa-landmark', 'fa-industry', 'fa-hospital', 'fa-building-columns']);
+    before.innerHTML = pains(f['企業困境']) + gains(f['服務成效'], f['關鍵數字']);
+    after.innerHTML = certs(f['認證說明']) + trades(f['產業情境']);
     UXBlocks.ctaBg(after.lastElementChild);
     var n = /^(MOC)\s*(.+)$/.exec(f['名稱']), layers = parts(f['分層']), core = parts(f['核心'])[0] || [];
     var top = layers.slice(0, 3), low = layers.slice(3);
