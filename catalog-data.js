@@ -1167,7 +1167,7 @@ window.UX_CATALOG = {
    "dom": [
     "soc"
    ],
-   "logo": "ds/unixecure-logo-black.png",
+   "logo": "ds/unixecure-logo-black-trim.png",
    "tag": "",
    "desc": "",
    "caps": [
@@ -1187,7 +1187,7 @@ window.UX_CATALOG = {
    "dom": [
     "soc"
    ],
-   "logo": "ds/unixecure-logo-black.png",
+   "logo": "ds/unixecure-logo-black-trim.png",
    "tag": "",
    "desc": "",
    "caps": [
@@ -1214,7 +1214,7 @@ window.UX_CATALOG = {
      "url": "https://uanalyze.com.tw/articles/6549334352"
     }
    ],
-   "logoDark": "ds/unixecure-logo-white.png"
+   "logoDark": "ds/unixecure-logo-white-trim.png"
   },
   {
    "id": "health",
@@ -1224,7 +1224,7 @@ window.UX_CATALOG = {
    "dom": [
     "app"
    ],
-   "logo": "ds/unixecure-logo-black.png",
+   "logo": "ds/unixecure-logo-black-trim.png",
    "tag": "",
    "desc": "",
    "caps": [
@@ -1240,7 +1240,7 @@ window.UX_CATALOG = {
      "url": "https://uanalyze.com.tw/articles/6549334352"
     }
    ],
-   "logoDark": "ds/unixecure-logo-white.png",
+   "logoDark": "ds/unixecure-logo-white-trim.png",
    "href": "health.html"
   },
   {
@@ -1251,7 +1251,7 @@ window.UX_CATALOG = {
    "dom": [
     "app"
    ],
-   "logo": "ds/unixecure-logo-black.png",
+   "logo": "ds/unixecure-logo-black-trim.png",
    "tag": "",
    "desc": "",
    "caps": [
@@ -1261,7 +1261,7 @@ window.UX_CATALOG = {
     "修補建議"
    ],
    "links": [],
-   "logoDark": "ds/unixecure-logo-white.png",
+   "logoDark": "ds/unixecure-logo-white-trim.png",
    "href": "source-code.html"
   },
   {
@@ -1272,7 +1272,7 @@ window.UX_CATALOG = {
    "dom": [
     "app"
    ],
-   "logo": "ds/unixecure-logo-black.png",
+   "logo": "ds/unixecure-logo-black-trim.png",
    "tag": "用駭客的方法先打一遍",
    "desc": "資安專家模擬真實攻擊，對網站、API、內網與應用程式做滲透測試，源碼檢測則直接審查程式碼，最後附上攻擊路徑和修補建議",
    "caps": [
@@ -1288,7 +1288,7 @@ window.UX_CATALOG = {
      "url": "https://www.cio.com.tw/tag/unixecure/"
     }
    ],
-   "logoDark": "ds/unixecure-logo-white.png"
+   "logoDark": "ds/unixecure-logo-white-trim.png"
   }
  ],
  "scenarios": [

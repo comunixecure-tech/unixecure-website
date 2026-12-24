@@ -119,7 +119,7 @@
       var t = r['類別'] || '';
       var cat = /服務/.test(t) ? 'service' : /第三方/.test(t) ? 'third' : /投資/.test(t) ? 'invest' : /代理/.test(t) ? 'agency' : 'own';
       D.products.push({ id: id, name: name.length > 1 ? name[0] : r['產品代號'], sub: name.length > 1 ? name.slice(1).join(' ') : name[0], cat: cat,
-        href: 'product-new.html?id=' + encodeURIComponent(id), logo: 'ds/unixecure-logo-black.png',
+        href: 'product-new.html?id=' + encodeURIComponent(id), logo: 'ds/unixecure-logo-black-trim.png', logoDark: 'ds/unixecure-logo-white-trim.png',
         dom: (r['防護領域'] || '').split(/[、,，\n]+/).map(function (n) { return domKey[n.trim()]; }).filter(Boolean),
         tag: lines(r['Hero 一句話價值主張'])[0] || '', desc: lines(r['Hero 一句話價值主張']).join(''), caps: [], links: [] });
     });
