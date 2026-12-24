@@ -140,6 +140,10 @@
     }).catch(function () { /* 連不到試算表就用上次存的或原本資料 */ });
   }
 
+  /* 暫時隱藏：catalog-data.js 裡標 hidden 的產品不出現在任何列表；要恢復就拿掉該欄位並把導覽加回來（2026-12-24） */
+  D.products = D.products.filter(function (p) { return !p.hidden; });
+  /* 解決方案這次不上線（2026-12-24）：產品頁不顯示「搭配的解決方案」，要上線時改成 true */
+  var SHOW_SOLUTIONS = false;
   D.cats.forEach(function (c, i) { CAT[c.key] = c; c.order = i; });
   D.products.sort(function (a, b) { return CAT[a.cat].order - CAT[b.cat].order; });
   D.domains.forEach(function (d) { DOM[d.key] = d; });
@@ -181,6 +185,7 @@
       }).join('');
     },
     scenariosOf: function (pid) {
+      if (!SHOW_SOLUTIONS) return [];
       return D.scenarios.filter(function (s) {
         return s.steps.some(function (st) { return st.products.indexOf(pid) > -1; });
       });

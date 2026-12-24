@@ -918,6 +918,7 @@ window.UX_CATALOG = {
   },
   {
    "id": "janus",
+   "hidden": true,
    "name": "Janus 一安智能",
    "sub": "零信任網路存取與微分段",
    "cat": "invest",
@@ -1097,6 +1098,7 @@ window.UX_CATALOG = {
   },
   {
    "id": "uberagent",
+   "hidden": true,
    "name": "uberAgent",
    "sub": "Citrix 端點可觀測性（UXM／ESA）",
    "cat": "third",
@@ -1140,6 +1142,7 @@ window.UX_CATALOG = {
   },
   {
    "id": "cortex",
+   "hidden": true,
    "name": "Cortex XDR／XSIAM",
    "sub": "Palo Alto Networks AI 驅動 SOC 平台",
    "cat": "third",
@@ -1182,6 +1185,7 @@ window.UX_CATALOG = {
   },
   {
    "id": "xsoar",
+   "hidden": true,
    "name": "Cortex XSOAR",
    "sub": "SOAR 資安協作與自動化",
    "cat": "third",

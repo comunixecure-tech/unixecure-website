@@ -107,7 +107,6 @@
           <ul>
             <li><a href="products.html">所有產品組合</a></li>
             <li><a href="products.html?scope=agency">代理產品</a></li>
-            <li><a href="solutions.html">解決方案</a></li>
             <li><a href="newsroom.html">最新消息</a></li>
           </ul>
         </div>
@@ -146,7 +145,7 @@
     connectedCallback() {
       const active = this.getAttribute('active') || '';
       const link = (key, href, label) => `<a class="nav__link${key === active ? ' nav__link-contract' : ''}" href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
-      const newsGroup = ['newsroom', 'news', 'cases', 'videos', 'reports', 'contract', 'events'];
+      const newsGroup = ['newsroom', 'news', 'cases', 'videos', 'reports', 'events'];
       const newsActive = newsGroup.includes(active);
       // 產品總覽同一頁，依網址帶的類別決定 Nav 亮「產品」還是「代理」
       const catParam = active === 'products' ? (new URLSearchParams(location.search).get('cat') || '') : '';
@@ -238,27 +237,13 @@
               <a class="nav__mega-item" href="product.html?id=pentest"><b>滲透測試</b><span>事件前主動驗證</span></a>
             </div>
           </div>
-          <div class="nav__mega-group">
-            <a class="nav__mega-title" href="products.html?scope=own&cat=third">第三方平台／整合服務 <i class="fa-solid fa-arrow-right"></i></a>
-            <div class="nav__mega-list">
-              <a class="nav__mega-item" href="product.html?id=uberagent"><b>uberAgent</b><span>端點可觀測性</span></a>
-              <a class="nav__mega-item" href="product.html?id=cortex"><b>Cortex XDR／XSIAM</b><span>AI 驅動 SOC</span></a>
-              <a class="nav__mega-item" href="product.html?id=xsoar"><b>Cortex XSOAR</b><span>資安協作與自動化</span></a>
-            </div>
-          </div>
-          <div class="nav__mega-group">
-            <a class="nav__mega-title" href="products.html?scope=own&cat=invest">投資事業 <i class="fa-solid fa-arrow-right"></i></a>
-            <div class="nav__mega-list">
-              <a class="nav__mega-item" href="product.html?id=janus"><b>Janus 一安智能</b><span>零信任與微分段</span></a>
-            </div>
-          </div>
           </div>
           <!-- 右側預留給行銷之後放的圖（2026-12-08） -->
           <div class="nav__mega-art" aria-hidden="true"><span>圖片預留區</span></div>
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="products.html?scope=agency"${agencyActive ? ' aria-current="page"' : ''}>代理</a></div>
-      <div class="nav__item">${link('solutions', 'solutions.html', '解決方案')}</div>
+      <div class="nav__item">${link('contract', 'contract.html', '共契採購')}</div>
       <div class="nav__item nav__item--drop">
         <a class="nav__link" href="newsroom.html" aria-haspopup="true"${newsActive ? ' aria-current="page"' : ''}>最新</a>
         <div class="nav__drop">
@@ -266,7 +251,6 @@
           ${dropLink('cases', 'newsroom.html?tab=cases', '成功案例')}
           ${dropLink('videos', 'newsroom.html?tab=videos', '影音專區')}
           ${dropLink('reports', 'newsroom.html?tab=reports', '報告書專區')}
-          ${dropLink('contract', 'contract.html', '共同供應契約')}
         </div>
       </div>
       <div class="nav__item">${link('about', 'about.html', '關於')}</div>
@@ -300,17 +284,14 @@
     <a class="nav__m-label" href="products.html?scope=own">產品與服務</a>
     <a class="nav__m-link nav__m-sub" href="products.html?scope=own&cat=own">自研產品／檢測服務</a>
     <a class="nav__m-link nav__m-sub" href="products.html?scope=own&cat=service">自有資安服務</a>
-    <a class="nav__m-link nav__m-sub" href="products.html?scope=own&cat=third">第三方平台／整合服務</a>
-    <a class="nav__m-link nav__m-sub" href="products.html?scope=own&cat=invest">投資事業</a>
     <div class="nav__m-divider"></div>
     <a class="nav__m-link" href="products.html?scope=agency">代理</a>
-    <a class="nav__m-link" href="solutions.html">解決方案</a>
+    <a class="nav__m-link" href="contract.html">共契採購</a>
     <a class="nav__m-label" href="newsroom.html">最新</a>
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=news">新聞中心</a>
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=cases">成功案例</a>
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=videos">影音專區</a>
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=reports">報告書專區</a>
-    <a class="nav__m-link nav__m-sub" href="contract.html">共同供應契約</a>
     <a class="nav__m-link" href="about.html">關於</a>
     <div class="nav__m-divider"></div>
     <a class="nav__m-link" href="admin/index.html">後台（Demo）</a>
