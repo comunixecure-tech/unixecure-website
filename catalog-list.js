@@ -13,8 +13,8 @@
   var allProducts = D.products;
   function scoped() { return scope ? allProducts.filter(function (p) { return inScope(p.cat); }) : allProducts; }
   /* 標題與說明跟著類別換：選了單一類別用該類別的標題，否則依範圍 */
-  var TITLE = { own: ['自研產品', '／檢測服務'], service: ['自有資安', '服務'], third: ['第三方平台', '／整合服務'], invest: ['投資', '事業'], agency: ['代理', '產品'] };
-  var SCOPE_TITLE = { own: ['產品', '與服務'], agency: ['代理', '產品'], '': ['所有產品', '組合'] };
+  var TITLE = { own: ['自研產品', '／檢測服務'], service: ['自有資安', '服務'], third: ['第三方平台', '／整合服務'], invest: ['投資', '事業'], agency: ['代理', '品牌'] };
+  var SCOPE_TITLE = { own: ['產品', '與服務'], agency: ['代理', '品牌'], '': ['所有產品', '組合'] };
   var SUB = {
     own: 'uniXecure 自主研發的資安產品與專業服務，依防護領域篩選就能找到合適的組合',
     agency: 'uniXecure 代理的國際資安品牌，依八大防護領域整理，點右邊的領域就能篩出對應的產品',

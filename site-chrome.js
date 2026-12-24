@@ -106,7 +106,7 @@
           <h4>探索更多</h4>
           <ul>
             <li><a href="products.html">所有產品組合</a></li>
-            <li><a href="products.html?scope=agency">代理產品</a></li>
+            <li><a href="products.html?scope=agency">代理品牌</a></li>
             <li><a href="newsroom.html">最新消息</a></li>
           </ul>
         </div>

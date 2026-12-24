@@ -11,7 +11,7 @@ window.UX_CATALOG = {
   },
   {
    "key": "agency",
-   "name": "代理產品"
+   "name": "代理品牌"
   },
   {
    "key": "third",
