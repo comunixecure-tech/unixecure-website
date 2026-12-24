@@ -4,7 +4,7 @@
    注意：這是瀏覽器執行後才寫入，搜尋引擎與社群預覽抓不抓得到要看對方；正式版建議由後端在伺服器端輸出 */
 (function () {
   if (window.UX_IS_PREVIEW) return;
-  var URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&gid=1234220550';
+  var URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&headers=1&gid=1234220550';
   var CACHE = 'ux_sheet_seo_v1';
   var SITE = 'uniXecure 智慧資安科技';
   var DEFAULT_IMG = 'assets/hero-office.jpg';

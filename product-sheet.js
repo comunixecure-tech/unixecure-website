@@ -5,7 +5,7 @@
   var GID = '2037813989';
   var OK_STATUS = ['待審核', '完成'];
   var PAGE_LANG = '中'; /* 試算表「語系」欄的值：中／英／日，之後做英日文版時依頁面語系切換 */
-  var URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&gid=' + GID;
+  var URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&headers=1&gid=' + GID;
   var MARK = /^\s*(?:\d+[.、．)](?!\d)|[-•・])\s*/;
 
   var code = document.body.getAttribute('data-sheet-product');

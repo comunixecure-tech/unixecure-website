@@ -7,7 +7,7 @@
      列的順序就是官網顯示順序；狀態「待審核」「完成」才採用，「下架」會拿掉，其他狀態先沿用 catalog-data.js 的內容。
      試算表沒有的品牌不顯示。讀到的內容先存在瀏覽器，下次開頁直接用，同時抓最新版，有變就重新整理一次。
      正式上線後改讀後台（admin/agency.html、agency-items.html），這段換成後台 API */
-  var AG_SHEET = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&gid=';
+  var AG_SHEET = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&headers=1&gid=';
   var AG_GID = { brands: 3101, items: 3102, solutions: 1581824273 }, AG_CACHE = 'ux_sheet_agency_v1';
   var OK = ['待審核', '完成'];
   function parseCsv(text) {
@@ -116,7 +116,8 @@
       var next = JSON.stringify({ brands: t[0], items: t[1], solutions: t[2] });
       if (next === agCached) return;
       localStorage.setItem(AG_CACHE, next);
-      if (!window.UX_IS_PREVIEW && !sessionStorage.getItem('ux_ag_reloaded')) { sessionStorage.setItem('ux_ag_reloaded', '1'); location.reload(); }
+      /* 資料有變就重新整理一次套用；3 秒內不重複，避免一直重整 */
+      if (!window.UX_IS_PREVIEW && Date.now() - (+sessionStorage.getItem('ux_ag_reloaded') || 0) > 3000) { sessionStorage.setItem('ux_ag_reloaded', Date.now()); location.reload(); }
     }).catch(function () { /* 連不到試算表就用上次存的或原本資料 */ });
   }
 

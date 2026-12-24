@@ -55,7 +55,7 @@
   }
   /* 前台輪播的資料來源：Google 試算表「首頁輪播」分頁（列順序＝輪播順序）。
      讀到的內容先存在瀏覽器，下次開頁直接用，同時抓最新版，有變就原地更新；連不到就用上次的或預設 */
-  var SHEET_URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&gid=2015434168';
+  var SHEET_URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&headers=1&gid=2015434168';
   var SHEET_CACHE = 'ux_sheet_slides_v1';
   var OK = ['待審核', '完成'];
   function parseCsv(text) {

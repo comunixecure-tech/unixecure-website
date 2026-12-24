@@ -4,7 +4,7 @@
    做法同 catalog.js：先用上次存的快取同步套用，再背景更新，內容有變才重新整理一次。
    需先載入 catalog.js、newsroom-data.js */
 (function () {
-  var BASE = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&gid=';
+  var BASE = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&headers=1&gid=';
   var GID = { news: 1622945071, cases: 782254366, videos: 2038325726, reports: 459761755 };
   var CACHE = 'ux_sheet_newsroom_v1';
   var NR = window.UX_NEWSROOM = window.UX_NEWSROOM || { items: [] }; /* 內頁沒載入示範資料時也能用 */
@@ -87,7 +87,8 @@
       var next = JSON.stringify(raw);
       if (next === cached) return;
       localStorage.setItem(CACHE, next);
-      if (!window.UX_IS_PREVIEW && !sessionStorage.getItem('ux_nr_reloaded')) { sessionStorage.setItem('ux_nr_reloaded', '1'); location.reload(); }
+      /* 資料有變就重新整理一次套用；3 秒內不重複，避免一直重整 */
+      if (!window.UX_IS_PREVIEW && Date.now() - (+sessionStorage.getItem('ux_nr_reloaded') || 0) > 3000) { sessionStorage.setItem('ux_nr_reloaded', Date.now()); location.reload(); }
     }).catch(function () { /* 連不到就用上次存的或示範資料 */ });
   }
 })();

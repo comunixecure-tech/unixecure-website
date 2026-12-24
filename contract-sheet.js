@@ -2,7 +2,7 @@
    列順序就是官網顯示順序；有至少一列可用資料就取代 contract-data.js 的示範資料。
    做法同 catalog.js：先用快取同步套用，背景更新，內容有變才重新整理一次。需先載入 contract-data.js */
 (function () {
-  var URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&gid=591711112';
+  var URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&headers=1&gid=591711112';
   var CACHE = 'ux_sheet_contracts_v1';
   function parseCsv(text) {
     var rows = [], row = [], cell = '', q = false;
@@ -30,7 +30,8 @@
     fetch(URL).then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (t) {
       if (t === cached) return;
       localStorage.setItem(CACHE, t);
-      if (!window.UX_IS_PREVIEW && !sessionStorage.getItem('ux_ct_reloaded')) { sessionStorage.setItem('ux_ct_reloaded', '1'); location.reload(); }
+      /* 資料有變就重新整理一次套用；3 秒內不重複，避免一直重整 */
+      if (!window.UX_IS_PREVIEW && Date.now() - (+sessionStorage.getItem('ux_ct_reloaded') || 0) > 3000) { sessionStorage.setItem('ux_ct_reloaded', Date.now()); location.reload(); }
     }).catch(function () { /* 連不到就用上次存的或示範資料 */ });
   }
 })();
