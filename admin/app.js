@@ -1,11 +1,11 @@
 /* ── 共用資料層(demo 用 localStorage 模擬資料庫)───────────── */
 const STORAGE_KEY = 'ux_admin_news_v2';
 
-const PRODUCT_TAGS = ['RAVEN', 'HEIS', 'SRMAS', 'LUCAS', 'Q-Atlas', 'SESC', '資安健診'];
+const PRODUCT_TAGS = ['RAVEN', 'HEIS', 'SRMAS', 'LUCAS', 'Q-Atlas', '資安健診'];
 
 /* 自家產品全名/連結/logo/標籤/多語系名稱、代理品牌清單與 logo 路徑(對齊官網首頁產品卡與 partners.html),
    給「導入方案」這類需要挑選方案/品牌的欄位共用,之後其他模組也能直接套用。
-   logo 對應官網共用的 SVG symbol(見本檔案下方 Logo Sprite);沒有 logo 的產品(SESC／資安健診)
+   logo 對應官網共用的 SVG symbol(見本檔案下方 Logo Sprite);沒有 logo 的產品(資安健診)
    留 null,畫面上會改用 uniXecure 自己的 logo 代替。
    tag 是選了這個方案時要自動帶入標籤欄位的值。
    nameEn/nameJa:產品全名的翻譯,是「翻一次全站共用」的字典值,不是每篇文章各自翻譯
@@ -15,7 +15,6 @@ const SOLUTION_PRESETS = [
   { name: 'HEIS 資安意識人因分析系統', nameEn: 'HEIS Human Error Insight System', nameJa: 'HEIS セキュリティ意識ヒューマンエラー分析システム', url: 'heis.html', logo: 'heis', tag: 'HEIS' },
   { name: 'SRMAS 系統資源監控暨告警系統', nameEn: 'SRMAS System Resource Monitoring & Alerting System', nameJa: 'SRMAS システムリソース監視・アラートシステム', url: 'srmas.html', logo: 'srmas', tag: 'SRMAS' },
   { name: 'LUCAS 跡證保存系統', nameEn: 'LUCAS Log Unified Central Analysis System', nameJa: 'LUCAS ログ統合保存システム', url: 'lucas.html', logo: 'lucas', tag: 'LUCAS' },
-  { name: 'SESC 次世代郵件安全雲', nameEn: 'SESC Smart Email Security Cloud', nameJa: 'SESC 次世代メールセキュリティクラウド', url: '', logo: null, tag: 'SESC' },
   { name: 'Q-Atlas 量子韌性密碼資產盤點治理平台', nameEn: 'Q-Atlas Quantum-Resilient Crypto Inventory & Governance', nameJa: 'Q-Atlas 量子耐性暗号資産棚卸・ガバナンスプラットフォーム', url: 'q-atlas.html', logo: null, tag: 'Q-Atlas' },
   { name: '資安健診', nameEn: 'Security Health Checkup', nameJa: 'セキュリティ健診', url: 'health.html', logo: null, tag: '資安健診' },
 ];
@@ -36,8 +35,6 @@ const PARTNER_LOGOS = {
   'Recorded Future': 'assets/agents/recordedfuture.svg',
   Tufin: 'assets/agents/tufin.png',
   OPSWAT: 'assets/agents/opswat.svg',
-  NEiTHNET: 'assets/agents/neithnet.png',
-  AuthenTrend: 'assets/agents/authentrend.png',
   eLock: 'assets/agents/elock.png',
 };
 const PARTNER_BRANDS = Object.keys(PARTNER_LOGOS);
@@ -703,11 +700,11 @@ function domainLabel(key) { const d = getProtectionDomains().find(x => x.key ===
 /* ── 層級規則（跟前台「最新消息」一致）──────────────────────
    上稿只需要選「相關產品」(productIds)，產品類別與防護領域由 ../catalog-data.js 的產品資料帶入。
    item.domains 只存「手動補充」的防護領域，給沒有對應產品的內容用。 */
-const TAG_PRODUCT_ID = { RAVEN: 'raven', HEIS: 'heis', SRMAS: 'srmas', LUCAS: 'lucas', 'Q-Atlas': 'qatlas', SESC: 'sesc', '資安健診': 'health' };
+const TAG_PRODUCT_ID = { RAVEN: 'raven', HEIS: 'heis', SRMAS: 'srmas', LUCAS: 'lucas', 'Q-Atlas': 'qatlas', '資安健診': 'health' };
 const BRAND_PRODUCT_ID = {
   CHELPIS: 'chelpis', Delinea: 'delinea', illumio: 'illumio', Claroty: 'claroty', Entrust: 'entrust', TrendAI: 'tippingpoint',
   Rapid7: 'rapid7', CelloPoint: 'cellopoint', Invicti: 'invicti', 'Recorded Future': 'recordedfuture', Tufin: 'tufin',
-  OPSWAT: 'opswat', NEiTHNET: 'neithnet', AuthenTrend: 'authentrend', eLock: 'elock',
+  OPSWAT: 'opswat', eLock: 'elock',
 };
 function getCatalogProducts() { return (window.UX_CATALOG && window.UX_CATALOG.products) || []; }
 function getCatalogCats() { return (window.UX_CATALOG && window.UX_CATALOG.cats) || []; }

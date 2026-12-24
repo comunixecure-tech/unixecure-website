@@ -74,47 +74,6 @@ window.UX_CATALOG = {
  ],
  "products": [
   {
-   "id": "authentrend",
-   "name": "AuthenTrend",
-   "sub": "ATKey 指紋 FIDO2 金鑰",
-   "cat": "agency",
-   "dom": [
-    "id"
-   ],
-   "logo": "assets/agents/authentrend.png",
-   "tag": "用指紋取代密碼",
-   "desc": "ATKey 把指紋辨識和 FIDO2 硬體金鑰做在一起，登入不用再打密碼，帳密就算被釣走也派不上用場",
-   "caps": [
-    "FIDO2 指紋金鑰",
-    "無密碼登入",
-    "Entra ID／Windows 整合",
-    "USB／NFC／BLE"
-   ],
-   "links": [
-    {
-     "type": "site",
-     "label": "產品展示",
-     "url": "https://fidoalliance.org/showcase/atkey-pro"
-    },
-    {
-     "type": "pdf",
-     "label": "型錄 PDF",
-     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/3850/ATKeyPro.pdf"
-    },
-    {
-     "type": "video",
-     "label": "ATKey.Pro",
-     "url": "https://www.youtube.com/watch?v=jSVUKUubHiY"
-    },
-    {
-     "type": "video",
-     "label": "ATKey.Card 無密碼",
-     "url": "https://www.youtube.com/watch?v=mBZ9W_y6L8Y"
-    }
-   ],
-   "logoDark": "assets/agents-white/authentrend-white.png"
-  },
-  {
    "id": "cellopoint",
    "name": "Cellopoint",
    "sub": "SEG 郵件安全閘道器／COP 雲端郵件防護",
@@ -390,42 +349,6 @@ window.UX_CATALOG = {
     }
    ],
    "logoDark": "assets/agents-white/invicti-white.png"
-  },
-  {
-   "id": "neithnet",
-   "name": "NeithNet",
-   "sub": "騰曜網路科技 威脅偵測與事件分析",
-   "cat": "agency",
-   "dom": [
-    "soc"
-   ],
-   "logo": "assets/agents/neithnet.png",
-   "tag": "台灣在地的威脅情資",
-   "desc": "以台灣的威脅情資為核心做流量分析與事件調查，另有代管式偵測回應（MDR）和 DNS 安全服務，幫企業提早發現可疑行為",
-   "caps": [
-    "在地威脅情資",
-    "網路流量分析",
-    "MDR 代管偵測",
-    "DNS 安全"
-   ],
-   "links": [
-    {
-     "type": "media",
-     "label": "CYBERSEC 參展頁",
-     "url": "https://cybersec.ithome.com.tw/2025/en/exhibition-page/2826"
-    },
-    {
-     "type": "media",
-     "label": "NEITHSeeker MDR",
-     "url": "https://cybersec.ithome.com.tw/2024/en/product-page/3026"
-    },
-    {
-     "type": "media",
-     "label": "NEITHViewer 流量分析",
-     "url": "https://cybersec.ithome.com.tw/2024/en/product-page/3024"
-    }
-   ],
-   "logoDark": "assets/catalog/logos-dark/neithnet.png"
   },
   {
    "id": "opswat",
@@ -1082,27 +1005,6 @@ window.UX_CATALOG = {
    "logoDark": "assets/products/HEIS-white.svg"
   },
   {
-   "id": "sesc",
-   "href": "sesc.html",
-   "name": "SESC",
-   "sub": "雲端郵件安全防護平台",
-   "cat": "own",
-   "dom": [
-    "mail"
-   ],
-   "logo": "assets/catalog/logos/sesc.png",
-   "tag": "雲端郵件多一層防護",
-   "desc": "以雲端服務快速導入，結合郵件過濾、異常分析和威脅偵測擋下釣魚、惡意附件與帳號濫用",
-   "caps": [
-    "雲端郵件過濾",
-    "異常行為分析",
-    "惡意附件偵測",
-    "帳號濫用告警"
-   ],
-   "links": [],
-   "logoDark": "assets/catalog/logos-dark/sesc.png"
-  },
-  {
    "id": "lucas",
    "name": "LUCAS",
    "sub": "數位跡證留存與事件調查",
@@ -1445,8 +1347,7 @@ window.UX_CATALOG = {
     {
      "title": "管特權",
      "products": [
-      "delinea",
-      "authentrend"
+      "delinea"
      ]
     },
     {
@@ -1475,8 +1376,7 @@ window.UX_CATALOG = {
     {
      "title": "過濾郵件",
      "products": [
-      "cellopoint",
-      "sesc"
+      "cellopoint"
      ]
     },
     {
@@ -1488,7 +1388,6 @@ window.UX_CATALOG = {
     {
      "title": "強化登入",
      "products": [
-      "authentrend",
       "keypasco"
      ]
     },

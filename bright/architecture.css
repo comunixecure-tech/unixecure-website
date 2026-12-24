@@ -108,16 +108,6 @@
 .arch-layer--two .arch-layer__body { grid-template-columns: 1fr 1fr; }
 .arch-layer--one .arch-layer__body { grid-template-columns: 1fr; }
 
-/* SESC — muted, text-only card (no logo, lower visual priority) */
-.pcard--muted { background: var(--site-bg-alt); }
-.pcard__logo-text {
-  font-family: var(--font-family);
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--pc-accent, var(--site-text-muted));
-}
-
 /* ── Flow band (between layers) — converge / diverge ───────── */
 .arch-flow {
   display: grid;
