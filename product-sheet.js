@@ -117,7 +117,10 @@
   }
 
   function syncHero(r) {
-    setText($('.raven-hero__lede, .heis-hero__lede'), r.hero || TODO);
+    var lede = $('.raven-hero__lede, .heis-hero__lede');
+    /* data-blank-ok：試算表空白就整句留白（資安健診，2026-12-24 她定） */
+    if (lede && lede.hasAttribute('data-blank-ok')) lede.textContent = r.hero || '';
+    else setText(lede, r.hero || TODO);
     setText($('.raven-hero__tag, .heis-hero__tag'), r.en);
   }
 

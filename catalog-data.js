@@ -1263,32 +1263,6 @@ window.UX_CATALOG = {
    "links": [],
    "logoDark": "ds/unixecure-logo-white-trim.png",
    "href": "source-code.html"
-  },
-  {
-   "id": "pentest",
-   "name": "滲透測試／源碼檢測",
-   "sub": "事件前主動驗證",
-   "cat": "service",
-   "dom": [
-    "app"
-   ],
-   "logo": "ds/unixecure-logo-black-trim.png",
-   "tag": "用駭客的方法先打一遍",
-   "desc": "資安專家模擬真實攻擊，對網站、API、內網與應用程式做滲透測試，源碼檢測則直接審查程式碼，最後附上攻擊路徑和修補建議",
-   "caps": [
-    "網站／API 滲透",
-    "內網滲透",
-    "源碼靜態分析",
-    "攻擊路徑重現"
-   ],
-   "links": [
-    {
-     "type": "media",
-     "label": "CIO Taiwan：智慧資安",
-     "url": "https://www.cio.com.tw/tag/unixecure/"
-    }
-   ],
-   "logoDark": "ds/unixecure-logo-white-trim.png"
   }
  ],
  "scenarios": [
@@ -1579,12 +1553,6 @@ window.UX_CATALOG = {
      "title": "自動掃描",
      "products": [
       "invicti"
-     ]
-    },
-    {
-     "title": "專家實打",
-     "products": [
-      "pentest"
      ]
     },
     {

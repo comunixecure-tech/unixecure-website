@@ -243,7 +243,6 @@
               <a class="nav__mega-item" href="xdr-mdr.html"><b>XDR + MDR</b><span data-sheet-name="xdr-mdr"></span></a>
               <a class="nav__mega-item" href="health.html"><b>資安健診</b><span data-sheet-name="health"></span></a>
               <a class="nav__mega-item" href="source-code.html"><b>原始碼檢測</b><span data-sheet-name="source-code"></span></a>
-              <a class="nav__mega-item" href="product.html?id=pentest"><b>滲透測試</b><span>事件前主動驗證</span></a>
             </div>
           </div>
           </div>
