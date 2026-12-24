@@ -1217,6 +1217,26 @@ window.UX_CATALOG = {
    "logoDark": "assets/catalog/logos-dark/paloalto.png"
   },
   {
+   "id": "xdrmdr",
+   "name": "XDR + MDR",
+   "sub": "延伸偵測與託管應變服務",
+   "href": "xdr-mdr.html",
+   "cat": "service",
+   "dom": [
+    "soc"
+   ],
+   "logo": "ds/unixecure-logo-black.png",
+   "tag": "7×24 專家即時圍堵",
+   "desc": "延伸偵測及回應（XDR）結合端點偵測與回應（MDR）託管維運，由資安專家全天候監控並處置威脅",
+   "caps": [
+    "行為序列偵測",
+    "攻擊時間軸還原",
+    "勒索軟體阻斷",
+    "專家威脅狩獵"
+   ],
+   "links": []
+  },
+  {
    "id": "socmdr",
    "name": "SOC／MSSP 服務",
    "sub": "資安監控託管服務",

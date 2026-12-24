@@ -99,6 +99,7 @@
             <li><a href="health.html">資安健診</a></li>
             <li><a href="source-code.html">原始碼檢測</a></li>
             <li><a href="soc-mssp.html">SOC／MSSP</a></li>
+            <li><a href="xdr-mdr.html">XDR + MDR</a></li>
           </ul>
         </div>
         <div class="footer__col">
@@ -231,6 +232,7 @@
             <a class="nav__mega-title" href="products.html?scope=own&cat=service">自有資安服務 <i class="fa-solid fa-arrow-right"></i></a>
             <div class="nav__mega-list">
               <a class="nav__mega-item" href="soc-mssp.html"><b>SOC／MSSP</b><span>資安監控託管服務</span></a>
+              <a class="nav__mega-item" href="xdr-mdr.html"><b>XDR + MDR</b><span>延伸偵測與託管應變</span></a>
               <a class="nav__mega-item" href="health.html"><b>資安健診</b><span>弱點掃描與定期健檢</span></a>
               <a class="nav__mega-item" href="source-code.html"><b>原始碼檢測</b><span>開發階段先把關</span></a>
               <a class="nav__mega-item" href="product.html?id=pentest"><b>滲透測試</b><span>事件前主動驗證</span></a>
