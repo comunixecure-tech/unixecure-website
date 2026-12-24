@@ -1,5 +1,6 @@
 /* 產品頁文案即時串接 Google Sheets：只吃狀態為「待審核」「完成」的列，欄位格式依試算表第 2 列的說明解析。
-   某欄是空的或寫「（待補）」就保留頁面原本寫死的內容。 */
+   以試算表為準（2026-12-24 她定）：欄位是空的或寫「（待補）」就顯示「（待補）」；有填但格式解析不出來就照原文顯示。
+   只有試算表讀不到時，才會看到頁面裡原本的字。 */
 (function () {
   var SHEET_ID = '10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8';
   var GID = '2037813989';
@@ -86,11 +87,55 @@
     nodes.slice(items.length).forEach(function (n) { n.remove(); });
   }
 
+  var TODO = '（待補）';
+
+  /* 大標題、麵包屑、頁籤列名稱跟著「產品中文名稱」走 */
+  function syncName(v) {
+    var parts = v.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    var full = parts.join(' ') || TODO;
+    var h1 = $('h1');
+    if (h1) {
+      var em = $('em', h1), old = h1.textContent.trim();
+      var head = em && h1.firstChild !== em ? h1.firstChild.textContent : '';
+      if (old !== full) {
+        h1.textContent = '';
+        if (parts.length > 1) addName(h1, parts[0], parts.slice(1).join(' '), true);
+        else if (head && full.indexOf(head.trim()) === 0 && full.length > head.trim().length) addName(h1, head, full.slice(head.trim().length).trim());
+        else h1.textContent = full;
+      }
+    }
+    /* 麵包屑、頁籤列前面的產品代號（RAVEN、HEIS…）保留 */
+    $$('.breadcrumb__current, .page-tabs__brand-name').forEach(function (el) {
+      var m = /^([A-Za-z][A-Za-z-]+) /.exec(el.textContent);
+      el.textContent = (m ? m[1] + ' ' : '') + full;
+    });
+  }
+  function addName(h1, a, b, br) {
+    h1.appendChild(document.createTextNode(a));
+    if (br) h1.appendChild(document.createElement('br'));
+    var em = document.createElement('em'); em.textContent = b; h1.appendChild(em);
+  }
+
   function syncHero(r) {
-    var lede = $('.raven-hero__lede, .heis-hero__lede');
-    if (lede && r.hero) setText(lede, r.hero);
-    var tag = $('.raven-hero__tag, .heis-hero__tag');
-    if (tag && r.en) setText(tag, r.en);
+    setText($('.raven-hero__lede, .heis-hero__lede'), r.hero || TODO);
+    setText($('.raven-hero__tag, .heis-hero__tag'), r.en);
+  }
+
+  /* 整段換成一段文字：空格顯示（待補），格式解析不出來就照原文一行一段 */
+  function plain(section, v) {
+    var wrap = $('.wrap', section);
+    var head = $('.prod-h2', section);
+    if (!head && section.id === 'intro') { head = document.createElement('h2'); head.className = 'prod-h2'; head.textContent = '產品簡介'; }
+    wrap.textContent = '';
+    if (head) wrap.appendChild(head);
+    (v ? blocks(v).map(function (x) { return x.join('\n'); }) : [TODO]).forEach(function (t) {
+      var el = document.createElement('p');
+      el.className = 'prod-section__lead';
+      el.style.whiteSpace = 'pre-line';
+      el.textContent = t;
+      wrap.appendChild(el);
+    });
+    section.hidden = false;
   }
 
   function syncSeo(r) {
@@ -101,7 +146,8 @@
 
   function syncIntro(v) {
     var s = $('#intro');
-    if (!s || !v) return;
+    if (!s) return;
+    if (!v) return plain(s, v);
     var b = blocks(v), h2 = '', body;
     if (b.length > 1) { h2 = b[0].join(' '); body = b.slice(1); }
     else if (b[0].length === 1 && b[0][0].indexOf('｜') > 0) {
@@ -127,9 +173,9 @@
 
   function syncPains(v) {
     var s = $('#pains');
-    if (!s || !v) return;
-    var d = parseNumbered(v);
-    if (!d.items.length) return;
+    if (!s) return;
+    var d = v && parseNumbered(v);
+    if (!d || !d.items.length) return plain(s, v);
     if (d.lead) setText($('.prod-h2', s), d.lead);
     rebuild($('.prod-pains__grid', s), d.items, function (node, it) {
       var t = $('.prod-pain__title', node);
@@ -154,7 +200,7 @@
 
   function syncStats(v) {
     var s = $('.prod-stats');
-    if (!s || !v) return;
+    if (!s) return;
     var items = [], src = '';
     blocks(v).forEach(function (x) {
       var line = x.join(' ');
@@ -163,14 +209,14 @@
       if (i < 0) return;
       items.push({ num: strip(line.slice(0, i)), label: line.slice(i + 1).trim() });
     });
-    if (!items.length) return;
+    if (!items.length) return plain(s, v);
     var grid = $('.prod-stats__grid', s);
     rebuild(grid, items, function (node, it) {
       fillNum($('.prod-stat__num', node), it.num);
       setText($('.prod-stat__label', node), it.label);
     });
     grid.style.gridTemplateColumns = items.length === 2 ? '' : 'repeat(' + Math.min(items.length, 4) + ',1fr)';
-    if (src) setText($('.prod-stats__src', s), '資料來源：' + src);
+    setText($('.prod-stats__src', s), src ? '資料來源：' + src : '');
   }
 
   function parseFeature(s) {
@@ -186,16 +232,16 @@
 
   function syncFeatures(v) {
     var s = $('#features');
-    if (!s || !v) return;
+    if (!s) return;
     var heading = '', lead = '', items = [];
     blocks(v).forEach(function (x, i) {
       var line = x.join(' ');
       if (line.indexOf('｜') < 0) { if (i === 0) { heading = x[0]; lead = x.slice(1).join(' '); } return; }
       items.push(parseFeature(strip(line)));
     });
-    if (!items.length) return;
+    if (!items.length) return plain(s, v);
     if (heading) setText($('.prod-h2', s), heading);
-    if (lead) setText($('.prod-features__lead', s), lead);
+    setText($('.prod-features__lead', s), lead);
     var acc = $('.prod-acc', s);
     /* 沒有配圖的產品頁用橫排卡片（.prod-features__grid），沒有手風琴 */
     if (!acc) {
@@ -221,9 +267,10 @@
 
   function syncDiff(v) {
     var s = $('#diff');
-    if (!s || !v) return;
-    var d = parseNumbered(v);
-    if (!d.items.length) return;
+    var list = s && $('.prod-diff__list', s);
+    if (!list) return;
+    var d = v ? parseNumbered(v) : { items: [] };
+    if (!d.items.length) d.items = [{ desc: v || TODO }];
     rebuild($('.prod-diff__list', s), d.items, function (node, it, i) {
       setText($('.prod-diff__num', node), (i < 9 ? '0' : '') + (i + 1));
       var t = $('.prod-diff__title', node);
@@ -235,7 +282,11 @@
   function syncLaw(v) {
     var s = $('#diff');
     var table = s && $('.prod-table', s);
-    if (!table || !v) return;
+    if (!table) return;
+    /* 法規是選配欄：空白就整張表連小標一起不顯示 */
+    show($('.prod-diff__proof-label', s), !!v);
+    show(table.closest('.prod-table-wrap') || table, !!v);
+    if (!v) return;
     var rows = blocks(v).map(function (x) {
       return strip(x.join(' ')).split('｜').map(function (p) { return p.trim(); });
     }).filter(function (p) { return p[0]; });
@@ -255,7 +306,7 @@
 
   function syncScenario(v) {
     var s = $('#scenario');
-    if (!s || !v) return;
+    if (!s) return;
     var h2 = '', lead = '', cards = [];
     blocks(v).forEach(function (x, i) {
       var m = /^【(.+)】$/.exec(x[0]), pipe = x.length === 1 && x[0].indexOf('｜') > 0 && i > 0;
@@ -263,13 +314,13 @@
       else if (pipe) { var p = x[0].split('｜'); cards.push({ industry: p[0].trim(), desc: p.slice(1).join('｜').trim() }); }
       else if (i === 0) { h2 = x[0]; lead = x.slice(1).join(' '); }
     });
-    if (!cards.length) return;
+    if (!cards.length) return plain(s, v);
     cards.forEach(function (c) {
       if (c.desc.indexOf(c.industry) === 0) c.desc = c.desc.slice(c.industry.length).trim();
       c.desc = noDot(c.desc);
     });
     if (h2) setText($('.prod-h2', s), h2);
-    if (lead) setText($('.prod-scenario__lead', s), lead);
+    setText($('.prod-scenario__lead', s), lead);
     rebuild($('.prod-scenario__grid', s), cards, function (node, it) {
       setText($('.prod-scenario__industry', node), it.industry);
       setText($('.prod-scenario__desc', node), it.desc);
@@ -282,26 +333,12 @@
   }
 
   function syncLinks(v) {
-    var grid = $('#relatedGrid');
-    if (!grid || !v) return;
+    if (!window.UXRelated) return;
     var links = blocks(v).map(function (x) {
       var line = x.join(' '), i = line.lastIndexOf('｜');
       return i < 0 ? null : { t: line.slice(0, i).trim(), u: line.slice(i + 1).trim() };
     }).filter(function (l) { return l && /^https?:\/\//i.test(l.u); });
-    if (!links.length) return;
-    var old = $$('.prod-related__card', grid).filter(function (c) { return $('.prod-related__tag--link', c); });
-    if (!old.length) return;
-    var at = old[0];
-    links.forEach(function (l) {
-      var c = old[0].cloneNode(true);
-      c.setAttribute('href', l.u);
-      c.setAttribute('target', '_blank');
-      c.setAttribute('rel', 'noopener');
-      setText($('.prod-related__title', c), l.t);
-      setText($('.prod-related__date', c), '');
-      grid.insertBefore(c, at);
-    });
-    old.forEach(function (c) { c.remove(); });
+    window.UXRelated.render(code, links);
   }
 
   function guard(fn, v) { try { fn(v); } catch (e) { if (window.console) console.warn('product-sheet:', e); } }
@@ -318,6 +355,7 @@
     })[0];
     if (!hit) return;
     function f(name) { var i = col(name); return i < 0 ? '' : clean(hit[i]); }
+    guard(syncName, f('產品中文名稱'));
     var r = { hero: f('Hero 一句話價值主張'), en: f('產品英文全名'), seoTitle: f('SEO Title'), meta: f('Meta Description') };
     guard(syncSeo, r);
     guard(syncHero, r);

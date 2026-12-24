@@ -518,68 +518,6 @@ window.UX_CATALOG = {
      "key": "vuln",
      "name": "弱點與滲透測試"
     }
-   ],
-   "related": [
-    {
-     "type": "case",
-     "title": "某金融業者導入 Rapid7 InsightIDR，強化跨環境威脅偵測與應變效率",
-     "date": "",
-     "thumb": "assets/placeholder-case-pic-1.png"
-    },
-    {
-     "type": "video",
-     "title": "Rapid7 InsightAppSec 產品介紹",
-     "date": "",
-     "thumb": "assets/placeholder-video-thumb-2.png"
-    },
-    {
-     "type": "event",
-     "title": "滲透測試實務工作坊",
-     "date": "2026 / 10 / 02",
-     "thumb": "assets/placeholder/ph-07.avif"
-    },
-    {
-     "type": "event",
-     "title": "Rapid7 資安趨勢論壇：從偵測到應變",
-     "date": "2026 / 09 / 10",
-     "thumb": "assets/placeholder/ph-13.avif"
-    },
-    {
-     "type": "news",
-     "title": "Rapid7 發布年度威脅情資報告，揭露常見攻擊路徑",
-     "date": "2026 / 06 / 12",
-     "thumb": "assets/placeholder/ph-06.avif"
-    },
-    {
-     "type": "case",
-     "title": "某製造業者以 Nexpose 建立全廠區資產弱點盤點與修補流程",
-     "date": "",
-     "thumb": "assets/placeholder-case-pic-2.png"
-    },
-    {
-     "type": "video",
-     "title": "雲端資安治理實務分享",
-     "date": "",
-     "thumb": "assets/placeholder-video-thumb.png"
-    },
-    {
-     "type": "video",
-     "title": "滲透測試導入案例解析",
-     "date": "",
-     "thumb": "assets/placeholder-video-thumb-3.png"
-    },
-    {
-     "type": "news",
-     "title": "uniXecure 攜手 Rapid7 舉辦雲端安全實戰工作坊",
-     "date": "2026 / 05 / 03",
-     "thumb": "assets/placeholder/ph-01.avif"
-    },
-    {
-     "type": "news",
-     "title": "InsightCloudSec 新增多雲態勢管理功能",
-     "date": "2026 / 03 / 21",
-     "thumb": "assets/placeholder/ph-04.avif"
-    }
    ]
   },
   {
@@ -946,15 +884,15 @@ window.UX_CATALOG = {
   {
    "id": "qatlas",
    "name": "Q-Atlas",
-   "sub": "量子韌性密碼資產盤點治理平台",
+   "sub": "",
    "href": "q-atlas.html",
    "cat": "own",
    "dom": [
     "pqc"
    ],
    "logo": "assets/products/Q-Atlas.svg",
-   "tag": "讓 PQC 遷移全面可視、精準排程、如期交付、長效治理",
-   "desc": "整合密碼資產盤點、遷移評估與治理報告，協助金融機構依循主管機關 PQC 遷移指引，從盤點打底期持續治理至 2035",
+   "tag": "",
+   "desc": "",
    "caps": [
     "密碼資產一目了然",
     "遷移決策有所依據",
@@ -974,14 +912,14 @@ window.UX_CATALOG = {
   {
    "id": "heis",
    "name": "HEIS",
-   "sub": "人因資安風險管理",
+   "sub": "",
    "cat": "own",
    "dom": [
     "mail"
    ],
    "logo": "assets/products/HEIS.svg",
-   "tag": "人是最後一道防線",
-   "desc": "從資安意識訓練、釣魚演練到成效評估，找出組織裡風險較高的人員並持續追蹤改善",
+   "tag": "",
+   "desc": "",
    "caps": [
     "釣魚演練",
     "意識訓練",
@@ -1008,14 +946,14 @@ window.UX_CATALOG = {
   {
    "id": "lucas",
    "name": "LUCAS",
-   "sub": "數位跡證留存與事件調查",
+   "sub": "",
    "cat": "own",
    "dom": [
     "soc"
    ],
    "logo": "assets/products/LUCAS.svg",
-   "tag": "事件發生後證據都還在",
-   "desc": "伺服器、網路和應用系統的日誌集中保存並依合規要求長期留存，出事時透過關聯查詢就能還原經過，調查和稽核都用得上",
+   "tag": "",
+   "desc": "",
    "caps": [
     "集中彙整日誌",
     "合規長期保存",
@@ -1042,15 +980,15 @@ window.UX_CATALOG = {
   {
    "id": "raven",
    "name": "RAVEN",
-   "sub": "曝險分析與可視化平台",
+   "sub": "",
    "cat": "own",
    "dom": [
     "app",
     "soc"
    ],
    "logo": "assets/products/RAVEN.svg",
-   "tag": "資產、軟體、弱點排好先後",
-   "desc": "用裝置風險分數、軟體與弱點關聯圖和 CVE 清單量化曝險，智能助理會建議先處理哪些項目，讓企業從事後救火走向事前治理",
+   "tag": "",
+   "desc": "",
    "caps": [
     "裝置風險分數",
     "軟體 × 弱點關聯圖",
@@ -1072,14 +1010,14 @@ window.UX_CATALOG = {
   {
    "id": "srmas",
    "name": "SRMAS",
-   "sub": "系統資源監控管理平台",
+   "sub": "",
    "cat": "own",
    "dom": [
     "soc"
    ],
    "logo": "assets/products/SRMAS.svg",
-   "tag": "系統狀態隨時掌握",
-   "desc": "智慧資安自主研發的系統資源監控平台，以訂閱方式提供政府與中小企業持續的監控維運，一有異常立刻通知",
+   "tag": "",
+   "desc": "",
    "caps": [
     "系統資源監控",
     "異常即時告警",
@@ -1223,15 +1161,15 @@ window.UX_CATALOG = {
   {
    "id": "xdrmdr",
    "name": "XDR + MDR",
-   "sub": "延伸偵測與託管應變服務",
+   "sub": "",
    "href": "xdr-mdr.html",
    "cat": "service",
    "dom": [
     "soc"
    ],
    "logo": "ds/unixecure-logo-black.png",
-   "tag": "7×24 專家即時圍堵",
-   "desc": "延伸偵測及回應（XDR）結合端點偵測與回應（MDR）託管維運，由資安專家全天候監控並處置威脅",
+   "tag": "",
+   "desc": "",
    "caps": [
     "行為序列偵測",
     "攻擊時間軸還原",
@@ -1243,15 +1181,15 @@ window.UX_CATALOG = {
   {
    "id": "socmdr",
    "name": "SOC／MSSP 服務",
-   "sub": "資安監控託管服務",
+   "sub": "",
    "href": "soc-mssp.html",
    "cat": "service",
    "dom": [
     "soc"
    ],
    "logo": "ds/unixecure-logo-black.png",
-   "tag": "專家全天候幫你盯著",
-   "desc": "監控、事件分析、威脅獵捕與通報都由智慧資安服務團隊負責，搭配 Cortex 和 XSOAR 自動處理告警，服務範圍依合約 SLA 規劃",
+   "tag": "",
+   "desc": "",
    "caps": [
     "7×24 監控",
     "事件分析",
@@ -1281,14 +1219,14 @@ window.UX_CATALOG = {
   {
    "id": "health",
    "name": "資安健診／弱點掃描",
-   "sub": "定期深度快照",
+   "sub": "",
    "cat": "service",
    "dom": [
     "app"
    ],
    "logo": "ds/unixecure-logo-black.png",
-   "tag": "一次完整的資安體檢",
-   "desc": "透過資產盤點、CIS Benchmark 與 GCB 基準檢查、弱點掃描和人工審視，列出高風險弱點與修補順序，之後再交給 RAVEN 持續追蹤",
+   "tag": "",
+   "desc": "",
    "caps": [
     "資產盤點",
     "CIS／GCB 基準",
@@ -1308,14 +1246,14 @@ window.UX_CATALOG = {
   {
    "id": "sourcecode",
    "name": "原始碼檢測",
-   "sub": "開發階段先把關",
+   "sub": "",
    "cat": "service",
    "dom": [
     "app"
    ],
    "logo": "ds/unixecure-logo-black.png",
-   "tag": "上線前先找出程式漏洞",
-   "desc": "自動化靜態程式碼分析搭配專家驗證，對齊 OWASP Top 10 與 CWE，排除誤判並指出漏洞所在行數與安全寫法",
+   "tag": "",
+   "desc": "",
    "caps": [
     "靜態程式碼分析",
     "OWASP／CWE 對齊",

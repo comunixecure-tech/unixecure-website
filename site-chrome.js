@@ -229,20 +229,20 @@
           <div class="nav__mega-group">
             <a class="nav__mega-title" href="products.html?scope=own&cat=own">自研產品／檢測服務 <i class="fa-solid fa-arrow-right"></i></a>
             <div class="nav__mega-list">
-              <a class="nav__mega-item" href="raven.html"><b>RAVEN</b><span>資安監控維運中心</span></a>
-              <a class="nav__mega-item" href="heis.html"><b>HEIS</b><span>資安意識人因分析系統</span></a>
-              <a class="nav__mega-item" href="srmas.html"><b>SRMAS</b><span>系統資源監控暨告警系統</span></a>
-              <a class="nav__mega-item" href="lucas.html"><b>LUCAS</b><span>跡證保存系統</span></a>
-              <a class="nav__mega-item" href="q-atlas.html"><b>Q-Atlas</b><span>量子韌性密碼資產盤點治理平台</span></a>
+              <a class="nav__mega-item" href="raven.html"><b>RAVEN</b><span data-sheet-name="raven"></span></a>
+              <a class="nav__mega-item" href="heis.html"><b>HEIS</b><span data-sheet-name="heis"></span></a>
+              <a class="nav__mega-item" href="srmas.html"><b>SRMAS</b><span data-sheet-name="srmas"></span></a>
+              <a class="nav__mega-item" href="lucas.html"><b>LUCAS</b><span data-sheet-name="lucas"></span></a>
+              <a class="nav__mega-item" href="q-atlas.html"><b>Q-Atlas</b><span data-sheet-name="q-atlas"></span></a>
             </div>
           </div>
           <div class="nav__mega-group">
             <a class="nav__mega-title" href="products.html?scope=own&cat=service">自有資安服務 <i class="fa-solid fa-arrow-right"></i></a>
             <div class="nav__mega-list">
-              <a class="nav__mega-item" href="soc-mssp.html"><b>SOC／MSSP</b><span>資安監控託管服務</span></a>
-              <a class="nav__mega-item" href="xdr-mdr.html"><b>XDR + MDR</b><span>延伸偵測與託管應變</span></a>
-              <a class="nav__mega-item" href="health.html"><b>資安健診</b><span>弱點掃描與定期健檢</span></a>
-              <a class="nav__mega-item" href="source-code.html"><b>原始碼檢測</b><span>開發階段先把關</span></a>
+              <a class="nav__mega-item" href="soc-mssp.html"><b>SOC／MSSP</b><span data-sheet-name="soc-mssp"></span></a>
+              <a class="nav__mega-item" href="xdr-mdr.html"><b>XDR + MDR</b><span data-sheet-name="xdr-mdr"></span></a>
+              <a class="nav__mega-item" href="health.html"><b>資安健診</b><span data-sheet-name="health"></span></a>
+              <a class="nav__mega-item" href="source-code.html"><b>原始碼檢測</b><span data-sheet-name="source-code"></span></a>
               <a class="nav__mega-item" href="product.html?id=pentest"><b>滲透測試</b><span>事件前主動驗證</span></a>
             </div>
           </div>
@@ -388,6 +388,21 @@
   }
   function addSheetProducts(csv) {
     const rows = parseCsv(csv || ''), head = (rows[0] || []).map(h => h.trim()), seen = {};
+    /* 既有產品的名稱（下拉的一句話、首頁卡片）跟著試算表走 */
+    rows.slice(1).forEach(r => {
+      const f = n => (r[head.indexOf(n)] || '').trim();
+      const id = f('產品代號').toLowerCase();
+      if (!/^(待審核|完成)$/.test(f('狀態')) || (f('語系') && f('語系') !== '中')) return;
+      const name = f('產品中文名稱').split('\n').map(x => x.trim()).filter(Boolean);
+      const squash = v => v.replace(/\s/g, '');
+      /* 第一行跟下拉裡的產品名重複時拿掉，避免「資安健診／資安健診」 */
+      const title = squash(document.querySelector('.nav__mega-item [data-sheet-name="' + id + '"]')?.previousSibling?.textContent || '');
+      const rest = name.length && squash(name[0]) === title ? name.slice(1) : name;
+      const put = (sel, text) => document.querySelectorAll(sel).forEach(e => { e.textContent = text; });
+      put('[data-sheet-name="' + id + '"]', rest.join(' ') || (name.length ? '' : '（待補）'));
+      put('[data-sheet-en="' + id + '"]', f('產品英文全名'));
+      put('[data-sheet-hero="' + id + '"]', f('Hero 一句話價值主張').split('\n')[0].trim() || '（待補）');
+    });
     document.querySelectorAll('[data-sheet-item]').forEach(e => e.remove());
     rows.slice(1).forEach(r => {
       const f = n => (r[head.indexOf(n)] || '').trim();

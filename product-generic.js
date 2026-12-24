@@ -125,8 +125,12 @@
     if (hero.length > 1) intro.lead.unshift(hero.slice(1).join(''));
     /* 簡介只有標題和段落時，和痛點併成一區 */
     if (!intro.items.length && !pains.title) { pains.title = intro.title; pains.lead = intro.lead.concat(pains.lead); }
-    else if (filled(intro)) cards(head('intro', '產品簡介', intro, short + ' 簡介'), intro.items, ['fa-circle-info']);
-    if (filled(pains)) cards(head('pains', intro.items.length ? '企業挑戰' : '產品簡介', pains, short + ' 解決的難題'), pains.items, ['fa-file-circle-xmark', 'fa-bell', 'fa-user-clock', 'fa-triangle-exclamation']);
+    else if (filled(intro)) {
+      /* 簡介只貼一段話時，整段會被當成標題：改當內文 */
+      if (intro.title.length > 40) { intro.lead.unshift(intro.title); intro.title = ''; }
+      cards(head('intro', '產品簡介', intro, short + ' 簡介'), intro.items, ['fa-circle-info']);
+    }
+    if (filled(pains)) cards(head('pains', document.getElementById('intro').hidden ? '產品簡介' : '企業挑戰', pains, short + ' 解決的難題'), pains.items, ['fa-file-circle-xmark', 'fa-bell', 'fa-user-clock', 'fa-triangle-exclamation']);
 
     /* 關鍵數據欄：全是「數字｜說明」就排成大數字，否則當成解決方案段落 */
     var stat = lines(r['關鍵數據']).filter(Boolean), src = '';

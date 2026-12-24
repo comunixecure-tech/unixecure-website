@@ -95,7 +95,7 @@
     <a class="page-tab is-active" href="#top">產品簡介</a>
     <a class="page-tab" href="#features">核心功能</a>
     <a class="page-tab" href="#diff">差異化優勢</a>
-    <a class="page-tab" href="#related">相關資訊</a>
+    <a class="page-tab" href="#related" hidden>相關資訊</a>
     </div>
     <div class="page-tabs__brand"><svg class="page-tabs__brand-logo" viewBox="160 62 1450 390" role="img" aria-label="RAVEN"><use href="#lg-raven"></use></svg><span class="page-tabs__brand-name">RAVEN 資安監控維運中心</span></div>
   </div>
@@ -200,95 +200,14 @@
 </section>
 
 <!-- ════════════ 相關資訊（新聞/活動/影片，CMS 依產品標籤混合抓取，無資料則整段不顯示）════════════ -->
-<section class="page-section page-section--tint prod-related" id="related" style="position:relative;overflow:hidden">
+<section class="page-section page-section--tint prod-related" id="related" hidden style="position:relative;overflow:hidden">
   <div class="prod-related__dots" aria-hidden="true"></div>
   <div class="wrap" style="position:relative;z-index:1">
     <div class="prod-related__head">
       <h2 class="prod-h2">相關資訊</h2>
       
     </div>
-    <div class="prod-related__grid" id="relatedGrid">
-      <a class="prod-related__card card-hover reveal" href="#">
-        <div class="prod-related__thumb"><img src="assets/placeholder/ph-06.avif" alt="" /></div>
-        <div class="prod-related__body">
-          <span class="prod-related__tag prod-related__tag--news">新聞</span>
-          <h3 class="prod-related__title">政府機關資安治理新規範上路，弱點修補時效成關鍵指標</h3>
-          <span class="prod-related__date">2026 / 06 / 12</span>
-        </div>
-      </a>
-      <a class="prod-related__card card-hover reveal" href="#">
-        <div class="prod-related__thumb"><img src="assets/placeholder/ph-07.avif" alt="" /></div>
-        <div class="prod-related__body">
-          <span class="prod-related__tag prod-related__tag--event">活動</span>
-          <h3 class="prod-related__title">資安風險量化實戰工作坊：從弱點盤點到修補優先排序</h3>
-          <span class="prod-related__date">2026 / 07 / 03</span>
-        </div>
-      </a>
-      <a class="prod-related__card card-hover reveal" href="#">
-        <div class="prod-related__thumb"><img src="assets/placeholder/ph-11.avif" alt="" /></div>
-        <div class="prod-related__body">
-          <span class="prod-related__tag prod-related__tag--video">影片</span>
-          <h3 class="prod-related__title">3 分鐘看懂 RAVEN 如何整合 CVSS / EPSS / KEV</h3>
-          <span class="prod-related__date"></span>
-        </div>
-      </a>
-      <a class="prod-related__card card-hover reveal" href="https://example-group.com/case/xxx" target="_blank" rel="noopener">
-        <div class="prod-related__thumb"><img src="assets/placeholder/ph-12.avif" alt="" /></div>
-        <div class="prod-related__body">
-          <span class="prod-related__tag prod-related__tag--link">相關連結</span>
-          <h3 class="prod-related__title">集團導入 RAVEN 資安監控維運中心紀實</h3>
-          <span class="prod-related__date"></span>
-        </div>
-      </a>
-      <a class="prod-related__card card-hover reveal is-hidden" href="#">
-        <div class="prod-related__thumb"><img src="assets/placeholder/ph-10.avif" alt="" /></div>
-        <div class="prod-related__body">
-          <span class="prod-related__tag prod-related__tag--case">成功案例</span>
-          <h3 class="prod-related__title">某中央機關導入 RAVEN，弱點修補效率提升近半</h3>
-          <span class="prod-related__date">2026 / 04 / 28</span>
-        </div>
-      </a>
-      <a class="prod-related__card card-hover reveal is-hidden" href="#">
-        <div class="prod-related__thumb"><img src="assets/placeholder/ph-13.avif" alt="" /></div>
-        <div class="prod-related__body">
-          <span class="prod-related__tag prod-related__tag--event">活動</span>
-          <h3 class="prod-related__title">政府機關資安法規遵循座談會</h3>
-          <span class="prod-related__date">2026 / 03 / 08</span>
-        </div>
-      </a>
-      <a class="prod-related__card card-hover reveal is-hidden" href="#">
-        <div class="prod-related__thumb"><img src="assets/placeholder/ph-03.avif" alt="" /></div>
-        <div class="prod-related__body">
-          <span class="prod-related__tag prod-related__tag--video">影片</span>
-          <h3 class="prod-related__title">RAVEN 弱點風險評分機制解析</h3>
-          <span class="prod-related__date"></span>
-        </div>
-      </a>
-      <a class="prod-related__card card-hover reveal is-hidden" href="#">
-        <div class="prod-related__thumb"><img src="assets/placeholder/ph-01.avif" alt="" /></div>
-        <div class="prod-related__body">
-          <span class="prod-related__tag prod-related__tag--news">新聞</span>
-          <h3 class="prod-related__title">資安治理與 KEV 弱點應變新趨勢</h3>
-          <span class="prod-related__date">2026 / 01 / 30</span>
-        </div>
-      </a>
-      <a class="prod-related__card card-hover reveal is-hidden" href="#">
-        <div class="prod-related__thumb"><img src="assets/placeholder/ph-04.avif" alt="" /></div>
-        <div class="prod-related__body">
-          <span class="prod-related__tag prod-related__tag--news">新聞</span>
-          <h3 class="prod-related__title">弱點修補優先排序：從 CVSS 到 EPSS 的轉型</h3>
-          <span class="prod-related__date">2025 / 12 / 18</span>
-        </div>
-      </a>
-      <a class="prod-related__card card-hover reveal is-hidden" href="#">
-        <div class="prod-related__thumb"><img src="assets/placeholder/ph-08.avif" alt="" /></div>
-        <div class="prod-related__body">
-          <span class="prod-related__tag prod-related__tag--event">活動</span>
-          <h3 class="prod-related__title">資安長交流論壇：監控維運委外實務</h3>
-          <span class="prod-related__date">2025 / 11 / 25</span>
-        </div>
-      </a>
-    </div>
+    <div class="prod-related__grid" id="relatedGrid"></div>
     <div class="prod-related__foot"><button class="btn btn--ghost prod-related__more" type="button" id="relatedMore">查看更多 <i class="fa-solid fa-chevron-down"></i></button></div>
   </div>
 </section>
@@ -439,6 +358,8 @@ setTimeout(initProductPage,4000);
 <site-back-to-top></site-back-to-top>
   <script src="site-chrome.js"></script>
 <script src="md-lite.js"></script>
+<script src="newsroom-sheet.js"></script>
+<script src="related.js"></script>
 <script src="product-sheet.js"></script>
 <script>(function(){var nav=document.querySelector('.page-tabs');if(!nav)return;function onScroll(){nav.classList.toggle('is-stuck',nav.getBoundingClientRect().top<=72);}onScroll();window.addEventListener('scroll',onScroll,{passive:true});var tabs=document.querySelectorAll('.page-tab');tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('is-active');});t.classList.add('is-active');});});var sections=Array.from(tabs).map(function(t){return document.querySelector(t.getAttribute('href'));}).filter(Boolean);var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){tabs.forEach(function(t){t.classList.remove('is-active');});var a=document.querySelector('.page-tab[href="#'+e.target.id+'"]');if(a)a.classList.add('is-active');}});},{rootMargin:'-140px 0px -50% 0px',threshold:0});sections.forEach(function(s){io.observe(s);});})();</script>
 </body>

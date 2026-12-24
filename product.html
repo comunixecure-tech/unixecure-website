@@ -41,6 +41,8 @@
 <script src="catalog-data.js"></script>
 <script src="md-lite.js"></script>
 <script src="catalog.js"></script>
+<script src="newsroom-sheet.js"></script>
+<script src="related.js"></script>
 <script>
 function bootProduct(draft) {
   var esc = UXC.esc, p = draft ? draft.product : UXC.PROD[UXC.param('id')], page = document.getElementById('page');
@@ -77,8 +79,7 @@ function bootProduct(draft) {
     return x.id !== p.id && x.dom.some(function (k) { return p.dom.indexOf(k) > -1; });
   }).slice(0, 6);
 
-  var info = p.related || [];
-  var TAGS = { news: '新聞', event: '活動', video: '影片', case: '成功案例', link: '相關連結' };
+  var info = UXRelated.items(p.id);
 
   function itemUrl(it) { return 'product.html?id=' + encodeURIComponent(p.id) + (it ? '&item=' + encodeURIComponent(it.id) : ''); }
   function itemCard(it) {
@@ -138,12 +139,7 @@ function bootProduct(draft) {
     }).join('') + '</div>');
   if (related.length) sections.push('<h2 class="cat-sec__title">同領域的其他產品</h2><div class="b-grid">' + related.map(UXC.tile).join('') + '</div>');
   if (info.length) sections.push('<div class="prod-related__head"><h2 class="cat-sec__title" style="margin:0">相關資訊</h2></div><div class="prod-related__grid" id="relatedGrid">' +
-    info.map(function (r, n) {
-      return '<a class="prod-related__card card-hover' + (n >= 4 ? ' is-hidden' : '') + '" href="#">' +
-        '<div class="prod-related__thumb"><img src="' + esc(r.thumb) + '" alt="" loading="lazy" /></div>' +
-        '<div class="prod-related__body"><span class="prod-related__tag prod-related__tag--' + esc(r.type) + '">' + esc(TAGS[r.type] || '') + '</span>' +
-        '<h3 class="prod-related__title">' + esc(r.title) + '</h3><span class="prod-related__date">' + esc(r.date) + '</span></div></a>';
-    }).join('') + '</div>' +
+    info.map(UXRelated.card).join('') + '</div>' +
     (info.length > 4 ? '<div class="prod-related__foot"><button class="btn btn--ghost prod-related__more" type="button" id="relatedMore">查看更多 <i class="fa-solid fa-chevron-down"></i></button></div>' : ''));
 
   page.innerHTML =
@@ -274,7 +270,7 @@ if (window.UX_IS_PREVIEW) window.addEventListener('message', function (e) {
   Object.keys(m.product || {}).forEach(function (k) { p[k] = m.product[k]; });
   p.id = p.id || m.baseId || 'draft'; p.cat = p.cat || 'agency';
   p.name = p.name || '（尚未輸入名稱）'; p.sub = p.sub || ''; p.tag = p.tag || '';
-  p.desc = p.desc || ''; p.dom = p.dom || []; p.caps = p.caps || []; p.links = p.links || []; p.related = p.related || [];
+  p.desc = p.desc || ''; p.dom = p.dom || []; p.caps = p.caps || []; p.links = p.links || []; 
   var start = '';
   if (m.item) {
     var d = m.item, items = (p.items || []).slice(), id = d.id || 'draft-item';

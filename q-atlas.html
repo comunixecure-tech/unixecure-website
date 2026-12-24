@@ -86,7 +86,7 @@
     <a class="page-tab is-active" href="#top">產品簡介</a>
     <a class="page-tab" href="#pains">企業挑戰</a>
     <a class="page-tab" href="#features">核心功能</a>
-    <a class="page-tab" href="#related">相關資訊</a>
+    <a class="page-tab" href="#related" hidden>相關資訊</a>
     </div>
     <div class="page-tabs__brand"><svg class="page-tabs__brand-logo" viewBox="160 62 1450 390" role="img" aria-label="Q-Atlas"><use href="#lg-qatlas"></use></svg><span class="page-tabs__brand-name">Q-Atlas 量子韌性密碼資產盤點治理平台</span></div>
   </div>
@@ -157,23 +157,14 @@
 </section>
 
 <!-- ════════════ 相關資訊（新聞/活動/影片，CMS 依產品標籤混合抓取，無資料則整段不顯示）════════════ -->
-<section class="page-section page-section--tint prod-related" id="related" style="position:relative;overflow:hidden">
+<section class="page-section page-section--tint prod-related" id="related" hidden style="position:relative;overflow:hidden">
   <div class="prod-related__dots" aria-hidden="true"></div>
   <div class="wrap" style="position:relative;z-index:1">
     <div class="prod-related__head">
       <h2 class="prod-h2">相關資訊</h2>
       
     </div>
-    <div class="prod-related__grid" id="relatedGrid">
-      <a class="prod-related__card card-hover reveal" href="https://www.ctee.com.tw/news/20260429701998-430502" target="_blank" rel="noopener">
-        <div class="prod-related__thumb"><img src="assets/catalog/shots/pqc_map.jpg" alt="" /></div>
-        <div class="prod-related__body">
-          <span class="prod-related__tag prod-related__tag--link">相關連結</span>
-          <h3 class="prod-related__title">智慧資安 × 池安 合作報導</h3>
-          <span class="prod-related__date"></span>
-        </div>
-      </a>
-    </div>
+    <div class="prod-related__grid" id="relatedGrid"></div>
     <div class="prod-related__foot"><button class="btn btn--ghost prod-related__more" type="button" id="relatedMore">查看更多 <i class="fa-solid fa-chevron-down"></i></button></div>
   </div>
 </section>
@@ -317,6 +308,8 @@ setTimeout(initProductPage,4000);
 <site-back-to-top></site-back-to-top>
 <script src="site-chrome.js"></script>
 <script src="md-lite.js"></script>
+<script src="newsroom-sheet.js"></script>
+<script src="related.js"></script>
 <script src="product-sheet.js"></script>
 <script>(function(){var nav=document.querySelector('.page-tabs');if(!nav)return;function onScroll(){nav.classList.toggle('is-stuck',nav.getBoundingClientRect().top<=72);}onScroll();window.addEventListener('scroll',onScroll,{passive:true});var tabs=document.querySelectorAll('.page-tab');tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('is-active');});t.classList.add('is-active');});});var sections=Array.from(tabs).map(function(t){return document.querySelector(t.getAttribute('href'));}).filter(Boolean);var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){tabs.forEach(function(t){t.classList.remove('is-active');});var a=document.querySelector('.page-tab[href="#'+e.target.id+'"]');if(a)a.classList.add('is-active');}});},{rootMargin:'-140px 0px -50% 0px',threshold:0});sections.forEach(function(s){io.observe(s);});})();</script>
 </body>

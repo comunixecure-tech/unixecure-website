@@ -124,10 +124,24 @@
         tag: lines(r['Hero 一句話價值主張'])[0] || '', desc: lines(r['Hero 一句話價值主張']).join(''), caps: [], links: [] });
     });
   }
+  /* 已有專屬頁面的自研產品與自有服務：卡片副標用試算表的「產品中文名稱」（2026-12-24） */
+  var SHEET_ID_OF = { 'raven': 'raven', 'heis': 'heis', 'srmas': 'srmas', 'lucas': 'lucas', 'q-atlas': 'qatlas', 'soc-mssp': 'socmdr', 'xdr-mdr': 'xdrmdr', 'health': 'health', 'source-code': 'sourcecode' };
+  function applyNames(csv) {
+    var by = {}; D.products.forEach(function (p) { by[p.id] = p; });
+    table(parseCsv(csv || '')).forEach(function (r) {
+      var p = by[SHEET_ID_OF[(r['產品代號'] || '').trim().toLowerCase()]];
+      if (!p || OK.indexOf(r['狀態']) < 0 || (r['語系'] && r['語系'] !== '中')) return;
+      var name = lines(r['產品中文名稱']), squash = function (v) { return v.replace(/\s/g, ''); };
+      if (name.length && squash(p.name).indexOf(squash(name[0])) === 0) { if (name.length === 1) p.name = name[0]; name = name.slice(1); }
+      p.sub = name.join(' ');
+      var hero = lines(r['Hero 一句話價值主張']);
+      p.tag = hero[0] || ''; p.desc = hero.join('');
+    });
+  }
   var agCached = null;
   try {
     agCached = localStorage.getItem(AG_CACHE);
-    if (agCached) { var agc = JSON.parse(agCached); applyNew(agc.copy); applyAgency(agc); applySolutions(agc.solutions); }
+    if (agCached) { var agc = JSON.parse(agCached); applyNew(agc.copy); applyNames(agc.copy); applyAgency(agc); applySolutions(agc.solutions); }
   } catch (e) { /* 讀不到就照原本資料 */ }
   if (window.fetch) {
     var get = function (gid) { return fetch(AG_SHEET + gid).then(function (r) { if (!r.ok) throw r; return r.text(); }); };
