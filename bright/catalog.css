@@ -384,3 +384,29 @@ html[data-theme] .cat-hero--space::before{background-image:radial-gradient(rgba(
 /* 淺底區塊裡的產品卡、品項卡改白底加陰影，才分得出卡片範圍 */
 .cat-sec--wash .b-tile.pt,.cat-sec--wash .bp-card{background:var(--site-card);box-shadow:var(--shadow-normal)}
 .cat-sec--wash .b-tile.pt:hover,.cat-sec--wash a.bp-card:hover{box-shadow:var(--site-shadow-hover)}
+
+/* ── 「產品與服務」頁上方的 MOC 區塊（moc-hero.js，只在 ?scope=own 出現，取代環繞圖） ── */
+.moc{display:none}
+.cat-hero.is-own.has-moc .moc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center;margin-bottom:64px}
+.cat-hero.is-own.has-moc .agency-hero{grid-template-columns:1fr}
+.cat-hero.is-own.has-moc .agency-hero__orbit{display:none}
+.cat-hero.is-own.moc-wait .agency-hero__orbit{visibility:hidden}
+.cat-hero.is-own.has-moc .page-hero__title{font-size:30px}
+.moc__name{margin:0 0 16px;font-size:clamp(30px,4vw,50px);font-weight:600;line-height:1.3;color:#fff}
+.moc__name em{display:block;font-style:normal;font-size:clamp(24px,3vw,36px);color:#a4bbec}
+.moc__lede{margin:0 0 32px;font-size:16px;line-height:1.75;color:rgba(255,255,255,.74)}
+.moc__stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 32px;padding:0;list-style:none}
+.moc__stages b,.moc__layer b{display:block;font-size:16px;font-weight:600;line-height:1.75;color:#fff}
+.moc__stages b{color:#ffcd4a}
+.moc__stages span,.moc__layer-text span{display:block;font-size:14px;line-height:1.75;color:rgba(255,255,255,.74)}
+.moc__certs{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none;font-size:14px;line-height:1.75;color:rgba(255,255,255,.74)}
+.moc__certs i,.moc__certs svg{margin-right:8px;color:#a0e375}
+.moc__layers{display:flex;flex-direction:column;gap:12px}
+.moc__layer{display:flex;flex-direction:column;gap:12px;padding:16px 24px;border-radius:8px;background:rgba(255,255,255,.08)}
+.moc__layer-text{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}
+.moc__chips{display:flex;flex-wrap:wrap;gap:8px}
+.moc__chip{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:4px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:background var(--site-dur),transform var(--site-dur)}
+.moc__chip:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.moc__chip img{height:24px;width:auto;display:block}
+@media(max-width:980px){.cat-hero.is-own.has-moc .moc{grid-template-columns:minmax(0,1fr);gap:32px;margin-bottom:48px}}
+@media(max-width:640px){.moc__stages{grid-template-columns:minmax(0,1fr);gap:12px}.moc__layer{padding:16px}}

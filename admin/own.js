@@ -21,8 +21,8 @@ const OWN_CAT = { own: '自研產品', service: '資安服務', third: '第三�
 const OWN_NAMES = {
   raven: ['', 'Risk Analytics & Visualization for Exposure Neutralization'], heis: ['資安意識人因分析系統', 'Human Error Insight System'],
   srmas: ['系統資源監控暨告警系統', 'Smart Resource Monitoring and Alerting System'], lucas: ['跡證保存系統', 'Log Unified Central Analysis System'], qatlas: ['量子韌性密碼資產盤點治理平台', 'Quantum-Resilient Crypto Inventory & Governance'],
-  health: ['資安健診', 'Cybersecurity Health Check'],
-  sourcecode: ['原始碼檢測', 'Source Code Review'], xdrmdr: ['延伸偵測與託管應變服務', 'Extended Detection & Managed Response'], socmdr: ['資安監控託管服務', 'Security Operations Center / MSSP'],
+  assessment: ['資安檢測服務', 'Security Assessment'],
+  xdrmdr: ['延伸偵測與託管應變服務', 'Extended Detection & Managed Response'], socmdr: ['資安監控託管服務', 'Security Operations Center / MSSP'],
 };
 
 function ownSeed() {

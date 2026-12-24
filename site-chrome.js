@@ -96,8 +96,7 @@
             <li><a href="srmas.html">SRMAS</a></li>
             <li><a href="lucas.html">LUCAS</a></li>
             <li><a href="q-atlas.html">Q-Atlas</a></li>
-            <li><a href="health.html">資安健診</a></li>
-            <li><a href="source-code.html">原始碼檢測</a></li>
+            <li><a href="security-assessment.html">資安檢測服務</a></li>
             <li><a href="soc-mssp.html">SOC／MSSP</a></li>
             <li><a href="xdr-mdr.html">XDR + MDR</a></li>
           </ul>
@@ -241,8 +240,7 @@
             <div class="nav__mega-list">
               <a class="nav__mega-item" href="soc-mssp.html"><b>SOC／MSSP</b><span data-sheet-name="soc-mssp"></span></a>
               <a class="nav__mega-item" href="xdr-mdr.html"><b>XDR + MDR</b><span data-sheet-name="xdr-mdr"></span></a>
-              <a class="nav__mega-item" href="health.html"><b>資安健診</b><span data-sheet-name="health"></span></a>
-              <a class="nav__mega-item" href="source-code.html"><b>原始碼檢測</b><span data-sheet-name="source-code"></span></a>
+              <a class="nav__mega-item" href="security-assessment.html"><b>資安檢測服務</b><span data-sheet-name="assessment"></span></a>
             </div>
           </div>
           </div>
@@ -370,7 +368,7 @@
 
   /* 試算表「產品文案」分頁新增的產品，自動加進導覽下拉和頁尾（已有專屬頁面或固定項目的代號除外） */
   const KNOWN = ['raven', 'heis', 'srmas', 'lucas', 'q-atlas', 'qatlas', 'soc-mssp', 'socmdr', 'health', '資安健診', 'source-code', 'sourcecode', '原始碼檢測',
-    'xdr-mdr', 'xdrmdr', 'pentest', 'uberagent', 'cortex', 'xsoar', 'janus'];
+    'xdr-mdr', 'xdrmdr', 'assessment', 'moc', 'pentest', 'uberagent', 'cortex', 'xsoar', 'janus'];
   const COPY_URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&headers=1&gid=2037813989';
   function parseCsv(text) {
     const rows = []; let row = [], cell = '', q = false;

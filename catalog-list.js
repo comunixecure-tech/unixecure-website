@@ -26,6 +26,8 @@
     var h = document.getElementById('pageTitle'), sub = document.getElementById('pageSub');
     if (h) h.innerHTML = t[0] + '<em>' + t[1] + '</em>';
     if (sub) sub.textContent = SUB[scope];
+    /* MOC 區塊只在「產品與服務」出現，見 moc-hero.js */
+    var hero = document.querySelector('.cat-hero'); if (hero) hero.classList.toggle('is-own', scope === 'own');
     var note = document.getElementById('catNote');
     if (note) note.hidden = false;
     var title = (t[0] + t[1]).replace('／', '／') + ' | uniXecure';

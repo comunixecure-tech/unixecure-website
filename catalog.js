@@ -96,7 +96,7 @@
     table(parseCsv(csv || '')).forEach(function (r) {
       if (!r['情境代號'] || !r['情境名稱'] || OK.indexOf(r['狀態']) < 0 || (r['語系'] && r['語系'] !== '中')) return;
       var steps = lines(r['步驟']).map(function (l) {
-        var x = l.split('｜'), st = { title: (x[0] || '').trim(), products: (x[1] || '').split(/[、,，\s]+/).map(function (v) { return v.trim().toLowerCase(); }).filter(function (v) { return ids[v]; }) };
+        var x = l.split('｜'), st = { title: (x[0] || '').trim(), products: (x[1] || '').split(/[、,，\s]+/).map(function (v) { v = v.trim().toLowerCase(); return OLD_ID[v] || v; }).filter(function (v) { return ids[v]; }) };
         return st;
       }).filter(function (st) { return st.title; });
       var o = { id: r['情境代號'].toLowerCase(), name: r['情境名稱'], icon: r['圖示'] || 'fa-lightbulb', pain: r['痛點'], goal: r['目標'], steps: steps };
@@ -111,7 +111,8 @@
     var domKey = {}; D.domains.forEach(function (d) { domKey[d.name] = d.key; });
     var have = {};
     D.products.forEach(function (p) { have[p.id] = 1; if (p.href) have[p.href.replace(/\.html.*$/, '')] = 1; });
-    ['資安健診', '原始碼檢測'].forEach(function (k) { have[k] = 1; });
+    /* 健診、原始碼檢測已併入資安檢測服務；MOC 另有自己的分頁 */
+    ['health', 'source-code', '資安健診', '原始碼檢測', 'moc'].forEach(function (k) { have[k] = 1; });
     table(parseCsv(csv)).forEach(function (r) {
       var id = (r['產品代號'] || '').toLowerCase(), name = lines(r['產品中文名稱']);
       if (!id || have[id] || !name.length || OK.indexOf(r['狀態']) < 0 || (r['語系'] && r['語系'] !== '中')) return;
@@ -125,7 +126,9 @@
     });
   }
   /* 已有專屬頁面的自研產品與自有服務：卡片副標用試算表的「產品中文名稱」（2026-12-24） */
-  var SHEET_ID_OF = { 'raven': 'raven', 'heis': 'heis', 'srmas': 'srmas', 'lucas': 'lucas', 'q-atlas': 'qatlas', 'soc-mssp': 'socmdr', 'xdr-mdr': 'xdrmdr', 'health': 'health', 'source-code': 'sourcecode' };
+  var SHEET_ID_OF = { 'raven': 'raven', 'heis': 'heis', 'srmas': 'srmas', 'lucas': 'lucas', 'q-atlas': 'qatlas', 'soc-mssp': 'socmdr', 'xdr-mdr': 'xdrmdr', 'assessment': 'assessment' };
+  /* 併入資安檢測服務的舊代號，新聞與解決方案標到舊代號時對到新的 */
+  var OLD_ID = { 'health': 'assessment', 'source-code': 'assessment', 'sourcecode': 'assessment', 'pentest': 'assessment' };
   function applyNames(csv) {
     var by = {}; D.products.forEach(function (p) { by[p.id] = p; });
     table(parseCsv(csv || '')).forEach(function (r) {
@@ -204,6 +207,8 @@
         return s.steps.some(function (st) { return st.products.indexOf(pid) > -1; });
       });
     },
+    alias: function (id) { return OLD_ID[id] || id; },
+    byCode: function (code) { var c = String(code || '').trim().toLowerCase(); return PROD[SHEET_ID_OF[c] || UXC.alias(c)]; },
     param: function (k) { return new URLSearchParams(location.search).get(k); }
   };
 })();

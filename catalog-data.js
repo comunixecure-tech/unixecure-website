@@ -1217,8 +1217,8 @@ window.UX_CATALOG = {
    "logoDark": "ds/unixecure-logo-white-trim.png"
   },
   {
-   "id": "health",
-   "name": "資安健診／弱點掃描",
+   "id": "assessment",
+   "name": "資安檢測服務",
    "sub": "",
    "cat": "service",
    "dom": [
@@ -1228,41 +1228,17 @@ window.UX_CATALOG = {
    "tag": "",
    "desc": "",
    "caps": [
-    "資產盤點",
-    "CIS／GCB 基準",
+    "資安健診",
     "弱點掃描",
-    "改善行動計畫"
-   ],
-   "links": [
-    {
-     "type": "media",
-     "label": "精誠 × 台灣大「資安心」",
-     "url": "https://uanalyze.com.tw/articles/6549334352"
-    }
-   ],
-   "logoDark": "ds/unixecure-logo-white-trim.png",
-   "href": "health.html"
-  },
-  {
-   "id": "sourcecode",
-   "name": "原始碼檢測",
-   "sub": "",
-   "cat": "service",
-   "dom": [
-    "app"
-   ],
-   "logo": "ds/unixecure-logo-black-trim.png",
-   "tag": "",
-   "desc": "",
-   "caps": [
-    "靜態程式碼分析",
-    "OWASP／CWE 對齊",
-    "專家驗證",
-    "修補建議"
+    "滲透測試",
+    "源碼檢測",
+    "原始碼檢測",
+    "第三方元件檢測",
+    "AI Agent 滲透測試"
    ],
    "links": [],
    "logoDark": "ds/unixecure-logo-white-trim.png",
-   "href": "source-code.html"
+   "href": "security-assessment.html"
   }
  ],
  "scenarios": [
@@ -1465,7 +1441,7 @@ window.UX_CATALOG = {
     {
      "title": "深度健診",
      "products": [
-      "health"
+      "assessment"
      ]
     }
    ]
