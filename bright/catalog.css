@@ -55,7 +55,7 @@ img.logo-d{display:none}
 .b-tile__logo-slot{width:160px;height:54px;margin:0 auto;display:flex;align-items:center;justify-content:center}
 .b-tile__logo-slot img{width:100%;height:100%;object-fit:contain}
 /* 產品卡：預設純色底（不染類別色），只有左上類別小字帶色；hover 時標題染色、底色浮出類別色光暈＋一道反光掃過 */
-.b-tile.pt{aspect-ratio:auto;padding:64px 24px 24px;gap:0;align-items:flex-start;justify-content:flex-start;text-align:left;isolation:isolate;
+.b-tile.pt{aspect-ratio:auto;padding:48px 24px 24px;gap:0;align-items:flex-start;justify-content:flex-start;text-align:left;isolation:isolate;
   background:var(--site-bg-alt);box-shadow:none}
 [data-theme="dark"] .b-tile.pt{background:var(--site-card)}
 .b-tile.pt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity var(--site-dur-slow) var(--site-ease);
@@ -72,7 +72,7 @@ img.logo-d{display:none}
 .b-tile.pt:hover .pt__name{color:var(--cc,var(--text-link))}
 @media (prefers-reduced-motion:reduce){.b-tile.pt:hover::after{animation:none}}
 .pt .pt__cat{position:absolute;top:20px;left:22px;font-size:12px;font-weight:600;letter-spacing:0;color:var(--cc,var(--text-link))}
-.pt .b-tile__logo-slot{width:100%;max-width:170px;height:54px;margin:0 0 24px;justify-content:flex-start}
+.pt .b-tile__logo-slot{width:100%;max-width:170px;height:54px;margin:0 0 8px;justify-content:flex-start}
 .pt .b-tile__logo-slot img{object-position:left center}
 /* 自研產品是同一系列：一律照高度排，盾牌才會一樣大（不要照寬度縮） */
 .b-tile__logo-slot img[src*="assets/products/"]{width:auto;max-width:none}
