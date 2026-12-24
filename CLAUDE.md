@@ -10,7 +10,7 @@
 | HEIS  | 資安意識人因分析系統 | Human Error Insight System                                     | `assets/products/HEIS.svg`        |
 | SRMAS | 系統資源監控暨告警系統 | Smart Resource Monitoring and Alerting System                  | `assets/products/SRMAS.svg`       |
 | LUCAS | 跡證保存系統         | Log Unified Central Analysis System                            | `assets/products/LUCAS.svg`       |
-| Q-Atlas | 量子韌性密碼資產盤點治理平台 | Quantum-Resilient Crypto Inventory & Governance | `assets/catalog/logos/qatlas.png`（深色底用 `logos-dark/`） |
+| Q-Atlas | 量子韌性密碼資產盤點治理平台 | Quantum-Resilient Crypto Inventory & Governance | `assets/products/Q-Atlas.svg` |
 
 ### 使用規則
 - 在卡片 / 主視覺等版面，產品識別優先使用 logo（`assets/products/<CODE>.svg`），不要再用純文字代號。

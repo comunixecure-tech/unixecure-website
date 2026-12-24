@@ -930,6 +930,3 @@ body { transition: background-color var(--site-dur-slow) var(--site-ease), color
 .is-preview .c-card--draft{box-shadow:var(--shadow-normal)}
 
 /* 帶深淺兩版 logo 的產品（Q-Atlas） */
-.qa-logo--dark { display: none; }
-[data-theme="dark"] .qa-logo--light { display: none; }
-[data-theme="dark"] .qa-logo--dark { display: block; }

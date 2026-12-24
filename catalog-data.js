@@ -952,7 +952,7 @@ window.UX_CATALOG = {
    "dom": [
     "pqc"
    ],
-   "logo": "assets/catalog/logos/qatlas.png",
+   "logo": "assets/products/Q-Atlas.svg",
    "tag": "讓 PQC 遷移全面可視、精準排程、如期交付、長效治理",
    "desc": "整合密碼資產盤點、遷移評估與治理報告，協助金融機構依循主管機關 PQC 遷移指引，從盤點打底期持續治理至 2035",
    "caps": [
@@ -969,7 +969,7 @@ window.UX_CATALOG = {
     }
    ],
    "shot": "assets/catalog/shots/pqc_map.jpg",
-   "logoDark": "assets/catalog/logos-dark/qatlas.png"
+   "logoDark": "assets/products/Q-Atlas-white.svg"
   },
   {
    "id": "heis",
