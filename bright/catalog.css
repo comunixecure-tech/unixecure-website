@@ -378,3 +378,7 @@ html[data-theme] .cat-hero--space::before{background-image:radial-gradient(rgba(
 .it-more__card:hover{transform:translateY(-4px);box-shadow:var(--site-shadow-hover)}
 .it-more__card b{font-size:16px;font-weight:600}
 .it-more__card .it-head__badge{background:var(--site-card)}
+
+/* 淺底區塊裡的產品卡、品項卡改白底加陰影，才分得出卡片範圍 */
+.cat-sec--wash .b-tile.pt,.cat-sec--wash .bp-card{background:var(--site-card);box-shadow:var(--shadow-normal)}
+.cat-sec--wash .b-tile.pt:hover,.cat-sec--wash a.bp-card:hover{box-shadow:var(--site-shadow-hover)}
