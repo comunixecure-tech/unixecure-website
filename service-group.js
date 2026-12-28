@@ -110,8 +110,7 @@
     tag.textContent = s ? '' : copy['產品英文全名'] || '';
     tag.hidden = !tag.textContent;
     $('.heis-hero__lede').innerHTML = t(s ? s['一句話說明'] : lines(copy['Hero 一句話價值主張']).join(''));
-    if (flow.length > 2) UXBlocks.loop($('#sgLoop'), flow.map(function (p) { return [p[0], (p[1] || '').replace(/。$/, '')]; }));
-    else $('#sgLoop').innerHTML = '';
+    $('#sgSteps').innerHTML = flow.length > 1 ? UXBlocks.steps(flow.map(function (p) { return [t(p[0]), t(p[1])]; })) : '';
   }
 
   function current() { return new URLSearchParams(location.search).get('item') || ''; }

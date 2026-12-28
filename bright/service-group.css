@@ -34,36 +34,23 @@ a.sg-card h3{font-size:20px}
   .sg-grid,.sg-grid--2,.sg-grid--4{grid-template-columns:minmax(0,1fr)}
 }
 
-/* 循環流程圖（UXBlocks.loop），尺寸跟著容器縮放 */
-.sg-loop{width:min(540px,100%);margin:0 auto}
-.loop{position:relative;container-type:inline-size}
-.loop__stage{position:relative;aspect-ratio:1/1}
-.loop__ring{position:absolute;inset:0;width:100%;height:100%}
-.loop__ring circle{fill:none;vector-effect:non-scaling-stroke}
-.loop__halo{stroke:color-mix(in srgb,#5a75d7 24%,transparent);stroke-width:1;stroke-dasharray:2 8;transform-origin:50% 50%;animation:loopSpin 80s linear infinite reverse}
-.loop__base{stroke:color-mix(in srgb,#5a75d7 20%,transparent);stroke-width:8}
-.loop__dash{stroke:#5a75d7;stroke-width:2;stroke-linecap:round;stroke-dasharray:4 12;animation:loopFlow 1.2s linear infinite}
-.loop__arrow{fill:none;stroke:#3c49ba;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
-@keyframes loopFlow{to{stroke-dashoffset:-16}}
-@keyframes loopSpin{to{transform:rotate(360deg)}}
-.loop__node{position:absolute;left:var(--x);top:var(--y);width:56px;height:56px;transform:translate(-50%,-50%);padding:0;border:0;background:none;font:inherit;cursor:pointer}
-.loop__n{display:grid;place-items:center;width:100%;height:100%;border-radius:999px;background:var(--site-card);box-shadow:var(--site-shadow-hover);font-size:20px;font-weight:600;color:var(--text-link);transition:transform var(--site-dur-slow) var(--site-ease),background var(--site-dur-slow),color var(--site-dur-slow)}
-.loop__node:hover .loop__n{transform:scale(1.08)}
-.loop__node.is-on .loop__n{background:linear-gradient(145deg,#7997e1,#3c49ba 60%,#602c82);color:#fff;transform:scale(1.2)}
-.loop__node:focus-visible{outline:none}
-.loop__node:focus-visible .loop__n{outline:2px solid var(--text-link);outline-offset:4px}
-.loop__name{position:absolute;top:calc(100% + 8px);left:50%;width:max-content;max-width:23cqw;padding:2px 8px;border-radius:4px;background:color-mix(in srgb,var(--site-card) 92%,transparent);transform:translateX(-50%);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;font-weight:600;line-height:1.3;text-align:center;text-wrap:balance;overflow-wrap:anywhere;color:var(--site-text-muted);transition:color var(--site-dur)}
-.loop__node.is-top .loop__name{top:auto;bottom:calc(100% + 8px);max-width:44cqw}
-.loop__node.is-on .loop__name{color:var(--text-color)}
-.loop__panels{position:absolute;left:31%;right:31%;top:50%;transform:translateY(-50%);display:grid;margin:0;padding:0;list-style:none;text-align:center}
-.loop__panels li{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transition:opacity var(--site-dur-slow),visibility var(--site-dur-slow)}
-.loop__panels li.is-on{opacity:1;visibility:visible}
-.loop__panels b{display:block;margin-bottom:8px;font-size:20px;font-weight:600;line-height:1.3;color:var(--text-color);text-wrap:balance}
-.loop__panels span{display:block;font-size:14px;line-height:1.5;color:var(--site-text-muted);text-wrap:pretty}
-[data-theme="dark"] .loop__arrow{stroke:#a4bbec}
-@container (max-width:480px){
-  .loop__node{width:48px;height:48px}
-  .loop__name{max-width:30cqw;padding:2px 4px;font-size:12px}
-  .loop__panels{position:static;transform:none;margin-top:32px}
+/* 主視覺：左邊名稱與一句話，右邊流程步驟清單，左右都對齊版心 */
+.sg-hero{min-height:0}
+.sg-hero .heis-hero__row{max-width:var(--site-maxw);padding:112px 48px 48px;gap:64px;flex-wrap:nowrap;align-items:center}
+.sg-hero .heis-hero__inner,.sg-hero .heis-hero__shot{flex:1 1 0;min-width:0;padding:0}
+.sg-hero .heis-hero__shot{display:block}
+.sg-hero .heis-hero__title{font-size:50px;margin-bottom:24px;text-wrap:balance}
+:root:is(:lang(en),:lang(ja)) .sg-hero .heis-hero__title{font-size:36px}
+.step-list{margin:0;padding:16px 32px;list-style:none;border-radius:8px;background:var(--site-card);box-shadow:var(--shadow-normal)}
+.step-list li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:16px;padding:12px 0}
+.step-list li:not(:last-child)::before{content:"";position:absolute;left:15px;top:48px;bottom:-8px;border-left:2px dashed color-mix(in srgb,#5a75d7 48%,transparent)} /* token-ok：2px 的線對齊 32px 圓圈中心 */
+.step-list__n{display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:color-mix(in srgb,#5a75d7 16%,transparent);font-size:14px;font-weight:600;color:var(--text-link)}
+[data-theme="dark"] .step-list__n{background:color-mix(in srgb,#5a75d7 32%,transparent);color:#a4bbec}
+.step-list b{display:block;padding-top:4px;font-size:16px;font-weight:600;line-height:1.5;color:var(--text-color)}
+.step-list p{margin:0;font-size:14px;line-height:1.5;color:var(--site-text-muted);text-wrap:pretty}
+@media (max-width:900px){
+  .sg-hero .heis-hero__row{flex-direction:column;align-items:stretch;gap:32px;padding:112px 24px 32px}
+  .sg-hero .heis-hero__inner,.sg-hero .heis-hero__shot{flex:none;width:100%}
+  .sg-hero .heis-hero__title{font-size:36px}
+  .step-list{padding:8px 24px}
 }
-@media (prefers-reduced-motion:reduce){.loop__halo,.loop__dash{animation:none}}
