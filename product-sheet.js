@@ -384,7 +384,7 @@
       at.parentNode.insertBefore(s, at.nextSibling);
       var tab = $('.page-tabs a[href="#' + at.id + '"]');
       if (tab) {
-        var a = document.createElement('a'); a.className = 'page-tab'; a.href = '#scenario'; a.textContent = list.length > 1 ? '應用情境' : '導入成效';
+        var a = document.createElement('a'); a.className = 'page-tab'; a.href = '#scenario'; a.textContent = list.length > 1 ? '應用情境' : '產業情境';
         tab.parentNode.insertBefore(a, tab.nextSibling);
         /* 頁面內建的頁籤反白只認得原本的頁籤，後加的這顆自己處理 */
         var on = function () { $$('.page-tab').forEach(function (t) { t.classList.toggle('is-active', t === a); }); };
@@ -400,7 +400,7 @@
     }
     var wrap = $('.wrap', s); wrap.textContent = '';
     function add(p, tag, cls, t) { var e = document.createElement(tag); if (cls) e.className = cls; if (t) e.textContent = t; p.appendChild(e); return e; }
-    add(wrap, 'h2', 'prod-h2', list.length > 1 ? '應用情境' : '導入成效');
+    add(wrap, 'h2', 'prod-h2', list.length > 1 ? '應用情境' : '產業情境');
     if (list.length === 1) { resultCard(s, wrap, add, list[0]); return; }
     var ul = add(wrap, 'ul', 'pg-when');
     list.forEach(function (l) {
