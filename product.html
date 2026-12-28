@@ -168,10 +168,11 @@ function bootProduct(draft) {
         '<h3 class="sc-card__name">' + esc(s.name) + '</h3><p class="sc-card__pain">' + esc(s.pain) + '</p>' +
         '<div class="sc-card__steps">在這個方案負責：<b>' + esc(st.title) + '</b></div></a>';
     }).join('') + '</div>');
-  if (related.length) sections.push('<h2 class="cat-sec__title" id="relatedTitle">同領域的其他產品</h2><div class="b-grid">' + related.map(UXC.tile).join('') + '</div>');
+  /* 相關資訊先放，看完這個品牌再看同領域的其他產品 */
   if (info.length) sections.push('<div class="prod-related__head"><h2 class="cat-sec__title" style="margin:0">相關資訊</h2></div><div class="prod-related__grid" id="relatedGrid">' +
     info.map(UXRelated.card).join('') + '</div>' +
     (info.length > 4 ? '<div class="prod-related__foot"><button class="btn btn--ghost prod-related__more" type="button" id="relatedMore">查看更多 <i class="fa-solid fa-chevron-down"></i></button></div>' : ''));
+  if (related.length) sections.push('<h2 class="cat-sec__title" id="relatedTitle">同領域的其他產品</h2><div class="b-grid">' + related.map(UXC.tile).join('') + '</div>');
 
   page.innerHTML =
     '<header class="cat-detail-hero"><div class="wrap">' +
@@ -199,6 +200,9 @@ function bootProduct(draft) {
   function syncRelated(it) {
     var t = document.getElementById('relatedTitle');
     if (t) t.closest('section').hidden = !!(it && it.detail && it.detail.match);
+    /* 相關資訊是整個品牌的，旗下產品各自的頁籤不重複放 */
+    var g = document.getElementById('relatedGrid');
+    if (g && items.length > 1) g.closest('section').hidden = !!it;
   }
   syncRelated(items.length === 1 && items[0]);
 
@@ -291,6 +295,7 @@ function bootProduct(draft) {
   if (more) more.addEventListener('click', function () {
     var open = more.dataset.open !== '1';
     more.dataset.open = open ? '1' : '';
+    more.parentElement.classList.toggle('is-open', open);
     document.querySelectorAll('#relatedGrid .prod-related__card').forEach(function (c, n) { if (n >= 4) c.classList.toggle('is-hidden', !open); });
     more.innerHTML = open ? '收起 <i class="fa-solid fa-chevron-up"></i>' : '查看更多 <i class="fa-solid fa-chevron-down"></i>';
   });
