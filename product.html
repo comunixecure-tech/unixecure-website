@@ -123,7 +123,7 @@ function bootProduct(draft) {
   }
   function itemPanel(it) {
     var d = it.detail, B = UXBlocks, one = items.length === 1;
-    var shots = (window.UX_SHOTS || {})[it.id] || [], fig = function (s) { return B.shot('assets/agents/shots/' + s.src + '.webp', esc(s.alt), s.wide); };
+    var shots = (window.UX_SHOTS || {})[it.id] || [], shotUrl = function (s) { return 'assets/agents/shots/' + s.src + '.webp'; }, fig = function (s) { return B.shot(shotUrl(s), esc(s.alt), s.wide); };
     var side = shots.filter(function (s) { return !s.wide; }), wide = shots.filter(function (s) { return s.wide; }), first = side.shift();
     var flat = function (v) { return (v || '').replace(/[\s。]/g, ''); };
     var sub = it.sub && flat(it.name).indexOf(flat(it.sub)) < 0 ? '<p class="it-hero__sub">' + esc(it.sub) + '</p>' : '';
@@ -132,27 +132,19 @@ function bootProduct(draft) {
       /* 只有一項產品的品牌，品牌介紹跟產品簡介常是同一段，上面已經有就不重複 */
       (d ? (one && flat(d.intro) === flat(p.desc) ? '' : '<div class="pd-desc">' + UXMD.render(d.intro) + '</div>') : '<p class="it-soon">完整介紹準備中，想先了解可以直接<a href="contact.html">聯絡我們</a></p>') +
       '</div>' + (first ? fig(first) : '') + '</div>';
-    if (!d) return B.sections([['glow', head], ['white', otherItems(it)]]);
+    if (!d) return B.sections([['glow', head]]);
     var feats = (d.features || []).map(function (f) { return [esc(f.title), esc(f.desc.replace(/。$/, ''))]; });
     var fHead = B.h2('核心功能') + (d.featuresLead ? '<p class="prod-features__lead">' + esc(d.featuresLead.replace(/。$/, '')) + '</p>' : '');
     return B.sections([
       ['glow', head],
-      ['white', (d.pains || []).length && B.h2('企業常見的難題') + '<ul class="it-pains">' + d.pains.map(function (t) { return '<li><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>' + esc(t) + '</span></li>'; }).join('') + '</ul>'],
-      ['amber', feats.length && fHead + (side.length ? '<div class="it-feats">' + B.rows(feats) + '<div class="pg-shots">' + side.map(fig).join('') + '</div></div>' : B.feats(feats))],
+      ['white', (d.pains || []).length && B.h2('企業常見的難題') + B.pains(d.pains.map(function (t) { return [esc(t)]; }))],
+      ['amber', feats.length && fHead + (side.length ? B.acc(feats, side.map(function (s) { return { src: shotUrl(s), alt: esc(s.alt) }; })) : B.cards(feats))],
       ['white', wide.length && wide.map(fig).join('')],
-      ['dark', (d.uses || []).length && B.split('效益與應用情境', [], B.rows(d.uses.map(function (u) { return [esc(u.title), esc(u.desc.replace(/。$/, ''))]; })))],
+      ['dark', (d.uses || []).length && B.h2('效益與應用情境') + B.diff(d.uses.map(function (u) { return [esc(u.title), esc(u.desc.replace(/。$/, ''))]; }))],
       ['white', d.storyHtml && '<div class="prod-story it-story">' + d.storyHtml + '</div>'],
-      ['white', (d.match ? B.h2('相關方案搭配') + '<p class="pg-text pg-text--center">' + linkNames(d.match.replace(/。$/, '')) + '</p>' : '') + otherItems(it)]
+      /* 搭配方案的文字跟同領域產品合成一段，外面就不再放「同領域的其他產品」 */
+      ['white', d.match && B.h2('相關方案搭配') + '<p class="pg-text pg-text--center">' + linkNames(d.match.replace(/。$/, '')) + '</p>' + (related.length ? '<div class="b-grid pg-gap">' + related.map(UXC.tile).join('') + '</div>' : '')]
     ]);
-  }
-  /* 同品牌其他產品：產品內容底部一列小卡，點了切到那個產品的頁籤 */
-  function otherItems(it) {
-    var rest = items.filter(function (x) { return x.id !== it.id; });
-    if (!rest.length) return '';
-    return '<div class="it-more"><h3 class="it-more__title">' + esc(p.name) + ' 其他產品</h3><div class="it-more__row">' +
-      rest.map(function (x) {
-        return '<a class="it-more__card" data-item="' + esc(x.id) + '" href="' + itemUrl(x) + '"><b>' + esc(shortName(x)) + '</b></a>';
-      }).join('') + '</div></div>';
   }
   /* 只有一項產品時不放頁籤，內容直接接在品牌介紹下面 */
   var itemsBlock = items.length === 1 ? '<div id="items">' + itemPanel(items[0]) + '</div>' : items.length ?
@@ -172,7 +164,7 @@ function bootProduct(draft) {
         '<h3 class="sc-card__name">' + esc(s.name) + '</h3><p class="sc-card__pain">' + esc(s.pain) + '</p>' +
         '<div class="sc-card__steps">在這個方案負責：<b>' + esc(st.title) + '</b></div></a>';
     }).join('') + '</div>');
-  if (related.length) sections.push('<h2 class="cat-sec__title">同領域的其他產品</h2><div class="b-grid">' + related.map(UXC.tile).join('') + '</div>');
+  if (related.length) sections.push('<h2 class="cat-sec__title" id="relatedTitle">同領域的其他產品</h2><div class="b-grid">' + related.map(UXC.tile).join('') + '</div>');
   if (info.length) sections.push('<div class="prod-related__head"><h2 class="cat-sec__title" style="margin:0">相關資訊</h2></div><div class="prod-related__grid" id="relatedGrid">' +
     info.map(UXRelated.card).join('') + '</div>' +
     (info.length > 4 ? '<div class="prod-related__foot"><button class="btn btn--ghost prod-related__more" type="button" id="relatedMore">查看更多 <i class="fa-solid fa-chevron-down"></i></button></div>' : ''));
@@ -200,6 +192,12 @@ function bootProduct(draft) {
       return '<section class="cat-sec' + ((n + (items.length ? 1 : 0)) % 2 ? ' cat-sec--wash' : '') + '"><div class="wrap">' + html + '</div></section>';
     }).join('');
 
+  function syncRelated(it) {
+    var t = document.getElementById('relatedTitle');
+    if (t) t.closest('section').hidden = !!(it && it.detail && it.detail.match);
+  }
+  syncRelated(items.length === 1 && items[0]);
+
   // 旗下產品頁籤：每個產品有自己的網址，切換時更新網址與頁面標題
   var baseTitle = document.title, tabsNav = document.getElementById('itemTabs');
   function openItem(id, scroll) {
@@ -211,6 +209,7 @@ function bootProduct(draft) {
     if (window.__pdReady) slide(prevTab, tabsNav.querySelector('.page-tab.is-active'), 30);
     var panel = document.getElementById('itemPanel');
     panel.innerHTML = it ? itemPanel(it) : overviewPanel();
+    syncRelated(it);
     document.title = it ? it.name + '｜' + p.name + ' · uniXecure 智慧資安科技' : baseTitle;
     centerActiveTab(!!scroll);
     if (scroll) window.scrollTo({ top: document.getElementById('items').offsetTop - 72 - tabsNav.offsetHeight, behavior: 'smooth' });

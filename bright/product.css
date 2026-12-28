@@ -28,7 +28,12 @@
   radial-gradient(ellipse 82% 85% at 50% 52%,color-mix(in srgb, #ffcd4a 11%, transparent) 0%,transparent 85%)}
 /* 痛點 */
 .prod-pains__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-@media (max-width:760px){.prod-pains__grid{grid-template-columns:1fr}}
+.prod-pains__grid.prod-pains__grid--2,.prod-features__grid.prod-features__grid--2{grid-template-columns:repeat(2,1fr)}
+/* 5 項：上排三張、下排兩張各佔一半，不留空格 */
+.prod-pains__grid.prod-pains__grid--5,.prod-features__grid.prod-features__grid--5{grid-template-columns:repeat(6,1fr)}
+:is(.prod-pains__grid--5,.prod-features__grid--5)>*{grid-column:span 2}
+:is(.prod-pains__grid--5,.prod-features__grid--5)>:nth-child(n+4){grid-column:span 3}
+@media (max-width:860px){.prod-pains__grid.prod-pains__grid,.prod-features__grid.prod-features__grid{grid-template-columns:1fr}:is(.prod-pains__grid--5,.prod-features__grid--5)>*{grid-column:auto!important}}
 .prod-pain{background:oklch(97% 0.01 255);border-radius:8px;padding:32px 32px;box-shadow:var(--shadow-normal);display:flex;flex-direction:column;gap:12px}
 [data-theme="dark"] .prod-pain{background:var(--site-card)}
 .prod-pain__icon{font-size:24px;color:oklch(55% 0.01 255);line-height:1}
@@ -132,6 +137,10 @@
 .prod-diff__num{font-family:var(--font-family);font-size:50px;font-weight:600;color:#a4bbec;opacity:.55;line-height:1}
 .prod-diff__title{font-size:20px;font-weight:600;color:#fff;margin:0 0 8px}
 .prod-diff__desc{font-size:16px;line-height:1.75;color:rgba(255,255,255,.65);margin:0;text-wrap:pretty}
+/* 深底清單排在頁面最後會自動換成淺底（site-blocks.js），字色跟著換 */
+.sg-sec:not(.page-section--dark) :is(.prod-diff__title,.prod-diff__num){color:var(--text-color)}
+.sg-sec:not(.page-section--dark) .prod-diff__desc{color:var(--site-text-muted)}
+.sg-sec:not(.page-section--dark) .prod-diff__row{border-color:var(--border-table)}
 /* 客戶案例先行鋪陳，以實心面板與下方條列式說明區隔 */
 .prod-diff__proof{position:relative;margin-bottom:48px;padding:48px 48px;border-radius:8px;background:color-mix(in srgb, #a4bbec 9%, transparent);border:1px solid color-mix(in srgb, #a4bbec 28%, transparent);display:flex;flex-direction:column;gap:16px;overflow:hidden}
 .prod-diff__proof::before{content:"\201C";position:absolute;top:8px;right:28px;font-size:88px;line-height:1;font-weight:600;color:#a4bbec;opacity:.22;font-family:Georgia,serif;pointer-events:none}
@@ -159,7 +168,7 @@
 .prod-scenario__industry{margin:0}
 .prod-scenario__desc{margin:8px 0 0}
 [data-theme="dark"] .prod-scenario__card{background:var(--site-card);border-color:rgba(255,255,255,.08)}
-.prod-scenario__industry{font-size:24px;font-weight:600;letter-spacing:0;color:var(--text-link)}
+.prod-scenario__industry{text-wrap:balance;font-size:24px;font-weight:600;letter-spacing:0;color:var(--text-link)}
 [data-theme="dark"] .prod-scenario__industry{color:#a4bbec}
 .prod-scenario__desc{font-size:14px;line-height:1.75;color:var(--site-text-muted);margin:0;text-wrap:pretty}
 .prod-scenario__grid--one{grid-template-columns:1fr}

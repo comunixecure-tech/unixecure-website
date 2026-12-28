@@ -1,19 +1,27 @@
 /* 內頁共用區塊：背景款式與展開收合。內容由試算表產生的頁面（service-group.js、moc-hero.js）與靜態頁都能用
    UXBlocks.section(款式, 內容)：背景沿用產品頁現有的設計（bright/product.css），只有 5 款
-     glow 藍琥珀光暈（產品簡介）、white 白底、amber 琥珀底（核心功能）、dark 深底（差異化優勢）、dots 淺藍點點（相關資訊）
+     glow 藍琥珀光暈（產品簡介）、white 白底、amber 琥珀底（核心功能）、dark 深底（差異化優勢）、dots 淺藍點點（相關資訊），另有 scene 白底加六角底圖（產業情境）
    UXBlocks.loop(元素, [[名稱, 說明], …])：循環流程圖，樣式在 bright/service-group.css 的 .loop
    UXBlocks.fold(標題, 內容, 是否預設展開)、UXBlocks.folds([...])：展開收合，樣式在 bright/sections.css 的 .fold
-   文字區塊的版型（樣式在 bright/sections.css 的 .pg-*，參數都是已經跳脫過的 HTML）：
-     split(標題, 說明, 右欄) 左標題右內容、rows([[標題, 說明, 效益], …]) 編號列、points([[圖示, 標題, 說明], …]) 無框重點、
-     feats([[標題, 說明, 效益], …]) 編號卡片、facts([[數字, 說明], …]) 大數字、when([[情境, 做法], …]) 情境對照、shot(網址, 說明) 產品畫面
+   試算表文案用的版型，全部沿用網站現有的設計，不要為了新文案另外發明（參數都是已經跳脫過的 HTML）：
+     pains([[標題, 說明], …]) HEIS 痛點卡片、dilemma(標題, [說明], [[標題, 說明], …]) MOC 四大困境、
+     gains([[數字, 說明], …], [[標題, 說明], …]) MOC 大數字＋打勾重點、cards([[標題, 說明], …]) LUCAS／SRMAS 核心功能卡片、
+     acc([[標題, 說明], …], [{src, alt}, …]) RAVEN 核心功能（手風琴＋右側附圖）、diff([[標題, 說明], …]) 「為什麼選擇」深底清單、
+     scenes([[標題, 說明], …]) HEIS 產業情境卡片（背景用 scene 款式）、shot(網址, 說明, 是否置中) 圖片
      靜態頁直接寫 <div class="fold-list"><details class="fold"><summary>…</summary><div class="fold__body"><div class="fold__inner">…</div></div></details></div>，載入這支檔案就有動畫 */
 (function () {
+  var HEX = '<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sc-pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DB4889"/><stop offset="100%" stop-color="#3C49BA"/></linearGradient></defs>' +
+    [['a', '150,-120 359,32 279,278 21,278 -59,32', '0.09'], ['c', '950,40 1055,116 1015,239 885,239 845,116', '0.06'], ['d', '600,281 781,412 712,625 488,625 419,412', '0.08']].map(function (h) {
+      return '<g class="pc-float pc-float--' + h[0] + '"><polygon points="' + h[1] + '" fill="url(#sc-pg)" opacity="' + h[2] + '"/></g>';
+    }).join('') + '</svg>';
+  var DECO = '<div class="prod-scenario__deco" aria-hidden="true">' + HEX + '</div>';
   var TONE = {
     glow: ['prod-intro', '<div class="prod-intro__bg" aria-hidden="true"><div class="prod-intro__glow prod-intro__glow--a"></div><div class="prod-intro__glow prod-intro__glow--b"></div></div>'],
     white: ['page-section--white', ''],
     amber: ['prod-features', '<div class="prod-features__deco" aria-hidden="true"></div>'],
     dark: ['page-section--dark', ''],
-    dots: ['page-section--tint sg-dots', '<div class="prod-related__dots" aria-hidden="true"></div>']
+    dots: ['page-section--tint sg-dots', '<div class="prod-related__dots" aria-hidden="true"></div>'],
+    scene: ['page-section--white prod-scenario', DECO]
   };
   function section(tone, body) {
     var t = TONE[tone] || TONE.white;
@@ -26,7 +34,7 @@
     return list.map(function (x, i) {
       var tone = x[0];
       if (tone === 'dark' && i === list.length - 1) tone = 'dots';
-      if (tone === prev) tone = prev === 'white' ? 'dots' : 'white';
+      if (tone === prev || (tone === 'white' && prev === 'scene')) tone = prev === 'white' ? 'dots' : 'white';
       prev = tone;
       return section(tone, x[1]);
     }).join('');
@@ -82,14 +90,67 @@
   }
   function h2(v) { return v ? '<h2 class="prod-h2">' + v + '</h2>' : ''; }
   function texts(list, center) { return list.map(function (t) { return '<p class="pg-text' + (center ? ' pg-text--center' : '') + '">' + t + '</p>'; }).join(''); }
-  function split(title, lead, right) { return '<div class="pg-split"><div class="pg-split__head">' + h2(title) + texts(lead) + '</div><div>' + right + '</div></div>'; }
   function no(i) { return (i < 9 ? '0' : '') + (i + 1); }
+  function ic(name, cls) { return '<i class="fa-solid ' + name + (cls ? ' ' + cls : '') + '" aria-hidden="true"></i>'; }
   function p(v, cls) { return v ? '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</p>' : ''; }
-  function rows(list) { return '<ol class="pg-rows">' + list.map(function (x, i) { return '<li><span class="pg-rows__n">' + no(i) + '</span><div>' + (x[0] ? '<h3>' + x[0] + '</h3>' : '') + p(x[1]) + p(x[2], 'pg-gain') + '</div></li>'; }).join('') + '</ol>'; }
-  function points(list) { return '<div class="pg-points' + (list.length % 3 && list.length < 5 ? ' pg-points--2' : '') + '">' + list.map(function (x) { return '<div><i class="fa-solid ' + x[0] + '" aria-hidden="true"></i><h3>' + x[1] + '</h3>' + p(x[2]) + '</div>'; }).join('') + '</div>'; }
-  function feats(list) { return '<div class="pg-feats' + (list.length === 5 ? ' pg-feats--5' : list.length === 4 || list.length === 2 ? ' pg-feats--2' : '') + '">' + list.map(function (x, i) { return '<div class="pg-feat"><span class="pg-feat__n">' + no(i) + '</span><h3>' + x[0] + '</h3>' + p(x[1]) + p(x[2], 'pg-gain') + '</div>'; }).join('') + '</div>'; }
-  function facts(list) { return '<div class="pg-facts">' + list.map(function (x) { return '<div><strong>' + x[0] + '</strong><span>' + x[1] + '</span></div>'; }).join('') + '</div>'; }
-  function when(list) { return '<ul class="pg-when">' + list.map(function (x) { return '<li><b>' + x[0] + '</b><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>' + (x[1] || '') + '</span></li>'; }).join('') + '</ul>'; }
+  /* 依內容挑圖示，挑不到就照順序輪替 */
+  var ICONS = [[/告警|雜訊|誤報/, 'fa-bell'], [/關聯|整合|串聯|分散|孤立/, 'fa-diagram-project'], [/勒索|惡意|無檔案|零時差|病毒/, 'fa-virus'], [/人力|人才|專家|團隊/, 'fa-user-shield'],
+    [/耗時|緩慢|延宕|貿然|時間/, 'fa-user-clock'], [/法規|合規|稽核/, 'fa-scale-balanced'], [/自動化|劇本/, 'fa-gears'], [/雲端/, 'fa-cloud'], [/金鑰|加密|憑證/, 'fa-key'], [/報告|報表|儀表板/, 'fa-chart-line'],
+    [/獵捕|狩獵|搜尋|偵測/, 'fa-magnifying-glass-chart'], [/政策|規則|調校/, 'fa-sliders'], [/AI|智慧/, 'fa-microchip'], [/郵件|釣魚/, 'fa-envelope-open-text'], [/權限|帳號|身分/, 'fa-user-lock'], [/供應/, 'fa-link'], [/弱點|漏洞/, 'fa-bug']];
+  var SPARE = ['fa-shield-halved', 'fa-eye', 'fa-layer-group', 'fa-network-wired', 'fa-server', 'fa-bullseye'];
+  function icons(list) {
+    var used = {}, k = 0;
+    return list.map(function (x) {
+      var hit = ICONS.filter(function (c) { return !used[c[1]] && c[0].test(x[0]); })[0] || ICONS.filter(function (c) { return !used[c[1]] && c[0].test(x[1] || ''); })[0];
+      var name = hit ? hit[1] : SPARE[k++ % SPARE.length];
+      used[name] = 1; return name;
+    });
+  }
+  /* 2、4 項排兩欄，5 項上三下二，其餘三欄 */
+  function cols(base, n) { return base + (n === 2 || n === 4 ? ' ' + base + '--2' : n === 5 ? ' ' + base + '--5' : ''); }
+  function pains(list) { var I = icons(list); return '<div class="' + cols('prod-pains__grid', list.length) + '">' + list.map(function (x, i) { return '<div class="prod-pain reveal"><div class="prod-pain__icon">' + ic(I[i]) + '</div><h3 class="prod-pain__title">' + x[0] + '</h3>' + p(x[1], 'prod-pain__desc') + '</div>'; }).join('') + '</div>'; }
+  function dilemma(title, lead, list) {
+    var I = icons(list);
+    return '<div class="moc-pains"><div class="moc-pains__head">' + h2(title) + lead.map(function (t) { return p(t); }).join('') + '</div><ul class="moc-pains__list">' + list.map(function (x, i) { return '<li class="reveal">' + ic(I[i]) + '<div><h3>' + x[0] + '</h3>' + p(x[1]) + '</div></li>'; }).join('') + '</ul></div>';
+  }
+  function gains(nums, list) {
+    return (nums.length ? '<dl class="moc-nums" style="--n:' + nums.length + '">' + nums.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' : '') +
+      (list.length ? '<ul class="moc-gains" style="--n:' + (list.length % 4 ? 3 : 4) + '">' + list.map(function (x) { return '<li class="reveal"><h3>' + ic('fa-circle-check') + x[0] + '</h3>' + p(x[1]) + '</li>'; }).join('') + '</ul>' : '');
+  }
+  function cards(list) { var I = icons(list); return '<div class="' + cols('prod-features__grid', list.length) + '">' + list.map(function (x, i) { return '<div class="prod-feat reveal">' + ic(I[i], 'prod-feat__icon') + '<h3 class="prod-feat__title">' + x[0] + '</h3>' + p(x[1], 'prod-feat__desc') + '</div>'; }).join('') + '</div>'; }
+  /* 圖比項目少時平均分給各項，圖說寫圖本身的名稱 */
+  function acc(list, shots) {
+    return '<div class="prod-features__split"><div class="prod-acc__card"><div class="prod-acc' + (list.length > 5 ? ' prod-acc--many' : '') + '">' + list.map(function (x, i) {
+      var s = shots[Math.floor(i * shots.length / list.length)];
+      return '<div class="prod-acc__item' + (i ? '' : ' is-active') + '" data-src="' + s.src + '" data-alt="' + s.alt + '"><button type="button" class="prod-acc__row" aria-expanded="' + !i + '">' + ic('fa-star', 'prod-acc__icon') + '<span class="prod-acc__title">' + x[0] + '</span>' + ic('fa-chevron-down', 'prod-acc__chev') + '</button><div class="prod-acc__panel">' + p(x[1], 'prod-acc__desc') + '</div></div>';
+    }).join('') + '</div></div><div class="prod-features__shotcol"><figure class="prod-feat-shot" style="margin:0"><img src="' + shots[0].src + '" alt="' + shots[0].alt + '" /></figure><p class="prod-feat-shot__cap">' + shots[0].alt + '</p></div></div>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.prod-acc__item[data-src] .prod-acc__row');
+    if (!b) return;
+    var item = b.parentNode, box = item.closest('.prod-features__split'), img = box.querySelector('.prod-feat-shot img');
+    box.querySelectorAll('.prod-acc__item').forEach(function (x) { x.classList.toggle('is-active', x === item); x.firstChild.setAttribute('aria-expanded', x === item); });
+    if (img.getAttribute('src') === item.dataset.src) return;
+    img.src = item.dataset.src; img.alt = item.dataset.alt;
+    box.querySelector('.prod-feat-shot__cap').textContent = item.dataset.alt;
+  });
+  function diff(list) { return '<div class="prod-diff__list">' + list.map(function (x, i) { return '<div class="prod-diff__row reveal"><div class="prod-diff__num">' + no(i) + '</div><div><h3 class="prod-diff__title">' + x[0] + '</h3>' + p(x[1], 'prod-diff__desc') + '</div></div>'; }).join('') + '</div>'; }
+  /* 情境卡片的照片是示意圖：依內容挑，同一頁不重複，挑不到就照順序輪替 */
+  var PHOTO = [[/製造|工廠|產線/, '12'], [/金融|銀行|保險/, '04'], [/科技|電信|軟體公司/, '08'], [/能源|石化|電力/, '09'], [/勒索|惡意/, '11'], [/帳號|權限/, '10'], [/CVE|程式碼/, '02'], [/USB|外洩|外接/, '01'], [/團隊|7×24/, '13'], [/稽核|法遵|評鑑/, '08'], [/更新/, '05']];
+  function photos(list) {
+    var used = {}, spare = ['13', '07', '05', '06', '08', '02'];
+    return list.map(function (x) {
+      var t = PHOTO.filter(function (c) { return !used[c[1]] && c[0].test(x[0]); })[0] || PHOTO.filter(function (c) { return !used[c[1]] && c[0].test(x[1] || ''); })[0];
+      var n = t ? t[1] : spare.filter(function (c) { return !used[c]; })[0] || '13';
+      used[n] = 1; return 'assets/placeholder/ph-' + n + '.avif';
+    });
+  }
+  function scenes(list) {
+    var P = photos(list);
+    return '<div class="prod-scenario__grid' + (list.length === 1 ? ' prod-scenario__grid--one' : '') + '">' + list.map(function (x, i) {
+      return '<div class="prod-scenario__card reveal"><div class="prod-scenario__thumb"><img src="' + P[i] + '" alt="" loading="lazy" /></div><div class="prod-scenario__body">' + (x[0] ? '<span class="prod-scenario__industry">' + x[0] + '</span>' : '') + p(x[1], 'prod-scenario__desc') + '</div></div>';
+    }).join('') + '</div>';
+  }
   function shot(src, alt, wide) { return '<figure class="pg-shot' + (wide ? ' pg-shot--wide' : '') + '"><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + alt + '" /></a><figcaption>' + alt + '</figcaption></figure>'; }
-  window.UXBlocks = { h2: h2, texts: texts, split: split, rows: rows, points: points, feats: feats, facts: facts, when: when, shot: shot, loop: loop, section: section, sections: sections, fold: fold, folds: folds, ctaBg: ctaBg };
+  window.UXBlocks = { h2: h2, texts: texts, pains: pains, dilemma: dilemma, gains: gains, cards: cards, acc: acc, diff: diff, scenes: scenes, sceneDeco: DECO, shot: shot, loop: loop, section: section, sections: sections, fold: fold, folds: folds, ctaBg: ctaBg };
 })();

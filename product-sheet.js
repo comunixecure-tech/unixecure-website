@@ -351,34 +351,17 @@
     });
   }
 
-  /* 情境寫成一般句子（沒有【產業別】）：一句用一張卡片；多句就排成「情況 → 做法」對照 */
-  /* 只寫一句「某○○導入後，…」：沿用 HEIS 產業情境的區塊（六角底圖＋左圖右文卡片），一張卡片撐滿寬度。照片是示意圖，依產業別挑 */
-  var PHOTO = [[/製造|工廠/, '12'], [/金融|銀行|保險/, '04'], [/科技|電信|軟體/, '08'], [/能源|石化|電力/, '09']];
-  var HEX = '<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sc-pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DB4889"/><stop offset="100%" stop-color="#3C49BA"/></linearGradient></defs>' +
-    [['a', '150,-120 359,32 279,278 21,278 -59,32', '0.09'], ['c', '950,40 1055,116 1015,239 885,239 845,116', '0.06'], ['d', '600,281 781,412 712,625 488,625 419,412', '0.08']].map(function (h) {
-      return '<g class="pc-float pc-float--' + h[0] + '"><polygon points="' + h[1] + '" fill="url(#sc-pg)" opacity="' + h[2] + '"/></g>';
-    }).join('') + '</svg>';
+  /* 情境區塊一律用 HEIS 產業情境的設計（六角底圖＋左圖右文卡片，site-blocks.js 的 scenes），一張卡片時撐滿寬度 */
   function addDeco(s) {
     s.classList.add('prod-scenario');
-    if ($('.prod-scenario__deco', s)) return;
-    var deco = document.createElement('div'); deco.className = 'prod-scenario__deco'; deco.setAttribute('aria-hidden', 'true'); deco.innerHTML = HEX;
-    s.insertBefore(deco, s.firstChild);
+    if (!$('.prod-scenario__deco', s)) s.insertAdjacentHTML('afterbegin', window.UXBlocks.sceneDeco);
   }
-  function sceneCard(grid, who, desc) {
-    var pic = PHOTO.filter(function (x) { return x[0].test(who || desc); })[0];
-    var card = add(grid, 'div', 'prod-scenario__card reveal is-in');
-    var img = add(add(card, 'div', 'prod-scenario__thumb'), 'img');
-    img.src = 'assets/placeholder/ph-' + (pic ? pic[1] : '13') + '.avif'; img.alt = ''; img.loading = 'lazy';
-    var body = add(card, 'div', 'prod-scenario__body');
-    if (who) add(body, 'span', 'prod-scenario__industry', who);
-    add(body, 'p', 'prod-scenario__desc', desc);
-  }
-  function resultCard(s, wrap, text) {
+  function esc(v) { return String(v || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function scenes(s, wrap, list) {
     addDeco(s);
-    var m = /^某(.{2,12}?)(?:在)?導入[^，]{0,10}?後，(.+)$/.exec(text);
-    sceneCard(add(wrap, 'div', 'prod-scenario__grid prod-scenario__grid--one'), m ? m[1] : '', m ? '導入後，' + m[2] : text);
+    wrap.insertAdjacentHTML('beforeend', window.UXBlocks.scenes(list.map(function (x) { return x.map(esc); })));
+    $$('.prod-scenario__card', wrap).forEach(function (c) { c.classList.add('is-in'); });
   }
-
   function add(p, tag, cls, t) { var e = document.createElement(tag); if (cls) e.className = cls; if (t) e.textContent = t; p.appendChild(e); return e; }
 
   /* 頁面原本沒有情境區塊時補一段，頁籤也補一顆 */
@@ -412,13 +395,13 @@
     if (!s) return;
     var wrap = $('.wrap', s); wrap.textContent = '';
     add(wrap, 'h2', 'prod-h2', list.length > 1 ? '應用情境' : '產業情境');
-    if (list.length === 1) { resultCard(s, wrap, list[0]); return; }
-    var ul = add(wrap, 'ul', 'pg-when');
-    list.forEach(function (l) {
-      var m = /^(.{4,24}?時)，(.+)$/.exec(l), li = add(ul, 'li', 'reveal');
-      add(li, 'b', '', m ? m[1] : l);
-      if (m) { add(li, 'i', 'fa-solid fa-arrow-right').setAttribute('aria-hidden', 'true'); add(li, 'span', '', m[2]); }
-    });
+    /* 「某○○導入後，…」「○○時，…」前段當卡片標題 */
+    scenes(s, wrap, list.map(function (l) {
+      var m = /^某(.{2,12}?)(?:在)?導入[^，]{0,10}?後，(.+)$/.exec(l);
+      if (m) return [m[1], '導入後，' + m[2]];
+      m = /^(.{4,24}?時)，(.+)$/.exec(l);
+      return m ? [m[1], m[2]] : ['', l];
+    }));
   }
 
   function syncScenario(v) {
@@ -439,12 +422,10 @@
     if (!s) {
       s = makeScenario('產業情境');
       if (!s) return;
-      addDeco(s);
       var wrap = $('.wrap', s);
       add(wrap, 'h2', 'prod-h2', h2 || '產業情境');
       if (lead) add(wrap, 'p', 'prod-scenario__lead', lead);
-      var grid = add(wrap, 'div', 'prod-scenario__grid' + (cards.length === 1 ? ' prod-scenario__grid--one' : ''));
-      cards.forEach(function (c) { sceneCard(grid, c.industry, c.desc); });
+      scenes(s, wrap, cards.map(function (c) { return [c.industry, c.desc]; }));
       return;
     }
     if (h2) setText($('.prod-h2', s), h2);

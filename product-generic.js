@@ -102,9 +102,9 @@
   function $(s) { return document.querySelector(s); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function esc(v) { return String(v || '').replace(/。$/, '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function row(it) { return [esc(it.title), esc(it.desc), esc(it.gain)]; }
+  /* 效益句接在說明後面 */
+  function row(it) { return [esc(it.title), [esc(it.desc), esc(it.gain)].filter(Boolean).join('。')]; }
   function filled(d) { return d.title || d.lead.length || d.items.length; }
-  var ICONS = ['fa-bullseye', 'fa-diagram-project', 'fa-shield-halved', 'fa-file-shield', 'fa-wave-square', 'fa-tower-broadcast'];
 
   function render(r) {
     var B = window.UXBlocks;
@@ -143,8 +143,6 @@
       facts = facts.concat(numbers(L.slice(0, at).filter(Boolean)));
       service = parse(L.slice(at).join('\n'));
     }
-    var factsHtml = facts.length ? B.facts(facts.map(function (f) { return [esc(f[0]), esc(f[1])]; })) + (src ? '<p class="pg-text pg-text--center">' + esc(src) + '</p>' : '') : '';
-
     /* 簡介：痛點欄沒有標題、簡介欄有短標題時，那段其實是企業挑戰的開頭 */
     var intro = parse(r['產品簡介']), pains = parse(r['痛點描述']);
     if (!intro.items.length && !pains.title && pains.items.length && intro.title && intro.title.length <= 40) {
@@ -152,27 +150,25 @@
     }
     if (intro.title.length > 40) { intro.lead.unshift(intro.title); intro.title = ''; }
     if (hero.length > 1) intro.lead.unshift(hero.slice(1).join(''));
-    if (filled(intro) || factsHtml) add('intro', '產品簡介', 'glow', B.h2(esc(intro.title || long || short)) + lead(intro) + (intro.items.length ? B.rows(intro.items.map(row)) : '') + factsHtml);
-    if (filled(pains)) add('pains', '企業挑戰', 'white', pains.items.length ? B.split(esc(pains.title || short + ' 解決的難題'), pains.lead.map(esc), B.rows(pains.items.map(row))) : B.h2(esc(pains.title)) + lead(pains));
-
+    /* 解決方案沒有自己的欄位：整段貼在別欄時併進簡介，跟寫在「產品簡介」欄一樣 */
     if (got.solution) {
       var sol = parse(got.solution), rest = sol.lead.slice(1);
-      sol.lead = sol.lead.slice(0, 1);
-      var ps = pairs(rest).concat(sol.items);
-      add('solution', '解決方案', 'dots', B.h2(esc(sol.title)) + lead(sol) + (ps.length ? '<div class="pg-gap">' + B.points(ps.map(function (it, i) { return [ICONS[i % ICONS.length], esc(it.title), esc(it.desc)]; })) + '</div>' : ''));
+      intro.title = intro.title || sol.title;
+      intro.lead = intro.lead.concat(sol.lead.slice(0, 1));
+      intro.items = intro.items.concat(pairs(rest), sol.items);
     }
+    if (filled(intro) || facts.length) add('intro', '產品簡介', 'dots', B.h2(esc(intro.title || long || short)) + lead(intro) + '<div class="pg-gap">' + B.gains(facts.map(function (f) { return [esc(f[0]), esc(f[1])]; }), intro.items.map(row)) + '</div>' + (src ? '<p class="prod-stats__src">' + esc(src) + '</p>' : ''));
+    if (filled(pains)) add('pains', '企業挑戰', 'glow', pains.items.length ? B.dilemma(esc(pains.title || short + ' 解決的難題'), pains.lead.map(esc), pains.items.map(row)) : B.h2(esc(pains.title)) + lead(pains));
     var feat = parse(got.features);
-    if (filled(feat)) add('features', '核心功能', 'amber', B.h2(esc(feat.title || short + ' 核心功能')) + lead(feat) + B.feats(feat.items.map(row)));
-    if (service && filled(service)) add('service', '服務內容', 'dark', B.split(esc(service.title), service.lead.map(esc), B.rows(service.items.map(row))));
-    var diff = parse(got.diff);
-    if (filled(diff)) add('diff', '差異化優勢', 'dark', B.split(esc(diff.title || '為什麼選擇 ' + short), diff.lead.map(esc), B.rows(diff.items.map(row))));
-    var law = parse(got.law);
-    if (filled(law)) {
-      if (law.title && !law.items.length) { law.items = [{ title: law.title }]; law.title = ''; }
-      add('law', '法規合規', 'white', B.split(esc(law.title || '法規合規對應'), law.lead.map(esc), B.rows(law.items.map(row))));
-    }
+    if (filled(feat)) add('features', '核心功能', 'amber', B.h2(esc(feat.title || short + ' 核心功能')) + lead(feat) + B.cards(feat.items.map(row)));
+    [[service, 'service', '服務內容'], [parse(got.diff), 'diff', '差異化優勢'], [parse(got.law), 'law', '法規合規']].forEach(function (c) {
+      var d = c[0];
+      if (!d || !filled(d)) return;
+      if (d.title && !d.items.length && !d.lead.length) { d.items = [{ title: d.title }]; d.title = ''; }
+      add(c[1], c[2], 'dark', B.h2(esc(d.title || (c[1] === 'law' ? '法規合規對應' : '為什麼選擇 ' + short))) + lead(d) + B.diff(d.items.map(row)));
+    });
     var sc = parse(r['產業應用情境']);
-    if (filled(sc)) add('scenario', '應用情境', 'white', B.h2(esc(sc.title || '應用情境')) + lead(sc) + B.when(sc.items.map(row)) +
+    if (filled(sc)) add('scenario', '應用情境', 'scene', B.h2(esc(sc.title || '應用情境')) + lead(sc) + B.scenes(sc.items.map(row)) +
       (sc.tail.length ? '<div class="pg-tail"><b>' + esc(sc.tail[0]) + '</b>' + B.texts(sc.tail.slice(1).map(esc)) + '</div>' : ''));
     var links = lines(r['外部網址']).map(function (l) { var i = l.lastIndexOf('｜'); return { t: l.slice(0, i).trim(), u: l.slice(i + 1).trim() }; })
       .filter(function (l) { return l.t && /^https?:\/\//i.test(l.u); });
@@ -184,7 +180,6 @@
       body.children[i].id = s.id;
       var a = el('a', 'page-tab', s.label); a.href = '#' + s.id; $('.page-tabs__links').appendChild(a);
     });
-    [].forEach.call(body.querySelectorAll('.pg-rows li, .pg-feat, .pg-when li, .pg-points > div'), function (n) { n.classList.add('reveal'); });
     B.ctaBg(body.lastElementChild);
     spy();
   }
