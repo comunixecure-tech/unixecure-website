@@ -143,12 +143,12 @@
     });
   }
   function cards(list) { var I = icons(list); return '<div class="' + cols('prod-features__grid', list.length) + '">' + list.map(function (x, i) { return '<div class="prod-feat reveal">' + ic(I[i], 'prod-feat__icon') + '<h3 class="prod-feat__title">' + x[0] + '</h3>' + p(x[1], 'prod-feat__desc') + '</div>'; }).join('') + '</div>'; }
-  /* 圖比項目少時平均分給各項，圖說寫圖本身的名稱 */
+  /* 圖比項目少時平均分給各項 */
   function acc(list, shots) {
     return '<div class="prod-features__split"><div class="prod-acc__card"><div class="prod-acc' + (list.length > 5 ? ' prod-acc--many' : '') + '">' + list.map(function (x, i) {
       var s = shots[Math.floor(i * shots.length / list.length)];
-      return '<div class="prod-acc__item' + (i ? '' : ' is-active') + '" data-src="' + s.src + '" data-alt="' + s.alt + '"><button type="button" class="prod-acc__row" aria-expanded="' + !i + '">' + ic('fa-star', 'prod-acc__icon') + '<span class="prod-acc__title">' + x[0] + '</span>' + ic('fa-chevron-down', 'prod-acc__chev') + '</button><div class="prod-acc__panel">' + p(x[1], 'prod-acc__desc') + '</div></div>';
-    }).join('') + '</div></div><div class="prod-features__shotcol"><figure class="prod-feat-shot" style="margin:0"><img src="' + shots[0].src + '" alt="' + shots[0].alt + '" /></figure><p class="prod-feat-shot__cap">' + shots[0].alt + '</p></div></div>';
+      return '<div class="prod-acc__item' + (i ? '' : ' is-active') + '" data-src="' + s.src + '" data-alt="' + s.alt + '"><button type="button" class="prod-acc__row" aria-expanded="' + !i + '">' + '<span class="prod-acc__title">' + x[0] + '</span></button><div class="prod-acc__panel">' + p(x[1], 'prod-acc__desc') + '</div></div>';
+    }).join('') + '</div></div><div class="prod-features__shotcol"><figure class="prod-feat-shot" style="margin:0"><img src="' + shots[0].src + '" alt="' + shots[0].alt + '" /></figure></div></div>';
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.prod-acc__item[data-src] .prod-acc__row');
@@ -157,7 +157,6 @@
     box.querySelectorAll('.prod-acc__item').forEach(function (x) { x.classList.toggle('is-active', x === item); x.firstChild.setAttribute('aria-expanded', x === item); });
     if (img.getAttribute('src') === item.dataset.src) return;
     img.src = item.dataset.src; img.alt = item.dataset.alt;
-    box.querySelector('.prod-feat-shot__cap').textContent = item.dataset.alt;
   });
   function diff(list) { return '<div class="prod-diff__list">' + list.map(function (x, i) { return '<div class="prod-diff__row reveal"><div class="prod-diff__num">' + no(i) + '</div><div><h3 class="prod-diff__title">' + x[0] + '</h3>' + p(x[1], 'prod-diff__desc') + '</div></div>'; }).join('') + '</div>'; }
   /* 情境卡片的照片是示意圖：依內容挑，同一頁不重複，挑不到就照順序輪替 */
