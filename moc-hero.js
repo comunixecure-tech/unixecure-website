@@ -65,7 +65,7 @@
   }
   function gains(v, nums) { /* 藍色漸層橫幅放大數字，下面一排短句 */
     var o = read(v), n = parts(nums).slice(0, 3), t = function (x) { return [esc(x[0]), esc(x[1])]; };
-    return !o.items.length ? '' : UXBlocks.section('white', '<div class="moc-band">' + h2(o) + UXBlocks.gains(n.map(t), o.items.map(t)) + '</div>');
+    return !o.items.length ? '' : UXBlocks.section('dots', '<div class="moc-band">' + h2(o) + UXBlocks.gains(n.map(t), o.items.map(t)) + '</div>');
   }
   function certs(v) { /* 左說明、右圓形徽章 */
     var o = read(v);
@@ -78,7 +78,7 @@
   }
   function trades(v) { /* 照片橫幅，滑過或點選展開 */
     var o = read(v), IMG = ['07', '12', '13', '08'];
-    return !o.items.length ? '' : UXBlocks.section('white', h2(o) + '<div class="moc-trades">' + o.items.map(function (x, i) {
+    return !o.items.length ? '' : UXBlocks.section('scene', h2(o) + '<div class="moc-trades">' + o.items.map(function (x, i) {
       var src = /^https:\/\//.test(x[2] || '') ? x[2] : 'assets/placeholder/ph-' + IMG[i % 4] + '.avif';
       return '<button type="button" class="moc-trade' + (i ? '' : ' is-on') + '" aria-expanded="' + !i + '"><img src="' + esc(src) + '" alt="" loading="lazy" /><span class="moc-trade__txt"><b>' + esc(x[0]) + '</b><span class="moc-trade__more"><span>' + esc(x[1]) + '</span></span></span></button>';
     }).join('') + '</div>');

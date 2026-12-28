@@ -63,6 +63,7 @@
 - CTA 上緣的底色由 `site-chrome.js` 的 `followBg` 自動跟著最後一個區塊（含切換頁籤、語系、深色），各頁不要自己設 `--cta-bg`（2026-12-28 Aimi：底色要連貫）
 - 捲動進場 `.reveal` 由 `site-chrome.js` 統一處理，試算表載入後才產生的區塊也會顯示，不用每頁另外寫
 - 代理品牌與旗下產品頁的「相關資訊」跟自有產品頁同一個版型（2026-12-28 Aimi），有標到該品牌的內容才顯示，排在「同領域的其他產品」前面；內容依品牌標記，同品牌的產品頁看到的都一樣
+- 區塊的外框也共用（2026-12-28 Aimi：有共用樣式就用，不要有的留白、有的很特殊）：底色只用 `UXBlocks` 的款式（glow／white／amber／dots／dark／scene），相鄰兩段不同款；淺藍底和白底由 `.page-section` 自帶點點，不留純色。上下留白一律 96（860px 以下 64），標題用 `.prod-h2`（30 置中），只有左右分欄的版型標題靠左 36。代理品牌頁首的背景跟自有產品頁首同一套
 - 行銷多寫的內容盡量套網站現有的區塊設計，不要另外發明版型（2026-12-28 Aimi）。做法集中在 `site-blocks.js`：`pains`（HEIS 痛點卡片）、`stats`（關鍵數據）、`dilemma`（左標題右清單）、`gains`（MOC 大數字＋打勾重點）、`cards`（LUCAS／SRMAS 核心功能卡片）、`acc`（RAVEN 手風琴＋右側附圖）、`diff`（「為什麼選擇」深底清單）、`scenes`（HEIS 產業情境卡片）
 - 琥珀底不放大數字和藍字；大數字放淺藍底用藍字，或像 MOC 頁收進藍色漸層橫幅用白字
 - 圖片不加視窗外框，因為不一定是產品畫面；長得一樣的兩個區塊盡量不要連著放，能併就併（例：代理產品頁的「相關方案搭配」跟同領域產品併成一段）
@@ -152,7 +153,7 @@
 | Hero 標題 | `page-hero__title`（禁止在頁面 CSS 覆寫 font-size）|
 | Hero 副標 | `page-hero__sub` |
 | 內頁 Section | `page-section` |
-| Section 背景 | `page-section--tint` / `--white` / `--dark`；區塊多的頁面盡量用 `site-blocks.js` 的 5 款背景（glow／white／amber／dark／dots，沿用產品頁設計），避免藍白純色一直交錯 |
+| Section 背景 | `page-section--tint` / `--white` / `--dark`；區塊多的頁面盡量用 `site-blocks.js` 的 6 款背景（glow／white／amber／dark／dots／scene，沿用產品頁設計），避免藍白純色一直交錯 |
 | 流程步驟清單 | `UXBlocks.steps([[名稱, 說明], …])`（`site-blocks.js`），由上往下排，每一步的說明都直接看得到，步數和字長不限 |
 | 展開收合（常見問題等） | `fold-list` ＞ `fold`（`details`），載入 `site-blocks.js` 就有動畫，不另外寫 |
 | 麵包屑 | `breadcrumb` / `breadcrumb__sep` / `breadcrumb__current` |

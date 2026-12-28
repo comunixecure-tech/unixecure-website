@@ -218,6 +218,13 @@ a.dom-pill:hover{background:var(--text-link);color:#fff}
 /* 內頁共用 */
 .cat-detail-hero{padding:120px 0 48px;background:var(--site-bg)}
 .cat-detail-hero .breadcrumb{margin-bottom:24px}
+/* 代理品牌頁首：背景跟自有產品頁首同一套 */
+.cat-detail-hero.prod-hero{--pa:#5a75d7;position:relative;overflow:hidden;background:oklch(97% 0.015 266)}
+[data-theme="dark"] .cat-detail-hero.prod-hero{background:var(--site-bg)}
+.cat-detail-hero.prod-hero .wrap{position:relative;z-index:1}
+/* 卡片放在光暈、點點底上用白卡，放在白底上用淺底卡 */
+:is(.prod-intro,.page-section--tint) :is(.b-tile.pt,.bp-card){background:var(--site-card);box-shadow:var(--shadow-normal)}
+:is(.prod-intro,.page-section--tint) :is(.b-tile.pt,a.bp-card):hover{box-shadow:var(--site-shadow-hover)}
 .cat-sec{padding:64px 0}
 .cat-sec--wash{background:var(--site-bg-alt)}
 [data-theme="dark"] .cat-sec--wash{background:var(--site-bg-alt)}
@@ -257,7 +264,7 @@ a.dom-pill:hover{background:var(--text-link);color:#fff}
 }
 
 /* 產品總覽：卡片顏色多，卡片區改用中性底（淺色純白、深色基底），避免畫面太花 */
-.list-main.list-main--plain,[data-theme="dark"] .list-main.list-main--plain{background:var(--site-bg)}
+.list-main.list-main--plain,[data-theme="dark"] .list-main.list-main--plain{background-color:var(--site-bg)}
 .cat-hero.cat-hero--tint{background:var(--site-bg-alt)}
 [data-theme="dark"] .cat-hero.cat-hero--tint{background:var(--site-bg-alt)}
 .list-main--plain + .cta,[data-theme="dark"] .list-main--plain + .cta{--cta-top:var(--site-bg)}
@@ -387,7 +394,8 @@ html[data-theme] .cat-hero--space::before{background-image:radial-gradient(rgba(
 .is-moc .moc-only{display:block}
 .moc-all{margin:32px 0 0;text-align:center;font-size:16px;font-weight:600}
 .moc-all a{color:var(--text-link);text-decoration:none}
-.is-moc .list-main{padding:64px 0}
+.is-moc .list-main{padding:96px 0}
+@media(max-width:860px){.is-moc .list-main{padding:64px 0}}
 .moc__name{margin:0 0 16px;font-size:clamp(30px,4vw,50px);font-weight:600;line-height:1.3;color:#fff}
 .moc__name em{display:block;font-style:normal;font-size:clamp(24px,3vw,36px);color:#a4bbec}
 .moc__lede{text-wrap:pretty;margin:0 0 32px;font-size:16px;line-height:1.75;color:rgba(255,255,255,.74)}

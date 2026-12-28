@@ -723,6 +723,7 @@ section[id] { scroll-margin-top: 128px; }
 
 /* ════ 共用內頁 Section ═════════════════════════════════ */
 .page-section { padding: 96px 0; }
+@media (max-width: 860px) { .page-section { padding: 64px 0; } }
 .page-section--tint  { background: oklch(97% 0.01 255); }
 .page-section--white { background: #fff; }
 .page-section--dark  { background: var(--gray-900); color: #fff; }
@@ -730,6 +731,11 @@ section[id] { scroll-margin-top: 128px; }
 .page-section--dark h2 .ink-indigo { color: #a4bbec; }
 .page-section--dark p  { color: rgba(255,255,255,0.65); }
 [data-theme="dark"] .page-section--tint  { background: var(--site-bg-alt); }
+/* 淺藍底、白底一律帶點點（白底更淡），跟其他有設計的底色一致，不留一塊純色 */
+.page-section--tint { background-image: radial-gradient(color-mix(in srgb, #3c49ba 16%, transparent) 1.5px, transparent 1.5px); background-size: 32px 32px; }
+[data-theme="dark"] .page-section--tint { background-image: radial-gradient(color-mix(in srgb, #3c49ba 32%, transparent) 1.5px, transparent 1.5px); }
+:is(.page-section--white:not(.prod-scenario), .list-main--plain) { background-image: radial-gradient(color-mix(in srgb, #3c49ba 10%, transparent) 1.5px, transparent 1.5px); background-size: 32px 32px; }
+[data-theme="dark"] :is(.page-section--white:not(.prod-scenario), .list-main--plain) { background-image: radial-gradient(color-mix(in srgb, #3c49ba 24%, transparent) 1.5px, transparent 1.5px); }
 [data-theme="dark"] .page-section--white { background: var(--site-bg); }
 /* CMS 情境下中間區塊可能被隱藏（如：無相關案例），相鄰同底色 section 不加分隔線，維持無邊框原則 */
 
@@ -854,7 +860,7 @@ section[id] { scroll-margin-top: 128px; }
 .pg-text{margin:0;font-size:16px;line-height:1.75;color:var(--site-text-muted);text-wrap:pretty}
 .pg-text + .pg-text{margin-top:16px}
 .pg-text--center{max-width:800px;margin:0 auto;text-align:center}
-.prod-h2 + .pg-text--center{margin-top:-16px}
+.prod-h2 + .pg-text--center{margin-top:-32px}
 .pg-text--center + .pg-text--center{margin-top:16px}
 .pg-text a{color:var(--text-link);font-weight:600;text-decoration:none}
 .pg-text a:hover{text-decoration:underline}

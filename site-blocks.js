@@ -19,9 +19,8 @@
     glow: ['prod-intro', '<div class="prod-intro__bg" aria-hidden="true"><div class="prod-intro__glow prod-intro__glow--a"></div><div class="prod-intro__glow prod-intro__glow--b"></div></div>'],
     white: ['page-section--white', ''],
     amber: ['prod-features', '<div class="prod-features__deco" aria-hidden="true"></div>'],
-    tint: ['page-section--tint', ''],
     dark: ['page-section--dark', ''],
-    dots: ['page-section--tint sg-dots', '<div class="prod-related__dots" aria-hidden="true"></div>'],
+    dots: ['page-section--tint', ''],
     scene: ['page-section--white prod-scenario', DECO]
   };
   function section(tone, body) {

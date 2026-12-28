@@ -1,6 +1,8 @@
 /* ── Offices ─────────────────────────────────────────── */
-#offices { position: relative; padding: 64px 0; }
-.offices-text { max-width: 640px; margin: 0 auto 32px; text-align: center; }
+#offices { position: relative; }
+.offices-text { max-width: 640px; margin: 0 auto 48px; text-align: center; }
+/* 同一個區塊在關於我們、聯絡我們要長一樣，標題大小跟其他頁的區塊標題一致 */
+.offices-text .arch__title { margin: 0; font-size: clamp(20px, 2.6vw, 30px); font-weight: 600; line-height: 1.3; }
 .offices-grid { display: flex; flex-direction: column; gap: 16px; max-width: 720px; margin: 0 auto; }
 .office-card {
   background: #fff; border-radius: 8px;

@@ -1,9 +1,5 @@
 /* 一個服務底下有多個子服務的頁面（security-assessment.html），內容由 service-group.js 產生 */
-.sg-sec .prod-h2{margin-bottom:32px}
-.sg-sec{padding:64px 0}
 /* 背景款式由 site-blocks.js 產生，這裡只補深底的文字色與圖層 */
-.sg-dots{position:relative;overflow:hidden}
-.sg-dots .wrap{position:relative;z-index:1}
 .page-section--dark .sg-card{background:rgba(255,255,255,.06);box-shadow:none}
 .page-section--dark .sg-card h3{color:#fff}
 .page-section--dark :is(.sg-lead,.sg-card p){color:rgba(255,255,255,.7)}
@@ -30,7 +26,6 @@ a.sg-card h3{font-size:20px}
 .sg-note{text-align:center;padding:48px 0;color:var(--site-text-muted)}
 @media (max-width:1100px){.sg-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
-  .sg-sec{padding:48px 0}
   .sg-grid,.sg-grid--2,.sg-grid--4{grid-template-columns:minmax(0,1fr)}
 }
 

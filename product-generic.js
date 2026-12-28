@@ -154,7 +154,7 @@
     /* 區塊順序與版型跟自研產品頁一樣：簡介、企業挑戰、關鍵數據、核心功能、差異化優勢、產業情境 */
     if (filled(intro)) add('intro', '產品簡介', 'glow', B.h2(esc(intro.title || long || short)) + lead(intro) + (intro.items.length ? '<div class="pg-gap">' + B.gains([], intro.items.map(row)) + '</div>' : ''));
     if (filled(pains)) add('pains', '企業挑戰', 'white', B.h2(esc(pains.title || '企業挑戰')) + lead(pains) + (pains.items.length ? B.pains(pains.items.map(row)) : ''));
-    if (facts.length) add('stats', '', 'tint', B.h2('關鍵數據') + B.stats(facts.map(function (f) { return [esc(f[0]), esc(f[1])]; })) + (src ? '<p class="prod-stats__src">' + esc(src) + '</p>' : ''));
+    if (facts.length) add('stats', '', 'dots', B.h2('關鍵數據') + B.stats(facts.map(function (f) { return [esc(f[0]), esc(f[1])]; })) + (src ? '<p class="prod-stats__src">' + esc(src) + '</p>' : ''));
     var feat = parse(got.features);
     if (filled(feat)) add('features', '核心功能', 'amber', B.h2(esc(feat.title || short + ' 核心功能')) + lead(feat) + B.cards(feat.items.map(row)));
     [[service, 'service', '服務內容'], [parse(got.diff), 'diff', '差異化優勢'], [parse(got.law), 'law', '法規合規']].forEach(function (c) {

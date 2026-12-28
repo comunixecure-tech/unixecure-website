@@ -59,6 +59,7 @@
 .prod-stats__src{text-align:center;font-size:12px;color:var(--text-disable);margin:32px 0 0}
 /* 核心功能（琥珀底） */
 .prod-features{background:oklch(95% 0.06 80);padding:96px 0;position:relative}
+@media (max-width:860px){.prod-features{padding:64px 0}}
 [data-theme="dark"] .prod-features{background:var(--site-bg)}
 .prod-features__deco{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(ellipse 60% 70% at 85% 10%,color-mix(in srgb, #ffcd4a 45%, transparent) 0%,transparent 65%),radial-gradient(ellipse 55% 60% at 15% 90%,color-mix(in srgb, #b56201 20%, transparent) 0%,transparent 65%)}
 [data-theme="dark"] .prod-features__deco{background-image:radial-gradient(ellipse 55% 65% at 88% 8%,color-mix(in srgb, #5a75d7 16%, transparent) 0%,transparent 60%),radial-gradient(ellipse 50% 55% at 12% 92%,color-mix(in srgb, #3c49ba 14%, transparent) 0%,transparent 60%)}
@@ -230,15 +231,13 @@
 [data-theme="dark"] .prod-proof__card--table .prod-table td::before{color:#a4bbec}
 }
 /* 相關資訊：新聞/活動/影片 CMS 標籤混合，統一卡片樣式 */
-.prod-related__head{display:flex;align-items:center;justify-content:flex-start;gap:24px;margin-bottom:32px}
-.prod-related__head .prod-h2{margin:0;text-align:left}
+.prod-related__head{margin-bottom:48px}
+.prod-related__head .prod-h2{margin:0}
 .prod-related__foot{display:flex;justify-content:center;margin-top:32px}
 /* 展開後「收起」固定在畫面下方，高度與回到頂部按鈕一致 */
 section:has(> .wrap .prod-related__foot.is-open){overflow:clip !important}
 .prod-related__foot.is-open{position:sticky;bottom:28px;z-index:var(--site-z-float);pointer-events:none}
 .prod-related__foot.is-open .prod-related__more{pointer-events:auto;background:var(--site-card);box-shadow:var(--site-shadow-hover)}
-.prod-related__dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb, #3c49ba 16%, transparent) 1.5px,transparent 1.5px);background-size:32px 32px}
-[data-theme="dark"] .prod-related__dots{background-image:radial-gradient(color-mix(in srgb, #3c49ba 32%, transparent) 1.5px,transparent 1.5px)}
 .prod-related__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .prod-related__card{display:flex;flex-direction:column;background:var(--site-card);border:none;border-radius:8px;overflow:hidden;text-decoration:none;box-shadow:none}
 .prod-related__thumb{aspect-ratio:16/10;background:var(--site-bg-alt);position:relative;overflow:hidden}
@@ -256,5 +255,5 @@ section:has(> .wrap .prod-related__foot.is-open){overflow:clip !important}
 .prod-related__title{font-size:14px;font-weight:600;color:var(--text-color);line-height:1.5}
 .prod-related__date{font-family:var(--font-family);font-size:12px;color:var(--site-text-muted);margin-top:auto;padding-top:8px}
 @media (max-width:900px){.prod-related__grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.prod-related__grid{grid-template-columns:1fr}.prod-related__head{flex-direction:column;align-items:flex-start;gap:16px}}
+@media (max-width:520px){.prod-related__grid{grid-template-columns:1fr}}
 .prod-intro .prod-section__lead:not(:last-child){margin-bottom:24px}
