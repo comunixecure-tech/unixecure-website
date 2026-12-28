@@ -873,6 +873,8 @@ section[id] { scroll-margin-top: 128px; }
 .pg-text--center + :is(.prod-pains__grid,.prod-features__grid,.prod-diff__list,.prod-scenario__grid){margin-top:48px}
 .moc-pains{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
 .moc-pains__head{position:sticky;top:120px}
+/* 有內頁頁籤的頁面，導覽列和頁籤共佔約 128，再留 48 */
+body:has(.page-tabs:not([hidden])) .moc-pains__head{top:176px}
 .moc-pains__head .prod-h2{margin:0 0 16px;font-size:36px;line-height:1.3;text-align:left;text-wrap:balance}
 .moc-pains__head p{margin:0;font-size:16px;line-height:1.75;color:var(--site-text-muted);text-wrap:pretty}
 .moc-pains__list{margin:0;padding:0;list-style:none}
