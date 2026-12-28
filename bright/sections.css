@@ -815,6 +815,10 @@ section[id] { scroll-margin-top: 128px; }
 /* CTA：上半沿用上方底色，下半（跟頁尾重疊的那段）透明，讓卡片真的跨在交界上 */
 .cta { --cta-overlap: 56px; margin-bottom: calc(-1 * var(--cta-overlap)) !important; background: linear-gradient(var(--cta-bg, transparent), var(--cta-bg, transparent)) top / 100% calc(100% - var(--cta-overlap)) no-repeat; }
 
+.is-above-cta:has(> .wrap) { position: relative; }
+.is-above-cta > .wrap { position: relative; z-index: 1; }
+.is-above-cta:has(> .wrap)::after { content: ""; position: absolute; left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 160px; background: linear-gradient(transparent, var(--cta-bg, transparent)); pointer-events: none; }
+
 /* CTA 整張卡片都是點擊範圍：按鈕的連結用偽元素撐滿卡片 */
 .cta__card { cursor: pointer; transition: transform var(--site-dur), box-shadow var(--site-dur); }
 .cta__card .cta__row .btn { position: static; }

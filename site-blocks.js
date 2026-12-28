@@ -40,11 +40,6 @@
       return section(tone, x[1]);
     }).join('');
   }
-  /* 內容是動態產生時，把 CTA 上緣底色對齊最後一段 */
-  function ctaBg(last) {
-    var cta = document.querySelector('.cta');
-    if (cta && last) cta.style.setProperty('--cta-bg', getComputedStyle(last).backgroundColor);
-  }
   function fold(title, body, open) {
     return '<details class="fold"' + (open ? ' open' : '') + '><summary>' + title + '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="fold__body"><div class="fold__inner">' + body + '</div></div></details>';
   }
@@ -178,5 +173,5 @@
     }).join('') + '</div>';
   }
   function shot(src, alt, wide, noCap) { return '<figure class="pg-shot' + (wide ? ' pg-shot--wide' : '') + '"><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + alt + '" /></a>' + (noCap ? '' : '<figcaption>' + alt + '</figcaption>') + '</figure>'; }
-  window.UXBlocks = { h2: h2, texts: texts, pains: pains, dilemma: dilemma, gains: gains, stats: stats, cards: cards, acc: acc, hold: hold, diff: diff, scenes: scenes, sceneDeco: DECO, shot: shot, loop: loop, section: section, sections: sections, fold: fold, folds: folds, ctaBg: ctaBg };
+  window.UXBlocks = { h2: h2, texts: texts, pains: pains, dilemma: dilemma, gains: gains, stats: stats, cards: cards, acc: acc, hold: hold, diff: diff, scenes: scenes, sceneDeco: DECO, shot: shot, loop: loop, section: section, sections: sections, fold: fold, folds: folds };
 })();

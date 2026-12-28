@@ -18,6 +18,48 @@
     'btn-href': 'contact.html',
   };
 
+  /* CTA 沒有自己的底色：沿用上面最後一個看得到的區塊。內容多半是試算表載入後、切換頁籤或切換深色時才變，
+     所以持續跟著更新，各頁不用自己設定（2026-12-28） */
+  function followBg(sec) {
+    if (!sec) return;
+    const clear = (v) => !v || /, 0\)$|\/ 0\)$|transparent/.test(v);
+    const colorOf = (el) => {
+      const cs = getComputedStyle(el);
+      if (!clear(cs.backgroundColor)) return cs.backgroundColor;
+      const stops = (cs.backgroundImage.match(/(?:rgba?|oklch|color)\([^)]+\)/g) || []).filter((v) => !clear(v));
+      return stops.pop() || '';
+    };
+    /* 只看撐滿版面的區塊，略過隱藏、絕對定位的裝飾，以及卡片這類窄元素 */
+    const lastBlock = (list) => [...list].reverse().find((el) => {
+      const r = el.getBoundingClientRect();
+      return r.height > 0 && r.width >= document.documentElement.clientWidth - 2 && !/absolute|fixed/.test(getComputedStyle(el).position);
+    });
+    let last = null;
+    const sync = () => {
+      const before = [];
+      for (let el = sec.previousElementSibling; el; el = el.previousElementSibling) before.unshift(el);
+      let el = lastBlock(before), color = '', block = null;
+      while (el) { color = colorOf(el) || color; if (el.matches('section')) block = el; el = lastBlock(el.children); }
+      /* 最後一個區塊的光暈、幾何裝飾在底部淡出，不會在交界被切斷 */
+      if (last !== block) {
+        if (last) last.classList.remove('is-above-cta');
+        if (block) block.classList.add('is-above-cta');
+        last = block;
+      }
+      if (block) block.style.setProperty('--cta-bg', color || 'transparent');
+      if (sec.style.getPropertyValue('--cta-bg') !== color) sec.style.setProperty('--cta-bg', color || 'transparent');
+    };
+    let queued = 0;
+    const later = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; sync(); }); };
+    sync();
+    new MutationObserver((ms) => { if (ms.some((m) => !sec.contains(m.target))) later(); })
+      .observe(sec.parentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+    new MutationObserver(() => { later(); setTimeout(later, 500); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    window.addEventListener('load', later);
+    window.addEventListener('resize', later);
+  }
+
   class SiteCta extends HTMLElement {
     connectedCallback() {
       const g = (k) => this.getAttribute(k) ?? CTA_DEFAULTS[k];
@@ -41,22 +83,7 @@
       </div>
     </div>
   </section>`;
-      /* CTA 沒有自己的底色：沿用上方區塊的底色，不管上面是什麼頁面都不會被白底切斷 */
-      requestAnimationFrame(() => {
-        const sec = document.getElementById(sectionId);
-        let prev = sec && sec.previousElementSibling;
-        while (prev && ['SCRIPT', 'STYLE', 'LINK'].includes(prev.tagName)) prev = prev.previousElementSibling;
-        if (!sec || !prev) return;
-        const cs = getComputedStyle(prev);
-        const clear = (v) => !v || /rgba\(0, 0, 0, 0\)|transparent/.test(v);
-        let c = cs.backgroundColor;
-        if (clear(c)) {
-          const g = (cs.backgroundImage.match(/(?:rgba?|oklch)\([^)]+\)/g) || []).filter((v) => !clear(v) && !/,\s*0\)$/.test(v));
-          c = g.length ? g[g.length - 1] : '';
-        }
-        if (clear(c)) return;
-        sec.style.setProperty('--cta-bg', c);
-      });
+      requestAnimationFrame(() => followBg(document.getElementById(sectionId)));
       /* 整張卡片都是點擊範圍：點到卡片任何地方都走按鈕的連結（點到其他連結或選取文字時不攔） */
       requestAnimationFrame(() => {
         const card = document.querySelector('#' + sectionId + ' .cta__card');

@@ -122,7 +122,6 @@
     links.querySelectorAll('.page-tab').forEach(function (a) { var on = a.dataset.item === (s ? s.id : ''); a.classList.toggle('is-active', on); if (on) to = a; });
     document.title = (s ? s['子服務名稱'] + '｜' : '') + (svcName || '資安檢測服務') + '｜uniXecure 智慧資安科技';
     $('.breadcrumb__current').textContent = (svcName || '資安檢測服務') + (s ? '／' + s['子服務名稱'] : '');
-    UXBlocks.ctaBg(box.lastElementChild);
     heroOf(s);
     if (scroll) { slide(from, to); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     if (to) scroller.scrollTo({ left: to.offsetLeft - (scroller.clientWidth - to.offsetWidth) / 2, behavior: scroll ? 'smooth' : 'auto' });

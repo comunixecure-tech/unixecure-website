@@ -177,7 +177,6 @@
       if (!s.label) return;
       var a = el('a', 'page-tab', s.label); a.href = '#' + s.id; $('.page-tabs__links').appendChild(a);
     });
-    B.ctaBg(body.lastElementChild);
     spy();
   }
   /* 頁籤跟著捲動位置亮起 */

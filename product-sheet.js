@@ -440,12 +440,6 @@
     window.UXRelated.render(code, links);
   }
 
-  /* 有區塊增減時，CTA 上緣底色對齊最後一個看得到的區塊 */
-  function ctaBg() {
-    var cta = $('.cta'), last = $$('section.page-section, section.prod-features').filter(function (x) { return !x.hidden && x.offsetHeight; }).pop();
-    if (cta && last) cta.style.setProperty('--cta-bg', getComputedStyle(last).backgroundColor);
-  }
-
   function guard(fn, v) { try { fn(v); } catch (e) { if (window.console) console.warn('product-sheet:', e); } }
 
   function apply(rows) {
@@ -477,7 +471,6 @@
     guard(syncLaw, f('法規合規對應'));
     sec(syncScenario, '產業應用情境', '#scenario');
     guard(syncLinks, f('外部網址'));
-    guard(ctaBg);
   }
 
   function finish() { if (typeof window.initProductPage === 'function') window.initProductPage(); }

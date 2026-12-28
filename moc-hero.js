@@ -101,7 +101,6 @@
     if (!ok) return;
     before.innerHTML = pains(f['企業困境']) + gains(f['服務成效'], f['關鍵數字']);
     after.innerHTML = certs(f['認證說明']) + trades(f['產業情境']);
-    UXBlocks.ctaBg(after.lastElementChild);
     var n = /^(MOC)\s*(.+)$/.exec(f['名稱']), layers = parts(f['分層']), core = parts(f['核心'])[0] || [];
     var top = layers.slice(0, 3), low = layers.slice(3);
     box.innerHTML = '<div class="moc__copy">' +
