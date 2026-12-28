@@ -859,7 +859,7 @@ img, svg { display: block; max-width: 100%; }
   transform: translateY(26px);
   transition: opacity var(--site-dur-reveal) var(--site-ease), transform var(--site-dur-reveal) var(--site-ease);
 }
-.reveal.is-in { opacity: 1; transform: none; }
+.reveal.is-in, .no-reveal .reveal { opacity: 1; transform: none; }
 [data-stagger] > * {
   opacity: 0;
   transform: translateY(22px);

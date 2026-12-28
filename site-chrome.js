@@ -475,3 +475,28 @@
     if (was && !open && sec && sec.getBoundingClientRect().top < 0) sec.scrollIntoView();
   });
 })();
+
+(function () {
+  /* 捲動進場（.reveal）：文案從試算表載入後才產生的區塊也要顯示，所以持續留意新加入的元素，
+     不用每頁各自處理；少了這段，動態產生的卡片會一直是透明的（2026-12-28） */
+  function show(el) {
+    el.classList.add('is-in');
+    if (el.style.opacity === '0') { el.style.opacity = '1'; el.style.transform = 'none'; }
+  }
+  if (!window.IntersectionObserver || !window.MutationObserver) {
+    document.documentElement.classList.add('no-reveal');
+    return;
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); show(e.target); } });
+  }, { threshold: 0.12 });
+  function watch(root) {
+    if (root.nodeType !== 1) return;
+    if (root.matches('.reveal')) io.observe(root);
+    root.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  }
+  watch(document.documentElement);
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) { m.addedNodes.forEach(watch); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
