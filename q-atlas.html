@@ -73,10 +73,8 @@
   </div>
   <div class="heis-hero__shot" aria-hidden="true">
     <div class="heis-hero__device">
-      <div class="heis-hero__win">
-        <div class="heis-hero__winbar"><span class="heis-hero__dot heis-hero__dot--r"></span><span class="heis-hero__dot heis-hero__dot--y"></span><span class="heis-hero__dot heis-hero__dot--g"></span><span class="heis-hero__wintitle">Q-Atlas</span></div>
-        <div class="heis-hero__winscreen"><img src="assets/catalog/shots/pqc_map.jpg" alt="Q-Atlas 系統畫面" style="width:100%;height:100%;object-fit:cover" /></div>
-      </div>
+      <!-- 方案說明圖，不是產品畫面，不加視窗外框；整頁只放這一張 -->
+      <img class="heis-hero__pic" src="assets/catalog/shots/pqc_map.jpg" alt="" width="1536" height="1024" />
     </div>
   </div>
   </div>
@@ -120,40 +118,14 @@
 <!-- ════════════ 核心功能 ════════════ -->
 <section class="prod-features" id="features">
   <div class="prod-features__deco" aria-hidden="true"></div>
-  <div class="prod-features__pin-track">
-  <div class="prod-features__pin-inner">
   <div class="wrap">
     <h2 class="prod-h2">Q-Atlas 核心功能</h2>
-    <div class="prod-features__split">
-    <div class="prod-acc__card">
-    <div class="prod-acc">
-      <div class="prod-acc__item is-active" data-shot="assets/catalog/shots/pqc_map.jpg">
-        <button class="prod-acc__row" aria-expanded="true"><i class="fa-solid fa-eye prod-acc__icon"></i><span class="prod-acc__title">讓密碼資產一目了然</span><i class="fa-solid fa-chevron-down prod-acc__chev"></i></button>
-        <div class="prod-acc__panel"><p class="prod-acc__desc">整合多元來源的盤點資料，集中納管密碼資產，建立單一可信的清冊</p></div>
-      </div>
-      <div class="prod-acc__item" data-shot="assets/catalog/shots/pqc_map.jpg">
-        <button class="prod-acc__row" aria-expanded="false"><i class="fa-solid fa-ranking-star prod-acc__icon"></i><span class="prod-acc__title">讓遷移決策有所依據</span><i class="fa-solid fa-chevron-down prod-acc__chev"></i></button>
-        <div class="prod-acc__panel"><p class="prod-acc__desc">綜合評估量子風險與遷移難度，辨識優先處理的系統，規劃分階段遷移步調</p></div>
-      </div>
-      <div class="prod-acc__item" data-shot="assets/catalog/shots/pqc_map.jpg">
-        <button class="prod-acc__row" aria-expanded="false"><i class="fa-solid fa-file-lines prod-acc__icon"></i><span class="prod-acc__title">讓治理成果清楚呈現</span><i class="fa-solid fa-chevron-down prod-acc__chev"></i></button>
-        <div class="prod-acc__panel"><p class="prod-acc__desc">快速產出治理報告與國際標準 CBOM，支援管理層提報、主管機關溝通與稽核</p></div>
-      </div>
-      <div class="prod-acc__item" data-shot="assets/catalog/shots/pqc_map.jpg">
-        <button class="prod-acc__row" aria-expanded="false"><i class="fa-solid fa-rotate prod-acc__icon"></i><span class="prod-acc__title">讓治理持續跟上變化</span><i class="fa-solid fa-chevron-down prod-acc__chev"></i></button>
-        <div class="prod-acc__panel"><p class="prod-acc__desc">隨系統與環境變動持續更新，掌握各系統遷移進度，讓清冊與規劃始終最新</p></div>
-      </div>
+    <div class="prod-features__grid prod-features__grid--2">
+      <div class="prod-feat reveal"><i class="fa-solid fa-eye prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">讓密碼資產一目了然</h3><p class="prod-feat__desc">整合多元來源的盤點資料，集中納管密碼資產，建立單一可信的清冊</p></div>
+      <div class="prod-feat reveal"><i class="fa-solid fa-ranking-star prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">讓遷移決策有所依據</h3><p class="prod-feat__desc">綜合評估量子風險與遷移難度，辨識優先處理的系統，規劃分階段遷移步調</p></div>
+      <div class="prod-feat reveal"><i class="fa-solid fa-file-lines prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">讓治理成果清楚呈現</h3><p class="prod-feat__desc">快速產出治理報告與國際標準 CBOM，支援管理層提報、主管機關溝通與稽核</p></div>
+      <div class="prod-feat reveal"><i class="fa-solid fa-rotate prod-feat__icon" aria-hidden="true"></i><h3 class="prod-feat__title">讓治理持續跟上變化</h3><p class="prod-feat__desc">隨系統與環境變動持續更新，掌握各系統遷移進度，讓清冊與規劃始終最新</p></div>
     </div>
-    </div>
-    <div class="prod-features__shotcol">
-      <figure class="prod-feat-shot" style="margin:0">
-        <img src="assets/catalog/shots/pqc_map.jpg" alt="Q-Atlas 功能畫面" />
-      </figure>
-      <p class="prod-feat-shot__cap">讓密碼資產一目了然</p>
-    </div>
-    </div>
-  </div>
-  </div>
   </div>
 </section>
 
@@ -192,56 +164,6 @@ if(window.__productInited)return;window.__productInited=true;
     btn.innerHTML = expanded ? '收起 <i class="fa-solid fa-chevron-up"></i>' : '查看更多 <i class="fa-solid fa-chevron-down"></i>';
   });
 })();
-
-(() => {
-  document.querySelectorAll('.prod-acc').forEach(acc => {
-  const items = Array.from(acc.querySelectorAll('.prod-acc__item'));
-  const wrap = acc.closest('.prod-features__split');
-  const shot = wrap && wrap.querySelector('.prod-feat-shot');
-  const img = shot && shot.querySelector('img');
-  const cap = wrap && wrap.querySelector('.prod-feat-shot__cap');
-  function activate(item) {
-    const row = item.querySelector('.prod-acc__row');
-    items.forEach(i => { i.classList.remove('is-active'); i.querySelector('.prod-acc__row').setAttribute('aria-expanded', 'false'); });
-    item.classList.add('is-active'); row.setAttribute('aria-expanded', 'true');
-    if (cap) cap.textContent = row.querySelector('.prod-acc__title').textContent;
-    const src = item.dataset.shot;
-    if (src && img && img.getAttribute('src') !== src) {
-      shot.classList.add('is-fading');
-      setTimeout(() => {
-        img.src = src;
-        img.onload = () => shot.classList.remove('is-fading');
-        if (img.complete) shot.classList.remove('is-fading');
-      }, 200);
-    }
-  }
-  items.forEach(item => {
-    const row = item.querySelector('.prod-acc__row');
-    row.addEventListener('click', () => {
-      if (!item.classList.contains('is-active')) activate(item);
-    });
-  });
-
-  const track = document.querySelector('.prod-features__pin-track');
-  if (!track) return;
-  let ticking = false;
-  function updateByScroll() {
-    ticking = false;
-    if (window.innerWidth <= 860) return;
-    const rect = track.getBoundingClientRect();
-    const total = rect.height - window.innerHeight;
-    if (total <= 0) return;
-    const scrolled = Math.min(Math.max(-rect.top, 0), total);
-    const progress = scrolled / total;
-    const idx = Math.min(items.length - 1, Math.floor(progress * items.length));
-    if (!items[idx].classList.contains('is-active')) activate(items[idx]);
-  }
-  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(updateByScroll); ticking = true; } }, { passive: true });
-  window.addEventListener('resize', updateByScroll);
-  updateByScroll();
-  });
-})();
-
 
 (() => {
   const nums = document.querySelectorAll('.prod-stat__num');

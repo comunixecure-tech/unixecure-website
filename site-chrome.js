@@ -140,6 +140,36 @@
     }
   }
 
+  const OWN_PAGES = /^(raven|heis|srmas|lucas|q-atlas|soc-mssp|xdr-mdr|security-assessment|product-new)$/;
+  const pageName = (path) => (path || location.pathname).split('/').pop().replace(/\.html$/, '') || 'index';
+  /* 子選單標示目前所在頁面：產品項目比對檔名（product-new 再比對 ?id=），分類與最新消息比對網址參數。
+     頁面內切換頁籤、篩選時網址會變，所以跟著 history 更新 */
+  function markCurrent() {
+    const nav = document.getElementById('nav'), here = new URLSearchParams(location.search), page = pageName();
+    if (!nav) return;
+    const section = nav.dataset.active || '';
+    document.querySelectorAll('.nav__drop a, .nav__mobile a').forEach((a) => {
+      if (a.classList.contains('nav__m-cta') || /\/admin\//.test(a.href)) return;
+      const u = new URL(a.href), to = pageName(u.pathname), q = u.searchParams;
+      let on = to === page;
+      if (on && to === 'product-new') on = q.get('id') === (here.get('id') || '').toLowerCase();
+      else if (on && to === 'products') on = (q.get('scope') || '') === (here.get('scope') || '') && (q.get('cat') || '') === (here.get('cat') || '');
+      else if (on && to === 'newsroom') on = (q.get('tab') || '') === (here.get('tab') || '');
+      /* 內頁不在選單裡，標示它所屬的那一項 */
+      if (to === 'newsroom' && page !== 'newsroom') on = q.get('tab') === section;
+      if (a.closest('.nav__mobile')) {
+        if (OWN_PAGES.test(page) && to === 'products') on = q.get('scope') === 'own' && q.get('cat') === (/^(soc-mssp|xdr-mdr|security-assessment)$/.test(page) ? 'service' : 'own');
+        if (page === 'product' && to === 'products') on = q.get('scope') === 'agency';
+      }
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  ['pushState', 'replaceState'].forEach((k) => {
+    const raw = history[k];
+    history[k] = function () { const r = raw.apply(this, arguments); markCurrent(); return r; };
+  });
+  window.addEventListener('popstate', markCurrent);
+
   class SiteNav extends HTMLElement {
     connectedCallback() {
       const active = this.getAttribute('active') || '';
@@ -150,8 +180,8 @@
       const catParam = active === 'products' ? (new URLSearchParams(location.search).get('cat') || '') : '';
       const scopeParam = active === 'products' ? (new URLSearchParams(location.search).get('scope') || '') : '';
       const agencyActive = active === 'agency' || active === 'partners' || (active === 'products' && (catParam === 'agency' || scopeParam === 'agency'));
-      const svcActive = active === 'own' || (active === 'products' && !agencyActive);
-      const dropLink = (key, href, label) => `<a class="nav__drop-link" href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
+      const svcActive = active === 'own' || OWN_PAGES.test(pageName()) || (active === 'products' && !agencyActive);
+      const dropLink = (key, href, label) => `<a class="nav__drop-link" href="${href}">${label}</a>`;
       this.outerHTML = `
 <svg class="logo-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
     <symbol id="lg-raven" viewBox="0 0 1770 500"><g>
@@ -214,14 +244,14 @@
     <path fill="currentColor" d="M1588.22,215.27c-3.16-1.46-7.32-3.12-12.5-4.97-5.18-1.85-11.05-3.6-17.6-5.26-6.56-1.65-13.68-3.04-21.36-4.16-7.69-1.11-15.58-1.67-23.67-1.67-6.47,0-12,.19-16.57.57-4.57.4-8.42.89-11.53,1.51-3.12.62-5.59,1.33-7.41,2.14s-3.22,1.64-4.19,2.48c-.97.85-1.6,1.7-1.88,2.55s-.42,1.62-.42,2.32c0,2.31,1.22,4.33,3.64,6.06,2.43,1.74,5.74,3.28,9.95,4.62,4.21,1.35,9.1,2.62,14.69,3.81,5.58,1.19,11.51,2.43,17.78,3.7,6.27,1.27,12.74,2.66,19.42,4.16,6.68,1.5,13.15,3.25,19.42,5.26,6.27,2,12.2,4.34,17.78,6.99,5.59,2.66,10.48,5.76,14.69,9.31,4.21,3.55,7.53,7.63,9.96,12.25,2.43,4.62,3.64,9.91,3.64,15.84,0,7.63-1.41,14.18-4.25,19.65-2.84,5.48-6.61,10.1-11.35,13.88-4.73,3.78-10.21,6.8-16.45,9.07-6.23,2.27-12.77,4.02-19.6,5.26-6.84,1.23-13.75,2.04-20.75,2.44-7,.38-13.65.57-19.97.57-16.5,0-31.78-1.29-45.82-3.87-14.04-2.58-26.44-5.8-37.2-9.65v-37.92c11.09,5.85,23.73,10.44,37.93,13.76,14.2,3.31,29.39,4.96,45.58,4.96,9.55,0,17.33-.48,23.36-1.44,6.03-.96,10.74-2.2,14.14-3.69,3.4-1.51,5.71-3.14,6.92-4.92,1.22-1.77,1.82-3.46,1.82-5.08,0-2.55-1.22-4.76-3.64-6.65-2.43-1.88-5.75-3.54-9.95-4.97-4.21-1.42-9.1-2.73-14.69-3.92-5.59-1.19-11.52-2.39-17.78-3.58-6.27-1.19-12.73-2.49-19.36-3.88-6.64-1.39-13.09-3.02-19.36-4.91-6.27-1.89-12.2-4.09-17.78-6.59-5.58-2.51-10.48-5.48-14.69-8.9-4.21-3.43-7.53-7.4-9.95-11.91-2.43-4.5-3.64-9.72-3.64-15.66,0-7.01,1.29-13.07,3.88-18.15,2.59-5.09,6.09-9.42,10.5-13,4.41-3.58,9.5-6.5,15.29-8.73,5.78-2.23,11.87-3.97,18.27-5.2,6.39-1.23,12.87-2.09,19.42-2.55,6.55-.46,12.78-.69,18.69-.69,6.47,0,13.13.3,19.97.92,6.84.62,13.57,1.49,20.21,2.6,6.63,1.12,13.05,2.42,19.23,3.88s11.92,3,17.17,4.62v36.76Z"></path>
   </g></symbol>
   </svg>
-<nav class="nav" id="nav">
+<nav class="nav" id="nav" data-active="${active}">
   <div class="wrap nav__inner">
     <a class="nav__logo" href="index.html" aria-label="uniXecure">
       <img class="nav__logo-black" src="ds/unixecure-logo-black.png" alt="uniXecure" />
       <img class="nav__logo-white" src="ds/unixecure-logo-white.png" alt="uniXecure" />
     </a>
     <div class="nav__links">
-      <div class="nav__item nav__item--drop">
+      <div class="nav__item nav__item--drop nav__item--mega">
         <a class="nav__link" href="products.html?scope=own" aria-haspopup="true"${svcActive ? ' aria-current="page"' : ''}>產品與服務</a>
         <div class="nav__drop nav__drop--mega">
           <div class="nav__mega-groups">
@@ -301,6 +331,7 @@
     <a class="nav__m-cta" href="contact.html">聯絡我們 <i class="fa-solid fa-arrow-right" style="margin-left:8px"></i></a>
   </div>
 </div>`;
+      markCurrent();
       requestAnimationFrame(() => SiteNav.wire());
     }
   }
@@ -419,6 +450,7 @@
         li.setAttribute('data-sheet-item', ''); a.href = href; a.textContent = short; li.appendChild(a); list.appendChild(li);
       }
     });
+    markCurrent();
   }
   function loadSheetProducts() {
     const KEY = 'ux_sheet_nav_v1';

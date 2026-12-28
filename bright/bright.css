@@ -166,11 +166,17 @@ img, svg { display: block; max-width: 100%; }
 .nav__drop-ptext { width: 120px; text-align: center; flex-shrink: 0; font-size: 20px; font-weight: 600; color: var(--text-color); letter-spacing: 0; }
 .nav__drop-pdesc { font-size: 16px; color: var(--site-text-muted); transition: color var(--site-dur-fast); }
 .nav__drop-product:hover .nav__drop-pdesc { color: var(--text-color); }
-/* ── 產品與服務 mega 下拉：四個類別＋右側預留圖片區（2026-12-08） ── */
+/* 目前所在頁面 */
+:is(.nav__drop-link, .nav__mega-item, .nav__m-link)[aria-current="page"] { background: var(--bg-actived); color: var(--text-link); }
+.nav__mega-item[aria-current="page"] b { color: var(--text-link); }
+.nav__mega-title[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+/* ── 產品與服務 mega 下拉：跟版心同寬，產品全名放在名稱下一行、完整顯示不截斷（2026-12-28） ── */
+.nav__item--mega { position: static; }
+.nav__inner { position: relative; }
 .nav__drop--mega {
-  left: 0; transform: translateY(0) scale(0.99);
-  width: min(960px, calc(100vw - 48px)); padding: 24px;
-  display: grid; grid-template-columns: 1fr 280px; gap: 24px;
+  left: 48px; right: 48px; transform: translateY(0) scale(0.99);
+  padding: 24px;
+  display: grid; grid-template-columns: 1fr 200px; gap: 24px;
 }
 .nav__item--drop:hover .nav__drop--mega,
 .nav__item--drop:focus-within .nav__drop--mega { transform: translateY(0) scale(1); }
@@ -181,13 +187,14 @@ img, svg { display: block; max-width: 100%; }
 }
 .nav__mega-title i { font-size: 12px; opacity: 0; transform: translateX(-4px); transition: opacity var(--site-dur-fast), transform var(--site-dur-fast); }
 .nav__mega-title:hover i { opacity: 1; transform: none; }
-.nav__mega-list { display: flex; flex-direction: column; }
+.nav__mega-list { display: flex; flex-direction: column; gap: 4px; }
 .nav__mega-item {
-  display: flex; align-items: baseline; gap: 12px; padding: 8px 12px; border-radius: 8px;
+  display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 8px;
   text-decoration: none; color: var(--site-text-muted); font-size: 14px; transition: background var(--site-dur-fast), color var(--site-dur-fast);
 }
 .nav__mega-item b { flex: none; font-size: 16px; font-weight: 600; color: var(--text-color); }
-.nav__mega-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav__mega-item span { line-height: 1.5; text-wrap: pretty; }
+.nav__mega-item span:empty { display: none; }
 .nav__mega-item:hover { background: var(--site-bg-alt); color: var(--text-color); }
 .nav__mega-art {
   border-radius: 8px; min-height: 280px; display: flex; align-items: flex-end; padding: 16px;
