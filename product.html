@@ -138,10 +138,10 @@ function bootProduct(draft) {
     var fHead = B.h2('核心功能') + (d.featuresLead ? '<p class="prod-features__lead">' + esc(d.featuresLead.replace(/。$/, '')) + '</p>' : '');
     return B.sections([
       ['glow', head],
-      ['white', (d.pains || []).length && B.h2('企業常見的難題') + B.pains(d.pains.map(function (t) { return [esc(t)]; }))],
+      ['white', (d.pains || []).length && B.h2('企業挑戰') + B.pains(d.pains.map(function (t) { return [esc(t)]; }))],
       ['amber', feats.length && fHead + (side.length ? B.acc(feats, side.map(function (s) { return { src: shotUrl(s), alt: esc(s.alt) }; })) : B.cards(feats))],
       ['white', wide.length && wide.map(fig).join('')],
-      ['dark', (d.uses || []).length && B.h2('效益與應用情境') + B.diff(d.uses.map(function (u) { return [esc(u.title), esc(u.desc.replace(/。$/, ''))]; }))],
+      ['scene', (d.uses || []).length && B.h2('效益與應用情境') + B.scenes(d.uses.map(function (u) { return [esc(u.title), esc(u.desc.replace(/。$/, ''))]; }))],
       ['white', d.storyHtml && '<div class="prod-story it-story">' + d.storyHtml + '</div>'],
       /* 搭配方案的文字跟同領域產品合成一段，外面就不再放「同領域的其他產品」 */
       ['white', d.match && B.h2('相關方案搭配') + '<p class="pg-text pg-text--center">' + linkNames(d.match.replace(/。$/, '')) + '</p>' + (related.length ? '<div class="b-grid pg-gap">' + related.map(UXC.tile).join('') + '</div>' : '')]
@@ -210,6 +210,7 @@ function bootProduct(draft) {
     if (window.__pdReady) slide(prevTab, tabsNav.querySelector('.page-tab.is-active'), 30);
     var panel = document.getElementById('itemPanel');
     panel.innerHTML = it ? itemPanel(it) : overviewPanel();
+    UXBlocks.hold(panel);
     syncRelated(it);
     document.title = it ? it.name + '｜' + p.name + ' · uniXecure 智慧資安科技' : baseTitle;
     centerActiveTab(!!scroll);

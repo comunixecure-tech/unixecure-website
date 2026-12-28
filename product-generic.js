@@ -30,15 +30,14 @@
   var MARK = /^(?:\d{1,2}\s*\/.*|(?:情境|SCENARIO|シナリオ)\s*\d+|\d{1,2}[.、](?!\d)\s*)/;
   function eyebrow(l) { return /^[A-Z0-9 &\/×+\-]+$/.test(l) && /[A-Z]{3}/.test(l); }
   function lines(v) { return (v || '').split('\n').map(function (l) { return l.trim(); }); }
-  /* 回傳 { title, lead[], items[{title, desc, gain}], tail[] }；gain 是簡報式長文每項最後一句的效益 */
+  /* 回傳 { title, lead[], items[{title, desc}], tail[] }，文字照試算表原文，不改寫 */
   function parse(v) {
-    var out = { title: '', lead: [], items: [], tail: [] }, cur = null, gap = false, slash = false;
+    var out = { title: '', lead: [], items: [], tail: [] }, cur = null, gap = false;
     lines(v).forEach(function (l) {
       if (!l) { gap = true; return; }
       var m = MARK.exec(l);
       if (m) {
-        if (/^\d{1,2}\s*\//.test(l)) slash = true;
-        cur = { title: /^\d{1,2}[.、]/.test(l) ? l.slice(m[0].length).trim() : '', desc: '', gain: '' };
+        cur = { title: /^\d{1,2}[.、]/.test(l) ? l.slice(m[0].length).trim() : '', desc: '' };
         out.items.push(cur); out.tail = []; gap = false; return;
       }
       if (eyebrow(l)) return;
@@ -56,10 +55,6 @@
       } else if (!out.title) out.title = l;
       else out.lead.push(l);
       gap = false;
-    });
-    if (slash) out.items.forEach(function (it) {
-      var m = /^(.+。)\s*([^。]+。?)$/.exec(it.desc.replace(/。\s*\d$/, '。')); /* 句尾多貼的一個數字略過 */
-      if (m) { it.desc = m[1]; it.gain = m[2]; }
     });
     return out;
   }
@@ -102,8 +97,7 @@
   function $(s) { return document.querySelector(s); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function esc(v) { return String(v || '').replace(/。$/, '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  /* 效益句接在說明後面 */
-  function row(it) { return [esc(it.title), [esc(it.desc), esc(it.gain)].filter(Boolean).join('。')]; }
+  function row(it) { return [esc(it.title), esc(it.desc)]; }
   function filled(d) { return d.title || d.lead.length || d.items.length; }
 
   function render(r) {
@@ -157,8 +151,10 @@
       intro.lead = intro.lead.concat(sol.lead.slice(0, 1));
       intro.items = intro.items.concat(pairs(rest), sol.items);
     }
-    if (filled(intro) || facts.length) add('intro', '產品簡介', 'dots', B.h2(esc(intro.title || long || short)) + lead(intro) + '<div class="pg-gap">' + B.gains(facts.map(function (f) { return [esc(f[0]), esc(f[1])]; }), intro.items.map(row)) + '</div>' + (src ? '<p class="prod-stats__src">' + esc(src) + '</p>' : ''));
-    if (filled(pains)) add('pains', '企業挑戰', 'glow', pains.items.length ? B.dilemma(esc(pains.title || short + ' 解決的難題'), pains.lead.map(esc), pains.items.map(row)) : B.h2(esc(pains.title)) + lead(pains));
+    /* 區塊順序與版型跟自研產品頁一樣：簡介、企業挑戰、關鍵數據、核心功能、差異化優勢、產業情境 */
+    if (filled(intro)) add('intro', '產品簡介', 'glow', B.h2(esc(intro.title || long || short)) + lead(intro) + (intro.items.length ? '<div class="pg-gap">' + B.gains([], intro.items.map(row)) + '</div>' : ''));
+    if (filled(pains)) add('pains', '企業挑戰', 'white', B.h2(esc(pains.title || '企業挑戰')) + lead(pains) + (pains.items.length ? B.pains(pains.items.map(row)) : ''));
+    if (facts.length) add('stats', '', 'tint', B.h2('關鍵數據') + B.stats(facts.map(function (f) { return [esc(f[0]), esc(f[1])]; })) + (src ? '<p class="prod-stats__src">' + esc(src) + '</p>' : ''));
     var feat = parse(got.features);
     if (filled(feat)) add('features', '核心功能', 'amber', B.h2(esc(feat.title || short + ' 核心功能')) + lead(feat) + B.cards(feat.items.map(row)));
     [[service, 'service', '服務內容'], [parse(got.diff), 'diff', '差異化優勢'], [parse(got.law), 'law', '法規合規']].forEach(function (c) {
@@ -168,7 +164,7 @@
       add(c[1], c[2], 'dark', B.h2(esc(d.title || (c[1] === 'law' ? '法規合規對應' : '為什麼選擇 ' + short))) + lead(d) + B.diff(d.items.map(row)));
     });
     var sc = parse(r['產業應用情境']);
-    if (filled(sc)) add('scenario', '應用情境', 'scene', B.h2(esc(sc.title || '應用情境')) + lead(sc) + B.scenes(sc.items.map(row)) +
+    if (filled(sc)) add('scenario', '產業情境', 'scene', B.h2(esc(sc.title || '產業情境')) + lead(sc) + B.scenes(sc.items.map(row)) +
       (sc.tail.length ? '<div class="pg-tail"><b>' + esc(sc.tail[0]) + '</b>' + B.texts(sc.tail.slice(1).map(esc)) + '</div>' : ''));
     var links = lines(r['外部網址']).map(function (l) { var i = l.lastIndexOf('｜'); return { t: l.slice(0, i).trim(), u: l.slice(i + 1).trim() }; })
       .filter(function (l) { return l.t && /^https?:\/\//i.test(l.u); });
@@ -178,6 +174,7 @@
     body.innerHTML = B.sections(secs.map(function (s) { return [s.tone, s.html]; }));
     secs.forEach(function (s, i) {
       body.children[i].id = s.id;
+      if (!s.label) return;
       var a = el('a', 'page-tab', s.label); a.href = '#' + s.id; $('.page-tabs__links').appendChild(a);
     });
     B.ctaBg(body.lastElementChild);

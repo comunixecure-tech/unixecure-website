@@ -1,6 +1,6 @@
 /* 「產品與服務」頁（products.html?scope=own）上方的 MOC 區塊，內容讀試算表「MOC 區塊」分頁（欄位｜內容）。
    MOC 出現時不放標題與篩選區塊，改放介紹區塊（困境、成效、認證、產業情境，留空就不顯示），產品卡片夾在中間。
-   網址帶了 cat／dom／q（從選單直接點類別）、狀態不是「待審核」「完成」、或讀不到試算表時，維持原本的篩選列表。
+   網址帶了 cat／dom／q（從選單直接點類別）、狀態寫「下架」、或讀不到試算表時，維持原本的篩選列表。
    分層一行一層「分層名稱｜說明｜產品代號、產品代號」，代號同「產品文案」分頁，官網沒有的代號略過 */
 (function () {
   var URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&headers=1&gid=3104';
@@ -93,7 +93,8 @@
   function render(csv) {
     var f = {};
     parseCsv(csv || '').forEach(function (r) { f[(r[0] || '').trim()] = (r[1] || '').trim(); });
-    var ok = /^(待審核|完成)$/.test(f['狀態']) && f['名稱'];
+    /* 「狀態」列可以不放，有寫的話照其他分頁的規則 */
+    var ok = (!f['狀態'] || /^(待審核|完成)$/.test(f['狀態'])) && f['名稱'];
     hero.classList.toggle('has-moc', !!ok);
     document.body.classList.toggle('is-moc', !!ok);
     before.innerHTML = after.innerHTML = '';

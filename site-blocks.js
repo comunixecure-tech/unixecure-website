@@ -4,10 +4,10 @@
    UXBlocks.loop(元素, [[名稱, 說明], …])：循環流程圖，樣式在 bright/service-group.css 的 .loop
    UXBlocks.fold(標題, 內容, 是否預設展開)、UXBlocks.folds([...])：展開收合，樣式在 bright/sections.css 的 .fold
    試算表文案用的版型，全部沿用網站現有的設計，不要為了新文案另外發明（參數都是已經跳脫過的 HTML）：
-     pains([[標題, 說明], …]) HEIS 痛點卡片、dilemma(標題, [說明], [[標題, 說明], …]) MOC 四大困境、
+     pains([[標題, 說明], …]) 痛點／挑戰卡片、stats([[數字, 說明], …]) 關鍵數據、dilemma(標題, [說明], [[標題, 說明], …]) 左標題右清單（MOC 四大困境、常見問題）、
      gains([[數字, 說明], …], [[標題, 說明], …]) MOC 大數字＋打勾重點、cards([[標題, 說明], …]) LUCAS／SRMAS 核心功能卡片、
      acc([[標題, 說明], …], [{src, alt}, …]) RAVEN 核心功能（手風琴＋右側附圖）、diff([[標題, 說明], …]) 「為什麼選擇」深底清單、
-     scenes([[標題, 說明], …]) HEIS 產業情境卡片（背景用 scene 款式）、shot(網址, 說明, 是否置中) 圖片
+     scenes([[標題, 說明], …]) 情境／效益卡片（背景用 scene 款式）、shot(網址, 說明, 是否置中) 圖片
      靜態頁直接寫 <div class="fold-list"><details class="fold"><summary>…</summary><div class="fold__body"><div class="fold__inner">…</div></div></details></div>，載入這支檔案就有動畫 */
 (function () {
   var HEX = '<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sc-pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DB4889"/><stop offset="100%" stop-color="#3C49BA"/></linearGradient></defs>' +
@@ -19,6 +19,7 @@
     glow: ['prod-intro', '<div class="prod-intro__bg" aria-hidden="true"><div class="prod-intro__glow prod-intro__glow--a"></div><div class="prod-intro__glow prod-intro__glow--b"></div></div>'],
     white: ['page-section--white', ''],
     amber: ['prod-features', '<div class="prod-features__deco" aria-hidden="true"></div>'],
+    tint: ['page-section--tint', ''],
     dark: ['page-section--dark', ''],
     dots: ['page-section--tint sg-dots', '<div class="prod-related__dots" aria-hidden="true"></div>'],
     scene: ['page-section--white prod-scenario', DECO]
@@ -117,6 +118,29 @@
     return (nums.length ? '<dl class="moc-nums" style="--n:' + nums.length + '">' + nums.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' : '') +
       (list.length ? '<ul class="moc-gains" style="--n:' + (list.length % 4 ? 3 : 4) + '">' + list.map(function (x) { return '<li class="reveal"><h3>' + ic('fa-circle-check') + x[0] + '</h3>' + p(x[1]) + '</li>'; }).join('') + '</ul>' : '');
   }
+  /* 關鍵數據：開頭是數字時，後面的單位縮小 */
+  function stats(list) {
+    return '<div class="prod-stats__grid" style="grid-template-columns:repeat(' + Math.min(list.length, 4) + ',1fr)">' + list.map(function (x) {
+      var m = /^(\d[\d,.]*)([^\d×x\/\s].*)$/.exec(x[0]);
+      return '<div class="prod-stat reveal"><div class="prod-stat__num">' + (m ? m[1] + '<span>' + m[2] + '</span>' : x[0]) + '</div>' + p(x[1], 'prod-stat__label') + '</div>';
+    }).join('') + '</div>';
+  }
+  /* 手風琴：先把最長那一項的高度留好，切換時整塊高度不變，標題才不會跟著跳 */
+  function hold(root) {
+    (root || document).querySelectorAll('.prod-acc').forEach(function (acc) {
+      if (acc._hold) acc._hold.disconnect();
+      var texts = [].slice.call(acc.querySelectorAll('.prod-acc__desc'));
+      var fit = function () {
+        var rows = 0, max = 0;
+        acc.querySelectorAll('.prod-acc__row').forEach(function (r) { rows += r.offsetHeight; });
+        texts.forEach(function (d) { max = Math.max(max, d.offsetHeight); });
+        acc.style.setProperty('--acc-open', max + 'px');
+        acc.style.minHeight = rows + max + 'px';
+      };
+      if (window.ResizeObserver) { acc._hold = new ResizeObserver(fit); texts.forEach(function (d) { acc._hold.observe(d); }); }
+      fit();
+    });
+  }
   function cards(list) { var I = icons(list); return '<div class="' + cols('prod-features__grid', list.length) + '">' + list.map(function (x, i) { return '<div class="prod-feat reveal">' + ic(I[i], 'prod-feat__icon') + '<h3 class="prod-feat__title">' + x[0] + '</h3>' + p(x[1], 'prod-feat__desc') + '</div>'; }).join('') + '</div>'; }
   /* 圖比項目少時平均分給各項，圖說寫圖本身的名稱 */
   function acc(list, shots) {
@@ -137,20 +161,22 @@
   function diff(list) { return '<div class="prod-diff__list">' + list.map(function (x, i) { return '<div class="prod-diff__row reveal"><div class="prod-diff__num">' + no(i) + '</div><div><h3 class="prod-diff__title">' + x[0] + '</h3>' + p(x[1], 'prod-diff__desc') + '</div></div>'; }).join('') + '</div>'; }
   /* 情境卡片的照片是示意圖：依內容挑，同一頁不重複，挑不到就照順序輪替 */
   var PHOTO = [[/製造|工廠|產線/, '12'], [/金融|銀行|保險/, '04'], [/科技|電信|軟體公司/, '08'], [/能源|石化|電力/, '09'], [/勒索|惡意/, '11'], [/帳號|權限/, '10'], [/CVE|程式碼/, '02'], [/USB|外洩|外接/, '01'], [/團隊|7×24/, '13'], [/稽核|法遵|評鑑/, '08'], [/更新/, '05']];
-  function photos(list) {
+  function photos(list, prev) {
     var used = {}, spare = ['13', '07', '05', '06', '08', '02'];
+    (prev || '').replace(/ph-(\d+)\.avif/g, function (m, n) { used[n] = 1; });
     return list.map(function (x) {
       var t = PHOTO.filter(function (c) { return !used[c[1]] && c[0].test(x[0]); })[0] || PHOTO.filter(function (c) { return !used[c[1]] && c[0].test(x[1] || ''); })[0];
       var n = t ? t[1] : spare.filter(function (c) { return !used[c]; })[0] || '13';
       used[n] = 1; return 'assets/placeholder/ph-' + n + '.avif';
     });
   }
-  function scenes(list) {
-    var P = photos(list);
-    return '<div class="prod-scenario__grid' + (list.length === 1 ? ' prod-scenario__grid--one' : '') + '">' + list.map(function (x, i) {
-      return '<div class="prod-scenario__card reveal"><div class="prod-scenario__thumb"><img src="' + P[i] + '" alt="" loading="lazy" /></div><div class="prod-scenario__body">' + (x[0] ? '<span class="prod-scenario__industry">' + x[0] + '</span>' : '') + p(x[1], 'prod-scenario__desc') + '</div></div>';
+  /* prev：同一頁前面已經放過的情境卡片，照片不要重複 */
+  function scenes(list, prev) {
+    var P = photos(list, prev);
+    return '<div class="prod-scenario__grid' + (list.length === 1 ? ' prod-scenario__grid--one' : list.length === 3 ? ' prod-scenario__grid--3' : '') + '">' + list.map(function (x, i) {
+      return '<div class="prod-scenario__card reveal"><div class="prod-scenario__thumb"><img src="' + P[i] + '" alt="" loading="lazy" /></div><div class="prod-scenario__body">' + (x[0] ? '<span class="prod-scenario__industry">' + x[0] + '</span>' : '') + (/^</.test(x[1] || '') ? x[1] : p(x[1], 'prod-scenario__desc')) + '</div></div>';
     }).join('') + '</div>';
   }
   function shot(src, alt, wide) { return '<figure class="pg-shot' + (wide ? ' pg-shot--wide' : '') + '"><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + alt + '" /></a><figcaption>' + alt + '</figcaption></figure>'; }
-  window.UXBlocks = { h2: h2, texts: texts, pains: pains, dilemma: dilemma, gains: gains, cards: cards, acc: acc, diff: diff, scenes: scenes, sceneDeco: DECO, shot: shot, loop: loop, section: section, sections: sections, fold: fold, folds: folds, ctaBg: ctaBg };
+  window.UXBlocks = { h2: h2, texts: texts, pains: pains, dilemma: dilemma, gains: gains, stats: stats, cards: cards, acc: acc, hold: hold, diff: diff, scenes: scenes, sceneDeco: DECO, shot: shot, loop: loop, section: section, sections: sections, fold: fold, folds: folds, ctaBg: ctaBg };
 })();

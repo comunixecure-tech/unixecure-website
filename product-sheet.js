@@ -249,7 +249,7 @@
       setText($('.prod-stat__label', node), it.label);
     });
     grid.style.gridTemplateColumns = items.length === 2 ? '' : 'repeat(' + Math.min(items.length, 4) + ',1fr)';
-    setText($('.prod-stats__src', s), src ? '資料來源：' + src : '');
+    setText($('.prod-stats__src', s), src ? '來源：' + src : '');
   }
 
   function parseFeature(s) {
@@ -257,8 +257,8 @@
     var head = s.slice(0, i).trim(), desc = s.slice(i + 1).trim(), title = head, ci = head.indexOf('：');
     if (ci > 0) {
       title = head.slice(0, ci).trim();
-      var sub = head.slice(ci + 1).trim();
-      desc = sub + (desc ? '。' + desc : '');
+      /* 副標自成一行，不加標點 */
+      desc = [head.slice(ci + 1).trim(), desc].filter(Boolean).join('\n');
     }
     return { title: title, desc: noDot(desc) };
   }
@@ -309,6 +309,7 @@
     });
     /* 超過 5 項時列高縮小，固定在畫面裡捲動時才放得下 */
     acc.classList.toggle('prod-acc--many', items.length > 5);
+    if (window.UXBlocks) UXBlocks.hold(s);
     var first = acc.firstElementChild;
     setText($('.prod-feat-shot__cap', s), items[0].title);
     var img = $('.prod-feat-shot img', s);
@@ -392,36 +393,22 @@
     return s;
   }
 
-  function plainScenario(s, v) {
-    var list = v.split('\n').map(function (l) { return noDot(strip(l.trim())); }).filter(Boolean);
-    s = s || makeScenario(list.length > 1 ? '應用情境' : '產業情境');
-    if (!s) return;
-    var wrap = $('.wrap', s); wrap.textContent = '';
-    add(wrap, 'h2', 'prod-h2', list.length > 1 ? '應用情境' : '產業情境');
-    /* 「某○○導入後，…」「○○時，…」前段當卡片標題 */
-    scenes(s, wrap, list.map(function (l) {
-      var m = /^某(.{2,12}?)(?:在)?導入[^，]{0,10}?後，(.+)$/.exec(l);
-      if (m) return [m[1], '導入後，' + m[2]];
-      m = /^(.{4,24}?時)，(.+)$/.exec(l);
-      return m ? [m[1], m[2]] : ['', l];
-    }));
-  }
-
+  /* 文案照試算表原文放，不改寫、不拆句。【產業別】或「產業別｜說明」是卡片標題，下一行起是說明；
+     完全沒有標題時一行一張卡片，只放原句 */
   function syncScenario(v) {
-    var s = $('#scenario');
-    if (v && !/【.+】|｜/.test(v)) return plainScenario(s, v);
-    var h2 = '', lead = '', cards = [];
-    blocks(v).forEach(function (x, i) {
-      var m = /^【(.+)】$/.exec(x[0]), pipe = x.length === 1 && x[0].indexOf('｜') > 0 && (i > 0 || v.indexOf('\n') < 0);
-      if (m) cards.push({ industry: m[1], desc: join(x.slice(1)) });
-      else if (pipe) { var p = x[0].split('｜'); cards.push({ industry: p[0].trim(), desc: p.slice(1).join('｜').trim() }); }
-      else if (i === 0) { h2 = x[0]; lead = x.slice(1).join(' '); }
+    var s = $('#scenario'), h2 = '', lead = [], cards = [], cur = null, marked = /【.+?】|｜/.test(v);
+    v.split('\n').map(function (l) { return l.trim(); }).filter(Boolean).forEach(function (l, i) {
+      var m = /^【(.+?)】(.*)$/.exec(l), p = l.indexOf('｜');
+      if (m) cards.push(cur = { industry: m[1].trim(), text: [m[2].trim()] });
+      else if (!marked) cards.push({ industry: '', text: [strip(l)] });
+      else if (p > 0) { cards.push({ industry: strip(l.slice(0, p)), text: [l.slice(p + 1).trim()] }); cur = null; }
+      else if (cur) cur.text.push(l);
+      else if (!i) h2 = l;
+      else lead.push(l);
     });
+    lead = lead.join(' ');
     if (!cards.length) return s && plain(s, v);
-    cards.forEach(function (c) {
-      if (c.desc.indexOf(c.industry) === 0) c.desc = c.desc.slice(c.industry.length).trim();
-      c.desc = noDot(c.desc);
-    });
+    cards.forEach(function (c) { c.desc = noDot(join(c.text.filter(Boolean))); });
     if (!s) {
       s = makeScenario('產業情境');
       if (!s) return;

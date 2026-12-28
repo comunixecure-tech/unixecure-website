@@ -1,4 +1,4 @@
-/* 一個服務底下有多個子服務的頁面：上方用試算表「產品文案」該服務的列，頁籤與內容用「服務子項目」分頁
+/* 一個服務底下有多個子服務的頁面：上方用試算表「產品文案」該服務的列，頁籤與內容用「資安檢測」分頁
    （服務代號＝<body data-code>，列順序＝頁籤順序，子服務代號填「總覽」的列放共用的大標與流程）。
    每個子服務有自己的網址 ?item=代號。只讀狀態「待審核」「完成」、語系「中」；空白欄位整段不顯示 */
 (function () {
@@ -73,8 +73,8 @@
       }).join('') + '</div>']
     ];
   }
-  /* 每段用不同的現有版型，同一頁不重複：檢測項目＝展開收合（沒有分組就用 LUCAS 核心功能卡片）、情境示例＝「為什麼選擇」編號清單、
-     報告內容＝MOC 打勾重點、服務效益＝HEIS 產業情境卡片、常見問題與檢測前準備＝MOC 左標題右清單。格式對不上時退回 either() */
+  /* 同功能的區塊跟產品頁用同一個版型：檢測項目＝核心功能（琥珀底卡片，有分組時改展開收合）、情境示例與服務效益＝產業情境卡片、
+     報告內容＝打勾重點、常見問題與檢測前準備＝左標題右清單。格式對不上時退回 either() */
   function pairs(v) {
     var p = parts(v);
     return p.length && p.every(function (x) { return x.length > 1; }) ? p.map(function (x) { return [t(x[0]), t(x.slice(1).join('｜'))]; }) : null;
@@ -84,15 +84,17 @@
     items.forEach(function (x) { names[x[0]] = 1; });
     var grouped = items.some(function (x) { return x.length > 2; }) && Object.keys(names).length < items.length;
     var flat = !grouped && items.length && items.every(function (x) { return x.length > 1; });
+    /* 情境示例是同一件事的先後幾步，放在同一張情境卡片裡 */
+    var scene = !s['情境示例'] ? '' : story ? B.scenes([['', '<dl class="scene-steps">' + story.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>']]) : either(s['情境示例']);
+    var gain = !s['服務效益'] ? '' : B.scenes([['服務效益', lines(s['服務效益']).map(function (l) { return t(l.replace('｜', '：')); }).join('<br>')]], scene);
     var prep = lines(s['檢測前準備']).map(function (l) { return t(l.replace('｜', '：')); });
     return [
       ['glow', h2(s['大標'] || s['子服務名稱']) + lines(s['服務說明']).map(function (l) { return '<p class="sg-lead">' + t(l) + '</p>'; }).join('')],
-      [flat ? 'amber' : 'white', s['檢測項目'] && h2('檢測項目') + (flat ? B.cards(items.map(function (x) {
+      ['amber', s['檢測項目'] && h2('檢測項目') + (flat ? B.cards(items.map(function (x) {
         return x.length > 2 ? [t(x[1]), t(x[2]) + (x[3] ? '<span class="sg-ask">' + t(x[3]) + '</span>' : '')] : [t(x[0]), t(x[1])];
       })) : checks(s['檢測項目']))],
-      ['dark', s['情境示例'] && h2('情境示例') + (story ? B.diff(story) : either(s['情境示例']))],
-      ['amber', s['報告內容'] && h2('報告內容') + (report ? B.gains([], report) : either(s['報告內容']))],
-      ['scene', s['服務效益'] && B.scenes([['服務效益', lines(s['服務效益']).map(function (l) { return t(l.replace('｜', '：')); }).join('<br>')]])],
+      ['scene', (scene || gain) && (scene ? h2('情境示例') + scene : '') + gain],
+      ['dots', s['報告內容'] && h2('報告內容') + (report ? B.gains([], report) : either(s['報告內容']))],
       ['glow', faq ? B.dilemma('常見問題', prep.length ? ['<b>檢測前準備</b>' + prep.join('<br>')] : [], faq) : s['常見問題'] ? h2('常見問題') + either(s['常見問題']) : ''],
       ['dots', !faq && prep.length && h2('檢測前準備') + prep.map(function (l) { return '<p class="sg-lead">' + l + '</p>'; }).join('')],
       ['dots', s['補充說明'] && h2('補充說明') + either(s['補充說明'])]
