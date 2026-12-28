@@ -202,6 +202,9 @@ a.dom-pill:hover{background:var(--text-link);color:#fff}
 /* 代理品牌頁首：背景跟自有產品頁首同一套 */
 .cat-detail-hero.prod-hero{--pa:#5a75d7;position:relative;overflow:hidden;background:oklch(97% 0.015 266)}
 [data-theme="dark"] .cat-detail-hero.prod-hero{background:var(--site-bg)}
+/* 淺色模式的底色接近純色：logo 後面不放光暈，右側光暈調淡，廠商 logo 才不會疊在漸層上 */
+:root:not([data-theme="dark"]) .cat-detail-hero.prod-hero .heis-hero__glow2{display:none}
+:root:not([data-theme="dark"]) .cat-detail-hero.prod-hero .heis-hero__glow{opacity:.4;animation:none}
 .cat-detail-hero.prod-hero .wrap{position:relative;z-index:1}
 /* 卡片放在光暈、點點底上用白卡，放在白底上用淺底卡 */
 :is(.prod-intro,.page-section--tint) :is(.b-tile.pt,.bp-card){background:var(--site-card);box-shadow:var(--shadow-normal)}
