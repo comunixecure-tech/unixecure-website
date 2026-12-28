@@ -75,7 +75,7 @@
   padding: 120px clamp(48px, 6vw, 120px);
 }
 @media (max-width: 900px) {
-  .raven-hero__inner { padding: 140px 24px 32px; flex: none; }
+  .raven-hero__inner { padding: 140px 24px 32px; flex: none; width: 100%; min-width: 0; }
 }
 
 .raven-hero__left { display: flex; flex-direction: column; gap: 0; align-items: flex-start; max-width: 560px; }

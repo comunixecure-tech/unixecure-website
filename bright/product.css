@@ -219,6 +219,10 @@
 .prod-related__head{display:flex;align-items:center;justify-content:flex-start;gap:24px;margin-bottom:32px}
 .prod-related__head .prod-h2{margin:0;text-align:left}
 .prod-related__foot{display:flex;justify-content:center;margin-top:32px}
+/* 展開後「收起」固定在畫面下方，高度與回到頂部按鈕一致 */
+section:has(> .wrap .prod-related__foot.is-open){overflow:clip !important}
+.prod-related__foot.is-open{position:sticky;bottom:28px;z-index:var(--site-z-float);pointer-events:none}
+.prod-related__foot.is-open .prod-related__more{pointer-events:auto;background:var(--site-card);box-shadow:var(--site-shadow-hover)}
 .prod-related__dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb, #3c49ba 16%, transparent) 1.5px,transparent 1.5px);background-size:32px 32px}
 [data-theme="dark"] .prod-related__dots{background-image:radial-gradient(color-mix(in srgb, #3c49ba 32%, transparent) 1.5px,transparent 1.5px)}
 .prod-related__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}

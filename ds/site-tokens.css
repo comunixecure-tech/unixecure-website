@@ -57,6 +57,11 @@
   --site-z-top: 1000;         /* 自訂下拉選單、預覽提示，最上層 */
 }
 
+/* 日文用日文字型，漢字寫法才對（例：直、画、関） */
+:root:lang(ja) {
+  --font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
+}
+
 :root[data-theme="dark"] {
   color-scheme: dark;
   --site-bg:      #0a1128;

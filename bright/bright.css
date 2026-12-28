@@ -309,6 +309,21 @@ img, svg { display: block; max-width: 100%; }
   .nav__link { font-size: 14px; padding: 0 12px; }
 }
 
+/* 英文、日文選單字比較長：不折行，改縮小左右留白與字級 */
+.nav__link, .nav__cta { white-space: nowrap; }
+:root:is(:lang(en), :lang(ja)) .nav__inner { gap: 24px; }
+:root:is(:lang(en), :lang(ja)) .nav__link { padding: 0 12px; font-size: 14px; }
+:root:is(:lang(en), :lang(ja)) .nav__links { margin-left: 0; }
+@media (max-width: 1150px) {
+  :root:is(:lang(en), :lang(ja)) .nav__inner { gap: 12px; }
+  :root:is(:lang(en), :lang(ja)) .nav__link { padding: 0 8px; font-size: 12px; }
+  :root:is(:lang(en), :lang(ja)) .nav__cta { padding: 0 12px; font-size: 12px; }
+}
+/* 日文標題照詞語斷行，不要把一個詞拆兩行（不支援的瀏覽器維持原樣） */
+:root:lang(ja) :is(h1, h2, h3, h4, dt, .cta__title) { word-break: auto-phrase; }
+/* 首頁產品卡的英文全名，英文版已經是標題，不重複 */
+:root:lang(en) .pcard__en { display: none; }
+
 /* ── Hamburger button ────────────────────────────── */
 .nav__hamburger {
   display: none;

@@ -29,4 +29,7 @@
 .hero--slides .hero__trust-cert b{color:#a4bbec}
 .hero--slides .btn--primary{background:#5a75d7;box-shadow:var(--site-shadow-hover)}
 .hero--slides .btn--primary:hover{background:#7997e1}
+.hero--slides .hero__trust-cert{white-space:nowrap}
+/* 手機：文字靠上排、底部留給測試提示與輪播按鈕，長標題（英日文）也不會互相蓋住 */
+@media(max-width:640px){.hero.hero--slides{min-height:760px}.hs-slide{align-items:flex-start}.hs-slide__inner{padding-top:120px;padding-bottom:0}.hero--slides .hero__trust{flex-wrap:wrap}.hs-bar__left{gap:16px}}
 .hs-bar__left{display:flex;align-items:center;gap:24px;flex-wrap:wrap}

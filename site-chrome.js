@@ -269,10 +269,7 @@
           <i class="fa-solid fa-globe"></i>
         </button>
         <ul class="nav__lang-drop" role="listbox" aria-label="選擇語言">
-          <li class="is-active" role="option" data-lang="繁中">繁體中文</li>
-          <li role="option" data-lang="简中">简体中文</li>
-          <li role="option" data-lang="EN">English</li>
-          <li role="option" data-lang="JA">日本語</li>
+          ${[['zh', '繁體中文'], ['en', 'English'], ['ja', '日本語']].map(l => `<li role="option" data-lang="${l[0]}"${l[0] === (window.UXLang ? UXLang.current : 'zh') ? ' class="is-active" aria-selected="true"' : ''}>${l[1]}</li>`).join('')}
         </ul>
       </div>
       <button class="nav__theme" id="themeToggle" type="button" aria-label="切換亮 / 暗色模式">
@@ -332,14 +329,14 @@
 
     const langBtn = document.getElementById('langBtn');
     const langDrop = document.querySelector('.nav__lang-drop');
-    const langLabel = document.getElementById('langLabel');
     if (langBtn && langDrop) {
       const toggle = (open) => { langBtn.setAttribute('aria-expanded', String(open)); langDrop.classList.toggle('is-open', open); };
       langBtn.addEventListener('click', e => { e.stopPropagation(); toggle(langBtn.getAttribute('aria-expanded') !== 'true'); });
       langDrop.addEventListener('click', e => {
         const li = e.target.closest('li[data-lang]'); if (!li) return;
         langDrop.querySelectorAll('li').forEach(x => x.classList.remove('is-active'));
-        li.classList.add('is-active'); if (langLabel) langLabel.textContent = li.dataset.lang; toggle(false);
+        li.classList.add('is-active'); toggle(false);
+        if (window.UXLang) UXLang.set(li.dataset.lang);
       });
       document.addEventListener('click', () => toggle(false));
       document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
@@ -433,4 +430,16 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadSheetProducts);
   else loadSheetProducts();
+})();
+
+(function () {
+  /* 「查看更多」展開後，「收起」固定在畫面下方，捲到這一段結尾才停回原位；收起後回到這一段開頭（2026-12-28） */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('#relatedMore'), foot = btn && btn.closest('.prod-related__foot'), grid = document.getElementById('relatedGrid');
+    if (!foot || !grid) return;
+    var was = foot.classList.contains('is-open'), open = !grid.querySelector('.is-hidden');
+    foot.classList.toggle('is-open', open);
+    var sec = foot.closest('section');
+    if (was && !open && sec && sec.getBoundingClientRect().top < 0) sec.scrollIntoView();
+  });
 })();

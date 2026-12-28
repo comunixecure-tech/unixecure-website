@@ -134,7 +134,10 @@
     /* data-blank-ok：試算表空白就整句留白（資安健診，2026-12-24 她定） */
     if (lede && lede.hasAttribute('data-blank-ok')) lede.textContent = r.hero || '';
     else setText(lede, r.hero || TODO);
-    setText($('.raven-hero__tag, .heis-hero__tag'), r.en);
+    var tag = $('.raven-hero__tag, .heis-hero__tag');
+    setText(tag, r.en);
+    var h = $('.raven-hero__title, .heis-hero__title');
+    show(tag, !(window.UXLang && UXLang.current !== 'zh' && (UXLang.current === 'en' || (h && h.textContent.trim() === (r.en || '').trim())))); /* 大標已經是英文全名時不重複放一次 */
   }
 
   /* 整段換成一段文字：空格顯示（待補），格式解析不出來就照原文一行一段 */

@@ -27,7 +27,7 @@
       .filter(function (o) { return (o['產品代號'] || '').trim().toLowerCase() === code && (!o['語系'] || o['語系'] === '中') && (o['狀態'] === '待審核' || o['狀態'] === '完成'); })[0];
   }
 
-  var MARK = /^(?:\d{1,2}\s*\/.*|情境\s*\d+|\d{1,2}[.、](?!\d)\s*)/;
+  var MARK = /^(?:\d{1,2}\s*\/.*|(?:情境|SCENARIO|シナリオ)\s*\d+|\d{1,2}[.、](?!\d)\s*)/;
   function eyebrow(l) { return /^[A-Z0-9 &\/×+\-]+$/.test(l) && /[A-Z]{3}/.test(l); }
   function lines(v) { return (v || '').split('\n').map(function (l) { return l.trim(); }); }
   /* 回傳 { title, lead[], items[{title, desc, gain}], tail[] }；gain 是簡報式長文每項最後一句的效益 */
