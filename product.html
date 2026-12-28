@@ -167,7 +167,7 @@ function bootProduct(draft) {
     '</div></section>' : '';
   if (related.length) sections.push('<h2 class="prod-h2" id="relatedTitle">同領域的其他產品</h2><div class="b-grid">' + related.map(UXC.tile).join('') + '</div>');
 
-  /* 品牌介紹與核心能力都放頁首。核心能力是打勾一排，不做成標籤（頁首已經有防護領域標籤），寫成一整句時當內文。
+  /* 品牌介紹與核心能力都放頁首。核心能力是打勾一排，不做成標籤，寫成一整句時當內文。
      跟下面重複時不放：單一產品的品牌看核心功能的標題，旗下多項產品的品牌看產品名稱（例：Vulcan），過半相同就算重複 */
   var below = items.length === 1 ? ((items[0].detail || {}).features || []).map(function (f) { return f.title; }) : items.map(function (it) { return it.code || it.name; });
   below = below.map(function (t) { return t.trim().toLowerCase(); });
@@ -180,10 +180,9 @@ function bootProduct(draft) {
     '<header class="cat-detail-hero prod-hero"><div class="heis-hero__bg" aria-hidden="true"><div class="heis-hero__grid"></div><div class="heis-hero__glow"></div><div class="heis-hero__glow2"></div></div><div class="wrap">' +
       '<nav class="breadcrumb" aria-label="麵包屑"><a href="index.html">首頁</a><span class="breadcrumb__sep">/</span><a href="' + parentHref + '">' + parentName + '</a><span class="breadcrumb__sep">/</span><span class="breadcrumb__current">' + esc(p.name) + '</span></nav>' +
       '<div class="pd-head">' + UXC.logo(p) + '<div>' +
-        '<h1 class="pd-head__name">' + esc(p.name) + '</h1>' +
+        '<div class="pd-head__top"><h1 class="pd-head__name">' + esc(p.name) + '</h1><div class="pd-doms">' + UXC.domPills(p, true) + '</div></div>' +
         '<p class="pd-head__tag">' + esc(p.tag || p.sub) + '</p>' +
         '<p class="pd-head__desc">' + esc(p.desc) + '</p>' + capsHtml +
-        '<div class="pd-doms">' + UXC.domPills(p, true) + '</div>' +
       '</div></div>' +
     '</div></header>' +
     itemsBlock + infoHtml +

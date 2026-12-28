@@ -95,10 +95,11 @@ a.bp-card:hover{transform:translateY(-4px);box-shadow:var(--site-shadow-hover)}
 .bp-card__arrow{color:var(--text-link);font-size:12px;opacity:0;transition:opacity var(--site-dur)}
 a.bp-card:hover .bp-card__arrow{opacity:1}
 
-.dom-pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:4px 8px;border-radius:999px;background:var(--bg-actived);color:var(--text-link);text-decoration:none}
-[data-theme="dark"] .dom-pill{background:color-mix(in srgb, #5a75d7 16%, transparent);color:#a4bbec}
-a.dom-pill:hover{background:var(--text-link);color:#fff}
-.pd-doms{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+/* 防護領域：接在品牌名稱右邊，只有圖示和文字，不加底色 */
+.pd-head__top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.pd-doms{display:flex;flex-wrap:wrap;gap:4px 16px}
+.dom-pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1.5;color:var(--site-text-muted);text-decoration:none;transition:color var(--site-dur-fast)}
+a.dom-pill:hover{color:var(--text-color);text-decoration:underline;text-underline-offset:4px}
 .cat-empty{grid-column:1/-1;padding:64px 24px;text-align:center;color:var(--site-text-muted);font-size:14px}
 .cat-empty button{margin-left:8px}
 .cat-note{margin-top:32px;font-size:12px;color:var(--text-disable);line-height:1.75}
@@ -115,7 +116,6 @@ a.dom-pill:hover{background:var(--text-link);color:#fff}
 .pd-head__caps{display:flex;flex-wrap:wrap;gap:8px 32px;margin:24px 0 0;padding:0;list-style:none;font-size:16px;font-weight:600;line-height:1.5;color:var(--text-color)}
 .pd-head__caps li{display:flex;align-items:baseline;gap:8px}
 .pd-head__caps :is(i,svg){flex:none;color:var(--tag-green-text)}
-.pd-head__caps + .pd-doms{margin-top:24px}
 
 /* 解決方案卡 */
 .sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
