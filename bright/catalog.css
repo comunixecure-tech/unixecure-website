@@ -111,7 +111,11 @@ a.dom-pill:hover{background:var(--text-link);color:#fff}
 @media(max-width:760px){.pd-head{grid-template-columns:1fr;gap:24px}.pd-head .logo-plate{height:110px;max-width:280px}.pd-head__name{font-size:30px}}
 .pd-desc{font-size:16px;line-height:1.75;color:var(--text-color);margin:0 0 32px}
 .pd-head__desc{max-width:760px;margin:16px 0 0;font-size:16px;line-height:1.75;color:var(--text-color)}
-.pd-head__caps{margin-top:8px;color:var(--site-text-muted)}
+.pd-head__more{margin-top:8px;color:var(--site-text-muted)}
+.pd-head__caps{display:flex;flex-wrap:wrap;gap:8px 32px;margin:24px 0 0;padding:0;list-style:none;font-size:16px;font-weight:600;line-height:1.5;color:var(--text-color)}
+.pd-head__caps li{display:flex;align-items:baseline;gap:8px}
+.pd-head__caps :is(i,svg){flex:none;color:var(--tag-green-text)}
+.pd-head__caps + .pd-doms{margin-top:24px}
 
 /* 解決方案卡 */
 .sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}

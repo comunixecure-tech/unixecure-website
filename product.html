@@ -167,12 +167,14 @@ function bootProduct(draft) {
     '</div></section>' : '';
   if (related.length) sections.push('<h2 class="prod-h2" id="relatedTitle">同領域的其他產品</h2><div class="b-grid">' + related.map(UXC.tile).join('') + '</div>');
 
-  /* 品牌介紹與核心能力都放頁首。核心能力用純文字，不做成標籤（頁首已經有防護領域標籤）；
-     單一產品的品牌，下面的核心功能已經逐項列出同樣的名稱時就不重複 */
-  var feats1 = items.length === 1 && items[0].detail ? (items[0].detail.features || []).map(function (f) { return f.title.trim(); }) : [];
+  /* 品牌介紹與核心能力都放頁首。核心能力是打勾一排，不做成標籤（頁首已經有防護領域標籤），寫成一整句時當內文。
+     跟下面重複時不放：單一產品的品牌看核心功能的標題，旗下多項產品的品牌看產品名稱（例：Vulcan），過半相同就算重複 */
+  var below = items.length === 1 ? ((items[0].detail || {}).features || []).map(function (f) { return f.title; }) : items.map(function (it) { return it.code || it.name; });
+  below = below.map(function (t) { return t.trim().toLowerCase(); });
   var caps = p.caps.map(function (c) { return c.trim(); });
-  var capsHtml = caps.length && !caps.every(function (c) { return feats1.indexOf(c) > -1; }) ?
-    '<p class="pd-head__desc pd-head__caps">' + esc(caps.join(/^en/.test(document.documentElement.lang) ? ', ' : '、')) + '</p>' : '';
+  var dup = caps.filter(function (c) { return below.indexOf(c.toLowerCase()) > -1; }).length > caps.length / 2;
+  var capsHtml = !caps.length || dup ? '' : caps.length === 1 && caps[0].length > 24 ? '<p class="pd-head__desc pd-head__more">' + esc(caps[0]) + '</p>' :
+    '<ul class="pd-head__caps">' + caps.map(function (c) { return '<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>' + esc(c) + '</li>'; }).join('') + '</ul>';
 
   page.innerHTML =
     '<header class="cat-detail-hero prod-hero"><div class="heis-hero__bg" aria-hidden="true"><div class="heis-hero__grid"></div><div class="heis-hero__glow"></div><div class="heis-hero__glow2"></div></div><div class="wrap">' +
