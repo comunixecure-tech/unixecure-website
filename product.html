@@ -138,9 +138,12 @@ function bootProduct(draft) {
     var fHead = B.h2('核心功能') + (d.featuresLead ? '<p class="prod-features__lead">' + esc(d.featuresLead.replace(/。$/, '')) + '</p>' : '');
     return B.sections([
       ['glow', head],
-      ['white', (d.pains || []).length && B.h2('企業挑戰') + B.pains(d.pains.map(function (t) { return [esc(t)]; }))],
+      ['white', (d.pains || []).length && B.h2('企業挑戰') + B.pains(d.pains.map(function (t) { var x = t.split('｜'); return [esc(x[0].trim()), esc(x.slice(1).join('｜').trim().replace(/。$/, ''))]; }))],
       ['amber', feats.length && fHead + (side.length ? B.acc(feats, side.map(function (s) { return { src: shotUrl(s), alt: esc(s.alt) }; })) : B.cards(feats))],
-      ['white', wide.length && wide.map(fig).join('')],
+      /* 架構圖用圖名當標題，試算表「架構圖說明」有寫才放說明，不要只有一張圖 */
+      ['white', wide.length && wide.map(function (s, i) {
+        return B.h2(esc(s.alt)) + (!i && d.archText ? '<p class="pg-text pg-text--center">' + esc(d.archText.replace(/。$/, '')) + '</p>' : '') + B.shot(shotUrl(s), esc(s.alt), true, true);
+      }).join('')],
       ['scene', (d.uses || []).length && B.h2('效益與應用情境') + B.scenes(d.uses.map(function (u) { return [esc(u.title), esc(u.desc.replace(/。$/, ''))]; }))],
       ['white', d.storyHtml && '<div class="prod-story it-story">' + d.storyHtml + '</div>'],
       /* 搭配方案的文字跟同領域產品合成一段，外面就不再放「同領域的其他產品」 */

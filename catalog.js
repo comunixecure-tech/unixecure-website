@@ -56,7 +56,7 @@
         pains: bullets(it['企業需求痛點']),
         features: bullets(it['核心功能']).map(function (l) { return pair(l, '｜'); }),
         uses: bullets(it['效益與應用情境']).map(function (l) { return pair(l, '：'); }),
-        match: bullets(it['相關方案搭配']).join(' '), storyHtml: '' };
+        match: bullets(it['相關方案搭配']).join(' '), archText: tidy(it['架構圖說明']), storyHtml: '' };
       /* 同一句話貼在好幾欄時只留一次 */
       if (first.length > 1 && same(first[0], d.lede)) intro = first.slice(1).join('\n\n');
       d.intro = intro;

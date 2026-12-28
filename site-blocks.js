@@ -109,7 +109,8 @@
   }
   /* 2、4 項排兩欄，5 項上三下二，其餘三欄 */
   function cols(base, n) { return base + (n === 2 || n === 4 ? ' ' + base + '--2' : n === 5 ? ' ' + base + '--5' : ''); }
-  function pains(list) { var I = icons(list); return '<div class="' + cols('prod-pains__grid', list.length) + '">' + list.map(function (x, i) { return '<div class="prod-pain reveal"><div class="prod-pain__icon">' + ic(I[i]) + '</div><h3 class="prod-pain__title">' + x[0] + '</h3>' + p(x[1], 'prod-pain__desc') + '</div>'; }).join('') + '</div>'; }
+  /* 每一項都只有短標題、沒有說明時，圖示和標題排成一行，卡片才不會空 */
+  function pains(list) { var I = icons(list); var brief = list.every(function (x) { return !x[1]; }); return '<div class="' + cols('prod-pains__grid', list.length) + (brief ? ' prod-pains__grid--brief' : '') + '">' + list.map(function (x, i) { return '<div class="prod-pain reveal"><div class="prod-pain__icon">' + ic(I[i]) + '</div><h3 class="prod-pain__title">' + x[0] + '</h3>' + p(x[1], 'prod-pain__desc') + '</div>'; }).join('') + '</div>'; }
   function dilemma(title, lead, list) {
     var I = icons(list);
     return '<div class="moc-pains"><div class="moc-pains__head">' + h2(title) + lead.map(function (t) { return p(t); }).join('') + '</div><ul class="moc-pains__list">' + list.map(function (x, i) { return '<li class="reveal">' + ic(I[i]) + '<div><h3>' + x[0] + '</h3>' + p(x[1]) + '</div></li>'; }).join('') + '</ul></div>';
@@ -177,6 +178,6 @@
       return '<div class="prod-scenario__card reveal"><div class="prod-scenario__thumb"><img src="' + P[i] + '" alt="" loading="lazy" /></div><div class="prod-scenario__body">' + (x[0] ? '<span class="prod-scenario__industry">' + x[0] + '</span>' : '') + (/^</.test(x[1] || '') ? x[1] : p(x[1], 'prod-scenario__desc')) + '</div></div>';
     }).join('') + '</div>';
   }
-  function shot(src, alt, wide) { return '<figure class="pg-shot' + (wide ? ' pg-shot--wide' : '') + '"><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + alt + '" /></a><figcaption>' + alt + '</figcaption></figure>'; }
+  function shot(src, alt, wide, noCap) { return '<figure class="pg-shot' + (wide ? ' pg-shot--wide' : '') + '"><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + alt + '" /></a>' + (noCap ? '' : '<figcaption>' + alt + '</figcaption>') + '</figure>'; }
   window.UXBlocks = { h2: h2, texts: texts, pains: pains, dilemma: dilemma, gains: gains, stats: stats, cards: cards, acc: acc, hold: hold, diff: diff, scenes: scenes, sceneDeco: DECO, shot: shot, loop: loop, section: section, sections: sections, fold: fold, folds: folds, ctaBg: ctaBg };
 })();

@@ -863,6 +863,7 @@ section[id] { scroll-margin-top: 128px; }
 .pg-shot a:hover img{transform:scale(1.02)}
 .pg-shot figcaption{margin-top:12px;font-size:14px;line-height:1.5;text-align:center;color:var(--site-text-muted)}
 .pg-shot--wide{max-width:960px;margin:0 auto}
+.prod-h2 + .pg-shot--wide,.pg-text--center + .pg-shot--wide{margin-top:32px}
 .page-section--dark :is(.pg-tail b){color:#fff}
 .page-section--dark .pg-text{color:rgba(255,255,255,.7)}
 .pg-text--center + :is(.prod-pains__grid,.prod-features__grid,.prod-diff__list,.prod-scenario__grid){margin-top:48px}
