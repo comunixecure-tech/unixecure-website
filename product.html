@@ -66,16 +66,14 @@ function bootProduct(draft) {
   var GROUPS = [['video', '影片', 'fa-play'], ['pdf', '型錄下載', 'fa-file-arrow-down'], ['site', '官網與文件', 'fa-globe'], ['media', '媒體報導', 'fa-newspaper']];
   function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
   var res = GROUPS.map(function (g) {
-    var ls = p.links.filter(function (l) { return l.type === g[0]; });
-    if (!ls.length) return '';
-    return '<div class="pd-res__group"><h4>' + g[1] + '</h4><div class="pd-res__list">' + ls.map(function (l) {
+    return p.links.filter(function (l) { return l.type === g[0]; }).map(function (l) {
       if (l.soon) return '<div class="pd-link pd-link--soon"><span class="pd-link__ic"><i class="fa-solid ' + g[2] + '"></i></span>' +
         '<span class="pd-link__text">' + esc(l.label) + '<span class="pd-link__host">影片即將上架</span></span></div>';
       return '<a class="pd-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
         '<span class="pd-link__ic pd-link__ic--' + g[0] + '"><i class="fa-solid ' + g[2] + '"></i></span>' +
         '<span class="pd-link__text">' + esc(l.label) + '<span class="pd-link__host">' + esc(host(l.url)) + '</span></span>' +
         '<i class="fa-solid fa-arrow-up-right-from-square"></i></a>';
-    }).join('') + '</div></div>';
+    }).join('');
   }).join('');
 
   var scen = UXC.scenariosOf(p.id);
@@ -175,12 +173,20 @@ function bootProduct(draft) {
         '<h3 class="sc-card__name">' + esc(s.name) + '</h3><p class="sc-card__pain">' + esc(s.pain) + '</p>' +
         '<div class="sc-card__steps">在這個方案負責：<b>' + esc(st.title) + '</b></div></a>';
     }).join('') + '</div>');
-  /* 相關資訊跟自有產品頁用同一個版型，先放，看完這個品牌再看同領域的其他產品 */
-  var infoHtml = info.length ? '<section class="page-section page-section--tint prod-related" id="related" style="position:relative;overflow:clip">' +
-    '<div class="wrap" style="position:relative;z-index:1"><div class="prod-related__head"><h2 class="prod-h2">相關資訊</h2></div><div class="prod-related__grid" id="relatedGrid">' + info.map(UXRelated.card).join('') + '</div>' +
+  /* 相關資訊跟自有產品頁用同一個版型：原廠的影片、型錄、官網連結（試算表「相關資源」）在上，標到這個品牌的新聞影音在下。先放，看完這個品牌再看同領域的其他產品 */
+  var infoHtml = info.length || res ? '<section class="page-section page-section--tint prod-related" id="related" style="position:relative;overflow:clip">' +
+    '<div class="wrap" style="position:relative;z-index:1"><div class="prod-related__head"><h2 class="prod-h2">相關資訊</h2></div>' + (res ? '<div class="pd-res">' + res + '</div>' : '') +
+    (info.length ? '<div class="prod-related__grid" id="relatedGrid">' + info.map(UXRelated.card).join('') + '</div>' : '') +
     (info.length > 4 ? '<div class="prod-related__foot"><button class="btn btn--ghost prod-related__more" type="button" id="relatedMore">查看更多 <i class="fa-solid fa-chevron-down"></i></button></div>' : '') +
     '</div></section>' : '';
   if (related.length) sections.push('<h2 class="prod-h2" id="relatedTitle">同領域的其他產品</h2><div class="b-grid">' + related.map(UXC.tile).join('') + '</div>');
+
+  /* 品牌介紹與核心能力都放頁首。核心能力用純文字，不做成標籤（頁首已經有防護領域標籤）；
+     單一產品的品牌，下面的核心功能已經逐項列出同樣的名稱時就不重複 */
+  var feats1 = items.length === 1 && items[0].detail ? (items[0].detail.features || []).map(function (f) { return f.title.trim(); }) : [];
+  var caps = p.caps.map(function (c) { return c.trim(); });
+  var capsHtml = caps.length && !caps.every(function (c) { return feats1.indexOf(c) > -1; }) ?
+    '<p class="pd-head__desc pd-head__caps">' + esc(caps.join(/^en/.test(document.documentElement.lang) ? ', ' : '、')) + '</p>' : '';
 
   page.innerHTML =
     '<header class="cat-detail-hero prod-hero"><div class="heis-hero__bg" aria-hidden="true"><div class="heis-hero__grid"></div><div class="heis-hero__glow"></div><div class="heis-hero__glow2"></div></div><div class="wrap">' +
@@ -188,20 +194,11 @@ function bootProduct(draft) {
       '<div class="pd-head">' + UXC.logo(p) + '<div>' +
         '<h1 class="pd-head__name">' + esc(p.name) + '</h1>' +
         '<p class="pd-head__tag">' + esc(p.tag || p.sub) + '</p>' +
+        '<p class="pd-head__desc">' + esc(p.desc) + '</p>' + capsHtml +
         '<div class="pd-doms">' + UXC.domPills(p, true) + '</div>' +
       '</div></div>' +
     '</div></header>' +
-    /* 底色全部用 site-blocks.js 的共用款式：下面接旗下產品（光暈底）時用點點，不接就用光暈，相鄰兩段不重複 */
-    UXBlocks.section(items.length ? 'dots' : 'glow', '<div class="pd-body"><div>' +
-      '<h3 class="pd-h3">功能與用途</h3><p class="pd-desc">' + esc(p.desc) + '</p>' +
-      /* 核心能力寫成一整句時當內文，不做成標籤 */
-      (p.caps.length ? '<h3 class="pd-h3">核心能力</h3>' + (p.caps.length === 1 && p.caps[0].length > 24 ? '<p class="pd-desc">' + esc(p.caps[0]) + '</p>' :
-        '<ul class="pd-caps">' + p.caps.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>') : '') +
-      /* 單一產品的品牌，下面已有原廠畫面時不重複放示意圖 */
-      (p.shot && !(items.length === 1 && (window.UX_SHOTS || {})[items[0].id]) ? '<figure class="pd-shot"><img src="' + esc(p.shot) + '" alt="' + esc(p.name) + ' 產品畫面" /></figure>' : '') +
-    '</div>' +
-    (res ? '<aside><h3 class="pd-h3">相關資源</h3><div class="pd-res">' + res + '</div></aside>' : '') +
-    '</div>') + itemsBlock + infoHtml +
+    itemsBlock + infoHtml +
     sections.map(function (html, n) { return UXBlocks.section(n % 2 ? 'dots' : 'scene', html); }).join('');
 
   function syncRelated(it) {
