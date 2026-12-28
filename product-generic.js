@@ -1,6 +1,8 @@
 /* 通用產品頁（product-new.html、xdr-mdr.html）：整頁內容讀試算表「產品文案」分頁中代號相符、語系中、
    狀態待審核／完成的列。代號由 <body data-code> 或網址 ?id= 指定。兩種寫法都吃：
-   照欄位說明填（「標題｜說明」、1. 2. 3.、【產業別】），或行銷貼的簡報式長文（英文小標、01 / XXX、情境 01） */
+   照欄位說明填（「標題｜說明」、1. 2. 3.、【產業別】），或行銷貼的簡報式長文（英文小標、01 / XXX、情境 01）。
+   簡報式長文常整段貼到隔壁欄，所以關鍵數據、核心功能、差異化優勢、法規四欄是看內容判斷放哪個區塊，不看貼在哪一欄（kindOf）。
+   版型與背景用 site-blocks.js，頁面只放 <div id="pgBody"> */
 (function () {
   var URL = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&headers=1&gid=2037813989';
   var CACHE = 'ux_sheet_copy_v1';
@@ -28,15 +30,16 @@
   var MARK = /^(?:\d{1,2}\s*\/.*|情境\s*\d+|\d{1,2}[.、](?!\d)\s*)/;
   function eyebrow(l) { return /^[A-Z0-9 &\/×+\-]+$/.test(l) && /[A-Z]{3}/.test(l); }
   function lines(v) { return (v || '').split('\n').map(function (l) { return l.trim(); }); }
-  /* 回傳 { title, lead[], items[{title, desc}], tail } */
+  /* 回傳 { title, lead[], items[{title, desc, gain}], tail[] }；gain 是簡報式長文每項最後一句的效益 */
   function parse(v) {
-    var out = { title: '', lead: [], items: [], tail: '' }, cur = null, gap = false;
+    var out = { title: '', lead: [], items: [], tail: [] }, cur = null, gap = false, slash = false;
     lines(v).forEach(function (l) {
       if (!l) { gap = true; return; }
       var m = MARK.exec(l);
       if (m) {
-        cur = { title: /^\d{1,2}[.、]/.test(l) ? l.slice(m[0].length).trim() : '', desc: '' };
-        out.items.push(cur); gap = false; return;
+        if (/^\d{1,2}\s*\//.test(l)) slash = true;
+        cur = { title: /^\d{1,2}[.、]/.test(l) ? l.slice(m[0].length).trim() : '', desc: '', gain: '' };
+        out.items.push(cur); out.tail = []; gap = false; return;
       }
       if (eyebrow(l)) return;
       l = l.replace(/^[-•・]\s*/, '');
@@ -48,18 +51,22 @@
       }
       if (cur) {
         if (!cur.title) cur.title = l;
-        else if (gap && cur.desc) out.tail = l;
+        else if (out.tail.length || (gap && cur.desc)) out.tail.push(l); /* 項目之後空一行的收尾句 */
         else cur.desc += (cur.desc ? ' ' : '') + l;
       } else if (!out.title) out.title = l;
       else out.lead.push(l);
       gap = false;
+    });
+    if (slash) out.items.forEach(function (it) {
+      var m = /^(.+。)\s*([^。]+。?)$/.exec(it.desc.replace(/。\s*\d$/, '。')); /* 句尾多貼的一個數字略過 */
+      if (m) { it.desc = m[1]; it.gain = m[2]; }
     });
     return out;
   }
   /* 「標題  說明 / 標題  說明」或標題、說明各一行 */
   function pairs(list) {
     var tok = [];
-    list.join('\n').split(/\s*\/\s*|\n/).forEach(function (s) {
+    list.join('\n').split(/\s+\/\s*|\s*\/\s+|\n/).forEach(function (s) {
       s.split(/\s{2,}|\t/).forEach(function (x, i, all) {
         x = x.trim(); if (!x) return;
         /* 「上一項說明 下一項標題   下一項說明」只隔一個空格時拆開 */
@@ -72,40 +79,35 @@
     return out;
   }
 
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text.replace(/。$/, ''); return e; }
+  /* 一欄內容屬於哪個區塊 */
+  function divider(l) { return eyebrow(l) && /\s/.test(l); }
+  function kindOf(v, fallback) {
+    var L = lines(v).filter(Boolean);
+    if (!L.length) return '';
+    var nums = L.filter(function (l) { return /^\d{1,2}\s*\//.test(l); }).length, at = L.findIndex(divider);
+    if (at > 0 && !L.slice(0, at).some(function (l) { return MARK.test(l); })) return 'service'; /* 重點數字＋英文小標＋服務內容 */
+    if (nums > 2) return 'features';
+    if (/^OUR SOLUTION/.test(L[0]) || (!nums && v.split(/\s\/|\/\s/).length > 3)) return 'solution';
+    if (fallback === 'stats' && !L.every(function (l) { return l.indexOf('｜') > 0 || /^來源[：:]/.test(l); })) return 'solution';
+    return fallback;
+  }
+  /* 「數字  說明 / 數字  說明」，或數字、說明各一行 */
+  function numbers(list) {
+    if (/\s\/|\/\s/.test(list.join(' '))) return list.join(' ').split(/\s*\/\s*/).map(function (f) { var p = f.trim().split(/\s+/); return [p.shift(), p.join('')]; });
+    var out = [];
+    for (var i = 0; i + 1 < list.length; i += 2) out.push([list[i], list[i + 1]]);
+    return out;
+  }
+
   function $(s) { return document.querySelector(s); }
-  function head(id, label, d, fallback) {
-    var s = document.getElementById(id), w = s.querySelector('.wrap');
-    w.textContent = '';
-    var title = d.title || fallback;
-    if (title) w.appendChild(el('h2', 'prod-h2', title));
-    d.lead.forEach(function (t) { w.appendChild(el('p', 'xdr-lead', t)); });
-    s.hidden = false;
-    var a = el('a', 'page-tab', label); a.href = '#' + id; $('.page-tabs__links').appendChild(a);
-    return w;
-  }
-  function cards(w, items, icons) {
-    if (!items.length) return;
-    var n = items.length, g = w.appendChild(el('div', 'xdr-grid' + (n === 1 ? ' xdr-grid--1' : n % 3 ? ' xdr-grid--2' : '')));
-    items.forEach(function (it, i) {
-      var c = g.appendChild(el('div', 'xdr-card reveal'));
-      var ic = c.appendChild(el('i', 'fa-solid ' + icons[i % icons.length] + ' xdr-card__icon')); ic.setAttribute('aria-hidden', 'true');
-      c.appendChild(el('h3', 'prod-feat__title', it.title));
-      if (it.desc) c.appendChild(el('p', 'prod-feat__desc', it.desc));
-    });
-  }
-  function facts(w, list) {
-    var g = el('div', 'xdr-facts');
-    list.forEach(function (f) {
-      var b = g.appendChild(el('div', 'xdr-fact reveal'));
-      b.appendChild(el('strong', '', f.num)); b.appendChild(el('span', '', f.label));
-    });
-    w.appendChild(g);
-    return g;
-  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function esc(v) { return String(v || '').replace(/。$/, '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function row(it) { return [esc(it.title), esc(it.desc), esc(it.gain)]; }
   function filled(d) { return d.title || d.lead.length || d.items.length; }
+  var ICONS = ['fa-bullseye', 'fa-diagram-project', 'fa-shield-halved', 'fa-file-shield', 'fa-wave-square', 'fa-tower-broadcast'];
 
   function render(r) {
+    var B = window.UXBlocks;
     var zh = lines(r['產品中文名稱']).filter(Boolean), hero = lines(r['Hero 一句話價值主張']).filter(Boolean);
     var short = zh.length > 1 ? zh[0] : r['產品代號'], long = zh.length > 1 ? zh.slice(1).join(' ') : (zh[0] || '');
     var title = $('.heis-hero__title');
@@ -121,63 +123,69 @@
     document.title = r['SEO Title'] || (full + '｜uniXecure');
     if (r['Meta Description']) $('meta[name="description"]').setAttribute('content', r['Meta Description']);
 
+    var secs = [];
+    function add(id, label, tone, html) { if (html) secs.push({ id: id, label: label, tone: tone, html: html }); }
+    function lead(d) { return B.texts(d.lead.map(esc), true); }
+
+    /* 先把四欄依內容分到各區塊 */
+    var got = { stats: '', solution: '', features: '', service: '', diff: '', law: '' };
+    [['關鍵數據', 'stats'], ['核心功能', 'features'], ['差異化優勢', 'diff'], ['法規合規對應', 'law']].forEach(function (c) {
+      var k = kindOf(r[c[0]], c[1]);
+      if (k) got[k] = got[k] ? got[k] + '\n' + r[c[0]] : r[c[0]];
+    });
+    var facts = [], src = '', service = null;
+    if (got.stats) lines(got.stats).filter(Boolean).forEach(function (l) {
+      if (/^來源[：:]/.test(l)) { src = l; return; }
+      var p = l.replace(/^[-•・]\s*/, '').split('｜'); facts.push([p[0].trim(), p.slice(1).join('｜').trim()]);
+    });
+    if (got.service) {
+      var L = lines(got.service), at = L.findIndex(divider);
+      facts = facts.concat(numbers(L.slice(0, at).filter(Boolean)));
+      service = parse(L.slice(at).join('\n'));
+    }
+    var factsHtml = facts.length ? B.facts(facts.map(function (f) { return [esc(f[0]), esc(f[1])]; })) + (src ? '<p class="pg-text pg-text--center">' + esc(src) + '</p>' : '') : '';
+
+    /* 簡介：痛點欄沒有標題、簡介欄有短標題時，那段其實是企業挑戰的開頭 */
     var intro = parse(r['產品簡介']), pains = parse(r['痛點描述']);
+    if (!intro.items.length && !pains.title && pains.items.length && intro.title && intro.title.length <= 40) {
+      pains.title = intro.title; pains.lead = intro.lead.concat(pains.lead); intro = { title: '', lead: [], items: [], tail: [] };
+    }
+    if (intro.title.length > 40) { intro.lead.unshift(intro.title); intro.title = ''; }
     if (hero.length > 1) intro.lead.unshift(hero.slice(1).join(''));
-    /* 簡介只有標題和段落時，和痛點併成一區 */
-    if (!intro.items.length && !pains.title) { pains.title = intro.title; pains.lead = intro.lead.concat(pains.lead); }
-    else if (filled(intro)) {
-      /* 簡介只貼一段話時，整段會被當成標題：改當內文 */
-      if (intro.title.length > 40) { intro.lead.unshift(intro.title); intro.title = ''; }
-      cards(head('intro', '產品簡介', intro, short + ' 簡介'), intro.items, ['fa-circle-info']);
-    }
-    if (filled(pains)) cards(head('pains', document.getElementById('intro').hidden ? '產品簡介' : '企業挑戰', pains, short + ' 解決的難題'), pains.items, ['fa-file-circle-xmark', 'fa-bell', 'fa-user-clock', 'fa-triangle-exclamation']);
+    if (filled(intro) || factsHtml) add('intro', '產品簡介', 'glow', B.h2(esc(intro.title || long || short)) + lead(intro) + (intro.items.length ? B.rows(intro.items.map(row)) : '') + factsHtml);
+    if (filled(pains)) add('pains', '企業挑戰', 'white', pains.items.length ? B.split(esc(pains.title || short + ' 解決的難題'), pains.lead.map(esc), B.rows(pains.items.map(row))) : B.h2(esc(pains.title)) + lead(pains));
 
-    /* 關鍵數據欄：全是「數字｜說明」就排成大數字，否則當成解決方案段落 */
-    var stat = lines(r['關鍵數據']).filter(Boolean), src = '';
-    stat = stat.filter(function (l) { if (/^來源[：:]/.test(l)) { src = l; return false; } return true; });
-    if (stat.length && stat.every(function (l) { return l.indexOf('｜') > 0; })) {
-      var sw = head('stats', '關鍵數據', { title: '關鍵數據', lead: [] });
-      facts(sw, stat.map(function (l) { var p = l.replace(/^[-•・]\s*/, '').split('｜'); return { num: p[0].trim(), label: p.slice(1).join('｜').trim() }; }));
-      if (src) sw.appendChild(el('p', 'xdr-lead', src));
-    } else if (stat.length) {
-      var sol = parse(r['關鍵數據']);
-      var body = sol.lead.shift(), rest = sol.lead;
-      sol.lead = body ? [body] : [];
-      cards(head('solution', '解決方案', sol), pairs(rest), ['fa-bullseye', 'fa-magnifying-glass-chart', 'fa-shield-halved', 'fa-sliders', 'fa-wave-square', 'fa-tower-broadcast']);
+    if (got.solution) {
+      var sol = parse(got.solution), rest = sol.lead.slice(1);
+      sol.lead = sol.lead.slice(0, 1);
+      var ps = pairs(rest).concat(sol.items);
+      add('solution', '解決方案', 'dots', B.h2(esc(sol.title)) + lead(sol) + (ps.length ? '<div class="pg-gap">' + B.points(ps.map(function (it, i) { return [ICONS[i % ICONS.length], esc(it.title), esc(it.desc)]; })) + '</div>' : ''));
     }
-    var feat = parse(r['核心功能']);
-    if (filled(feat)) cards(head('features', '核心功能', feat, short + ' 核心功能'), feat.items, ['fa-fingerprint', 'fa-timeline', 'fa-lock', 'fa-crosshairs', 'fa-hand', 'fa-sliders']);
-
-    /* 差異化優勢欄：有英文小標時，小標之前是重點數字，之後是服務內容 */
-    var diffLines = lines(r['差異化優勢']), at = -1;
-    diffLines.some(function (l, i) { if (eyebrow(l)) { at = i; return true; } return false; });
-    var nums = at > 0 ? diffLines.slice(0, at).filter(Boolean).join(' ').split(/\s*\/\s*/) : [];
-    var diff = parse((at > 0 ? diffLines.slice(at) : diffLines).join('\n'));
-    /* 沒有標題行、直接 1. 2. 編號時，parse 不會有 title */
-    if (filled(diff)) {
-      var w = head('diff', at > -1 ? '服務內容' : '差異化優勢', diff, '為什麼選擇 ' + short);
-      if (nums.length > 1) w.insertBefore(facts(w, nums.map(function (f) { var p = f.trim().split(/\s+/); return { num: p.shift(), label: p.join('') }; })), w.firstChild);
-      cards(w, diff.items, ['fa-user-check', 'fa-screwdriver-wrench', 'fa-chart-column']);
-    }
-    var law = parse(r['法規合規對應']);
+    var feat = parse(got.features);
+    if (filled(feat)) add('features', '核心功能', 'amber', B.h2(esc(feat.title || short + ' 核心功能')) + lead(feat) + B.feats(feat.items.map(row)));
+    if (service && filled(service)) add('service', '服務內容', 'dark', B.split(esc(service.title), service.lead.map(esc), B.rows(service.items.map(row))));
+    var diff = parse(got.diff);
+    if (filled(diff)) add('diff', '差異化優勢', 'dark', B.split(esc(diff.title || '為什麼選擇 ' + short), diff.lead.map(esc), B.rows(diff.items.map(row))));
+    var law = parse(got.law);
     if (filled(law)) {
-      if (law.title && !law.items.length) law.items = [{ title: law.title, desc: '' }], law.title = '';
-      cards(head('law', '法規合規', law, '法規合規對應'), law.items, ['fa-scale-balanced']);
+      if (law.title && !law.items.length) { law.items = [{ title: law.title }]; law.title = ''; }
+      add('law', '法規合規', 'white', B.split(esc(law.title || '法規合規對應'), law.lead.map(esc), B.rows(law.items.map(row))));
     }
     var sc = parse(r['產業應用情境']);
-    if (filled(sc)) {
-      var scw = head('scenario', '應用情境', sc, '應用情境');
-      cards(scw, sc.items, ['fa-lock', 'fa-user-secret', 'fa-hard-drive', 'fa-headset']);
-      if (sc.tail) scw.appendChild(el('p', 'xdr-lead xdr-tail', sc.tail));
-    }
+    if (filled(sc)) add('scenario', '應用情境', 'white', B.h2(esc(sc.title || '應用情境')) + lead(sc) + B.when(sc.items.map(row)) +
+      (sc.tail.length ? '<div class="pg-tail"><b>' + esc(sc.tail[0]) + '</b>' + B.texts(sc.tail.slice(1).map(esc)) + '</div>' : ''));
     var links = lines(r['外部網址']).map(function (l) { var i = l.lastIndexOf('｜'); return { t: l.slice(0, i).trim(), u: l.slice(i + 1).trim() }; })
       .filter(function (l) { return l.t && /^https?:\/\//i.test(l.u); });
-    if (links.length) {
-      var lw = head('links', '相關資訊', { title: '相關資訊', lead: [] });
-      links.forEach(function (l) {
-        var a = lw.appendChild(el('p', 'xdr-lead')).appendChild(el('a', '', l.t)); a.href = l.u; a.target = '_blank'; a.rel = 'noopener';
-      });
-    }
+    if (links.length) add('links', '相關資訊', 'dots', B.h2('相關資訊') + links.map(function (l) { return '<p class="pg-text pg-text--center"><a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '</a></p>'; }).join(''));
+
+    var body = document.getElementById('pgBody');
+    body.innerHTML = B.sections(secs.map(function (s) { return [s.tone, s.html]; }));
+    secs.forEach(function (s, i) {
+      body.children[i].id = s.id;
+      var a = el('a', 'page-tab', s.label); a.href = '#' + s.id; $('.page-tabs__links').appendChild(a);
+    });
+    [].forEach.call(body.querySelectorAll('.pg-rows li, .pg-feat, .pg-when li, .pg-points > div'), function (n) { n.classList.add('reveal'); });
+    B.ctaBg(body.lastElementChild);
     spy();
   }
   /* 頁籤跟著捲動位置亮起 */

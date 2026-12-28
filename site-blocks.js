@@ -3,6 +3,9 @@
      glow 藍琥珀光暈（產品簡介）、white 白底、amber 琥珀底（核心功能）、dark 深底（差異化優勢）、dots 淺藍點點（相關資訊）
    UXBlocks.loop(元素, [[名稱, 說明], …])：循環流程圖，樣式在 bright/service-group.css 的 .loop
    UXBlocks.fold(標題, 內容, 是否預設展開)、UXBlocks.folds([...])：展開收合，樣式在 bright/sections.css 的 .fold
+   文字區塊的版型（樣式在 bright/sections.css 的 .pg-*，參數都是已經跳脫過的 HTML）：
+     split(標題, 說明, 右欄) 左標題右內容、rows([[標題, 說明, 效益], …]) 編號列、points([[圖示, 標題, 說明], …]) 無框重點、
+     feats([[標題, 說明, 效益], …]) 編號卡片、facts([[數字, 說明], …]) 大數字、when([[情境, 做法], …]) 情境對照、shot(網址, 說明) 產品畫面
      靜態頁直接寫 <div class="fold-list"><details class="fold"><summary>…</summary><div class="fold__body"><div class="fold__inner">…</div></div></details></div>，載入這支檔案就有動畫 */
 (function () {
   var TONE = {
@@ -77,5 +80,16 @@
     go(0);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) el._loop = setInterval(function () { if (!hold && !document.hidden) go((cur + 1) % n); }, 4000);
   }
-  window.UXBlocks = { loop: loop, section: section, sections: sections, fold: fold, folds: folds, ctaBg: ctaBg };
+  function h2(v) { return v ? '<h2 class="prod-h2">' + v + '</h2>' : ''; }
+  function texts(list, center) { return list.map(function (t) { return '<p class="pg-text' + (center ? ' pg-text--center' : '') + '">' + t + '</p>'; }).join(''); }
+  function split(title, lead, right) { return '<div class="pg-split"><div class="pg-split__head">' + h2(title) + texts(lead) + '</div><div>' + right + '</div></div>'; }
+  function no(i) { return (i < 9 ? '0' : '') + (i + 1); }
+  function p(v, cls) { return v ? '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</p>' : ''; }
+  function rows(list) { return '<ol class="pg-rows">' + list.map(function (x, i) { return '<li><span class="pg-rows__n">' + no(i) + '</span><div>' + (x[0] ? '<h3>' + x[0] + '</h3>' : '') + p(x[1]) + p(x[2], 'pg-gain') + '</div></li>'; }).join('') + '</ol>'; }
+  function points(list) { return '<div class="pg-points' + (list.length % 3 && list.length < 5 ? ' pg-points--2' : '') + '">' + list.map(function (x) { return '<div><i class="fa-solid ' + x[0] + '" aria-hidden="true"></i><h3>' + x[1] + '</h3>' + p(x[2]) + '</div>'; }).join('') + '</div>'; }
+  function feats(list) { return '<div class="pg-feats' + (list.length === 5 ? ' pg-feats--5' : list.length === 4 || list.length === 2 ? ' pg-feats--2' : '') + '">' + list.map(function (x, i) { return '<div class="pg-feat"><span class="pg-feat__n">' + no(i) + '</span><h3>' + x[0] + '</h3>' + p(x[1]) + p(x[2], 'pg-gain') + '</div>'; }).join('') + '</div>'; }
+  function facts(list) { return '<div class="pg-facts">' + list.map(function (x) { return '<div><strong>' + x[0] + '</strong><span>' + x[1] + '</span></div>'; }).join('') + '</div>'; }
+  function when(list) { return '<ul class="pg-when">' + list.map(function (x) { return '<li><b>' + x[0] + '</b><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>' + (x[1] || '') + '</span></li>'; }).join('') + '</ul>'; }
+  function shot(src, alt, wide) { return '<figure class="pg-shot' + (wide ? ' pg-shot--wide' : '') + '"><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + alt + '" /></a><figcaption>' + alt + '</figcaption></figure>'; }
+  window.UXBlocks = { h2: h2, texts: texts, split: split, rows: rows, points: points, feats: feats, facts: facts, when: when, shot: shot, loop: loop, section: section, sections: sections, fold: fold, folds: folds, ctaBg: ctaBg };
 })();

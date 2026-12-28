@@ -845,3 +845,86 @@ section[id] { scroll-margin-top: 128px; }
 .page-section--dark .fold :is(summary,h4){color:#fff}
 .page-section--dark .fold summary :is(i,svg){color:#a4bbec}
 @media (prefers-reduced-motion:reduce){.fold__body,.fold summary :is(i,svg){transition:none}}
+
+/* 內頁共用版型（site-blocks.js 的 split／rows／points／facts／when／shot），文字區塊盡量用這些輪替，不要每段都做成卡片 */
+.pg-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.pg-split__head{position:sticky;top:160px}
+.pg-split__head .prod-h2,.pg-left .prod-h2{text-align:left;margin:0 0 16px}
+.pg-text{margin:0;font-size:16px;line-height:1.75;color:var(--site-text-muted);text-wrap:pretty}
+.pg-text + .pg-text{margin-top:16px}
+.pg-text--center{max-width:800px;margin:0 auto;text-align:center}
+.prod-h2 + .pg-text--center{margin-top:-16px}
+.pg-text--center + .pg-text--center{margin-top:16px}
+.pg-text a{color:var(--text-link);font-weight:600;text-decoration:none}
+.pg-text a:hover{text-decoration:underline}
+.pg-rows{margin:0;padding:0;list-style:none}
+.pg-rows li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:24px 0;border-top:1px solid var(--border-table)}
+.pg-rows li:last-child{border-bottom:1px solid var(--border-table)}
+.pg-rows__n{font-size:24px;font-weight:600;line-height:1.3;color:var(--text-link);opacity:.6}
+.pg-rows h3,.pg-points h3{margin:0;font-size:16px;font-weight:600;line-height:1.75;color:var(--text-color)}
+.pg-rows p,.pg-points p{margin:4px 0 0;font-size:16px;line-height:1.75;color:var(--site-text-muted);text-wrap:pretty}
+.pg-rows .pg-gain,.pg-feat .pg-gain{color:var(--text-link);font-weight:600}
+.pg-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}
+.pg-gap{margin-top:48px}
+.pg-points--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pg-points :is(i,svg){font-size:24px;color:var(--text-link)}
+.pg-points h3{margin-top:12px}
+.pg-facts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:1120px;margin:48px auto 0;text-align:center}
+.pg-facts div{padding:8px 24px}
+.pg-facts div + div{border-left:1px solid color-mix(in srgb,#5a75d7 24%,transparent)}
+.pg-facts strong{display:block;font-size:36px;font-weight:600;line-height:1.3;color:var(--text-link)}
+.pg-facts span{display:block;margin-top:4px;font-size:14px;line-height:1.5;color:var(--site-text-muted)}
+.pg-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pg-feats--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* 5 項：上排三張、下排兩張各佔一半，不留空格 */
+.pg-feats--5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.pg-feats--5 .pg-feat{grid-column:span 2}
+.pg-feats--5 .pg-feat:nth-child(n+4){grid-column:span 3}
+.pg-feat{display:flex;flex-direction:column;gap:8px;padding:32px 24px;border-radius:8px;background:rgba(255,255,255,.88);box-shadow:var(--shadow-normal)}
+[data-theme="dark"] .pg-feat{background:rgba(255,255,255,.06)}
+.pg-feat h3{margin:0;font-size:20px;font-weight:600;line-height:1.5;color:var(--text-color);text-wrap:balance}
+.pg-feat p{margin:0;font-size:16px;line-height:1.75;color:var(--site-text-muted);text-wrap:pretty}
+.pg-feat .pg-gain{margin-top:auto;padding-top:8px;font-size:14px}
+.pg-feat__n{font-size:14px;font-weight:600;color:var(--secondary-700)}
+[data-theme="dark"] .pg-feat__n{color:var(--secondary-400)}
+/* 情境 → 做法，左右對照 */
+.pg-when{max-width:960px;margin:0 auto;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.pg-text--center + .pg-when,.pg-text--center + .pg-feats{margin-top:48px}
+.pg-when li{display:grid;grid-template-columns:minmax(0,5fr) 24px minmax(0,7fr);gap:24px;align-items:center;padding:16px 32px;border-radius:8px;background:var(--site-card);box-shadow:var(--shadow-normal)}
+.page-section--white .pg-when li{background:var(--site-bg-alt);box-shadow:none}
+.pg-when b{font-size:16px;font-weight:600;line-height:1.75;color:var(--text-color)}
+.pg-when span{font-size:16px;line-height:1.75;color:var(--site-text-muted)}
+.pg-when :is(i,svg){color:var(--text-link);font-size:16px;justify-self:center}
+/* 單獨一句導入成效 */
+.pg-quote{max-width:960px;margin:0 auto;text-align:center;font-size:24px;font-weight:600;line-height:1.5;color:var(--text-color);text-wrap:balance}
+.pg-tail{max-width:800px;margin:48px auto 0;text-align:center}
+.pg-tail b{display:block;font-size:20px;font-weight:600;line-height:1.5;color:var(--text-color)}
+/* 產品畫面：點圖看原尺寸 */
+.pg-shot{margin:0}
+.pg-shot a{display:block;border-radius:8px;overflow:hidden;box-shadow:var(--site-shadow-hover);background:#fff}
+.pg-shot img{display:block;width:100%;height:auto;transition:transform var(--site-dur-slow) var(--site-ease)}
+.pg-shot a:hover img{transform:scale(1.02)}
+.pg-shot figcaption{margin-top:12px;font-size:14px;line-height:1.5;text-align:center;color:var(--site-text-muted)}
+.pg-shot--wide{max-width:960px;margin:0 auto}
+.pg-shots{display:flex;flex-direction:column;gap:32px}
+.page-section--dark :is(.pg-rows h3,.pg-points h3,.pg-tail b){color:#fff}
+.page-section--dark :is(.pg-text,.pg-rows p,.pg-points p){color:rgba(255,255,255,.7)}
+.page-section--dark :is(.pg-rows__n,.pg-rows .pg-gain,.pg-points i,.pg-points svg,.pg-text a){color:#a4bbec}
+.page-section--dark .pg-rows li{border-color:rgba(255,255,255,.12)}
+@media (max-width:960px){
+  .pg-split{grid-template-columns:minmax(0,1fr);gap:32px}
+  .pg-split__head{position:static}
+  .pg-points,.pg-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pg-feats--5 .pg-feat.pg-feat{grid-column:auto}
+  .pg-feats--5 .pg-feat.pg-feat:last-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .pg-points,.pg-points--2,.pg-feats.pg-feats{grid-template-columns:minmax(0,1fr);gap:24px}
+  .pg-facts{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0}
+  .pg-facts div:nth-child(odd){border-left:none}
+  .pg-facts strong{font-size:30px}
+  .pg-rows li{grid-template-columns:40px minmax(0,1fr);gap:8px}
+  .pg-when li{grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 24px}
+  .pg-when :is(i,svg){display:none}
+  .pg-quote{font-size:20px}
+}

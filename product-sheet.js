@@ -1,5 +1,6 @@
 /* 產品頁文案即時串接 Google Sheets：只吃狀態為「待審核」「完成」的列，欄位格式依試算表第 2 列的說明解析。
-   以試算表為準（2026-12-24 她定）：欄位是空的或寫「（待補）」就顯示「（待補）」；有填但格式解析不出來就照原文顯示。
+   以試算表為準（2026-12-24 她定）：欄位寫「（待補）」就顯示「（待補）」；有填但格式解析不出來就照原文顯示。
+   行銷補完文案後（2026-12-28），名稱、一句話以外的欄位整格空白代表這個產品沒有這段，整段不顯示。
    只有試算表讀不到時，才會看到頁面裡原本的字。 */
 (function () {
   var SHEET_ID = '10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8';
@@ -53,10 +54,13 @@
   function strip(s) { return s.replace(MARK, '').trim(); }
   function noDot(s) { return s.replace(/。$/, ''); }
 
+  /* 中文換行接起來不加空格，英數之間才加 */
+  function join(l) { return l.reduce(function (a, b) { return a + (/[\w,.]$/.test(a) && /^\w/.test(b) ? ' ' : '') + b; }, ''); }
+
   function splitItem(lines) {
     var l = lines.slice();
     l[0] = strip(l[0]);
-    return l.length >= 2 ? { title: l[0], desc: noDot(l.slice(1).join(' ')) } : { desc: noDot(l[0]) };
+    return l.length >= 2 ? { title: l[0], desc: noDot(join(l.slice(1))) } : { desc: noDot(l[0]) };
   }
 
   // 標題列（沒有編號）＋ 編號項目；項目兩行以上時第一行是標題
@@ -147,6 +151,13 @@
     if (m && r.meta) m.setAttribute('content', r.meta.replace(/\s+/g, ' '));
   }
 
+  /* 空白的選配區塊整段收起來，頁籤列對應的連結也拿掉；寫「（待補）」不算空白 */
+  function drop(section) {
+    if (!section) return;
+    section.hidden = true; section.style.display = 'none';
+    if (section.id) $$('.page-tabs a[href="#' + section.id + '"]').forEach(function (a) { a.hidden = true; a.style.display = 'none'; });
+  }
+
   function syncIntro(v) {
     var s = $('#intro');
     if (!s) return;
@@ -233,12 +244,27 @@
     return { title: title, desc: noDot(desc) };
   }
 
+  /* 「1標題」換行接說明、編號後面沒有標點也認得：編號要從 1 連續往下 */
+  function numbered(v) {
+    var out = [];
+    if (v.indexOf('｜') > -1) return out;
+    v.split('\n').forEach(function (l) {
+      l = l.trim(); if (!l) return;
+      var n = String(out.length + 1);
+      if (l.indexOf(n) === 0 && /^[.、．)]?\s*[^\d\s.,%×]/.test(l.slice(n.length))) out.push({ title: l.slice(n.length).replace(/^[.、．)]?\s*/, ''), d: [] });
+      else if (out.length) out[out.length - 1].d.push(l);
+    });
+    return out.length > 1 ? out.map(function (x) { return { title: x.title, desc: noDot(join(x.d)) }; }) : [];
+  }
+
   function syncFeatures(v) {
     var s = $('#features');
     if (!s) return;
-    var heading = '', lead = '', items = [];
-    blocks(v).forEach(function (x, i) {
+    var heading = '', lead = '', items = numbered(v);
+    if (!items.length) blocks(v).forEach(function (x, i) {
       var line = x.join(' ');
+      /* 第一項漏打｜，寫成「標題：副標」換行接說明，還是當功能，不當區塊標題 */
+      if (line.indexOf('｜') < 0 && x.length > 1 && x[0].indexOf('：') > 0) { items.push(parseFeature(strip(x[0]) + '｜' + join(x.slice(1)))); return; }
       if (line.indexOf('｜') < 0) { if (i === 0) { heading = x[0]; lead = x.slice(1).join(' '); } return; }
       items.push(parseFeature(strip(line)));
     });
@@ -262,6 +288,8 @@
       var row = $('.prod-acc__row', node);
       if (row) row.setAttribute('aria-expanded', i === 0 ? 'true' : 'false');
     });
+    /* 超過 5 項時列高縮小，固定在畫面裡捲動時才放得下 */
+    acc.classList.toggle('prod-acc--many', items.length > 5);
     var first = acc.firstElementChild;
     setText($('.prod-feat-shot__cap', s), items[0].title);
     var img = $('.prod-feat-shot img', s);
@@ -307,8 +335,36 @@
     });
   }
 
+  /* 情境寫成一般句子（沒有【產業別】）：一句就放大成一句話；多句就排成「情況 → 做法」對照 */
+  function plainScenario(s, v) {
+    var list = v.split('\n').map(function (l) { return noDot(strip(l.trim())); }).filter(Boolean);
+    if (!s) {
+      s = document.createElement('section'); s.id = 'scenario'; s.className = 'page-section page-section--white';
+      s.innerHTML = '<div class="wrap"></div>';
+      var at = $('#diff') || $('#features');
+      if (!at) return;
+      at.parentNode.insertBefore(s, at.nextSibling);
+      var tab = $('.page-tabs a[href="#' + at.id + '"]');
+      if (tab) {
+        var a = document.createElement('a'); a.className = 'page-tab'; a.href = '#scenario'; a.textContent = list.length > 1 ? '應用情境' : '導入成效';
+        tab.parentNode.insertBefore(a, tab.nextSibling);
+      }
+    }
+    var wrap = $('.wrap', s); wrap.textContent = '';
+    function add(p, tag, cls, t) { var e = document.createElement(tag); if (cls) e.className = cls; if (t) e.textContent = t; p.appendChild(e); return e; }
+    add(wrap, 'h2', 'prod-h2', list.length > 1 ? '應用情境' : '導入成效');
+    if (list.length === 1) { add(wrap, 'p', 'pg-quote', list[0]); return; }
+    var ul = add(wrap, 'ul', 'pg-when');
+    list.forEach(function (l) {
+      var m = /^(.{4,24}?時)，(.+)$/.exec(l), li = add(ul, 'li', 'reveal');
+      add(li, 'b', '', m ? m[1] : l);
+      if (m) { add(li, 'i', 'fa-solid fa-arrow-right').setAttribute('aria-hidden', 'true'); add(li, 'span', '', m[2]); }
+    });
+  }
+
   function syncScenario(v) {
     var s = $('#scenario');
+    if (v && !/【.+】|｜/.test(v)) return plainScenario(s, v);
     if (!s) return;
     var h2 = '', lead = '', cards = [];
     blocks(v).forEach(function (x, i) {
@@ -344,6 +400,12 @@
     window.UXRelated.render(code, links);
   }
 
+  /* 有區塊增減時，CTA 上緣底色對齊最後一個看得到的區塊 */
+  function ctaBg() {
+    var cta = $('.cta'), last = $$('section.page-section, section.prod-features').filter(function (x) { return !x.hidden && x.offsetHeight; }).pop();
+    if (cta && last) cta.style.setProperty('--cta-bg', getComputedStyle(last).backgroundColor);
+  }
+
   function guard(fn, v) { try { fn(v); } catch (e) { if (window.console) console.warn('product-sheet:', e); } }
 
   function apply(rows) {
@@ -362,14 +424,20 @@
     var r = { hero: f('Hero 一句話價值主張'), en: f('產品英文全名'), seoTitle: f('SEO Title'), meta: f('Meta Description') };
     guard(syncSeo, r);
     guard(syncHero, r);
-    guard(syncIntro, f('產品簡介'));
-    guard(syncPains, f('痛點描述'));
-    guard(syncStats, f('關鍵數據'));
-    guard(syncFeatures, f('核心功能'));
-    guard(syncDiff, f('差異化優勢'));
+    function sec(fn, name, sel) {
+      var i = col(name);
+      if (i > -1 && !(hit[i] || '').trim()) return drop($(sel));
+      guard(fn, f(name));
+    }
+    sec(syncIntro, '產品簡介', '#intro');
+    sec(syncPains, '痛點描述', '#pains');
+    sec(syncStats, '關鍵數據', '.prod-stats');
+    sec(syncFeatures, '核心功能', '#features');
+    sec(syncDiff, '差異化優勢', '#diff');
     guard(syncLaw, f('法規合規對應'));
-    guard(syncScenario, f('產業應用情境'));
+    sec(syncScenario, '產業應用情境', '#scenario');
     guard(syncLinks, f('外部網址'));
+    guard(ctaBg);
   }
 
   function finish() { if (typeof window.initProductPage === 'function') window.initProductPage(); }

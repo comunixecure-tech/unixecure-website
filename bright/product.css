@@ -57,10 +57,10 @@
 @media (max-width:860px){.prod-features__grid{grid-template-columns:1fr}}
 /* 核心功能：手風琴清單 ＋ 右側固定附圖 */
 .prod-features__pin-track{position:relative;height:320vh}
-.prod-features__pin-inner{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.prod-features__pin-inner{position:sticky;top:0;min-height:100vh;padding-top:96px;display:flex;align-items:center;overflow:hidden}
 .prod-features__pin-inner .wrap{width:100%}
 .prod-features__split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-@media (max-width:860px){.prod-features__split{grid-template-columns:1fr}.prod-features__pin-track{height:auto}.prod-features__pin-inner{position:static;min-height:0}}
+@media (max-width:860px){.prod-features__split{grid-template-columns:1fr}.prod-features__pin-track{height:auto}.prod-features__pin-inner{position:static;min-height:0;padding-top:0}}
 .prod-acc__card{background:oklch(98% 0.01 255 / .3);border-radius:8px;padding:12px;box-shadow:var(--shadow-normal)}
 [data-theme="dark"] .prod-acc__card{background:var(--site-card)}
 .prod-acc{display:flex;flex-direction:column}
@@ -68,6 +68,9 @@
 .prod-acc__item.is-active{background:rgba(255,255,255,.55);box-shadow:var(--shadow-normal)}
 [data-theme="dark"] .prod-acc__item.is-active{background:color-mix(in srgb, #21234a 50%, transparent)}
 .prod-acc__row{width:100%;display:flex;align-items:center;gap:16px;background:none;border:0;padding:24px 24px;cursor:pointer;text-align:left;font-family:inherit}
+.prod-acc--many .prod-acc__row{padding:12px 24px}
+.prod-acc--many .prod-acc__title{font-size:16px}
+.prod-acc--many .prod-acc__desc{padding-bottom:16px}
 .prod-acc__icon{color:var(--secondary-400);font-size:16px;flex:0 0 auto}
 [data-theme="dark"] .prod-acc__icon{color:var(--secondary-100)}
 .prod-acc__title{flex:1;font-size:20px;font-weight:600;color:var(--text-color)}
