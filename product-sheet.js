@@ -57,22 +57,31 @@
   /* 中文換行接起來不加空格，英數之間才加 */
   function join(l) { return l.reduce(function (a, b) { return a + (/[\w,.]$/.test(a) && /^\w/.test(b) ? ' ' : '') + b; }, ''); }
 
+  /* 一項只有一行時：「標題｜說明」拆成標題和說明；16 個字內、中間沒有標點的短句當標題；其他當說明 */
+  var SHORT = 16;
   function splitItem(lines) {
     var l = lines.slice();
     l[0] = strip(l[0]);
-    return l.length >= 2 ? { title: l[0], desc: noDot(join(l.slice(1))) } : { desc: noDot(l[0]) };
+    var i = l[0].indexOf('｜');
+    if (i > 0) l.splice(0, 1, l[0].slice(0, i).trim(), l[0].slice(i + 1).trim());
+    l = l.filter(Boolean);
+    if (!l.length) return { desc: '' };
+    if (l.length >= 2) return { title: l[0], desc: noDot(join(l.slice(1))) };
+    var one = noDot(l[0]);
+    return one.length <= SHORT && !/[，、；。,;]/.test(one) ? { title: one, desc: '' } : { desc: one };
   }
 
-  // 標題列（沒有編號）＋ 編號項目；項目兩行以上時第一行是標題
+  // 標題列（沒有編號）＋ 編號項目；編號下一行沒有編號的字是這一項的說明，中間有沒有空白行都可以
   function parseNumbered(v) {
     var b = blocks(v);
     var anyMark = b.some(function (x) { return MARK.test(x[0]); });
     var lead = [], items = [];
     b.forEach(function (x) {
-      if (MARK.test(x[0]) || !anyMark) items.push(splitItem(x));
+      if (MARK.test(x[0]) || !anyMark) items.push(x);
       else if (!items.length) lead.push(x.join(' '));
+      else items[items.length - 1] = items[items.length - 1].concat(x);
     });
-    return { lead: lead.join(' '), items: items };
+    return { lead: lead.join(' '), items: items.map(splitItem) };
   }
 
   // 沿用既有節點（保留圖示、圖片、動畫 class），不夠就複製最後一個，多的移除
@@ -185,6 +194,13 @@
     s.hidden = false;
   }
 
+  /* 有些產品頁的卡片原本只有說明，試算表有小標時補一個標題 */
+  function titleOf(node, base) {
+    var t = $('.' + base + '__title', node), d = $('.' + base + '__desc', node);
+    if (!t && d) { t = document.createElement('h3'); t.className = base + '__title'; d.parentNode.insertBefore(t, d); }
+    return t;
+  }
+
   function syncPains(v) {
     var s = $('#pains');
     if (!s) return;
@@ -192,9 +208,9 @@
     if (!d || !d.items.length) return plain(s, v);
     if (d.lead) setText($('.prod-h2', s), d.lead);
     rebuild($('.prod-pains__grid', s), d.items, function (node, it) {
-      var t = $('.prod-pain__title', node);
+      var t = titleOf(node, 'prod-pain');
       setText(t, it.title || ''); show(t, !!it.title);
-      setText($('.prod-pain__desc', node), it.desc);
+      setText($('.prod-pain__desc', node), it.desc); show($('.prod-pain__desc', node), !!it.desc);
     });
   }
 
@@ -304,9 +320,9 @@
     if (!d.items.length) d.items = [{ desc: v || TODO }];
     rebuild($('.prod-diff__list', s), d.items, function (node, it, i) {
       setText($('.prod-diff__num', node), (i < 9 ? '0' : '') + (i + 1));
-      var t = $('.prod-diff__title', node);
+      var t = titleOf(node, 'prod-diff');
       setText(t, it.title || ''); show(t, !!it.title);
-      setText($('.prod-diff__desc', node), it.desc);
+      setText($('.prod-diff__desc', node), it.desc); show($('.prod-diff__desc', node), !!it.desc);
     });
   }
 
