@@ -138,10 +138,15 @@ function bootProduct(draft) {
     if (!d) return B.sections([['glow', head]]);
     var feats = (d.features || []).map(function (f) { return [esc(f.title), esc(f.desc.replace(/。$/, ''))]; });
     var fHead = B.h2('核心功能') + (d.featuresLead ? '<p class="prod-features__lead">' + esc(d.featuresLead.replace(/。$/, '')) + '</p>' : '');
+    /* 附圖有寫 at（對應第幾項核心功能，從 0 起算）就逐項配圖，沒寫的平均分配。
+       單一產品的品牌頁有兩張以上不同附圖時，核心功能固定捲動切換；旗下產品的頁籤維持點選 */
+    var pics = feats.map(function (f, i) { return shots.filter(function (s) { return (s.at || []).indexOf(i) > -1; })[0]; });
+    if (!pics.every(Boolean)) pics = side;
+    var pin = one && pics.filter(function (s, i) { return pics.indexOf(s) === i; }).length > 1;
     return B.sections([
       ['glow', head],
       ['white', (d.pains || []).length && B.h2('企業挑戰') + B.pains(d.pains.map(function (t) { var x = t.split('｜'); return [esc(x[0].trim()), esc(x.slice(1).join('｜').trim().replace(/。$/, ''))]; }))],
-      ['amber', feats.length && fHead + (side.length ? B.acc(feats, side.map(function (s) { return { src: shotUrl(s), alt: esc(s.alt) }; })) : B.cards(feats))],
+      ['amber', feats.length && fHead + (side.length ? B.acc(feats, pics.map(function (s) { return { src: shotUrl(s), alt: esc(s.alt) }; })) : B.cards(feats)), pin],
       /* 架構圖用圖名當標題，試算表「架構圖說明」有寫才放說明，不要只有一張圖 */
       ['dots', wide.length && wide.map(function (s, i) {
         return B.h2(esc(s.alt)) + (!i && d.archText ? '<p class="pg-text pg-text--center">' + esc(d.archText.replace(/。$/, '')) + '</p>' : '') + B.shot(shotUrl(s), esc(s.alt), true, true);

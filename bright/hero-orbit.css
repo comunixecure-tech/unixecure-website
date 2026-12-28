@@ -49,6 +49,9 @@ html[data-theme] .hero.hero--aurora{
 .ho__name{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:clamp(64px,19cqw,130px);font-size:clamp(12px,2.6cqw,16px);font-weight:600;line-height:1.3;text-align:center;color:rgba(255,255,255,.88)}
 .ho__node:hover .ho__ic,.ho__node.is-lit .ho__ic{transform:scale(1.14);background:linear-gradient(150deg,color-mix(in srgb,var(--nc) 58%,transparent),color-mix(in srgb,var(--nc) 20%,transparent));border-color:var(--nc);box-shadow:var(--shadow-normal)}
 .ho__node:hover .ho__name,.ho__node.is-lit .ho__name{color:#fff}
+/* 已選取的領域：填滿領域色，跟下方標籤的選取狀態一致 */
+.ho__node.is-on .ho__ic{background:var(--nc);border-color:#fff;color:#0d0d0d}
+.ho__node.is-on .ho__name{color:#fff}
 .ho__node:focus-visible .ho__ic{outline:2px solid var(--nc);outline-offset:3px}
 
 @media(prefers-reduced-motion:reduce){.ho__ring--dash,.ho__flow,.ho__core::before{animation:none!important}}

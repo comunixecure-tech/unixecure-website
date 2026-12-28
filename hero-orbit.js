@@ -20,20 +20,40 @@ window.UXOrbit = function (root, hrefFor, onPick) {
     var f = line('ho__flow'); f.style.setProperty('--d', (i * 0.18).toFixed(2) + 's'); f.style.setProperty('--nc', COLORS[d.key]); flows.push(f);
     var el = document.createElement('a');
     el.className = 'ho__node'; el.href = hrefFor ? hrefFor(d.key) : 'products.html?dom=' + d.key; el.dataset.k = d.key; el.title = d.line;
-    // 這一頁沒有對應產品的領域淡化、不能點，避免點了變空白
-    if (window.UXList && !window.UXList.hasDom(d.key)) el.classList.add('is-empty');
     el.style.setProperty('--x', x.toFixed(2) + '%'); el.style.setProperty('--y', y.toFixed(2) + '%'); el.style.setProperty('--nc', COLORS[d.key]);
     el.innerHTML = '<span class="ho__ic"><i class="fa-solid ' + d.icon + '"></i></span><span class="ho__name">' + esc(d.name) + '</span>';
     box.appendChild(el); nodes.push(el);
   });
-  var cur = 0, paused = false;
-  function light() {
-    nodes.forEach(function (n, i) { n.classList.toggle('is-lit', i === cur); flows[i].classList.toggle('is-lit', i === cur); });
-    cur = (cur + 1) % nodes.length;
+  /* 節點和篩選區的防護領域標籤連動：滑過其中一個，另一邊一起亮；選取狀態以篩選條件為準。
+     沒滑過也沒選取時，節點輪流亮起當裝飾，標籤不跟著動 */
+  var L = window.UXList, cur = 0, over = '';
+  function chip(k) { return document.querySelector('.cat-chip[data-dom="' + k + '"]'); }
+  function on(k) { return !!(L && L.isOn(k)); }
+  function paint() {
+    var picked = nodes.some(function (n) { return on(n.dataset.k); });
+    nodes.forEach(function (n, i) {
+      var k = n.dataset.k, lit = over ? k === over : !picked && i === cur, c = chip(k);
+      n.classList.toggle('is-lit', lit); n.classList.toggle('is-on', on(k));
+      // 沒有對應產品的領域淡化、不能點，避免點了變空白
+      n.classList.toggle('is-empty', !!L && !L.hasDom(k));
+      if (on(k)) n.setAttribute('aria-current', 'true'); else n.removeAttribute('aria-current');
+      flows[i].classList.toggle('is-lit', lit || on(k));
+      if (c) c.classList.toggle('is-hover', k === over);
+    });
+    return picked;
   }
-  box.addEventListener('mouseover', function (e) { var n = e.target.closest('.ho__node'); if (!n) return; paused = true; cur = nodes.indexOf(n); light(); cur = (cur + 1) % nodes.length; });
-  box.addEventListener('mouseleave', function () { paused = false; });
-  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { if (!paused) light(); }, 1800);
-  light();
+  function watch(el, sel, key) {
+    if (!el) return;
+    var set = function (e) { var n = e.target.closest(sel), k = n ? n.dataset[key] : ''; if (k !== over) { over = k; paint(); } };
+    var off = function () { over = ''; paint(); };
+    el.addEventListener('mouseover', set); el.addEventListener('focusin', set);
+    el.addEventListener('mouseleave', off); el.addEventListener('focusout', off);
+  }
+  watch(box, '.ho__node', 'k');
+  watch(document.getElementById('domChips'), '.cat-chip', 'dom');
+  nodes.forEach(function (n) { var c = chip(n.dataset.k); if (c) c.style.setProperty('--nc', COLORS[n.dataset.k]); });
+  if (L) L.onChange = paint;
+  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { if (!over && !paint()) { cur = (cur + 1) % nodes.length; paint(); } }, 1800);
+  paint();
   if (onPick) box.addEventListener('click', function (e) { var n = e.target.closest('.ho__node'); if (!n) return; e.preventDefault(); onPick(n.dataset.k); });
 };

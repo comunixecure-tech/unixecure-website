@@ -1529,5 +1529,5 @@ window.UX_SHOTS = {
   'securityscorecard': [{ src: 'securityscorecard', alt: 'SecurityScorecard 評分項目' }],
   'tippingpoint': [{ src: 'tippingpoint-tps', alt: 'TippingPoint 設備' }],
   'zscaler': [{ src: 'zscaler', alt: 'Zscaler Zero Trust Exchange 平台' }, { src: 'zscaler-3', alt: 'Security for AI' }, { src: 'zscaler-2', alt: 'Zero Trust Exchange 連線架構', wide: true }],
-  'tufin': [{ src: 'tufin-ai', alt: 'Tufin 管理儀表板' }, { src: 'tufin-compliance', alt: '政策合規狀況' }, { src: 'tufin-cleanup', alt: '規則清理趨勢' }, { src: 'tufin-architecture', alt: 'Tufin 系統架構', wide: true }]
+  'tufin': [{ src: 'tufin-ai', alt: 'Tufin 管理儀表板', at: [3, 4] }, { src: 'tufin-compliance', alt: '政策合規狀況', at: [0, 2] }, { src: 'tufin-cleanup', alt: '規則清理趨勢', at: [1] }, { src: 'tufin-architecture', alt: 'Tufin 系統架構', wide: true }]
 };

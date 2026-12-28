@@ -17,7 +17,7 @@
   var SCOPE_TITLE = { own: ['產品', '與服務'], agency: ['代理', '品牌'], '': ['所有產品', '組合'] };
   var SUB = {
     own: 'uniXecure 自主研發的資安產品與專業服務，依防護領域篩選就能找到合適的組合',
-    agency: 'uniXecure 代理的國際資安品牌，依八大防護領域整理，點右邊的領域就能篩出對應的產品',
+    agency: 'uniXecure 代理的國際資安品牌，依八大防護領域整理',
     '': '自有產品、資安服務和代理品牌一起看，依產品類別或防護領域篩選，也能直接搜尋遇到的資安問題'
   };
   function syncHead() {
@@ -76,6 +76,7 @@
     document.querySelectorAll('[data-dom]').forEach(function (b) {
       var k = b.dataset.dom, n = scoped().filter(function (p) { return p.dom.indexOf(k) > -1 && inCats(p); }).length;
       b.classList.toggle('is-on', state.doms.has(k));
+      b.setAttribute('aria-pressed', state.doms.has(k));
       b.hidden = !n && !state.doms.has(k);
     });
   }
@@ -94,6 +95,7 @@
     document.getElementById('grid').innerHTML = list.length ? list.map(UXC.tile).join('')
       : '<div class="cat-empty">找不到符合的產品，換個關鍵字或<button type="button" class="cat-clear" data-clear>清除條件</button>試試</div>';
     syncUrl();
+    if (UXList.onChange) UXList.onChange();
   }
 
   function clearAll() { state.q = ''; kw.value = ''; kwBox && kwBox.classList.remove('is-open'); state.cats.clear(); state.doms.clear(); render(); }
@@ -125,7 +127,7 @@
   });
   kw.addEventListener('blur', function () { if (!kw.value) openKw(false); });
   kw.addEventListener('keydown', function (e) { if (e.key === 'Escape') { kw.value = ''; state.q = ''; render(); kw.blur(); } });
-  /* 外部（例如代理總頁的防護領域圖）可以切換領域篩選 */
-  window.UXList = { hasDom: function (k) { return scoped().some(function (p) { return p.dom.indexOf(k) > -1; }); }, toggleDom: function (k) { state.doms.has(k) ? state.doms.delete(k) : state.doms.add(k); render(); } };
+  /* 防護領域圖（hero-orbit.js）和防護領域標籤互相連動：圖讀 isOn／hasDom，篩選有變動時由 onChange 通知圖重畫 */
+  window.UXList = { hasDom: function (k) { return state.doms.has(k) || scoped().some(function (p) { return p.dom.indexOf(k) > -1 && inCats(p); }); }, isOn: function (k) { return state.doms.has(k); }, onChange: null, toggleDom: function (k) { state.doms.has(k) ? state.doms.delete(k) : state.doms.add(k); render(); } };
   render();
 })();

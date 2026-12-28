@@ -355,6 +355,11 @@ html[data-theme] .cat-hero--space::before{background-image:radial-gradient(rgba(
 .cat-hero--space .cat-chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.88)}
 .cat-hero--space .cat-chip:hover{border-color:#a4bbec;color:#fff;background:rgba(255,255,255,.10)}
 .cat-hero--space .cat-chip.is-on{background:#5a75d7;border-color:#5a75d7;color:#fff}
+/* 防護領域標籤跟右邊的領域圖連動，用同一個領域色（--nc 由 hero-orbit.js 給） */
+.cat-hero--space .cat-chip[data-dom]:is(:hover,.is-hover){border-color:var(--nc,#a4bbec);color:#fff;background:color-mix(in srgb,var(--nc,#a4bbec) 16%,transparent)}
+.cat-hero--space .cat-chip[data-dom].is-on{border-color:var(--nc,#5a75d7);color:#fff;background:color-mix(in srgb,var(--nc,#5a75d7) 40%,transparent)}
+.cat-hero--space .cat-chip[data-dom]:is(:hover,.is-hover,.is-on) :is(i,svg){color:var(--nc,#a4bbec)}
+.cat-hero--space .cat-chip[data-dom].is-on :is(i,svg){color:#fff}
 /* 類別 chip 在深底上：保留各類別色，用亮一點的字色 */
 .cat-hero--space .cat-chip[class*="cat-tag--"]{color:var(--cc-l,#fff);background:color-mix(in srgb,var(--cc-l) 14%,transparent);border-color:transparent}
 .cat-hero--space .cat-chip[class*="cat-tag--"]:hover{border-color:var(--cc-l);color:var(--cc-l)}

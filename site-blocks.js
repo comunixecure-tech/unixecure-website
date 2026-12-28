@@ -23,11 +23,12 @@
     dots: ['page-section--tint', ''],
     scene: ['page-section--white prod-scenario', DECO]
   };
-  function section(tone, body) {
-    var t = TONE[tone] || TONE.white;
-    return '<section class="page-section sg-sec ' + t[0] + '">' + t[1] + '<div class="wrap">' + body + '</div></section>';
+  /* pin：核心功能固定在畫面上、捲動時逐項切換附圖，跟 RAVEN、HEIS 同一個版型 */
+  function section(tone, body, pin) {
+    var t = TONE[tone] || TONE.white, wrap = '<div class="wrap">' + body + '</div>';
+    return '<section class="page-section sg-sec ' + t[0] + '">' + t[1] + (pin ? '<div class="prod-features__pin-track"><div class="prod-features__pin-inner">' + wrap + '</div></div>' : wrap) + '</section>';
   }
-  /* list＝[[款式, 內容], …]，內容空白的略過；相鄰兩段同款、或最後一段是深底（會跟頁尾黏在一起）時換一款 */
+  /* list＝[[款式, 內容, 是否固定捲動], …]，內容空白的略過；相鄰兩段同款、或最後一段是深底（會跟頁尾黏在一起）時換一款 */
   function sections(list) {
     var prev = '';
     list = list.filter(function (x) { return x && x[1]; });
@@ -36,7 +37,7 @@
       if (tone === 'dark' && i === list.length - 1) tone = 'dots';
       if (tone === prev || (tone === 'white' && prev === 'scene')) tone = prev === 'white' ? 'dots' : 'white';
       prev = tone;
-      return section(tone, x[1]);
+      return section(tone, x[1], x[2]);
     }).join('');
   }
   function fold(title, body, open) {
@@ -129,12 +130,26 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.prod-acc__item[data-src] .prod-acc__row');
-    if (!b) return;
-    var item = b.parentNode, box = item.closest('.prod-features__split'), img = box.querySelector('.prod-feat-shot img');
+    if (b) pickAcc(b.parentNode);
+  });
+  function pickAcc(item) {
+    var box = item.closest('.prod-features__split'), img = box.querySelector('.prod-feat-shot img');
     box.querySelectorAll('.prod-acc__item').forEach(function (x) { x.classList.toggle('is-active', x === item); x.firstChild.setAttribute('aria-expanded', x === item); });
     if (img.getAttribute('src') === item.dataset.src) return;
     img.src = item.dataset.src; img.alt = item.dataset.alt;
-  });
+  }
+  /* 固定捲動的核心功能：依捲動進度切到對應的項目，窄螢幕不固定、維持點選 */
+  function scrollAcc() {
+    if (window.innerWidth <= 860) return;
+    document.querySelectorAll('.prod-features__pin-track').forEach(function (track) {
+      var items = track.querySelectorAll('.prod-acc__item[data-src]'), r = track.getBoundingClientRect(), total = r.height - window.innerHeight;
+      if (!items.length || total <= 0) return;
+      var i = Math.min(items.length - 1, Math.floor(Math.min(Math.max(-r.top, 0), total) / total * items.length));
+      if (!items[i].classList.contains('is-active')) pickAcc(items[i]);
+    });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; scrollAcc(); }); } }, { passive: true });
   function diff(list) { return '<div class="prod-diff__list">' + list.map(function (x, i) { return '<div class="prod-diff__row reveal"><div class="prod-diff__num">' + no(i) + '</div><div><h3 class="prod-diff__title">' + x[0] + '</h3>' + p(x[1], 'prod-diff__desc') + '</div></div>'; }).join('') + '</div>'; }
   /* 情境卡片的照片是示意圖：依內容挑，同一頁不重複，挑不到就照順序輪替 */
   var PHOTO = [[/製造|工廠|產線/, '12'], [/金融|銀行|保險/, '04'], [/科技|電信|軟體公司/, '08'], [/能源|石化|電力/, '09'], [/勒索|惡意/, '11'], [/帳號|權限/, '10'], [/CVE|程式碼/, '02'], [/USB|外洩|外接/, '01'], [/團隊|7×24/, '13'], [/稽核|法遵|評鑑/, '08'], [/更新/, '05']];

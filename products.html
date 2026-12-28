@@ -104,7 +104,7 @@
 <script>
   UXOrbit(document.querySelector('.agency-hero__orbit'), function (k) { return 'products.html' + (location.search.indexOf('scope=') > -1 ? '?scope=' + new URLSearchParams(location.search).get('scope') + '&' : '?') + 'dom=' + k; }, function (k) {
     UXList.toggleDom(k);
-    document.querySelector('.filter-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelector('.filter-bar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 </script>
 
