@@ -896,7 +896,6 @@ section[id] { scroll-margin-top: 128px; }
 .pg-when span{font-size:16px;line-height:1.75;color:var(--site-text-muted)}
 .pg-when :is(i,svg){color:var(--text-link);font-size:16px;justify-self:center}
 /* 單獨一句導入成效 */
-.pg-quote{max-width:960px;margin:0 auto;text-align:center;font-size:24px;font-weight:600;line-height:1.5;color:var(--text-color);text-wrap:balance}
 .pg-tail{max-width:800px;margin:48px auto 0;text-align:center}
 .pg-tail b{display:block;font-size:20px;font-weight:600;line-height:1.5;color:var(--text-color)}
 /* 產品畫面：點圖看原尺寸 */
@@ -926,5 +925,5 @@ section[id] { scroll-margin-top: 128px; }
   .pg-rows li{grid-template-columns:40px minmax(0,1fr);gap:8px}
   .pg-when li{grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 24px}
   .pg-when :is(i,svg){display:none}
-  .pg-quote{font-size:20px}
+
 }

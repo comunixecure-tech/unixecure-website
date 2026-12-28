@@ -352,6 +352,28 @@
   }
 
   /* 情境寫成一般句子（沒有【產業別】）：一句就放大成一句話；多句就排成「情況 → 做法」對照 */
+  /* 只寫一句「某○○導入後，…」：沿用 HEIS 產業情境的區塊（六角底圖＋左圖右文卡片），一張卡片撐滿寬度。照片是示意圖，依產業別挑 */
+  var PHOTO = [[/製造|工廠/, '12'], [/金融|銀行|保險/, '04'], [/科技|電信|軟體/, '08'], [/能源|石化|電力/, '09']];
+  var HEX = '<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sc-pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DB4889"/><stop offset="100%" stop-color="#3C49BA"/></linearGradient></defs>' +
+    [['a', '150,-120 359,32 279,278 21,278 -59,32', '0.09'], ['c', '950,40 1055,116 1015,239 885,239 845,116', '0.06'], ['d', '600,281 781,412 712,625 488,625 419,412', '0.08']].map(function (h) {
+      return '<g class="pc-float pc-float--' + h[0] + '"><polygon points="' + h[1] + '" fill="url(#sc-pg)" opacity="' + h[2] + '"/></g>';
+    }).join('') + '</svg>';
+  function resultCard(s, wrap, add, text) {
+    s.classList.add('prod-scenario');
+    if (!$('.prod-scenario__deco', s)) {
+      var deco = document.createElement('div'); deco.className = 'prod-scenario__deco'; deco.setAttribute('aria-hidden', 'true'); deco.innerHTML = HEX;
+      s.insertBefore(deco, s.firstChild);
+    }
+    var m = /^某(.{2,12}?)(?:在)?導入[^，]{0,10}?後，(.+)$/.exec(text), who = m ? m[1] : '';
+    var pic = PHOTO.filter(function (x) { return x[0].test(who || text); })[0];
+    var card = add(add(wrap, 'div', 'prod-scenario__grid prod-scenario__grid--one'), 'div', 'prod-scenario__card reveal');
+    var img = add(add(card, 'div', 'prod-scenario__thumb'), 'img');
+    img.src = 'assets/placeholder/ph-' + (pic ? pic[1] : '13') + '.avif'; img.alt = ''; img.loading = 'lazy';
+    var body = add(card, 'div', 'prod-scenario__body');
+    if (who) add(body, 'span', 'prod-scenario__industry', who);
+    add(body, 'p', 'prod-scenario__desc', m ? '導入後，' + m[2] : text);
+  }
+
   function plainScenario(s, v) {
     var list = v.split('\n').map(function (l) { return noDot(strip(l.trim())); }).filter(Boolean);
     if (!s) {
@@ -364,12 +386,22 @@
       if (tab) {
         var a = document.createElement('a'); a.className = 'page-tab'; a.href = '#scenario'; a.textContent = list.length > 1 ? '應用情境' : '導入成效';
         tab.parentNode.insertBefore(a, tab.nextSibling);
+        /* 頁面內建的頁籤反白只認得原本的頁籤，後加的這顆自己處理 */
+        var on = function () { $$('.page-tab').forEach(function (t) { t.classList.toggle('is-active', t === a); }); };
+        a.addEventListener('click', on);
+        $$('.page-tab').forEach(function (t) { if (t !== a) t.addEventListener('click', function () { a.classList.remove('is-active'); }); });
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) on();
+            else if (a.classList.contains('is-active') && e.boundingClientRect.top > 0) { a.classList.remove('is-active'); tab.classList.add('is-active'); }
+          });
+        }, { rootMargin: '-140px 0px -50% 0px' }).observe(s);
       }
     }
     var wrap = $('.wrap', s); wrap.textContent = '';
     function add(p, tag, cls, t) { var e = document.createElement(tag); if (cls) e.className = cls; if (t) e.textContent = t; p.appendChild(e); return e; }
     add(wrap, 'h2', 'prod-h2', list.length > 1 ? '應用情境' : '導入成效');
-    if (list.length === 1) { add(wrap, 'p', 'pg-quote', list[0]); return; }
+    if (list.length === 1) { resultCard(s, wrap, add, list[0]); return; }
     var ul = add(wrap, 'ul', 'pg-when');
     list.forEach(function (l) {
       var m = /^(.{4,24}?時)，(.+)$/.exec(l), li = add(ul, 'li', 'reveal');
