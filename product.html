@@ -168,10 +168,11 @@ function bootProduct(draft) {
         '<h3 class="sc-card__name">' + esc(s.name) + '</h3><p class="sc-card__pain">' + esc(s.pain) + '</p>' +
         '<div class="sc-card__steps">在這個方案負責：<b>' + esc(st.title) + '</b></div></a>';
     }).join('') + '</div>');
-  /* 相關資訊先放，看完這個品牌再看同領域的其他產品 */
-  if (info.length) sections.push('<div class="prod-related__head"><h2 class="cat-sec__title" style="margin:0">相關資訊</h2></div><div class="prod-related__grid" id="relatedGrid">' +
-    info.map(UXRelated.card).join('') + '</div>' +
-    (info.length > 4 ? '<div class="prod-related__foot"><button class="btn btn--ghost prod-related__more" type="button" id="relatedMore">查看更多 <i class="fa-solid fa-chevron-down"></i></button></div>' : ''));
+  /* 相關資訊跟自有產品頁用同一個版型，先放，看完這個品牌再看同領域的其他產品 */
+  var infoHtml = info.length ? '<section class="page-section page-section--tint prod-related" id="related" style="position:relative;overflow:clip"><div class="prod-related__dots" aria-hidden="true"></div>' +
+    '<div class="wrap" style="position:relative;z-index:1"><div class="prod-related__head"><h2 class="prod-h2">相關資訊</h2></div><div class="prod-related__grid" id="relatedGrid">' + info.map(UXRelated.card).join('') + '</div>' +
+    (info.length > 4 ? '<div class="prod-related__foot"><button class="btn btn--ghost prod-related__more" type="button" id="relatedMore">查看更多 <i class="fa-solid fa-chevron-down"></i></button></div>' : '') +
+    '</div></section>' : '';
   if (related.length) sections.push('<h2 class="cat-sec__title" id="relatedTitle">同領域的其他產品</h2><div class="b-grid">' + related.map(UXC.tile).join('') + '</div>');
 
   page.innerHTML =
@@ -192,17 +193,14 @@ function bootProduct(draft) {
       (p.shot && !(items.length === 1 && (window.UX_SHOTS || {})[items[0].id]) ? '<figure class="pd-shot"><img src="' + esc(p.shot) + '" alt="' + esc(p.name) + ' 產品畫面" /></figure>' : '') +
     '</div>' +
     (res ? '<aside><h3 class="pd-h3">相關資源</h3><div class="pd-res">' + res + '</div></aside>' : '') +
-    '</div></section>' + itemsBlock +
+    '</div></section>' + itemsBlock + infoHtml +
     sections.map(function (html, n) {
-      return '<section class="cat-sec' + ((n + (items.length ? 1 : 0)) % 2 ? ' cat-sec--wash' : '') + '"><div class="wrap">' + html + '</div></section>';
+      return '<section class="cat-sec' + ((n + (items.length && !infoHtml ? 1 : 0)) % 2 ? ' cat-sec--wash' : '') + '"><div class="wrap">' + html + '</div></section>';
     }).join('');
 
   function syncRelated(it) {
     var t = document.getElementById('relatedTitle');
     if (t) t.closest('section').hidden = !!(it && it.detail && it.detail.match);
-    /* 相關資訊是整個品牌的，旗下產品各自的頁籤不重複放 */
-    var g = document.getElementById('relatedGrid');
-    if (g && items.length > 1) g.closest('section').hidden = !!it;
   }
   syncRelated(items.length === 1 && items[0]);
 
