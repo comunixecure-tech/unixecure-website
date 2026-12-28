@@ -63,26 +63,13 @@ function bootProduct(draft) {
   document.title = p.name + '｜' + p.sub + ' · uniXecure 智慧資安科技';
   document.querySelector('meta[name="description"]').setAttribute('content', p.desc);
 
-  var GROUPS = [['video', '影片', 'fa-play'], ['pdf', '型錄下載', 'fa-file-arrow-down'], ['site', '官網與文件', 'fa-globe'], ['media', '媒體報導', 'fa-newspaper']];
-  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
-  var res = GROUPS.map(function (g) {
-    return p.links.filter(function (l) { return l.type === g[0]; }).map(function (l) {
-      if (l.soon) return '<div class="pd-link pd-link--soon"><span class="pd-link__ic"><i class="fa-solid ' + g[2] + '"></i></span>' +
-        '<span class="pd-link__text">' + esc(l.label) + '<span class="pd-link__host">影片即將上架</span></span></div>';
-      return '<a class="pd-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
-        '<span class="pd-link__ic pd-link__ic--' + g[0] + '"><i class="fa-solid ' + g[2] + '"></i></span>' +
-        '<span class="pd-link__text">' + esc(l.label) + '<span class="pd-link__host">' + esc(host(l.url)) + '</span></span>' +
-        '<i class="fa-solid fa-arrow-up-right-from-square"></i></a>';
-    }).join('');
-  }).join('');
-
   var scen = UXC.scenariosOf(p.id);
   var items = p.items || [];
   var related = UXC.data.products.filter(function (x) {
     return x.id !== p.id && x.dom.some(function (k) { return p.dom.indexOf(k) > -1; });
   }).slice(0, 6);
 
-  var info = UXRelated.items(p.id);
+  var info = UXRelated.items(p.id, p.links);
 
   function itemUrl(it) { return 'product.html?id=' + encodeURIComponent(p.id) + (it ? '&item=' + encodeURIComponent(it.id) : ''); }
   /* 頁籤與小卡用短名稱：品牌名稱已經在上面，拿掉開頭重複的品牌名 */
@@ -173,10 +160,9 @@ function bootProduct(draft) {
         '<h3 class="sc-card__name">' + esc(s.name) + '</h3><p class="sc-card__pain">' + esc(s.pain) + '</p>' +
         '<div class="sc-card__steps">在這個方案負責：<b>' + esc(st.title) + '</b></div></a>';
     }).join('') + '</div>');
-  /* 相關資訊跟自有產品頁用同一個版型：原廠的影片、型錄、官網連結（試算表「相關資源」）在上，標到這個品牌的新聞影音在下。先放，看完這個品牌再看同領域的其他產品 */
-  var infoHtml = info.length || res ? '<section class="page-section page-section--tint prod-related" id="related" style="position:relative;overflow:clip">' +
-    '<div class="wrap" style="position:relative;z-index:1"><div class="prod-related__head"><h2 class="prod-h2">相關資訊</h2></div>' + (res ? '<div class="pd-res">' + res + '</div>' : '') +
-    (info.length ? '<div class="prod-related__grid" id="relatedGrid">' + info.map(UXRelated.card).join('') + '</div>' : '') +
+  /* 相關資訊跟自有產品頁用同一個版型：原廠的影片、型錄、官網連結（試算表「相關資源」）在前，標到這個品牌的新聞影音在後。先放，看完這個品牌再看同領域的其他產品 */
+  var infoHtml = info.length ? '<section class="page-section page-section--tint prod-related" id="related" style="position:relative;overflow:clip">' +
+    '<div class="wrap" style="position:relative;z-index:1"><div class="prod-related__head"><h2 class="prod-h2">相關資訊</h2></div><div class="prod-related__grid" id="relatedGrid">' + info.map(UXRelated.card).join('') + '</div>' +
     (info.length > 4 ? '<div class="prod-related__foot"><button class="btn btn--ghost prod-related__more" type="button" id="relatedMore">查看更多 <i class="fa-solid fa-chevron-down"></i></button></div>' : '') +
     '</div></section>' : '';
   if (related.length) sections.push('<h2 class="prod-h2" id="relatedTitle">同領域的其他產品</h2><div class="b-grid">' + related.map(UXC.tile).join('') + '</div>');

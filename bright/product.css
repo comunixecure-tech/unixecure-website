@@ -248,7 +248,7 @@ section:has(> .wrap .prod-related__foot.is-open){overflow:clip !important}
 .prod-related__tag{align-self:flex-start;font-family:var(--font-family);font-size:12px;font-weight:600;letter-spacing:0;padding:4px 12px;border-radius:4px}
 .prod-related__tag--news{color:var(--text-link);background:var(--bg-actived)}
 .prod-related__tag--event{color:var(--secondary-600);background:color-mix(in oklch,var(--secondary-400) 18%,transparent)}
-.prod-related__tag--video{color:var(--site-text-muted);background:var(--site-bg-alt)}
+.prod-related__tag--pdf,.prod-related__tag--site,.prod-related__tag--media,.prod-related__tag--video{color:var(--site-text-muted);background:var(--site-bg-alt)}
 .prod-related__tag--link{color:var(--site-text-muted);background:var(--site-bg-alt)}
 .prod-related__tag--case{color:var(--text-color);background:var(--secondary-100)}
 [data-theme="dark"] .prod-related__tag--case{color:#fff;background:color-mix(in srgb, #ffcd4a 22%, transparent)}
