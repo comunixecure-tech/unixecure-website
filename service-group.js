@@ -93,7 +93,10 @@
   function heroOf(s) {
     var m = /^(.+?)(服務)$/.exec(svcName), flow = parts((s && s['服務流程']) || (data.home || {})['服務流程']);
     $('.heis-hero__title').innerHTML = s ? t(s['子服務名稱']) : m ? t(m[1]) + '<em>' + m[2] + '</em>' : t(svcName);
-    $('.heis-hero__tag').textContent = s ? s['分類'] || '' : copy['產品英文全名'] || '';
+    /* 子服務不放「分類」：單獨一句看不出是什麼，分類只用在總覽的卡片 */
+    var tag = $('.heis-hero__tag');
+    tag.textContent = s ? '' : copy['產品英文全名'] || '';
+    tag.hidden = !tag.textContent;
     $('.heis-hero__lede').innerHTML = t(s ? s['一句話說明'] : lines(copy['Hero 一句話價值主張']).join(''));
     if (flow.length > 2) UXBlocks.loop($('#sgLoop'), flow.map(function (p) { return [p[0], (p[1] || '').replace(/。$/, '')]; }));
     else $('#sgLoop').innerHTML = '';
