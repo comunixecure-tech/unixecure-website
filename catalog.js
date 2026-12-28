@@ -224,7 +224,7 @@
     meta: function (p) { return CAT[p.cat].name; },
     domPills: function (p, linked) {
       return p.dom.map(function (k) {
-        var d = DOM[k], inner = '<i class="fa-solid ' + d.icon + '"></i>' + esc(d.name);
+        var inner = esc(DOM[k].name);
         return linked ? '<a class="dom-pill" href="products.html?dom=' + k + '">' + inner + '</a>' : '<span class="dom-pill">' + inner + '</span>';
       }).join('');
     },

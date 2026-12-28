@@ -95,10 +95,10 @@ a.bp-card:hover{transform:translateY(-4px);box-shadow:var(--site-shadow-hover)}
 .bp-card__arrow{color:var(--text-link);font-size:12px;opacity:0;transition:opacity var(--site-dur)}
 a.bp-card:hover .bp-card__arrow{opacity:1}
 
-/* 防護領域：接在品牌名稱右邊，只有圖示和文字，不加底色 */
+/* 防護領域：接在品牌名稱右邊，只有灰色文字，不加圖示和底色 */
 .pd-head__top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
 .pd-doms{display:flex;flex-wrap:wrap;gap:4px 16px}
-.dom-pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1.5;color:var(--site-text-muted);text-decoration:none;transition:color var(--site-dur-fast)}
+.dom-pill{font-size:14px;line-height:1.5;color:var(--site-text-muted);text-decoration:none;transition:color var(--site-dur-fast)}
 a.dom-pill:hover{color:var(--text-color);text-decoration:underline;text-underline-offset:4px}
 .cat-empty{grid-column:1/-1;padding:64px 24px;text-align:center;color:var(--site-text-muted);font-size:14px}
 .cat-empty button{margin-left:8px}
