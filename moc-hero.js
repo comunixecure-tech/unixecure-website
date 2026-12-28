@@ -63,13 +63,9 @@
       return '<li>' + ic(IC[i % 4]) + '<div><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></div></li>';
     }).join('') + '</ul></div>');
   }
-  function gains(v, nums) { /* 大數字＋一排短句 */
-    var o = read(v), n = parts(nums).slice(0, 3);
-    return !o.items.length ? '' : UXBlocks.section('amber', h2(o) + (n.length ? '<dl class="moc-nums">' + n.map(function (x) {
-      return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>';
-    }).join('') + '</dl>' : '') + '<ul class="moc-gains">' + o.items.map(function (x) {
-      return '<li><h3>' + ic('fa-circle-check') + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></li>';
-    }).join('') + '</ul>');
+  function gains(v, nums) { /* 藍色漸層橫幅放大數字，下面一排短句 */
+    var o = read(v), n = parts(nums).slice(0, 3), t = function (x) { return [esc(x[0]), esc(x[1])]; };
+    return !o.items.length ? '' : UXBlocks.section('white', '<div class="moc-band">' + h2(o) + UXBlocks.gains(n.map(t), o.items.map(t)) + '</div>');
   }
   function certs(v) { /* 左說明、右圓形徽章 */
     var o = read(v);

@@ -875,9 +875,8 @@ section[id] { scroll-margin-top: 128px; }
 .moc-pains__list li:first-child{padding-top:0;border-top:0}
 .moc-pains__list li>:is(i,svg){width:48px;height:36px;font-size:36px;text-align:center;color:var(--text-link)}
 .moc-nums{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:32px;margin:0 0 48px;text-align:center}
-.moc-nums dt{font-size:50px;font-weight:600;line-height:1.3;color:var(--text-color)}
+.moc-nums dt{font-size:50px;font-weight:600;line-height:1.3;color:var(--text-link)}
 .moc-nums dd{margin:8px 0 0;font-size:16px;line-height:1.5;color:var(--site-text-muted);text-wrap:balance}
-[data-theme="dark"] .moc-nums dt{color:#ffcd4a}
 .moc-gains{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:32px;margin:0;padding:32px 0 0;list-style:none;border-top:1px solid color-mix(in srgb,#5a75d7 24%,transparent)}
 .moc-gains h3{font-size:16px}
 .moc-gains h3 :is(i,svg){margin-right:8px;color:#41a320}
@@ -886,8 +885,14 @@ section[id] { scroll-margin-top: 128px; }
 :is(.moc-pains__list,.moc-gains) p{margin:0;font-size:16px;line-height:1.75;color:var(--site-text-muted);text-wrap:pretty}
 .moc-gains.moc-gains h3{font-size:16px}
 .moc-gains.moc-gains p{font-size:14px}
-/* 琥珀底上的大數字用深色字，淺藍底才用藍字 */
-.sg-dots .moc-nums dt{color:var(--text-link)}
+/* MOC 頁：大數字收進藍色漸層橫幅，底紋與漸層跟主視覺的 MOC 核心同一組 */
+.moc-band{margin-bottom:-32px}
+.moc-band .moc-nums{gap:0;padding:48px 0;border-radius:8px;background:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(120deg,#5a75d7,#3c49ba 48%,#602c82);box-shadow:var(--site-shadow-hover)}
+.moc-band .moc-nums div{padding:0 32px}
+.moc-band .moc-nums div + div{border-left:1px solid rgba(255,255,255,.24)}
+.moc-band .moc-nums dt{color:#fff}
+.moc-band .moc-nums dd{color:rgba(255,255,255,.86)}
+.moc-band .moc-gains{padding-top:0;border-top:0}
 .moc-gains:first-child{border-top:0;padding-top:0}
 @media (max-width:860px){
   .moc-pains{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -896,5 +901,10 @@ section[id] { scroll-margin-top: 128px; }
   .moc-nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;margin-bottom:32px}
   .moc-nums dt{font-size:36px}
   .moc-gains{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+}
+@media (max-width:640px){
+  .moc-band .moc-nums{grid-template-columns:minmax(0,1fr);padding:8px 0}
+  .moc-band .moc-nums div{padding:24px}
+  .moc-band .moc-nums div + div{border-left:0;border-top:1px solid rgba(255,255,255,.24)}
 }
 @media (max-width:480px){.moc-gains{grid-template-columns:minmax(0,1fr)}}
