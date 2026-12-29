@@ -74,7 +74,6 @@
 .c-form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 16px; }
 .c-form__field { display: flex; flex-direction: column; gap: 8px; }
 .c-form__field--full { grid-column: 1 / -1; }
-.c-form__field[hidden] { display: none; }
 #contactForm { scroll-margin-top: 96px; }
 .c-form__field label { font-size: 14px; font-weight: 600; color: var(--text-color); }
 .c-form__field label .req { color: var(--secondary-600); margin-left: 2px; }
@@ -209,11 +208,6 @@
             <label for="cf-email">電子信箱 Email<span class="req">*</span></label>
             <input id="cf-email" type="email" name="email" placeholder="請輸入電子信箱 Email" required />
           </div>
-          <!-- 從產品頁過來（?product=代號）才顯示，自動帶入產品名稱，客戶可以改 -->
-          <div class="c-form__field c-form__field--full" id="cf-product-field" hidden>
-            <label for="cf-product">諮詢產品</label>
-            <input id="cf-product" type="text" name="product" />
-          </div>
           <div class="c-form__field c-form__field--full">
             <label>諮詢項目</label>
             <div class="c-form__checks">
@@ -237,13 +231,14 @@
         </div>
       </form>
 <script>
-/* 產品頁按鈕帶過來的產品代號，新增自有產品或服務頁時要一起加 */
+/* 產品頁按鈕帶過來的產品代號，直接寫進「其他諮詢項目」輸入框，不另開欄位；新增自有產品或服務頁時要一起加 */
 (function () {
   var NAMES = {"raven": "RAVEN", "heis": "HEIS", "srmas": "SRMAS", "lucas": "LUCAS", "q-atlas": "Q-Atlas", "soc-mssp": "SOC／MSSP", "xdr-mdr": "XDR + MDR", "security-assessment": "資安檢測服務"};
   var name = NAMES[new URLSearchParams(location.search).get('product')];
   if (!name) return;
-  document.getElementById('cf-product').value = name;
-  document.getElementById('cf-product-field').hidden = false;
+  var lang = window.UXLang ? UXLang.current : 'zh';
+  if (lang !== 'zh' && name === '資安檢測服務') name = lang === 'en' ? 'Security Testing Services' : 'セキュリティ検査サービス';
+  document.getElementById('cf-message').value = lang === 'en' ? 'Inquiry about ' + name + '\n' : lang === 'ja' ? name + 'について相談\n' : '諮詢' + (/^[A-Z]/.test(name) ? ' ' : '') + name + '\n';
 })();
 </script>
     </div>
