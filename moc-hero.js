@@ -29,7 +29,7 @@
     return '<a class="moc__chip" href="' + UXC.href(p) + '">' + (own ? '<img src="' + esc(p.logoDark) + '" alt="' + esc(p.name) + '" />' : esc(p.name)) + '</a>';
   }
   /* 主視覺圖：前三層在上、其餘在下，流動虛線往中間的 MOC 核心匯聚（畫法同首頁三層架構圖） */
-  var COLOR = ['#a4bbec', '#bd95e3', '#ffcd4a', '#a0e375'], LAYER_IC = ['fa-users', 'fa-tower-broadcast', 'fa-desktop', 'fa-user-tie'], STAGE_IC = ['fa-shield-halved', 'fa-eye', 'fa-bolt'];
+  var COLOR = ['#a4bbec', '#bd95e3', '#ffcd4a', '#a0e375'], LAYER_IC = ['fa-users', 'fa-tower-broadcast', 'fa-desktop', 'fa-user-tie', 'fa-cube'], STAGE_IC = ['fa-shield-halved', 'fa-eye', 'fa-bolt'];
   function row(list, from) {
     return '<div class="moc__row" style="--n:' + list.length + '">' + list.map(function (p, i) {
       var k = (from + i) % 4;
@@ -73,7 +73,7 @@
     }).join('') + '</ul></div>');
   }
   function gains(v, nums) { /* 藍色漸層橫幅放大數字，下面一排短句 */
-    var o = read(v), n = parts(nums).slice(0, 3), t = function (x) { return [esc(x[0]), lines(x[1])]; };
+    var o = read(v), n = parts(nums), t = function (x) { return [esc(x[0]), lines(x[1])]; };
     return !o.items.length && !n.length ? '' : UXBlocks.section('dots', '<div class="moc-band">' + h2(o) + UXBlocks.gains(n.map(t), o.items.map(t)) + '</div>');
   }
   function certs(v) { /* 左說明、右圓形徽章 */
@@ -123,34 +123,29 @@
   }
   /* 服務項目：依分層分組，每項「產品代號｜名稱｜說明｜重點」，文字全部照試算表 */
   function services(v, layers) {
-    var o = read(v), seen = {}, B = !!window.__mocB;
+    var o = read(v), seen = {};
     if (!o.items.length) return '';
     o.items.forEach(function (x) { seen[(x[0] || '').toUpperCase()] = x; });
     function item(code, c) {
       var x = seen[code.trim().toUpperCase()], p = UXC.byCode(code);
-      if (!x) return '';
+      if (!x && !p) return '';
+      if (!x) x = ['', p.name + (p.sub ? ' ' + p.sub : ''), p.desc || '', '']; /* 「服務項目」沒寫到的產品，名稱和說明讀「產品文案」 */
       var logo = p && p.cat === 'own' && p.logo, tag = p ? 'a' : 'div';
       return '<' + tag + (p ? ' href="' + UXC.href(p) + '"' : '') + ' class="moc-svc__item" style="--lc:' + c + '">' +
         '<div class="moc-svc__id">' + (logo ? '<img class="moc-svc__logo" src="' + esc(p.logo) + '" alt="" /><img class="moc-svc__logo moc-svc__logo--dark" src="' + esc(p.logoDark || p.logo) + '" alt="" />' : '') + '<h4>' + esc(x[1]) + '</h4></div>' +
         '<div class="moc-svc__txt"><p>' + esc(x[2]) + '</p>' + (x[3] ? '<p class="moc-svc__point">' + ic('fa-circle-check') + esc(x[3]) + '</p>' : '') + '</div>' + (p ? '<span class="moc-svc__go">' + ic('fa-arrow-right') + '</span>' : '') + '</' + tag + '>';
     }
     var groups = layers.map(function (l, i) { return { name: l[0], desc: l[1], i: i, html: (l[2] || '').split(/[、,，]+/).map(function (c) { return item(c, COLOR[i % 4]); }).join('') }; }).filter(function (g) { return g.html; });
-    /* 試算表沒列到的自有產品自動接在最後，名稱和說明讀「產品文案」，新產品才不會從這頁消失 */
+    /* 試算表沒列到的自有產品自動接在最後，新產品才不會從這頁消失 */
     var used = {};
     layers.forEach(function (l) { (l[2] || '').split(/[、,，]+/).forEach(function (c) { var p = UXC.byCode(c); if (p) used[p.id] = 1; }); });
     var rest = Object.keys(UXC.PROD).map(function (k) { return UXC.PROD[k]; }).filter(function (p) { return p.cat === 'own' && !p.hidden && !used[p.id]; });
-    if (rest.length) groups.push({ name: '其他自有產品', desc: '', i: 3, html: rest.map(function (p) { seen[p.id.toUpperCase()] = ['', p.name + (p.sub ? ' ' + p.sub : ''), p.desc || '', '']; return item(p.id, COLOR[3]); }).join('') });
-    var head = function (g) { return '<span class="moc-svc__ic">' + ic(LAYER_IC[g.i % 4]) + '</span><span><b>' + esc(g.name) + '</b><small>' + seg(g.desc) + '</small></span>'; };
-    return UXBlocks.section('white', h2(o) + lead(o) + (B
-      ? '<div class="moc-svc moc-svc--tabs"><div class="moc-svc__nav">' + groups.map(function (g, i) { return '<button type="button" class="moc-svc__head' + (i ? '' : ' is-on') + '" aria-expanded="' + !i + '">' + head(g) + '</button>'; }).join('') + '</div><div class="moc-svc__panels">' + groups.map(function (g, i) { return '<div class="moc-svc__list"' + (i ? ' hidden' : '') + '>' + g.html + '</div>'; }).join('') + '</div></div>'
-      : '<div class="moc-svc">' + groups.map(function (g) { return '<section class="moc-svc__group"><h3 class="moc-svc__head">' + head(g) + '</h3><div class="moc-svc__list">' + g.html + '</div></section>'; }).join('') + '</div>') +
+    if (rest.length) groups.push({ name: '其他自有產品', desc: '', i: 4, html: rest.map(function (p) { return item(p.id, COLOR[3]); }).join('') });
+    var head = function (g) { return '<span class="moc-svc__ic">' + ic(LAYER_IC[g.i % 5]) + '</span><span><b>' + esc(g.name) + '</b><small>' + seg(g.desc) + '</small></span>'; };
+    return UXBlocks.section('white', h2(o) + lead(o) + '<div class="moc-svc">' + groups.map(function (g) { return '<section class="moc-svc__group"><h3 class="moc-svc__head">' + head(g) + '</h3><div class="moc-svc__list">' + g.html + '</div></section>'; }).join('') + '</div>' +
       '<p class="moc-all"><a href="products.html">看所有產品組合 →</a></p>');
   }
-  before.addEventListener('click', function (e) {
-    var b = e.target.closest('.moc-svc__nav .moc-svc__head'); if (!b) return;
-    var all = [].slice.call(b.parentNode.children), panels = b.closest('.moc-svc').querySelectorAll('.moc-svc__list');
-    all.forEach(function (x, i) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-expanded', x === b); panels[i].hidden = x !== b; });
-  });
+
   function pick(e) {
     var b = e.target.closest && e.target.closest('.moc-trade');
     if (!b || b.classList.contains('is-on')) return;
