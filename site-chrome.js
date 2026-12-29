@@ -336,7 +336,7 @@
       <button class="nav__theme" id="themeToggle" type="button" aria-label="切換亮 / 暗色模式">
         <i class="fa-solid fa-moon"></i>
       </button>
-      <a class="nav__cta" href="contact.html"${active === 'contact' ? ' aria-current="page"' : ''}>聯絡我們 <i class="fa-solid fa-arrow-right"></i></a>
+      <a class="nav__cta${OWN_PAGES.test(pageName()) ? ' nav__cta--line' : ''}" href="contact.html"${active === 'contact' ? ' aria-current="page"' : ''}>聯絡我們 <i class="fa-solid fa-arrow-right"></i></a>
     </div>
     <button class="nav__hamburger" id="navHamburger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="navMobile">
       <span></span><span></span><span></span>

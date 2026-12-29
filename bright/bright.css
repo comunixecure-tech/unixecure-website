@@ -290,6 +290,9 @@ img, svg { display: block; max-width: 100%; }
 .nav__cta i { font-size: 12px; transition: transform var(--site-dur) var(--site-ease); }
 .nav__cta:hover { background: var(--btn-hover); transform: translateY(-2px); box-shadow: var(--site-shadow-hover); }
 .nav__cta:hover i { transform: translateX(4px); }
+/* 自有產品頁：第一屏的主要按鈕是主視覺的「諮詢 ○○」，這顆改外框 */
+.nav__cta--line { background: transparent; color: var(--text-link); border: 1px solid currentColor; box-shadow: none; }
+.nav__cta--line:hover { background: var(--bg-actived); box-shadow: none; }
 @media (max-width: 940px) { .nav__links, .nav__right { display: none; } }
 
 /* ── NAV RWD: 中間段壓縮 ──────────────────────────── */
