@@ -478,13 +478,12 @@ html[data-theme] .cat-hero--space::before{background-image:radial-gradient(rgba(
 @media(max-width:640px){.it-hero h2{font-size:24px}.it-hero__sub{font-size:16px}}
 
 /* 產品卡片（UXC.picks）：代理產品的「相關方案搭配」置中，成功案例的「導入方案」跟內文同寬 */
-.pick-grid{display:grid;grid-template-columns:repeat(auto-fit,264px);justify-content:center;gap:16px}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fit,240px);justify-content:center;gap:16px}
 .pt .pt__desc{font-size:14px;line-height:1.5;color:var(--site-text-muted);margin-top:4px}
 .case-product{margin:0 0 48px}
 .case-product__title{font-size:20px;font-weight:600;color:var(--text-color);margin:48px 0 16px}
 .case-product__text{font-size:16px;line-height:1.75;color:var(--text-color);margin:0 0 16px}
-.case-product .pick-grid{grid-template-columns:repeat(3,1fr)}
+.case-product .pick-grid{justify-content:start}
 .case-product .b-tile.pt{background:var(--site-card);box-shadow:var(--shadow-normal)}
 .case-product .b-tile.pt:hover{box-shadow:var(--site-shadow-hover)}
-@media(max-width:760px){.case-product .pick-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.pick-grid,.case-product .pick-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.pick-grid{grid-template-columns:1fr}}
