@@ -89,7 +89,7 @@
 .prod-acc--many .is-active .prod-acc__title{font-size:20px}
 .prod-acc__panel{max-height:0;overflow:hidden;transition:max-height var(--site-dur) ease}
 .prod-acc__item.is-active .prod-acc__panel{max-height:var(--acc-open,400px)}
-.prod-acc__desc,.prod-feat__desc{white-space:pre-line}
+.prod-acc__desc,.prod-feat__desc,.prod-diff__desc,.raven-hero__lede,.heis-hero__lede{white-space:pre-line}
 .prod-acc__desc{font-size:16px;line-height:1.75;color:var(--site-text-muted);margin:0;padding:0 0 16px 48px;text-wrap:pretty}
 .prod-features__shotcol .prod-feat-shot{margin:0;border-radius:8px 0 0 8px;overflow:hidden;box-shadow:var(--site-shadow-hover);background:#21234a;aspect-ratio:16/10}
 .prod-features__shotcol .prod-feat-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}

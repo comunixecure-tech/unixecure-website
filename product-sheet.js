@@ -54,8 +54,15 @@
   function strip(s) { return s.replace(MARK, '').trim(); }
   function noDot(s) { return s.replace(/。$/, ''); }
 
-  /* 中文換行接起來不加空格，英數之間才加 */
-  function join(l) { return l.reduce(function (a, b) { return a + (/[\w,.]$/.test(a) && /^\w/.test(b) ? ' ' : '') + b; }, ''); }
+  /* 中文換行接起來不加空格，英數之間才加；「- 」開頭的列點自成一行 */
+  function join(l) {
+    var bul = false;
+    return l.reduce(function (a, b) {
+      var was = bul; bul = /^[-•・]\s*/.test(b);
+      if (bul) return a + '\n・' + b.replace(/^[-•・]\s*/, '');
+      return a + (was ? '\n' : /[\w,.]$/.test(a) && /^\w/.test(b) ? ' ' : '') + b;
+    }, '');
+  }
 
   /* 一項只有一行時：「標題｜說明」拆成標題和說明；16 個字內、中間沒有標點的短句當標題；其他當說明 */
   var SHORT = 16;
@@ -75,9 +82,11 @@
   function parseNumbered(v) {
     var b = blocks(v);
     var anyMark = b.some(function (x) { return MARK.test(x[0]); });
+    /* 有數字編號時，「- 」開頭的列點屬於上一項，不另外算一項 */
+    var num = /^\d+[.、．)](?!\d)/, anyNum = b.some(function (x) { return num.test(x[0]); });
     var lead = [], items = [];
     b.forEach(function (x) {
-      if (MARK.test(x[0]) || !anyMark) items.push(x);
+      if ((anyNum ? num : MARK).test(x[0]) || !anyMark) items.push(x);
       else if (!items.length) lead.push(x.join(' '));
       else items[items.length - 1] = items[items.length - 1].concat(x);
     });
@@ -285,7 +294,7 @@
       /* 第一項漏打｜，寫成「標題：副標」換行接說明，還是當功能，不當區塊標題 */
       if (line.indexOf('｜') < 0 && x.length > 1 && x[0].indexOf('：') > 0) { items.push(parseFeature(strip(x[0]) + '｜' + join(x.slice(1)))); return; }
       if (line.indexOf('｜') < 0) { if (i === 0) { heading = x[0]; lead = x.slice(1).join(' '); } return; }
-      items.push(parseFeature(strip(line)));
+      items.push(parseFeature(strip(x.join('\n')))); /* 說明分好幾行就照樣分行 */
     });
     if (!items.length) return plain(s, v);
     if (heading) setText($('.prod-h2', s), heading);
