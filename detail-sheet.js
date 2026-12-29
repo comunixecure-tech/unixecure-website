@@ -23,13 +23,27 @@
       if (o.hide != null) el.style.display = o.hide ? 'none' : '';
     });
   }
+  /* 文末「更多新聞／更多案例」：同類型的其他三則，有共同相關產品的優先，其次照日期新到舊；卡片樣式跟最新消息「全部」頁籤相同 */
+  function more() {
+    if (it.type !== 'news' && it.type !== 'case') return '';
+    var hit = function (x) { return (x.prods || []).some(function (p) { return it.prods.indexOf(p) > -1; }) ? 1 : 0; };
+    var list = UX_NEWSROOM.items.filter(function (x) { return x._d && x.type === it.type && x.id !== it.id && x.title !== '（待補標題）'; })
+      .sort(function (a, b) { return hit(b) - hit(a) || (a.date < b.date ? 1 : -1); }).slice(0, 3);
+    if (!list.length) return '';
+    return '<div class="more-sec__title">' + (it.type === 'news' ? '更多新聞' : '更多案例') + '</div><div class="lc-grid lc-grid--3 nr-cols">' + list.map(function (x, i) {
+      var logos = window.UXC ? x.prods.map(function (id) { var p = UXC.PROD[id]; return p ? '<span class="nr-logo" title="' + esc(p.name) + '">' + UXC.logoImgs(p) + '</span>' : ''; }).join('') : '';
+      var meta = x.type === 'case' ? x.ind : (x.date === '2000-01-01' ? '' : x.date.replace(/-/g, ' / ')) + (x.event ? ' · 活動' : '');
+      return '<a class="lc-card lc-card--col" href="' + esc(x.link) + '"><div class="lc-thumb"><img src="' + esc(x.__cover || 'assets/placeholder/ph-0' + (i + 1) + '.avif') + '" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover" /></div>' +
+        '<div class="lc-body"><div class="lc-meta-line"><span>' + esc(meta) + '</span>' + (logos ? '<div class="nr-logos">' + logos + '</div>' : '') + '</div><h3 class="lc-title">' + esc(x.title) + '</h3></div></a>';
+    }).join('') + '</div>';
+  }
   var date = (it.date || '').replace(/-/g, ' / ');
   /* 標籤由相關產品自動帶入，連到該產品頁 */
   var tags = (it.prods || []).map(function (id) { var p = window.UXC && UXC.data.products.filter(function (x) { return x.id === id; })[0]; return p ? '<a class="tag tag--outline" href="' + esc(UXC.href(p)) + '">#' + esc(p.name) + '</a>' : ''; }).join('');
   var cta = d.ctaText && d.ctaUrl ? '<a class="nav__cta" href="' + esc(d.ctaUrl) + '">' + esc(d.ctaText) + ' <i class="fa-solid fa-arrow-right"></i></a>' : '';
   var banner = it.__cover ? '<img src="' + esc(it.__cover) + '" alt="" style="width:100%;height:100%;object-fit:cover" />' : '';
   document.title = it.title + ' | uniXecure';
-  var ops = [{ sel: '#articleTitle,.rep-hero__title', text: it.title }, { sel: '.article__promo', hide: true }, { sel: '.article__pagenav,.more-sec', hide: true }, { sel: '.read-subnav__title', text: it.title }];
+  var ops = [{ sel: '#articleTitle,.rep-hero__title', text: it.title }, { sel: '.article__promo', hide: true }, { sel: '.article__pagenav', hide: true }, { sel: '.more-sec', html: more(), hide: !more() }, { sel: '.read-subnav__title', text: it.title }];
   if (/news-detail/.test(location.pathname)) {
     ops.push({ sel: '.article-hero__date', html: '<i class="fa-regular fa-calendar"></i>' + date },
       /* 摘要常是內文第一段的開頭，內文已經有就不重複放 */
