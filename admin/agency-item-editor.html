@@ -46,7 +46,7 @@
             <label>產品簡介 <span class="req">*</span></label>
             <div class="ff-control">
               <textarea class="input" id="f_intro" rows="5"></textarea>
-              <p class="help" id="introHint">維持「完整介紹準備中」時，導言和核心功能會停用，官網顯示準備中</p>
+              <p class="help" id="introHint">維持「完整介紹準備中」時，導言、核心功能和相關方案搭配會停用，官網顯示準備中</p>
             </div>
           </div>
           <div class="ff">
@@ -60,6 +60,18 @@
               <p class="help">一行一項，格式是「標題｜說明」</p>
               <p class="help" id="storyNote" hidden>這個產品還有一段圖文內容，這版保留原樣，不在這裡編輯</p>
             </div>
+          </div>
+          <div class="ff">
+            <label>相關方案搭配</label>
+            <div class="ff-control">
+              <div id="pickField"></div>
+              <textarea id="f_picksDesc" hidden></textarea>
+              <p class="help">官網會做成產品卡片，沒選時改放同領域的其他產品</p>
+            </div>
+          </div>
+          <div class="ff">
+            <label>搭配文字</label>
+            <div class="ff-control"><textarea class="input" id="f_picksText" rows="2" placeholder="選填，放在產品卡片上方"></textarea></div>
           </div>
         </div>
         <div class="section">

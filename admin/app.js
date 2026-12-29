@@ -3,13 +3,7 @@ const STORAGE_KEY = 'ux_admin_news_v2';
 
 const PRODUCT_TAGS = ['RAVEN', 'HEIS', 'SRMAS', 'LUCAS', 'Q-Atlas', '資安檢測服務'];
 
-/* 自家產品全名/連結/logo/標籤/多語系名稱、代理品牌清單與 logo 路徑(對齊官網首頁產品卡與 partners.html),
-   給「導入方案」這類需要挑選方案/品牌的欄位共用,之後其他模組也能直接套用。
-   logo 對應官網共用的 SVG symbol(見本檔案下方 Logo Sprite);沒有 logo 的產品(資安檢測服務)
-   留 null,畫面上會改用 uniXecure 自己的 logo 代替。
-   tag 是選了這個方案時要自動帶入標籤欄位的值。
-   nameEn/nameJa:產品全名的翻譯,是「翻一次全站共用」的字典值,不是每篇文章各自翻譯
-   (標籤代碼如 RAVEN/HEIS 一律不翻,只有描述性的中文名稱才需要翻)。 */
+/* 舊資料相容用：以前「導入方案」存的是產品全名，靠這份對回產品（現在改存產品 id，見 createPickField） */
 const SOLUTION_PRESETS = [
   { name: 'RAVEN 資安監控維運中心', nameEn: 'RAVEN Managed Security Operations Center', nameJa: 'RAVEN セキュリティ運用監視センター', url: 'raven.html', logo: 'raven', tag: 'RAVEN' },
   { name: 'HEIS 資安意識人因分析系統', nameEn: 'HEIS Human Error Insight System', nameJa: 'HEIS セキュリティ意識ヒューマンエラー分析システム', url: 'heis.html', logo: 'heis', tag: 'HEIS' },
@@ -18,49 +12,6 @@ const SOLUTION_PRESETS = [
   { name: 'Q-Atlas 量子韌性密碼資產盤點治理平台', nameEn: 'Q-Atlas Quantum-Resilient Crypto Inventory & Governance', nameJa: 'Q-Atlas 量子耐性暗号資産棚卸・ガバナンスプラットフォーム', url: 'q-atlas.html', logo: null, tag: 'Q-Atlas' },
   { name: '資安檢測服務', nameEn: 'Security Assessment', nameJa: 'セキュリティ診断サービス', url: 'security-assessment.html', logo: null, tag: '資安檢測服務' },
 ];
-/* 代理品牌 logo(對齊 partners.html 的 logo 路徑,從 admin/ 底下引用要加 ../)
-   TODO:目前只到「品牌」這層,但導入方案實務上常常是某品牌底下的某個產品(不是品牌本身)。
-   代理產品的品牌→產品階層資料之後會在後台維護,屆時這裡要改成品牌+底下產品清單的巢狀結構,
-   「導入方案」的挑選清單也要跟著改成兩層(先選品牌,再選該品牌的產品)。 */
-const PARTNER_LOGOS = {
-  CHELPIS: 'assets/agents/chelpis.png',
-  Delinea: 'assets/agents/delinea.png',
-  illumio: 'assets/agents/illumio.svg',
-  Claroty: 'assets/agents/claroty.png',
-  Entrust: 'assets/agents/entrust.png',
-  TrendAI: 'assets/agents/trendai.png',
-  Rapid7: 'assets/agents/rapid7.png',
-  CelloPoint: 'assets/agents/cellopoint.png',
-  Invicti: 'assets/agents/invicti.png',
-  'Recorded Future': 'assets/agents/recordedfuture.svg',
-  Tufin: 'assets/agents/tufin.png',
-  OPSWAT: 'assets/agents/opswat.svg',
-  eLock: 'assets/agents/elock.png',
-};
-const PARTNER_BRANDS = Object.keys(PARTNER_LOGOS);
-const UX_LOGO_PATH = 'ds/unixecure-logo-black.png';
-
-/* 依名稱找出對應的 logo 顯示方式:自家有 SVG logo 的產品 → svg symbol;
-   自家沒 logo 的產品、代理品牌以外的自訂名稱 → uniXecure logo;代理品牌 → 品牌 logo 圖檔。
-   回傳 {type:'svg', logo} | {type:'img', src, alt},給不同大小的顯示情境各自組 HTML。 */
-function resolveSolutionLogo(name) {
-  const preset = SOLUTION_PRESETS.find(p => p.name === name);
-  if (preset) {
-    return preset.logo ? { type: 'svg', logo: preset.logo, alt: name } : { type: 'img', src: UX_LOGO_PATH, alt: 'uniXecure' };
-  }
-  const partnerLogo = PARTNER_LOGOS[name];
-  if (partnerLogo) return { type: 'img', src: partnerLogo, alt: name };
-  return { type: 'img', src: UX_LOGO_PATH, alt: 'uniXecure' };
-}
-
-/* 內頁預覽用的大版 logo(導入方案卡片) */
-function solutionLogoHtml(name, rootPrefix) {
-  const prefix = rootPrefix || '';
-  const r = resolveSolutionLogo(name);
-  return r.type === 'svg'
-    ? `<svg class="mock-case-product__logo-svg" viewBox="0 0 1770 500" role="img" aria-label="${escapeHtml(r.alt)}"><use href="#lg-${r.logo}"></use></svg>`
-    : `<img class="mock-case-product__logo-img" src="${prefix}${r.src}" alt="${escapeHtml(r.alt)}" />`;
-}
 
 const SEED_NEWS = [
   {
@@ -463,15 +414,6 @@ function getIndustryLabel(industry, lang) {
   return (CASE_INDUSTRIES_I18N[lang] && CASE_INDUSTRIES_I18N[lang][industry]) || industry;
 }
 
-/* 導入方案名稱的翻譯顯示值:對到自家產品字典就翻,代理品牌/自訂名稱維持原文
-   (品牌名字全球通用不翻譯;自訂名稱這版還沒有逐篇翻譯的欄位)。 */
-function getSolutionDisplayName(name, lang) {
-  if (!name || lang === 'zh') return name || '';
-  const preset = SOLUTION_PRESETS.find(p => p.name === name);
-  if (!preset) return name;
-  return (lang === 'en' ? preset.nameEn : lang === 'ja' ? preset.nameJa : null) || name;
-}
-
 /* ── 成功案例欄位完成度(只看必要欄位:標題／摘要／內文四段,選填欄位不算)────
    純顯示用,不擋存檔/發布;之後其他模組要套用同樣邏輯,換這份欄位清單就好。 */
 const CASE_REQUIRED_FIELDS = [
@@ -837,11 +779,148 @@ function createDomainPicker(root, initial, onChange) {
 }
 
 /* 「導入方案」列表欄用:純文字版(不帶 logo),最多顯示 max 個,其餘收成 +N */
-function solutionsChipsHtml(solutions, max, cls, emptyHtml = '') {
-  const list = solutions || [];
-  if (!list.length) return emptyHtml;
-  const shown = list.slice(0, max).map(s => `<span class="${cls}">${escapeHtml(s.name)}</span>`).join(' ');
-  return shown + (list.length > max ? ` <span class="${cls} tag-more">+${list.length - max}</span>` : '');
+/* ── 產品卡片欄位（成功案例「導入方案」、代理產品「相關方案搭配」共用）──────────
+   存成 picks: [{ product, item, name, desc }]，陣列順序＝前台卡片順序
+   product  產品或品牌的 id；item  旗下產品的 id，選到品牌這層就留空
+   name     選的當下的名稱（旗下產品改 id 時還認得）；desc  選填，寫了會取代卡片上原本的說明
+   連結、logo、防護領域都由產品資料帶入，不另外存
+   desc 要翻譯，所以各語系的說明另存在 picksDesc（{ 'rapid7/insightvm': '說明' } 的 JSON），交給 i18n.js 處理 */
+const pickKey = x => x.product + (x.item ? '/' + x.item : '');
+function agencyItemsOf(brandId) {
+  return typeof loadAgencyItems === 'function' ? loadAgencyItems().filter(x => x.brand === brandId && !x.trashed) : [];
+}
+function pickProductIds(picks) { return [...new Set((picks || []).map(x => x.product))]; }
+function picksDescJson(picks) {
+  const o = {};
+  (picks || []).forEach(x => { if (x.desc) o[pickKey(x)] = x.desc; });
+  return Object.keys(o).length ? JSON.stringify(o) : '';
+}
+/* 舊資料相容：以前「導入方案」是 [{ name, url }]、「相關產品」另外選，合併成同一份；對不到產品的名稱留在上方文字 */
+function withPicks(item) {
+  if (item.picks || !getCatalogProducts().length) return item;
+  const picks = [], left = [];
+  const add = id => { if (!picks.some(x => x.product === id)) picks.push({ product: id, item: '', name: productName(id), desc: '' }); };
+  (item.solutions || []).filter(s => s.name).forEach(s => {
+    const id = productIdOfSolution(s.name) || (getCatalogProducts().find(p => s.name.toLowerCase().startsWith(p.name.toLowerCase() + ' ')) || {}).id;
+    if (id) add(id); else left.push(s.name);
+  });
+  (item.productIds || []).forEach(add);
+  const out = { ...item, picks, picksText: item.picksText || left.join('\n'), productIds: pickProductIds(picks) };
+  delete out.solutions;
+  return out;
+}
+/* 送給前台預覽的格式（catalog.js 的 UXC.picks） */
+function picksForPreview(picks, text) {
+  return { text: text || '', items: (picks || []).map(x => ({ key: pickKey(x), name: x.name, desc: x.desc })) };
+}
+/* root 放選好的產品清單與加入欄位；descEl 是藏起來的 textarea（各語系說明的 JSON，列進 createI18n 的 fields） */
+function createPickField(root, descEl, initial, opts) {
+  opts = opts || {};
+  let picks = (initial || []).filter(x => productById(x.product)).map(x => ({ ...x }));
+  let locked = false, disabled = false, dragging = -1;
+  const readDesc = () => { try { return JSON.parse(descEl.value || '{}'); } catch (e) { return {}; } };
+  root.classList.add('pick-field');
+  root.innerHTML = `
+    <div class="pick-list"></div>
+    <div class="prod-picker">
+      <div class="input"><input type="text" placeholder="搜尋並加入產品" aria-label="搜尋並加入產品" /><i class="fa-solid fa-magnifying-glass"></i></div>
+      <div class="dropdown prod-picker__menu"></div>
+    </div>`;
+  const list = root.querySelector('.pick-list'), box = root.querySelector('.prod-picker');
+  const search = box.querySelector('input'), menu = box.querySelector('.prod-picker__menu');
+  const changed = () => { if (opts.onChange) opts.onChange(picks); };
+
+  function renderMenu() {
+    const kw = search.value.trim().toLowerCase(), self = opts.exclude ? opts.exclude() : '';
+    const hit = t => !kw || t.toLowerCase().includes(kw);
+    const option = (key, name, isItem) => `<label class="dropdown-option${isItem ? ' is-item' : ''}"><input type="checkbox" data-pick="${escapeHtml(key)}"${picks.some(x => pickKey(x) === key) ? ' checked' : ''} />${escapeHtml(name)}</label>`;
+    menu.innerHTML = getCatalogCats().map(c => {
+      const rows = getCatalogProducts().filter(p => p.cat === c.key).map(p => {
+        const byBrand = hit(p.name + ' ' + p.sub);
+        const items = agencyItemsOf(p.id).filter(it => p.id + '/' + it.id !== self && (byBrand || hit(it.name)));
+        if (!byBrand && !items.length) return '';
+        return (p.id === self.split('/')[0] ? (items.length ? `<div class="dropdown-hint">${escapeHtml(p.name)}</div>` : '') : option(p.id, p.name)) +
+          items.map(it => option(p.id + '/' + it.id, it.name, true)).join('');
+      }).join('');
+      return rows ? `<div class="dropdown-hint">${escapeHtml(c.name)}</div>${rows}` : '';
+    }).join('') || '<div class="dropdown-hint">找不到符合的產品</div>';
+  }
+  function render() {
+    const desc = readDesc(), off = locked || disabled;
+    list.hidden = !picks.length;
+    list.innerHTML = picks.map((x, i) => {
+      const brand = x.item ? productName(x.product) + ' ' : '';
+      return `<div class="pick-row" data-i="${i}">
+        <span class="pick-row__grip"${off ? '' : ' draggable="true" title="拖曳調整順序"'}><i class="fa-solid fa-grip-vertical"></i></span>
+        <div class="pick-row__main">
+          <div class="pick-row__name">${escapeHtml(x.name.startsWith(brand) ? x.name : brand + x.name)}</div>
+          <input class="input input-sm" type="text" data-desc="${i}" value="${escapeHtml(desc[pickKey(x)] || '')}" placeholder="${escapeHtml(locked && x.desc ? x.desc : '說明，選填，留空會用產品原本的說明')}" aria-label="${escapeHtml(x.name)}的說明"${disabled ? ' disabled' : ''} />
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary btn-icon" data-remove="${i}" title="移除" aria-label="移除${escapeHtml(x.name)}"${off ? ' disabled' : ''}><i class="fa-solid fa-xmark"></i></button>
+      </div>`;
+    }).join('');
+    search.disabled = off;
+    box.classList.toggle('i18n-locked', locked);
+    if (off) box.classList.remove('open');
+    renderMenu();
+  }
+  list.addEventListener('input', e => {
+    const i = e.target.dataset.desc;
+    if (i === undefined) return;
+    const o = readDesc(), key = pickKey(picks[i]), v = e.target.value.trim();
+    if (v) o[key] = v; else delete o[key];
+    if (!locked) picks[i].desc = v;
+    descEl.value = Object.keys(o).length ? JSON.stringify(o) : '';
+    descEl.dispatchEvent(new Event('input'));
+    changed();
+  });
+  list.addEventListener('click', e => {
+    const b = e.target.closest('[data-remove]');
+    if (b) { picks.splice(Number(b.dataset.remove), 1); render(); changed(); }
+  });
+  const clearMarks = () => list.querySelectorAll('.drop-before, .drop-after').forEach(r => r.classList.remove('drop-before', 'drop-after'));
+  list.addEventListener('dragstart', e => {
+    const r = e.target.closest('.pick-row'); if (!r) return;
+    dragging = Number(r.dataset.i); r.classList.add('is-dragging');
+    e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); e.dataTransfer.setDragImage(r, 12, 12);
+  });
+  list.addEventListener('dragover', e => {
+    const r = e.target.closest('.pick-row'); if (!r || dragging < 0) return;
+    e.preventDefault(); clearMarks();
+    const q = r.getBoundingClientRect();
+    if (Number(r.dataset.i) !== dragging) r.classList.add(e.clientY < q.top + q.height / 2 ? 'drop-before' : 'drop-after');
+  });
+  list.addEventListener('drop', e => {
+    const r = e.target.closest('.pick-row'); if (!r || dragging < 0) return;
+    e.preventDefault();
+    let to = Number(r.dataset.i) + (r.classList.contains('drop-after') ? 1 : 0);
+    const [x] = picks.splice(dragging, 1);
+    if (to > dragging) to -= 1;
+    picks.splice(to, 0, x); dragging = -1;
+    render(); changed();
+  });
+  list.addEventListener('dragend', () => { dragging = -1; clearMarks(); list.querySelectorAll('.is-dragging').forEach(r => r.classList.remove('is-dragging')); });
+  menu.addEventListener('change', e => {
+    const key = e.target.dataset.pick; if (!key) return;
+    if (e.target.checked) {
+      const [product, item] = key.split('/');
+      const it = item && agencyItemsOf(product).find(x => x.id === item);
+      picks.push({ product, item: item || '', name: it ? it.name : productName(product), desc: readDesc()[key] || '' });
+    } else picks = picks.filter(x => pickKey(x) !== key);
+    render(); changed();
+  });
+  search.addEventListener('focus', () => { renderMenu(); box.classList.add('open'); });
+  search.addEventListener('input', () => { box.classList.add('open'); renderMenu(); });
+  document.addEventListener('click', e => { if (!box.contains(e.target) && box.classList.contains('open')) { box.classList.remove('open'); search.value = ''; } });
+  render();
+  return {
+    get: () => picks.map(x => ({ ...x })),
+    /* 目前語系看到的內容：沒翻譯的說明先用中文 */
+    local() { const o = readDesc(); return picks.map(x => ({ ...x, desc: o[pickKey(x)] || x.desc })); },
+    /* 切到其他語系：只能改說明，產品與順序各語系共用 */
+    setLang(isBase) { locked = !isBase; render(); },
+    setDisabled(v) { if (v !== disabled) { disabled = v; render(); } },
+  };
 }
 
 /* 標籤選擇元件:設計系統的多選欄位(已選標籤排在框內、輸入後按 Enter 新增)，下方列出還沒選的常用標籤，點一下加入 */

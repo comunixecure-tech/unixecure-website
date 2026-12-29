@@ -292,7 +292,7 @@ if (window.UX_IS_PREVIEW) window.addEventListener('message', function (e) {
   if (m.item) {
     var d = m.item, items = (p.items || []).slice(), id = d.id || 'draft-item';
     var o = { id: id, name: d.name || '（尚未輸入產品名稱）', sub: d.sub || ''};
-    if (d.intro) o.detail = { lede: d.lede || '', intro: d.intro, featuresLead: d.featuresLead || '', features: d.features || [], storyHtml: d.storyHtml || '' };
+    if (d.intro) o.detail = { lede: d.lede || '', intro: d.intro, featuresLead: d.featuresLead || '', features: d.features || [], match: d.match || '', storyHtml: d.storyHtml || '' };
     var at = items.findIndex(function (x) { return x.id === id; });
     if (at < 0) items.push(o); else items[at] = o;
     p.items = items;

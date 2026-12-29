@@ -33,9 +33,16 @@
     var d = (r[dateKey] || '').slice(0, 10);
     return !d || d <= today;
   }
-  var ids = {};
-  ((window.UXC && UXC.data.products) || []).forEach(function (p) { ids[p.id] = 1; });
-  function prods(v) { return (v || '').split(/[、,，\s]+/).map(function (x) { x = x.trim().toLowerCase(); var p = window.UXC && UXC.byCode && UXC.byCode(x); /* 產品代號（SOC-MSSP、Q-Atlas）與頁面代號都認得 */ return p ? p.id : x; }).filter(function (x, i, a) { return x && a.indexOf(x) === i && (!window.UXC || ids[x]); }); }
+  /* 「相關產品」：下拉複選（用「, 」分隔）或手打都可以，代號、名稱、大小寫不同都認得；認不出來的略過 */
+  function prods(v) {
+    var out = [], find = function (x) { return window.UXC && UXC.byName ? UXC.byName(x) : { id: x.toLowerCase() }; };
+    (v || '').split(/[、,，\n]+/).forEach(function (x) {
+      x = x.trim(); if (!x) return;
+      var p = find(x);
+      (p ? [p] : x.split(/\s+/).map(find)).forEach(function (q) { if (q && out.indexOf(q.id) < 0) out.push(q.id); });
+    });
+    return out;
+  }
   function ytThumb(u) { var m = /(?:v=|youtu\.be\/|\/shorts\/)([\w-]{6,})/.exec(u || ''); return m ? 'https://img.youtube.com/vi/' + m[1] + '/hqdefault.jpg' : ''; }
   function base(r, type, i, dateKey) {
     var d = (r[dateKey] || '').slice(0, 10);

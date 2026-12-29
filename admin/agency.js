@@ -241,6 +241,20 @@ function initAgencyEditor() {
    每筆掛在一個品牌（brand＝品牌代號）底下，陣列順序＝同品牌內的顯示順序。
    種子取 catalog-data.js 各品牌的 items。 */
 const AGENCY_ITEMS_KEY = 'ux_admin_agency_items_v1';
+/* 試算表「代理產品」已經有、catalog-data.js 還沒有的旗下產品，先放名稱與一句話，選產品時才選得到 */
+const AGENCY_ITEMS_EXTRA = [
+  ['rapid7', 'rapid7-exposure-command', 'Exposure Command', '找出最該優先處理的風險'],
+  ['rapid7', 'rapid7-insightvm', 'InsightVM', '讓修補資源用在最重要處'],
+  ['entrust', 'entrust-nshield-hsm', 'nShield HSM', '企業級硬體安全模組'],
+  ['entrust', 'entrust-csp-compliance-manager', 'CSP Compliance Manager', '加密資產治理與合規管理'],
+  ['entrust', 'entrust-pki-hub-certificate-manager', 'PKI Hub & Certificate Manager', '企業 PKI 與憑證自動化管理'],
+  ['entrust', 'entrust-csp-key-secrets-management', 'CSP Key & Secrets Management', '集中管理跨環境金鑰與機密'],
+  ['entrust', 'entrust-code-signing-gateway', 'Code Signing Gateway', '讓軟體簽章可控、可追蹤'],
+  ['entrust', 'entrust-encryption', 'Encryption', '保護非結構化資料，結合集中金鑰管理降低資料外洩風險'],
+  ['vulcan', 'vulcan-attack', 'Vulcan Attack', 'AI 上線前，主動找出安全弱點'],
+  ['vulcan', 'vulcan-protect', 'Vulcan Protect', '即時守護 AI 的輸入與輸出'],
+  ['vulcan', 'vulcan-harness', 'Vulcan Harness', '代理式 AI 的執行期治理'],
+];
 function agencyItemsSeed() {
   const out = [];
   getCatalogProducts().filter(p => p.cat === 'agency').forEach(p => {
@@ -253,6 +267,10 @@ function agencyItemsSeed() {
         createdAt: '2026-11-01T09:00', updatedAt: '2026-11-01T09:00',
       });
     });
+    AGENCY_ITEMS_EXTRA.filter(x => x[0] === p.id && !out.some(o => o.id === x[1])).forEach(x => out.push({
+      id: x[1], brand: x[0], name: x[2], sub: x[3], tag: '', lede: '', intro: '', featuresLead: '', features: [], langs: ['zh'], status: 'published',
+      createdAt: '2026-12-29T09:00', updatedAt: '2026-12-29T09:00',
+    }));
   });
   return out;
 }
@@ -356,6 +374,8 @@ function initAgencyItemEditor() {
   /* 複製：以那一筆的內容當新增的起點，名稱加「（複製）」，儲存後才會新增 */
   const copySrc = !existing && copyId ? (() => { const o = loadAgencyItems().find(x => x.id === copyId); if (!o) return null; const c = JSON.parse(JSON.stringify(o)); ['id', 'createdAt', 'updatedAt', 'trashed', 'trashedAt'].forEach(k => delete c[k]); c.name = (c.name || '') + '（複製）'; return c; })() : null;
   const src = existing || copySrc;
+  if (src) src.picksDesc = picksDescJson(src.picks);
+  let pickField = null;
   const brands = loadAgency().filter(b => !b.trashed);
   const curBrand = src ? src.brand : (qs.get('brand') || '');
   $('f_brand').innerHTML = '<option value="">選擇品牌</option>' + brands.map(b => `<option value="${escapeHtml(b.id)}"${b.id === curBrand ? ' selected' : ''}>${escapeHtml(b.title)}</option>`).join('');
@@ -365,18 +385,19 @@ function initAgencyItemEditor() {
   const isSoon = () => { const v = $('f_intro').value.trim(); return !v || v === INTRO_SOON; };
   function syncIntroState() {
     const soon = isSoon();
-    [ledeEl, flEl, featEl].forEach(el => { el.disabled = soon; });
+    [ledeEl, flEl, featEl, $('f_picksText')].forEach(el => { el.disabled = soon; });
+    if (pickField) pickField.setDisabled(soon);
   }
   if (existing) {
     document.title = 'uniXecure 後台｜編輯代理產品';
     $('formTitle').textContent = '編輯代理產品';
-    ['name', 'sub', 'lede', 'intro', 'featuresLead', 'seoTitle', 'seoDesc'].forEach(k => { $('f_' + k).value = existing[k] || ''; });
+    ['name', 'sub', 'lede', 'intro', 'featuresLead', 'picksText', 'seoTitle', 'seoDesc'].forEach(k => { $('f_' + k).value = existing[k] || ''; });
     $('f_features').value = (existing.features || []).map(f => f.title + '｜' + f.desc).join('\n');
     $('storyNote').hidden = !existing.storyHtml;
     if (existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}`;
   }
   if (copySrc) {
-    ['name', 'sub', 'lede', 'intro', 'featuresLead', 'seoTitle', 'seoDesc'].forEach(k => { $('f_' + k).value = copySrc[k] || ''; });
+    ['name', 'sub', 'lede', 'intro', 'featuresLead', 'picksText', 'seoTitle', 'seoDesc'].forEach(k => { $('f_' + k).value = copySrc[k] || ''; });
     $('f_features').value = (copySrc.features || []).map(f => f.title + '｜' + f.desc).join('\n');
     $('metaHint').textContent = '這是複製出來的內容，儲存後才會新增，請記得改掉產品名稱';
   }
@@ -387,24 +408,29 @@ function initAgencyItemEditor() {
   const i18n = createI18n({
     existing, copy: existing ? null : src,
     fields: [{ id: 'f_name', path: 'name' }, { id: 'f_sub', path: 'sub' }, { id: 'f_lede', path: 'lede', derived: true }, { id: 'f_intro', path: 'intro', derived: true },
-      { id: 'f_featuresLead', path: 'featuresLead', derived: true }, { id: 'f_seoTitle', path: 'seoTitle' }, { id: 'f_seoDesc', path: 'seoDesc' }, { id: 'f_features', path: 'features', derived: true }],
-    hide: ['f_brand'], onSwitch: () => renderPreview(),
+      { id: 'f_featuresLead', path: 'featuresLead', derived: true }, { id: 'f_seoTitle', path: 'seoTitle' }, { id: 'f_seoDesc', path: 'seoDesc' }, { id: 'f_features', path: 'features', derived: true },
+      { id: 'f_picksText', path: 'picksText', derived: true }, { id: 'f_picksDesc', path: 'picksDesc', derived: true }],
+    hide: ['f_brand'], onSwitch: () => { pickField.setLang(i18n.isBase()); syncIntroState(); renderPreview(); },
   });
+  pickField = createPickField($('pickField'), $('f_picksDesc'), src ? src.picks : [], {
+    onChange: () => renderPreview(), exclude: () => $('f_brand').value + '/' + (existing ? existing.id : ''),
+  });
+  syncIntroState();
   function currentData() {
     const features = $('f_features').value.split('\n').map(x => x.trim()).filter(Boolean).map(line => {
       const i = line.indexOf('｜'); return i < 0 ? { title: line, desc: '' } : { title: line.slice(0, i).trim(), desc: line.slice(i + 1).trim() };
     });
-    const d = { ...(src || {}), brand: $('f_brand').value, features };
-    ['name', 'sub', 'lede', 'intro', 'featuresLead', 'seoTitle', 'seoDesc'].forEach(k => { d[k] = $('f_' + k).value.trim(); });
-    /* 簡介維持預設文字或沒填：視為還沒有完整介紹，導言和核心功能一起清空 */
-    if (isSoon()) { d.intro = ''; d.lede = ''; d.featuresLead = ''; d.features = []; }
+    const d = { ...(src || {}), brand: $('f_brand').value, features, picks: pickField.get() };
+    ['name', 'sub', 'lede', 'intro', 'featuresLead', 'picksText', 'seoTitle', 'seoDesc'].forEach(k => { d[k] = $('f_' + k).value.trim(); });
+    /* 簡介維持預設文字或沒填：視為還沒有完整介紹，導言、核心功能和相關方案搭配一起清空 */
+    if (isSoon()) { d.intro = ''; d.lede = ''; d.featuresLead = ''; d.features = []; d.picks = []; d.picksText = ''; }
     return d;
   }
   const articleFrame = framePreview($('articlePreview'), '../product.html?preview=1&id=' + encodeURIComponent(curBrand || 'draft'), { height: 760 });
   function renderPreview() {
     const d = currentData();
     if (!d.brand) { articleFrame.post({ type: 'ux-product-draft', baseId: '', product: { id: 'draft', cat: 'agency', name: '品牌名稱', sub: '請先在左側選擇品牌，預覽才會帶入品牌樣式', tag: '品牌主視覺標語', desc: '品牌介紹會顯示在這裡', caps: ['範例特色一', '範例特色二', '範例特色三'], links: [] } }); return; }
-    articleFrame.post({ type: 'ux-product-draft', baseId: d.brand, item: { id: d.id, name: d.name, sub: d.sub, lede: d.lede, intro: d.intro, featuresLead: d.featuresLead, features: d.features, storyHtml: d.storyHtml } });
+    articleFrame.post({ type: 'ux-product-draft', baseId: d.brand, item: { id: d.id, name: d.name, sub: d.sub, lede: d.lede, intro: d.intro, featuresLead: d.featuresLead, features: d.features, match: d.picks.length || d.picksText ? picksForPreview(pickField.local(), d.picksText) : '', storyHtml: d.storyHtml } });
   }
   document.querySelector('form').addEventListener('input', renderPreview);
   document.querySelector('form').addEventListener('change', renderPreview);

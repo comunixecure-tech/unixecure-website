@@ -31,19 +31,13 @@
 const casesStore = createContentStore('ux_admin_cases_v1', SEED_CASES, 'c');
 const C = commonColumns({ slugPrefix: '/cases/' });
 
-/* 導入方案篩選選項:彙整目前所有案例用過的方案名稱 */
-function getAllSolutionNames() {
-  const set = new Set();
-  casesStore.loadActive().forEach(c => (c.solutions || []).forEach(s => { if (s.name) set.add(s.name); }));
-  return [...set].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
-}
 const industry = { key: 'industry', label: '產業', width: 110, sort: c => c.industry || '', filter: 'enum',
   options: () => [...CASE_INDUSTRIES.map(v => ({ value: v, label: v })), { value: NONE_VALUE, label: '（未設定）' }],
   values: c => c.industry ? [c.industry] : [], text: c => c.industry || '', cell: c => c.industry ? escapeHtml(c.industry) : LIST_DASH };
-const solutions = { key: 'solutions', label: '導入方案', width: 160, hidden: true, sort: c => (c.solutions || []).map(s => s.name).join(','), filter: 'enum',
-  options: () => [...getAllSolutionNames().map(v => ({ value: v, label: v })), { value: NONE_VALUE, label: '（未設定）' }],
-  values: c => (c.solutions || []).map(s => s.name).filter(Boolean), text: c => (c.solutions || []).map(s => s.name).join(' '),
-  cell: c => cellTags(solutionsChipsHtml((c.solutions || []).filter(s => s.name), 2, LIST_TAG, LIST_DASH)) };
+/* 導入方案：跟「相關產品」是同一個欄位，旗下產品顯示自己的名稱，篩選以品牌為準 */
+const pickNamesOf = c => withPicks(c).picks.map(x => x.name);
+const products = { ...C.products, label: '導入方案', width: 160, sort: c => pickNamesOf(c).join(','), text: c => pickNamesOf(c).join(' '),
+  values: c => pickProductIds(withPicks(c).picks), cell: c => cellTags(tagChipsHtml(pickNamesOf(c), 2, LIST_TAG, LIST_DASH)) };
 const completion = { key: 'completion', label: '完成度', width: 88, hidden: true, sort: c => getCaseCompletion(c).filled, filter: 'enum',
   options: () => [{ value: 'done', label: '已填完' }, { value: 'todo', label: '未填完' }],
   values: c => { const r = getCaseCompletion(c); return [r.filled === r.total ? 'done' : 'todo']; },
@@ -52,7 +46,7 @@ const completion = { key: 'completion', label: '完成度', width: 88, hidden: t
 createAdminList({
   mount: document.getElementById('list'),
   key: 'cases', unit: '案例', newHref: 'cases-editor.html', newLabel: '新增案例',
-  columns: [C.cover, C.title, C.slug, industry, C.products, C.domains, solutions, C.tags, completion, C.langs, C.status, C.date],
+  columns: [C.cover, C.title, C.slug, industry, products, C.domains, C.tags, completion, C.langs, C.status, C.date],
   loadActive: () => casesStore.loadActive().sort((a, b) => (b.publishAt || '').localeCompare(a.publishAt || '')),
   loadTrashed: () => casesStore.loadTrashed(),
   onCopy: id => { const src = casesStore.getById(id); return src ? casesStore.upsert(cloneForCopy(src)).id : null; },

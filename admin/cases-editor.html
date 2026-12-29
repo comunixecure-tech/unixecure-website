@@ -107,16 +107,15 @@
           <div class="ff" id="solutionsField">
             <label>導入方案</label>
             <div class="ff-control">
-              <div class="repeat-list" id="solutionsList"></div>
-              <div><button type="button" class="btn btn-secondary btn-sm" id="addSolutionBtn"><i class="fa-solid fa-plus"></i>新增方案</button></div>
-              <p class="help">可新增多筆，連結網址選填，從清單挑選會自動加進「相關產品」</p>
+              <div id="pickField"></div>
+              <textarea id="f_picksDesc" hidden></textarea>
+              <p class="help">官網會做成產品卡片，連結、產品類別和防護領域會自動帶入</p>
             </div>
           </div>
-          <div class="ff" id="productField">
-            <label>相關產品</label>
+          <div class="ff">
+            <label>導入方案文字</label>
             <div class="ff-control">
-              <div id="productPicker"></div>
-              <p class="help">上稿只要選產品，產品類別和防護領域會自動帶入</p>
+              <textarea class="input" id="f_picksText" style="min-height:60px" placeholder="選填，放在產品卡片上方"></textarea>
             </div>
           </div>
           <div class="ff" id="domainField">
@@ -130,7 +129,7 @@
             <label>標籤</label>
             <div class="ff-control">
               <div id="tagPicker"></div>
-              <p class="help">一般關鍵字，產品請在「相關產品」選</p>
+              <p class="help">一般關鍵字，產品請在「導入方案」選</p>
             </div>
           </div>
         </div>
@@ -228,6 +227,7 @@
 <script src="app.js"></script>
 <script src="library.js"></script>
 <script src="i18n.js"></script>
+<script src="agency.js"></script>
 <script>
 const casesStore = createContentStore('ux_admin_cases_v1', SEED_CASES, 'c');
 
@@ -237,89 +237,34 @@ document.getElementById('f_industry').insertAdjacentHTML('beforeend',
 
 const params = new URLSearchParams(location.search);
 const editId = params.get('id');
-const existing = editId ? casesStore.getById(editId) : null;
+const found = editId ? casesStore.getById(editId) : null;
+const existing = found ? withPicks(found) : null;
+if (existing) existing.picksDesc = picksDescJson(existing.picks);
 let slugTouched = !!existing;
 attachMediaPicker(document.getElementById('f_cover'));
 const tagPicker = createTagPicker(document.getElementById('tagPicker'), existing ? existing.tags : [], () => renderPreview());
 const domainPicker = createDomainPicker(document.getElementById('domainPicker'), existing ? existing.domains : []);
-const productPicker = createProductPicker(document.getElementById('productPicker'), existing ? existing.productIds : [], ids => { domainPicker.setDerived(derivedDomains(ids)); renderPreview(); });
-domainPicker.setDerived(derivedDomains(productPicker.getProducts()));
-
-/* 導入方案:可新增/刪除多筆,不分語言(產品名稱翻譯走 app.js 的字典) */
-let solutions = (existing && existing.solutions && existing.solutions.length)
-  ? existing.solutions.map(s => ({ ...s }))
-  : [{ name: '', url: '' }];
-
-function renderSolutions() {
-  const box = document.getElementById('solutionsList');
-  box.innerHTML = solutions.map((s, i) => `
-    <div class="repeat-item">
-      <select class="input input-native repeat-row__preset" data-i="${i}">
-        <option value="">從清單挑選…</option>
-        <optgroup label="uniXecure 產品">
-          ${SOLUTION_PRESETS.map(p => `<option value="${escapeHtml(p.name)}" ${s.name === p.name ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}
-        </optgroup>
-        <optgroup label="代理品牌">
-          ${PARTNER_BRANDS.map(b => `<option value="${escapeHtml(b)}" ${s.name === b ? 'selected' : ''}>${escapeHtml(b)}</option>`).join('')}
-        </optgroup>
-      </select>
-      <div class="repeat-row">
-        <input class="input" type="text" data-i="${i}" data-f="name" placeholder="方案名稱，或從上方清單挑選" value="${escapeHtml(s.name)}" />
-        <input class="input" type="text" data-i="${i}" data-f="url" placeholder="連結網址(選填)" value="${escapeHtml(s.url)}" />
-        <button type="button" class="btn btn-secondary btn-icon repeat-row__remove" data-remove="${i}" title="刪除這一筆" aria-label="刪除這一筆"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-    </div>`).join('');
-}
-document.getElementById('solutionsList').addEventListener('input', e => {
-  const i = e.target.dataset.i, f = e.target.dataset.f;
-  if (i === undefined) return;
-  solutions[Number(i)][f] = e.target.value;
-  renderPreview();
-});
-document.getElementById('solutionsList').addEventListener('change', e => {
-  const sel = e.target.closest('.repeat-row__preset');
-  if (!sel || !sel.value) return;
-  const ownPreset = SOLUTION_PRESETS.find(p => p.name === sel.value);
-  const isPartner = !ownPreset && PARTNER_BRANDS.includes(sel.value);
-  if (!ownPreset && !isPartner) return;
-  solutions[Number(sel.dataset.i)] = { name: sel.value, url: ownPreset ? ownPreset.url : '' };
-  /* 選了方案就自動加進「相關產品」;產品清單裡沒有的(例如 SIVAS)改成加標籤 */
-  const pid = productIdOfSolution(sel.value);
-  if (pid) productPicker.add(pid);
-  else if (ownPreset) tagPicker.addTag(ownPreset.tag);
-  renderSolutions();
-  renderPreview();
-});
-document.getElementById('solutionsList').addEventListener('click', e => {
-  const rm = e.target.closest('[data-remove]');
-  if (!rm) return;
-  solutions.splice(Number(rm.dataset.remove), 1);
-  if (!solutions.length) solutions = [{ name: '', url: '' }];
-  renderSolutions();
-  renderPreview();
-});
-document.getElementById('addSolutionBtn').addEventListener('click', () => {
-  solutions.push({ name: '', url: '' });
-  renderSolutions();
-});
-renderSolutions();
-
-/* ── 多語系與發布列：共用 i18n.js。有限選項欄位(產業別、標籤、導入方案的產品名稱)是翻譯字典,
-   不分文章,見 app.js 的 CASE_INDUSTRIES_I18N / getSolutionDisplayName。──────────────────── */
+/* ── 多語系與發布列：共用 i18n.js。有限選項欄位(產業別、標籤)是翻譯字典,
+   不分文章,見 app.js 的 CASE_INDUSTRIES_I18N。導入方案的產品各語系共用,說明和文字各語系分開填。──────────────────── */
 const SLUG_LANG_PREFIX = { zh: 'tw', en: 'en', ja: 'jp' };
 const i18n = createI18n({
   existing, fields: [
     { id: 'f_title', path: 'title' }, { id: 'f_desc', path: 'desc' },
     { id: 'f_intro', path: 'body.intro' }, { id: 'f_need', path: 'body.need' },
     { id: 'f_solution', path: 'body.solution' }, { id: 'f_value', path: 'body.value' },
+    { id: 'f_picksText', path: 'picksText' }, { id: 'f_picksDesc', path: 'picksDesc', derived: true },
     { id: 'f_ctaText', path: 'ctaText' }, { id: 'f_seoTitle', path: 'seoTitle' }, { id: 'f_seoDesc', path: 'seoDesc' },
   ],
-  hide: ['f_industry', 'f_publishAt', 'f_cover', 'f_ctaUrl', 'f_ctaUrlPreset', 'f_slug', '#classifySection'],
+  hide: ['f_industry', 'f_publishAt', 'f_cover', 'f_ctaUrl', 'f_ctaUrlPreset', 'f_slug', '#domainField', '#tagPickerField'],
   slugId: 'f_slug', previewId: 'articlePreview',
-  onSwitch: lang => { document.getElementById('slugPrefix').textContent = `/${SLUG_LANG_PREFIX[lang]}/cases/`; renderPreview(); },
+  onSwitch: lang => { document.getElementById('slugPrefix').textContent = `/${SLUG_LANG_PREFIX[lang]}/cases/`; pickField.setLang(i18n.isBase()); renderPreview(); },
 });
+/* 導入方案:產品、順序、說明一次選好;防護領域跟著產品帶入 */
+const pickField = createPickField(document.getElementById('pickField'), document.getElementById('f_picksDesc'), existing ? existing.picks : [],
+  { onChange: picks => { domainPicker.setDerived(derivedDomains(pickProductIds(picks))); if (!i18n.isBase()) document.querySelectorAll('#domainPicker input').forEach(x => { x.disabled = true; }); renderPreview(); } });
+domainPicker.setDerived(derivedDomains(pickProductIds(pickField.get())));
 document.getElementById('slugPrefix').textContent = '/tw/cases/';
-['f_title','f_desc','f_intro','f_need','f_solution','f_value','f_ctaText','f_seoTitle','f_seoDesc'].forEach(id => document.getElementById(id).addEventListener('input', () => renderPreview()));
+['f_title','f_desc','f_intro','f_need','f_solution','f_value','f_picksText','f_ctaText','f_seoTitle','f_seoDesc'].forEach(id => document.getElementById(id).addEventListener('input', () => renderPreview()));
 
 /* 編輯模式帶入既有資料(不分語言的共用欄位;可翻譯欄位已經由上面的 content 帶入) */
 if (existing) {
@@ -402,14 +347,15 @@ document.querySelectorAll('.md-toolbar[data-target]').forEach(bar => {
 });
 
 function buildItemData() {
+  const picks = pickField.get(), productIds = pickProductIds(picks);
   const d = {
     industry: document.getElementById('f_industry').value,
     publishAt: document.getElementById('f_publishAt').value,
     cover: document.getElementById('f_cover').value.trim(),
-    solutions: solutions.filter(s => s.name.trim()).map(s => ({ name: s.name.trim(), url: s.url.trim() })),
+    picks,
     ctaUrl: document.getElementById('f_ctaUrl').value.trim(),
-    tags: autoTagsFromProducts(productPicker.getProducts()),
-    productIds: productPicker.getProducts(),
+    tags: autoTagsFromProducts(productIds),
+    productIds,
     domains: domainPicker.getDomains(),
     slug: document.getElementById('f_slug').value.trim(),
   };
@@ -422,8 +368,7 @@ function currentData() {
   return { id: existing ? existing.id : null, ...buildItemData(), createdAt: existing ? existing.createdAt : null };
 }
 
-/* 預覽會依目前選的語言分頁,套用跟真實資料一樣的 fallback 邏輯(getLocalizedField / getIndustryLabel /
-   getSolutionDisplayName,都定義在 app.js,共用同一套規則)。沒翻譯的欄位會自動顯示繁中內容,
+/* 預覽會依目前選的語言分頁,套用跟真實資料一樣的 fallback 邏輯(getLocalizedField / getIndustryLabel,都定義在 app.js,共用同一套規則)。沒翻譯的欄位會自動顯示繁中內容,
    這就是拿來示範多語系 fallback 概念的地方。 */
 const cardFrame = framePreview(document.getElementById('cardPreview'), '../newsroom.html?tab=cases&preview=1', { height: 260 });
 const articleFrame = framePreview(document.getElementById('articlePreview'), '../cases-detail.html?preview=1');
@@ -449,8 +394,7 @@ function renderPreview() {
 
   cardFrame.post({ type: 'ux-card-draft', kind: 'case', cover: d.cover ? feSrc(d.cover) : '', prods: d.productIds, item: { title: title || '(尚未輸入標題)', desc: desc || '(尚未輸入摘要)', ind: industryLabel || '尚未選擇產業', date: (d.publishAt || '').slice(0, 10) || '2026-01-01' } });
 
-  /* 對得到產品的方案送產品代號，前台會做成產品卡片，其他文字照原文放 */
-  const picks = d.solutions.map(s => productIdOfSolution(s.name) || s.name).filter(Boolean).join('\n');
+  const picks = picksForPreview(pickField.local(), getLocalizedField(d, lang, 'picksText')), hasPicks = picks.items.length || picks.text;
   const sec = (h, t) => t ? `<h2>${h}</h2>${mdToHtml(t)}` : '';
   articleFrame.send([
     { sel: '#articleTitle', text: title || '(尚未輸入標題)' },
@@ -459,7 +403,7 @@ function renderPreview() {
     { sel: '.article__lead', html: mdInline(introText) || '(尚未輸入說明)' },
     { sel: '.article__banner', html: d.cover ? `<img src="${escapeHtml(feSrc(d.cover))}" alt="" style="width:100%;height:100%;object-fit:cover" />` : '', hide: !d.cover },
     { sel: '.article__body', html: sec('客戶需求', needText) + sec('解決方案', solutionText) + sec('創造價值', valueText) || '<p>(尚未輸入內文)</p>' },
-    { sel: '.case-product', attr: { 'data-picks': picks }, hide: !picks },
+    { sel: '.case-product', attr: { 'data-picks': JSON.stringify(picks) }, hide: !hasPicks },
     { sel: '.article__promo', hide: true },
     { sel: '.article__promo-cta', html: feCta(ctaTextLocalized, d.ctaUrl), hide: !(ctaTextLocalized && d.ctaUrl) },
     { sel: '.article__tags', html: feTags(d.tags) || '<span style="color:var(--text-disable);font-size:14px">(尚未輸入標籤)</span>' },

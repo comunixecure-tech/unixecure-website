@@ -66,6 +66,20 @@
 .prod-picker .dropdown-option { cursor: pointer; }
 .prod-picker .dropdown-option:has(input:checked) { color: var(--text-link); }
 
+/* 產品卡片欄位：選好的產品一列一個，可拖曳排序、各自加說明；旗下產品在下拉裡縮排 */
+.pick-list { display: flex; flex-direction: column; gap: var(--space-xs); margin-bottom: var(--space-xs); }
+.pick-list[hidden] { display: none; }
+.pick-row { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs); border: 1px solid var(--border-default); border-radius: var(--radius-card); }
+.pick-row.is-dragging { opacity: .4; }
+.pick-row.drop-before { box-shadow: 0 -2px 0 var(--btn-default); }
+.pick-row.drop-after { box-shadow: 0 2px 0 var(--btn-default); }
+.pick-row__grip { padding: var(--space-xxs); color: var(--text-disable); }
+.pick-row__grip[draggable] { cursor: grab; }
+.pick-row__grip :is(.fa-solid, svg) { font-size: 12px; }
+.pick-row__main { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: var(--space-xxs); }
+.pick-row__name { font: var(--weight-semibold) var(--text-caption); }
+.pick-field .dropdown-option.is-item { padding-left: var(--space-big); }
+
 /* 標籤：還沒選的常用標籤，點一下加入（外觀同設計系統的 token 插入清單） */
 .tag-picker__suggest { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xxs); margin-top: var(--space-xs); }
 .tag-picker__label { margin-right: var(--space-xxs); font: var(--weight-regular) var(--text-caption2); color: var(--text-disable); }
@@ -73,7 +87,7 @@
 .tag-pick:hover { background: var(--table-title-bg-active); }
 .tag-pick :is(.fa-solid, svg) { font-size: 8px; }
 
-/* 成功案例「導入方案」：一筆一塊，有框分區 */
+/* 一筆一塊的重複欄位（代理品牌的相關資源），有框分區 */
 .repeat-list { display: flex; flex-direction: column; gap: var(--space-xs); margin-bottom: var(--space-xs); }
 .repeat-item { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-s); border: 1px solid var(--border-default); border-radius: var(--radius-card); }
 .repeat-row { display: flex; gap: var(--space-xs); }

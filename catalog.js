@@ -206,23 +206,35 @@
       (full && !desc ? '<span class="pt__doms">' + doms + '</span>' : '') + '</a>';
   }
   function target(p) { return { p: p, href: UXC.href(p), name: p.name, sub: p.sub, doms: p.dom.map(function (k) { return esc(DOM[k].name); }).join('、') }; }
-  /* 文字裡可以認得的名稱：品牌（含去掉中文名或公司名的寫法）與代理品牌旗下產品，長的排前面 */
+  function squash(v) { return String(v || '').normalize('NFKC').toLowerCase().replace(/tm$|[™®\s\/+\-_.]/g, ''); }
+  /* 去掉中文名或公司名的寫法：台眾 UPAS → UPAS */
+  function shortBrand(n) { return n.replace(/^(?:[\u4e00-\u9fff]+|AIFT|Trend Micro)\s+/, ''); }
+  var ALIAS = { soc: 'socmdr', mssp: 'socmdr', socmssp: 'socmdr', xdr: 'xdrmdr', mdr: 'xdrmdr', xdrmdr: 'xdrmdr',
+    '資安檢測': 'assessment', '資安健檢': 'assessment', '資安健診': 'assessment', '弱點掃描': 'assessment', '滲透測試': 'assessment', '原始碼檢測': 'assessment',
+    '趨勢科技': 'tippingpoint', trendmicro: 'tippingpoint', trendai: 'tippingpoint' };
+  /* 代理品牌旗下的產品：full 是含品牌名的寫法，key 是單獨寫產品名 */
+  function itemTargets(p) {
+    return p.cat !== 'agency' || (p.items || []).length < 2 ? [] : p.items.map(function (o) {
+      var c = o.code || o.name, n = c.indexOf(p.name + ' ') === 0 ? c.slice(p.name.length + 1) : c, w = n.split(' ')[0];
+      var key = /^Insight/.test(w) ? w : n;
+      /* 產品名稱拿掉開頭的英文代號，剩下的就是說明 */
+      var at = o.name.indexOf(key), rest = at < 0 ? '' : o.name.slice(at + key.length).trim();
+      return { id: o.id, key: key, full: c.indexOf(p.name + ' ') === 0 ? p.name + ' ' + key : c,
+        t: { p: p, href: 'product.html?id=' + encodeURIComponent(p.id) + '&item=' + encodeURIComponent(o.id), name: key, sub: rest || o.sub || '', doms: '' } };
+    });
+  }
+  /* 文字裡可以認得的名稱，長的排前面；太一般的產品名（exactOnly）只在單獨填寫時才認 */
   function pickNames(selfId) {
     var out = [];
     D.products.forEach(function (p) {
       if (p.id !== selfId) {
-        var t = target(p), short = p.name.replace(/^(?:[\u4e00-\u9fff]+|AIFT|Trend Micro)\s+/, '');
+        var t = target(p), short = shortBrand(p.name);
         out.push({ key: p.name, t: t });
         if (short !== p.name) out.push({ key: short, t: t });
       }
-      if (p.cat !== 'agency' || (p.items || []).length < 2) return;
-      p.items.forEach(function (o) {
-        var c = o.code || o.name, n = c.indexOf(p.name + ' ') === 0 ? c.slice(p.name.length + 1) : c, w = n.split(' ')[0];
-        var key = /^Insight/.test(w) ? w : n;
-        if (!/^[A-Z][A-Za-z ]{5,}$/.test(key)) return;
-        /* 產品名稱拿掉開頭的英文代號，剩下的就是說明 */
-        var at = o.name.indexOf(key), rest = at < 0 ? '' : o.name.slice(at + key.length).trim();
-        out.push({ key: key, t: { p: p, href: 'product.html?id=' + encodeURIComponent(p.id) + '&item=' + encodeURIComponent(o.id), name: key, sub: rest || o.sub || '', doms: '' } });
+      itemTargets(p).forEach(function (n) {
+        out.push({ key: n.key, t: n.t, exactOnly: !/^[A-Z][A-Za-z ]{5,}$/.test(n.key) });
+        if (n.full !== n.key) out.push({ key: n.full, t: n.t });
       });
     });
     return out.sort(function (a, b) { return b.key.length - a.key.length; });
@@ -250,39 +262,56 @@
        寫法不限：整句話、只寫產品名稱（一行一個或用「、」分隔）、「產品名稱｜說明」（說明放在那張卡片上）。
        selfId 是目前所在的品牌，旗下產品也認得；extra 是另外要加的產品 id（成功案例的「相關產品」） */
     picks: function (text, selfId, extra) {
-      var cards = [], seen = {}, notes = [];
-      var names = pickNames(selfId);
+      var cards = [], seen = {}, notes = [], names = pickNames(selfId);
       function add(t, desc) {
-        if (seen[t.href]) return;
+        if (!t || seen[t.href]) return;
         seen[t.href] = 1;
         cards.push(tileHtml(t.p, t.href, t.name, desc ? '' : t.sub, desc ? '' : t.doms, true, desc));
       }
       function exact(v) {
-        var k = v.replace(/[™®]/g, '').trim(), c = UXC.byCode(k);
-        if (c && c.id !== selfId) return target(c);
-        return names.filter(function (n) { return n.key.toLowerCase() === k.toLowerCase(); }).map(function (n) { return n.t; })[0];
+        var k = squash(v), hit = names.filter(function (n) { return squash(n.key) === k; })[0], p = hit ? null : UXC.byName(v);
+        return hit ? hit.t : p && p.id !== selfId ? target(p) : null;
+      }
+      /* 後台送來的是選好的產品與說明，不從文字裡認：{ text, items:[{ key, desc }] }，key 是品牌代號或「品牌代號/產品代號」 */
+      if (text && typeof text === 'object') {
+        (text.items || []).forEach(function (x) {
+          var k = x.key.split('/'), p = PROD[k[0]];
+          /* 旗下產品先用代號找，找不到再用名稱，都沒有就照選的名稱放 */
+          var it = p && k[1] ? itemTargets(p).filter(function (n) { return n.id === k[1]; })[0] : null, t = it ? it.t : k[1] ? exact(x.name) : null;
+          if (p && k[1] && !t) t = { p: p, href: 'product.html?id=' + encodeURIComponent(p.id) + '&item=' + encodeURIComponent(k[1]), name: x.name, sub: '', doms: '' };
+          if (p) add(t || target(p), x.desc);
+        });
+        return { cards: cards, notes: String(text.text || '').split('\n').map(function (l) { return l.trim().replace(/。$/, ''); }).filter(Boolean) };
       }
       String(text || '').split('\n').forEach(function (l) {
-        l = l.trim().replace(/。$/, '');
+        l = l.trim().replace(/^[•・\-]\s*/, '').replace(/。$/, '');
         if (!l) return;
-        var i = l.indexOf('｜'), one = i > 0 && exact(l.slice(0, i));
-        if (one) { add(one, l.slice(i + 1).trim()); return; }
-        var parts = l.split(/[、,，]/).map(function (x) { return x.trim(); }).filter(Boolean), hits = parts.map(exact);
-        if (hits.every(Boolean)) { hits.forEach(function (t) { add(t); }); return; }
+        var m = /^([^｜|：:]+)[｜|：:](.+)$/.exec(l), one = exact(l) || (m && exact(m[1]));
+        if (one) { add(one, exact(l) ? '' : m[2].trim()); return; }
+        /* 整行都是產品名稱（、，／和 分隔都可以）就只放卡片 */
+        var split = function (re) { return l.split(re).map(function (x) { return x.trim(); }).filter(Boolean).map(exact); };
+        var hits = split(/[、,，]/), loose = split(/[、,，\/／&＆]|和|與|及/);
+        if (hits.every(Boolean) || loose.every(Boolean)) { (hits.every(Boolean) ? hits : loose).forEach(function (t) { add(t); }); return; }
         notes.push(l);
-        /* 依出現順序，長的名稱優先，避免「Exposure Command」被拆開認 */
+        /* 依出現順序，長的名稱優先，避免「Rapid7 InsightVM」被拆成兩張 */
         var rest = l, found = [];
         names.forEach(function (n) {
+          if (n.exactOnly) return;
           var m = new RegExp('(^|[^A-Za-z0-9])' + n.key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])').exec(rest);
           if (!m) return;
           found.push([m.index, n.t]);
           rest = rest.split(n.key).join(new Array(n.key.length + 1).join('\u0000'));
         });
         found.sort(function (x, y) { return x[0] - y[0]; }).forEach(function (f) { add(f[1]); });
-        hits.filter(Boolean).forEach(function (t) { add(t); });
+        hits.forEach(function (t) { add(t); });
       });
       (extra || []).forEach(function (id) { if (PROD[id]) add(target(PROD[id])); });
       return { cards: cards, notes: notes };
+    },
+    /* 行銷填的產品名稱或代號對到產品：大小寫、空格、符號不同都認得，常見的別名列在 ALIAS */
+    byName: function (v) {
+      var k = squash(v), p = UXC.byCode(v) || PROD[ALIAS[k]];
+      return p || D.products.filter(function (x) { return k && (squash(x.name) === k || squash(shortBrand(x.name)) === k || x.id === k); })[0];
     },
     /* 成功案例的「導入方案」整塊 */
     picksCase: function (text, extra) {

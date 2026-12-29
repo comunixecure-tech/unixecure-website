@@ -267,7 +267,7 @@
   <script>
   (function () {
     var el = document.querySelector('.case-product');
-    function draw() { el.innerHTML = UXC.picksCase(el.getAttribute('data-picks')); }
+    function draw() { var v = el.getAttribute('data-picks') || ''; el.innerHTML = UXC.picksCase(v.charAt(0) === '{' ? JSON.parse(v) : v); }
     draw();
     if (window.UX_IS_PREVIEW) new MutationObserver(draw).observe(el, { attributes: true, attributeFilter: ['data-picks'] });
   })();
