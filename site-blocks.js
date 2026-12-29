@@ -172,8 +172,11 @@
   }
   /* 自有產品頁：在 before 前面（沒有就在 after 後面）補上這一段 */
   function addMatch(text, code, after, before) {
+    var run = addMatch.run = (addMatch.run || 0) + 1, old = document.getElementById('match');
+    if (old) old.remove();
     if (!text || !after) return;
     catalog().then(function () {
+      if (run !== addMatch.run) return;
       var self = UXC.byCode(code), box = document.createElement('div');
       box.innerHTML = section('dots', match(text, self && self.id));
       var s = box.firstChild; s.id = 'match';

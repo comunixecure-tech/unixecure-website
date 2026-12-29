@@ -266,6 +266,7 @@
   }
 
   window.UXC = {
+    toItem: toItem,
     data: D, CAT: CAT, DOM: DOM, PROD: PROD, esc: esc,
     href: function (p) { return p.href || ('product.html?id=' + encodeURIComponent(p.id)); },
     logoImgs: function (p) {

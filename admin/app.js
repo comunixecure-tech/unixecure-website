@@ -779,7 +779,32 @@ function createDomainPicker(root, initial, onChange) {
 }
 
 /* 「導入方案」列表欄用:純文字版(不帶 logo),最多顯示 max 個,其餘收成 +N */
-/* ── 產品卡片欄位（成功案例「導入方案」、代理產品「相關方案搭配」共用）──────────
+/* 自有產品與代理產品的文案欄位：名稱、順序、格式兩邊一致，跟試算表表頭一樣（2026-12-29 Aimi）
+   [欄位代號, 標籤, 試算表欄名, 列數, 格式提示]；picks 是產品卡片欄位（createPickField） */
+const PRODUCT_COPY_FIELDS = [
+  ['hero', 'Hero 一句話價值主張', 'Hero 一句話價值主張', 2, '20～40 字，說清楚解決什麼問題'],
+  ['lede', '產品導言', '產品導言', 2, '選填，1～2 句'],
+  ['intro', '產品簡介', '產品簡介', 3, '「大標｜一段說明文」，缺一不放'],
+  ['pains', '痛點描述', '痛點描述', 4, '2～3 點，一行一點，每點 30～50 字'],
+  ['stats', '關鍵數據', '關鍵數據', 4, '一行一組「數字或關鍵字｜說明」，最後一行「來源：…」'],
+  ['featuresLead', '核心功能導言', '核心功能導言', 1, '選填，一句'],
+  ['features', '核心功能', '核心功能', 6, '3～5 項，一行一項「標題｜說明」'],
+  ['diffs', '差異化優勢', '差異化優勢', 4, '2～3 項，一行一項'],
+  ['law', '法規合規對應', '法規合規對應', 4, '選填，一行一項「法規名｜條文｜如何滿足」'],
+  ['archText', '架構圖說明', '架構圖說明', 2, '選填，有架構圖才顯示'],
+  ['scenarios', '產業應用情境', '產業應用情境', 4, '一行一則「產業別｜情境說明」'],
+  ['picksText', '相關方案搭配', '相關方案搭配', 2, '選填，下面選的產品會做成卡片，文字放在卡片上方', 'picks'],
+  ['links', '外部網址', '外部網址', 3, '一行一個「標題｜網址」'],
+  ['seoTitle', 'SEO Title', 'SEO Title', 1, '30 字內，產品名＋主要關鍵字'],
+  ['meta', 'Meta Description', 'Meta Description', 3, '70～110 字，痛點＋解法＋行動'],
+];
+function productCopyFieldsHtml(hints = {}) {
+  return PRODUCT_COPY_FIELDS.map(([k, label, , rows, hint, kind]) => `<div class="ff">
+      <label>${label}</label>
+      <div class="ff-control">${rows > 1 ? `<textarea class="input" id="f_${k}" rows="${rows}"></textarea>` : `<input class="input" type="text" id="f_${k}" />`}<p class="help">${hints[k] || hint}</p>${kind === 'picks' ? '<div id="pickField"></div><textarea id="f_picksDesc" hidden></textarea>' : ''}</div>
+    </div>`).join('');
+}
+/* ── 產品卡片欄位（成功案例「導入方案」、自有與代理產品「相關方案搭配」共用）──────────
    存成 picks: [{ product, item, name, desc }]，陣列順序＝前台卡片順序
    product  產品或品牌的 id；item  旗下產品的 id，選到品牌這層就留空
    name     選的當下的名稱（旗下產品改 id 時還認得）；desc  選填，寫了會取代卡片上原本的說明

@@ -214,10 +214,11 @@
   }
 
   function syncLede(v) {
-    var wrap = v && $('#intro .wrap');
-    if (!wrap) return;
+    var wrap = $('#intro .wrap'), old = wrap && $('.js-lede', wrap);
+    if (old) old.remove();
+    if (!wrap || !v) return;
     var el = document.createElement('p'), at = $('.prod-section__lead', wrap);
-    el.className = 'prod-section__lead'; el.style.fontWeight = 600; el.textContent = noDot(v);
+    el.className = 'prod-section__lead js-lede'; el.style.fontWeight = 600; el.textContent = noDot(v);
     wrap.insertBefore(el, at);
   }
   function addLead() {
@@ -484,6 +485,8 @@
     function sec(fn, name, sel) {
       var i = col(name);
       if (i > -1 && !(hit[i] || '').trim()) return drop($(sel));
+      /* 後台預覽：原本空白、後來填了要再出現 */
+      if (window.UX_IS_PREVIEW && $(sel)) [$(sel)].concat($$('.page-tabs a[href="' + sel + '"]')).forEach(function (x) { x.hidden = false; x.style.display = ''; });
       guard(fn, f(name));
     }
     sec(syncIntro, '產品簡介', '#intro');

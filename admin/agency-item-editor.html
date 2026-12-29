@@ -27,63 +27,19 @@
             <div class="ff-control"><select class="input input-native" id="f_brand"></select></div>
           </div>
           <div class="ff">
-            <label>產品名稱 <span class="req">*</span></label>
+            <label>產品中文名稱 <span class="req">*</span></label>
             <div class="ff-control"><input class="input" type="text" id="f_name" placeholder="例如 InsightIDR" /></div>
           </div>
           <div class="ff">
-            <label>一句話說明</label>
-            <div class="ff-control"><input class="input" type="text" id="f_sub" placeholder="例如 XDR + SIEM 解決方案" /></div>
+            <label>產品英文全名</label>
+            <div class="ff-control"><input class="input" type="text" id="f_nameEn" /></div>
           </div>
         </div>
 
         <div class="section">
-          <div class="section-title">介紹文案</div>
-          <div class="ff">
-            <label>產品導言</label>
-            <div class="ff-control"><textarea class="input" id="f_lede" rows="3" placeholder="1 到 2 句，放在產品名稱下面"></textarea></div>
-          </div>
-          <div class="ff">
-            <label>產品簡介 <span class="req">*</span></label>
-            <div class="ff-control">
-              <textarea class="input" id="f_intro" rows="5"></textarea>
-              <p class="help" id="introHint">維持「完整介紹準備中」時，導言、核心功能和相關方案搭配會停用，官網顯示準備中</p>
-            </div>
-          </div>
-          <div class="ff">
-            <label>核心功能導言</label>
-            <div class="ff-control"><input class="input" type="text" id="f_featuresLead" /></div>
-          </div>
-          <div class="ff">
-            <label>核心功能</label>
-            <div class="ff-control">
-              <textarea class="input" id="f_features" rows="6" placeholder="使用者行為分析｜建立使用者與實體行為基準…"></textarea>
-              <p class="help">一行一項，格式是「標題｜說明」</p>
-              <p class="help" id="storyNote" hidden>這個產品還有一段圖文內容，這版保留原樣，不在這裡編輯</p>
-            </div>
-          </div>
-          <div class="ff">
-            <label>相關方案搭配</label>
-            <div class="ff-control">
-              <div id="pickField"></div>
-              <textarea id="f_picksDesc" hidden></textarea>
-              <p class="help">官網會做成產品卡片，沒選時改放同領域的其他產品</p>
-            </div>
-          </div>
-          <div class="ff">
-            <label>搭配文字</label>
-            <div class="ff-control"><textarea class="input" id="f_picksText" rows="2" placeholder="選填，放在產品卡片上方"></textarea></div>
-          </div>
-        </div>
-        <div class="section">
-          <div class="section-title">SEO</div>
-          <div class="ff">
-            <label>SEO 標題</label>
-            <div class="ff-control"><input class="input" type="text" id="f_seoTitle" maxlength="70" placeholder="留空會用產品名稱" /></div>
-          </div>
-          <div class="ff">
-            <label>SEO 描述</label>
-            <div class="ff-control"><textarea class="input" id="f_seoDesc" rows="3" maxlength="200" placeholder="70 到 110 字，說明痛點、解法與行動，留空會用頁面簡介"></textarea></div>
-          </div>
+          <div class="section-title">產品頁文案</div>
+          <div id="copyFields"></div>
+          <p class="help" id="storyNote" hidden>這個產品還有一段圖文內容，這版保留原樣，不在這裡編輯</p>
         </div>
       </form>
 

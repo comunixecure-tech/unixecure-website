@@ -2,20 +2,7 @@
    上線前前台以試算表為準（product-sheet.js），這裡是正式上線後的管理方式；陣列順序＝產品總覽的顯示順序。
    需先載入 ../catalog-data.js、app.js、library.js。 */
 const OWN_KEY = 'ux_admin_own_v1';
-/* [欄位代號, 標籤, 試算表欄名, 列數, 格式提示] */
-const OWN_FIELDS = [
-  ['hero', 'Hero 一句話價值主張', 'Hero 一句話價值主張', 2, '20～40 字，說清楚解決什麼問題'],
-  ['intro', '產品簡介', '產品簡介', 3, '「大標｜一段說明文」，缺一不放'],
-  ['pains', '痛點描述', '痛點描述', 4, '2～3 點，一行一點，每點 30～50 字'],
-  ['stats', '關鍵數據', '關鍵數據', 4, '一行一組「數字或關鍵字｜說明」，最後一行「來源：…」'],
-  ['features', '核心功能', '核心功能', 6, '3～5 項，一行一項「標題｜說明」'],
-  ['diffs', '差異化優勢', '差異化優勢', 4, '2～3 項，一行一項'],
-  ['law', '法規合規對應', '法規合規對應', 4, '選填，一行一項「法規名｜條文｜如何滿足」'],
-  ['scenarios', '產業應用情境', '產業應用情境', 4, '一行一則「產業別｜情境說明」'],
-  ['links', '外部網址', '外部網址', 3, '一行一個「標題｜網址」'],
-  ['seoTitle', 'SEO Title', 'SEO Title', 1, '30 字內，產品名＋主要關鍵字'],
-  ['meta', 'Meta Description', 'Meta Description', 3, '70～110 字，痛點＋解法＋行動'],
-];
+const OWN_FIELDS = PRODUCT_COPY_FIELDS; /* 欄位定義在 app.js，跟代理產品共用 */
 const OWN_CAT = { own: '自研產品', service: '資安服務', third: '第三方平台', invest: '投資事業' };
 /* 正式名稱（CLAUDE.md 產品清單與文案試算表），種子資料用 */
 const OWN_NAMES = {
@@ -125,10 +112,7 @@ function initOwnEditor() {
   /* 複製：以那一筆的內容當新增的起點，名稱加「（複製）」，儲存後才會新增 */
   const copySrc = !existing && copyId ? (() => { const o = loadOwn().find(x => x.id === copyId); if (!o) return null; const c = JSON.parse(JSON.stringify(o)); ['id', 'createdAt', 'updatedAt', 'trashed', 'trashedAt'].forEach(k => delete c[k]); c.code = (c.code || '') + '（複製）'; return c; })() : null;
   const src = existing || copySrc;
-  $('copyFields').innerHTML = OWN_FIELDS.map(([k, label, , rows, hint]) => `<div class="ff">
-      <label>${label}</label>
-      <div class="ff-control">${rows > 1 ? `<textarea class="input" id="f_${k}" rows="${rows}"></textarea>` : `<input class="input" type="text" id="f_${k}" />`}<p class="help">${hint}</p></div>
-    </div>`).join('');
+  $('copyFields').innerHTML = productCopyFieldsHtml({ archText: '目前自有產品沒有架構圖，先留白' });
   mountRichText('f_intro', { minHeight: 140 });
   const BASIC = ['code', 'nameZh', 'nameEn', 'href'];
   if (src) {
@@ -141,20 +125,22 @@ function initOwnEditor() {
     if (existing && existing.updatedAt) $('metaHint').textContent = `最後編輯時間：${listDate(existing.updatedAt.slice(0, 16))}`;
     else if (copySrc) $('metaHint').textContent = '這是複製出來的內容，儲存後才會新增，請記得改掉產品代號';
   }
+  let pickField = null;
   const i18n = createI18n({
-    existing, copy: existing ? null : src, fields: OWN_FIELDS.map(f => ({ id: 'f_' + f[0], path: f[0] })),
-    hide: ['f_cat', 'f_code', 'f_nameZh', 'f_nameEn', 'f_href'], onSwitch: () => renderPreview(),
+    existing, copy: existing ? null : src, fields: OWN_FIELDS.map(f => ({ id: 'f_' + f[0], path: f[0] })).concat({ id: 'f_picksDesc', path: 'picksDesc', derived: true }),
+    hide: ['f_cat', 'f_code', 'f_nameZh', 'f_nameEn', 'f_href'], onSwitch: () => { pickField.setLang(i18n.isBase()); renderPreview(); },
   });
+  pickField = createPickField($('pickField'), $('f_picksDesc'), src ? src.picks : [], { onChange: () => renderPreview(), exclude: () => (existing ? existing.id : '') });
   const lines = v => (v || '').split('\n').map(x => x.trim()).filter(Boolean);
   function currentData() {
-    const d = { ...(src || {}), cat: $('f_cat').value };
+    const d = { ...(src || {}), cat: $('f_cat').value, picks: pickField.get() };
     BASIC.concat(OWN_FIELDS.map(f => f[0])).forEach(k => { d[k] = $('f_' + k).value.trim(); });
     return d;
   }
   /* 預覽直接嵌前台的產品頁：有自己頁面的（raven.html 之類）用那一頁，把文案欄位當成試算表那一列送進去；
      沒有自己頁面的（第三方、投資事業）用通用產品頁 product.html 重畫 */
   const SHEET_KEYS = { nameEn: '產品英文全名' };
-  OWN_FIELDS.forEach(f => { SHEET_KEYS[f[0]] = f[1]; });
+  OWN_FIELDS.forEach(f => { SHEET_KEYS[f[0]] = f[2]; });
   let frame = null, frameUrl = '';
   function pageUrl(d) {
     const h = (d.href || '').trim();
@@ -170,6 +156,7 @@ function initOwnEditor() {
     } else {
       const row = {};
       Object.keys(SHEET_KEYS).forEach(k => { row[SHEET_KEYS[k]] = d[k] || ''; });
+      row['相關方案搭配'] = [d.picksText].concat(pickField.local().map(x => x.name + (x.desc ? '｜' + x.desc : ''))).filter(Boolean).join('\n');
       frame.post({ type: 'ux-sheet-draft', row });
     }
   }
