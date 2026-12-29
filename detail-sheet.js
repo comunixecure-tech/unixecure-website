@@ -10,6 +10,7 @@
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function md(t) { return window.UXMD ? UXMD.render(t || '') : ''; }
   function inl(t) { return md(t).replace(/^<p>|<\/p>$/g, ''); }
+  function same(body, desc) { var f = function (t) { return (t || '').replace(/[\s*]/g, ''); }; return f(body).indexOf(f(desc).slice(0, 24)) > -1; }
   function put(sel, o) {
     document.querySelectorAll(sel).forEach(function (el) {
       if (o.html != null) el.innerHTML = o.html;
@@ -26,7 +27,8 @@
   var ops = [{ sel: '#articleTitle,.rep-hero__title', text: it.title }, { sel: '.article__promo', hide: true }, { sel: '.article__pagenav,.more-sec', hide: true }, { sel: '.read-subnav__title', text: it.title }];
   if (/news-detail/.test(location.pathname)) {
     ops.push({ sel: '.article-hero__date', html: '<i class="fa-regular fa-calendar"></i>' + date },
-      { sel: '.article__lead', text: it.desc, hide: !it.desc },
+      /* 摘要常是內文第一段的開頭，內文已經有就不重複放 */
+      { sel: '.article__lead', text: it.desc, hide: !it.desc || same(d.body, it.desc) },
       { sel: '.article__banner', html: banner, hide: !banner },
       { sel: '.article__body', html: md(d.body) },
       { sel: '.article__promo-cta', html: cta, hide: !cta },
