@@ -26,7 +26,7 @@
         </div>
         <span class="count-note" id="count"></span>
       </div>
-      <div class="toolbar-actions"><button class="btn btn-secondary btn-sm" type="button" title="匯出 Excel" aria-label="匯出 Excel"><i class="fa-solid fa-download"></i></button></div>
+      <div class="toolbar-actions" id="actions"></div>
     </div>
     <div class="table cols-fixed" id="table"><table>
       <thead><tr><th style="width:144px">收件時間</th><th style="width:200px">公司</th><th style="width:96px">聯絡人</th><th style="width:96px">狀態</th><th style="width:208px">Email</th><th>諮詢項目</th><th class="col-actions sticky-r" style="width:144px">操作</th></tr></thead>
@@ -107,6 +107,7 @@ $('stSave').addEventListener('click', () => {
 });
 $('kw').addEventListener('input', render);
 document.addEventListener('click', e => { const b = e.target.closest('#stFilter [data-st]'); if (!b) return; sel.clear(); $('stFilter').querySelectorAll('.btn-primary').forEach(x => sel.add(x.dataset.st)); render(); }, true);
+mountCsvButton($('actions'), 'inbox', () => data);
 render();
 </script>
 </body>

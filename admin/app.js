@@ -1037,6 +1037,29 @@ function kitConfirm({ title, desc = '', okText = '確定', danger = false }) {
   });
 }
 
+/* ── 匯出 CSV 備份（各列表共用）：匯出這個列表的全部內容（含草稿、垃圾桶，不受搜尋與篩選影響），一筆一列、一個欄位一欄。
+   多個值或各語系內容這類巢狀資料以 JSON 放在同一格；檔頭加 BOM，用 Excel 打開中文才不會變亂碼 */
+function toCsv(list) {
+  const keys = [...new Set(list.flatMap(d => Object.keys(d)))];
+  const cell = v => {
+    const s = v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  return '\ufeff' + [keys, ...list.map(d => keys.map(k => d[k]))].map(r => r.map(cell).join(',')).join('\r\n');
+}
+function mountCsvButton(box, name, load, before = null) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn btn-secondary btn-icon btn-sm'; b.title = '匯出 CSV'; b.setAttribute('aria-label', '匯出 CSV');
+  b.innerHTML = '<i class="fa-solid fa-download"></i>';
+  b.addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([toCsv(load())], { type: 'text/csv;charset=utf-8' }));
+    a.download = `unixecure-${name}-${nowLocalInputValue().slice(0, 10)}.csv`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  box.insertBefore(b, before);
+}
+
 /* ── 列表頁(共用):設計系統「列表頁」範式 ──────────────────────
    頁籤(內容｜垃圾桶) → 工具列(搜尋框、每頁顯示 chip、共 N 筆｜新增、欄位設定) → 表格 → 分頁。
    表格每個資料欄都有排序與篩選 icon；欄寬加總超過內容區才左右捲動，捲動時名稱欄(含左邊的封面)與操作欄固定。
@@ -1102,6 +1125,7 @@ function createAdminList(cfg) {
     <div class="pagination" data-el="pager"></div>`;
   const $ = n => m.querySelector(`[data-el="${n}"]`);
   const tableWrap = $('table'), table = tableWrap.querySelector('table');
+  mountCsvButton($('actions'), cfg.key, () => [...cfg.loadActive(), ...cfg.loadTrashed()], $('colConfig'));
   quickMatch = mountQuickFilter(m.querySelector('.toolbar-search'), quickCols.map(c => ({ key: c.key, label: c.label, options: c.options(), values: c.values })), () => { page = 1; render(); });
 
   /* ── 表頭與欄寬:換頁籤、改顯示欄位時才重畫(篩選選單裡的輸入框才不會一直失焦) */

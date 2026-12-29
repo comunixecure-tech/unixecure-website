@@ -30,6 +30,7 @@ function initAgencyList() {
   let tab = 'active', kw = '';
   let qm = () => true;
   const $ = id => document.getElementById(id);
+  mountCsvButton($('actions'), 'agency-brands', loadAgency);
   const hay = d => [d.title, d.sub, d.tag, d.desc, (d.caps || []).join(' '), (d.domains || []).map(domainLabel).join(' ')].join(' ').toLowerCase();
 
   function render() {
@@ -287,6 +288,7 @@ function initAgencyItemList() {
   let tab = 'active', kw = '', brand = new URLSearchParams(location.search).get('brand') || '';
   let qm = () => true;
   const $ = id => document.getElementById(id);
+  mountCsvButton($('actions'), 'agency-products', loadAgencyItems);
   const brands = loadAgency().filter(b => !b.trashed);
   $('brandSel').innerHTML = '<option value="">全部品牌</option>' + brands.map(b => `<option value="${escapeHtml(b.id)}"${b.id === brand ? ' selected' : ''}>${escapeHtml(b.title)}</option>`).join('');
   const hay = d => [d.name, d.sub, d.lede, d.intro, brandName(d.brand)].join(' ').toLowerCase();

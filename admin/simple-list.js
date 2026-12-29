@@ -61,6 +61,7 @@ function initSimpleList(store, cfg) {
     }
     store.save(list); render();
   });
+  mountCsvButton($('actions'), cfg.csv, store.load);
   qm = mountQuickFilter(document.querySelector('.toolbar-search'), quickFilterGroups(cfg.quick), render);
   $('kw').addEventListener('input', e => { kw = e.target.value.trim().toLowerCase(); render(); });
   document.querySelector('.page-tabs').addEventListener('click', e => {

@@ -11,6 +11,7 @@ function ctExpired(end) {
 
 function initContractList() {
   initSimpleList(CT_STORE, {
+    csv: 'contracts',
     editor: 'contract-editor.html', copyOf: d => d, empty: '找不到符合的契約',
     title: d => d.title, hay: d => [d.brand, d.title, d.no].join(' '),
     head: '<th style="width:110px">品牌</th><th>契約名稱</th><th style="width:110px">契約編號</th><th style="width:200px">契約期間</th><th style="width:96px">期間狀態</th><th style="width:96px">狀態</th>',

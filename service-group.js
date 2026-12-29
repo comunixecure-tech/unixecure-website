@@ -69,7 +69,7 @@
     return [
       ['amber', h2(o['大標'] || '服務項目') + '<div class="sg-grid">' + data.subs.map(function (s) {
         return '<a class="sg-card" data-item="' + esc(s.id) + '" href="' + url(s.id) + '"><i class="fa-solid ' + (ICON[s.id] || 'fa-shield-halved') + ' sg-card__icon" aria-hidden="true"></i>' +
-          (s['分類'] ? '<span class="sg-card__cat">' + t(s['分類']) + '</span>' : '') + '<h3>' + t(s['子服務名稱']) + '</h3><p>' + t(s['一句話說明']) + '</p><span class="sg-card__more">查看內容 →</span></a>';
+          '<h3>' + t(s['子服務名稱']) + '</h3><p>' + t(s['一句話說明']) + '</p><span class="sg-card__more">查看內容 →</span></a>';
       }).join('') + '</div>']
     ];
   }
@@ -105,7 +105,7 @@
   function heroOf(s) {
     var m = /^(.+?)(服務)$/.exec(svcName), flow = parts((s && s['服務流程']) || (data.home || {})['服務流程']);
     $('.heis-hero__title').innerHTML = s ? t(s['子服務名稱']) : m ? t(m[1]) + '<em>' + m[2] + '</em>' : t(svcName);
-    /* 子服務不放「分類」：單獨一句看不出是什麼，分類只用在總覽的卡片 */
+    /* 「分類」欄不顯示：總覽小卡和子服務頁都拿掉了，試算表欄位保留（2026-12-29） */
     var tag = $('.heis-hero__tag');
     tag.textContent = s ? '' : copy['產品英文全名'] || '';
     tag.hidden = !tag.textContent;

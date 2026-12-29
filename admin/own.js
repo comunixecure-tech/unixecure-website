@@ -44,6 +44,7 @@ function initOwnList() {
   let tab = 'active', kw = '';
   let qm = () => true;
   const $ = id => document.getElementById(id);
+  mountCsvButton($('actions'), 'own', loadOwn);
   const hay = d => [d.code, d.nameZh, d.nameEn, d.hero].join(' ').toLowerCase();
   const filled = d => OWN_FIELDS.filter(f => (d[f[0]] || '').trim()).length;
   function render() {

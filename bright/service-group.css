@@ -18,7 +18,6 @@ a.sg-card{padding:32px 24px;transition:transform var(--site-dur),box-shadow var(
 a.sg-card:hover{transform:translateY(-4px);box-shadow:var(--site-shadow-hover)}
 a.sg-card h3{font-size:20px}
 .sg-card__icon{align-self:flex-start;font-size:24px;color:var(--text-link);margin-bottom:8px}
-.sg-card__cat{font-size:14px;color:var(--site-text-muted)}
 .sg-card__more{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--text-link)}
 .fold__inner .sg-ask{margin-top:4px;font-size:14px;color:var(--text-link)}
 .prod-feat__desc .sg-ask{display:block;margin-top:8px;font-weight:600;color:var(--text-color)}

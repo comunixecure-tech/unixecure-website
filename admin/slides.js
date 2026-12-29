@@ -15,6 +15,7 @@ function themeSwatch(key) { const th = SLIDES.THEMES[key] || SLIDES.THEMES.auror
 function initSlideList() {
   let tab = 'active';
   const $ = id => document.getElementById(id);
+  mountCsvButton($('actions'), 'slides', loadSlides);
   function render() {
     const all = loadSlides(), pool = all.filter(d => tab === 'trash' ? d.trashed : !d.trashed);
     $('count').textContent = `共 ${pool.length} 張`;

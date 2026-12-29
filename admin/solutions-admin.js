@@ -10,6 +10,7 @@ const solStepsText = steps => (steps || []).map(s => `${s.title}｜${s.products.
 
 function initSolutionList() {
   initSimpleList(SOL_STORE, {
+    csv: 'solutions',
     editor: 'solution-editor.html', copyOf: d => ({ ...d, name: (d.name || '') + '（複製）', status: 'draft' }), empty: '找不到符合的解決方案',
     title: d => d.name, hay: d => [d.name, d.pain, d.goal, solStepsText(d.steps)].join(' '),
     head: '<th style="width:200px">情境名稱</th><th>痛點</th><th style="width:300px">步驟</th><th style="width:96px">語系</th><th style="width:96px">狀態</th>',
