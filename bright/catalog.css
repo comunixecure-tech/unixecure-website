@@ -487,3 +487,72 @@ html[data-theme] .cat-hero--space::before{background-image:radial-gradient(rgba(
 .case-product .b-tile.pt{background:var(--site-card);box-shadow:var(--shadow-normal)}
 .case-product .b-tile.pt:hover{box-shadow:var(--site-shadow-hover)}
 @media(max-width:560px){.pick-grid{grid-template-columns:1fr}}
+/* MOC 完整版（試算表有填「治理循環」「服務項目」時）：主視覺環繞圖、治理循環圖、依分層的服務項目 */
+.has-svc .list-main{display:none}
+.moc-orbit{position:relative;width:min(100%,520px);aspect-ratio:1/1;margin:0 auto}
+.moc-orbit>.moc__hex{position:absolute;left:50%;top:50%;width:28%;transform:translate(-50%,-50%);font-size:36px}
+.moc-orbit__node{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:8px;color:#fff;font-size:16px;white-space:nowrap}
+.moc-orbit__node .moc__layer-ic{width:80px;height:80px;font-size:30px;background:linear-gradient(150deg,color-mix(in srgb,var(--lc) 48%,#21234a),color-mix(in srgb,var(--lc) 16%,#21234a))}
+.moc-orbit__node b{font-weight:600}
+.moc-orbit__node:nth-of-type(2) b{order:-1}
+.moc-lead{max-width:800px;margin:-24px auto 48px;text-align:center;font-size:16px;line-height:1.75;text-wrap:balance}
+:not(.page-section--dark)>*>.moc-lead{color:var(--site-text-muted)}
+.moc-loop{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1.2fr) 72px minmax(0,1fr);align-items:stretch}
+.moc-loop ul{margin:0;padding:0;list-style:none}
+.moc-loop :is(h3,p){margin:0}
+.moc-loop :is(.moc-loop__in,.moc-loop__out){display:grid;grid-auto-rows:minmax(0,1fr);gap:16px}
+.moc-loop__in li,.moc-loop__out li{display:flex;flex-direction:row;gap:16px;align-items:center}
+.moc-loop__in h3,.moc-loop__out h3{font-size:16px;font-weight:600;line-height:1.75;color:#fff}
+.moc-loop__in p,.moc-loop__out p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.74)}
+.moc-seg{display:inline-block}
+.moc-loop__out li{padding:12px 16px;border-radius:8px;background:rgba(255,255,255,.06)}
+.moc-loop__out li>:is(i,svg){font-size:20px;color:#a0e375}
+.moc-loop__wire{width:100%;height:100%;overflow:visible}
+.moc-loop__core{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:32px 24px;border-radius:8px;text-align:center;background:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(120deg,#5a75d7,#3c49ba 48%,#602c82)}
+.moc-loop__core .moc__hex{width:96px;margin-bottom:8px}
+.moc-loop__core h3{font-size:24px;font-weight:600;line-height:1.5;color:#fff;text-wrap:balance}
+.moc-loop__core p{font-size:14px;line-height:1.75;color:rgba(255,255,255,.86)}
+.moc-loop__core ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:16px}
+.moc-loop__core li{padding:8px;border-radius:4px;background:rgba(255,255,255,.14);font-size:16px;font-weight:600;line-height:1.5;color:#fff}
+.moc-loop__stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin:64px 0 0;padding:0;list-style:none}
+.moc-loop__stages h3{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:20px;font-weight:600;line-height:1.5;color:#fff}
+.moc-loop__stages h3 :is(i,svg){color:#ffcd4a}
+.moc-loop__stages p{margin:0;font-size:16px;line-height:1.75;color:rgba(255,255,255,.74);text-wrap:pretty}
+.moc-loop__stages .moc-loop__point{margin-top:12px;font-weight:600;color:#a4bbec}
+.moc-svc__group{display:grid;grid-template-columns:280px minmax(0,1fr);gap:48px;padding:32px 0;border-top:1px solid var(--border-table)}
+.moc-svc__group:first-child{border-top:0;padding-top:0}
+.moc-svc__head{display:flex;gap:16px;align-items:flex-start;align-self:start;margin:0;font:inherit;text-align:left;color:var(--text-color)}
+.moc-svc__group .moc-svc__head{position:sticky;top:120px;padding-top:24px}
+.moc-svc__ic{flex:0 0 48px;height:48px;display:grid;place-items:center;border-radius:999px;background:color-mix(in srgb,#5a75d7 16%,transparent);font-size:20px;color:var(--text-link)}
+.moc-svc__head b{display:block;font-size:20px;font-weight:600;line-height:1.5}
+.moc-svc__head small{display:block;font-size:14px;font-weight:400;line-height:1.75;color:var(--site-text-muted)}
+.moc-svc__list{display:grid;gap:16px;align-content:start}
+.moc-svc__list[hidden]{display:none}
+.moc-svc__item{display:grid;grid-template-columns:240px minmax(0,1fr) 24px;gap:32px;align-items:center;padding:24px;border-radius:8px;background:var(--site-card);box-shadow:var(--shadow-normal);color:inherit;text-decoration:none;transition:transform var(--site-dur),box-shadow var(--site-dur)}
+a.moc-svc__item:hover{transform:translateY(-4px);box-shadow:var(--site-shadow-hover)}
+.moc-svc__logo{display:block;height:36px;width:auto;margin-bottom:12px}
+.moc-svc__logo--dark,[data-theme="dark"] .moc-svc__logo{display:none}
+[data-theme="dark"] .moc-svc__logo--dark{display:block}
+.moc-svc__item h4{margin:0;font-size:16px;font-weight:600;line-height:1.75;color:var(--text-color);text-wrap:balance}
+.moc-svc__txt p{margin:0;font-size:16px;line-height:1.75;color:var(--site-text-muted);text-wrap:pretty}
+.moc-svc__txt .moc-svc__point{display:flex;gap:8px;margin-top:8px;font-weight:600;color:var(--text-color)}
+.moc-svc__point :is(i,svg){flex:none;margin-top:8px;color:#41a320}
+.moc-svc__go{color:var(--text-link)}
+.moc-svc--tabs{display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px}
+.moc-svc__nav{display:grid;gap:8px;align-content:start}
+.moc-svc__nav .moc-svc__head{padding:16px;border:0;border-radius:8px;background:none;cursor:pointer;transition:background var(--site-dur)}
+.moc-svc__nav .moc-svc__head:hover{background:color-mix(in srgb,#5a75d7 8%,transparent)}
+.moc-svc__nav .moc-svc__head.is-on{background:color-mix(in srgb,#5a75d7 16%,transparent)}
+.moc-svc__nav .is-on b{color:var(--text-link)}
+@media(max-width:1100px){
+  .moc-svc__item{grid-template-columns:minmax(0,1fr);gap:12px}.moc-svc__go{display:none}
+  .moc-loop{grid-template-columns:minmax(0,1fr);gap:24px}
+  .moc-loop__wire{display:none}
+  .moc-loop__out{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  .moc-svc__group,.moc-svc--tabs{grid-template-columns:minmax(0,1fr);gap:16px}
+  .moc-svc__group .moc-svc__head{position:static;padding-top:0}
+  .moc-loop__stages{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:48px}
+}
+@media(max-width:640px){.moc-loop__out{grid-template-columns:minmax(0,1fr)}.moc-orbit__node .moc__layer-ic{width:64px;height:64px;font-size:24px}}
