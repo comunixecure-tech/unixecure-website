@@ -95,7 +95,7 @@
 .c-pg.is-active{background:var(--text-link);border-color:var(--text-link);color:#fff}
 .c-pg:disabled{opacity:.35;cursor:default}
 
-/* ── 條款與聲明頁共用（privacy.html、security-terms.html）──
+/* ── 條款與聲明頁共用（privacy.html、security-service-terms.html）──
    左側章節目錄由 legal-page.js 依內文的 h2 自動產生，內文只要照 h2／h3／p／ol／ul／table 放 */
 .legal{display:grid;grid-template-columns:240px minmax(0,800px);gap:64px;align-items:start}
 .legal__toc{position:sticky;top:104px;max-height:calc(100vh - 136px);overflow-y:auto;display:flex;flex-direction:column;gap:4px}

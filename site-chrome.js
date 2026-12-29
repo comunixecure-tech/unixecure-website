@@ -148,7 +148,7 @@
       </div>
       <div class="footer__base">
         <span>智慧資安科技股份有限公司 © 2026 · 統一編號 90254779 · 版權所有</span>
-        <span class="footer__legal"><a href="security-terms.html">資訊安全服務條款</a><a href="privacy.html">著作權及隱私權聲明</a></span>
+        <span class="footer__legal"><a href="security-service-terms.html">資訊安全服務條款</a><a href="privacy.html">著作權及隱私權聲明</a></span>
       </div>
     </div>
   </footer>`;
@@ -320,7 +320,7 @@
         <div class="nav__drop">
           ${dropLink('about', 'about.html', '公司簡介')}
           ${dropLink('certs', 'about.html#certs', '認證與得獎')}
-          ${dropLink('terms', 'security-terms.html', '資訊安全服務條款')}
+          ${dropLink('terms', 'security-service-terms.html', '資訊安全服務條款')}
         </div>
       </div>
     </div>
@@ -361,7 +361,7 @@
     <a class="nav__m-label" href="about.html">關於</a>
     <a class="nav__m-link nav__m-sub" href="about.html">公司簡介</a>
     <a class="nav__m-link nav__m-sub" href="about.html#certs">認證與得獎</a>
-    <a class="nav__m-link nav__m-sub" href="security-terms.html">資訊安全服務條款</a>
+    <a class="nav__m-link nav__m-sub" href="security-service-terms.html">資訊安全服務條款</a>
     <div class="nav__m-divider"></div>
     <a class="nav__m-link" href="admin/index.html">後台（Demo）</a>
     <a class="nav__m-cta" href="contact.html">聯絡我們 <i class="fa-solid fa-arrow-right" style="margin-left:8px"></i></a>

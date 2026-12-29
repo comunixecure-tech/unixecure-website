@@ -1,4 +1,4 @@
-/* 條款與聲明頁（privacy.html、security-terms.html）：依內文的 h2 產生左側章節目錄，捲動時標示目前章節。
+/* 條款與聲明頁（privacy.html、security-service-terms.html）：依內文的 h2 產生左側章節目錄，捲動時標示目前章節。
    換正式條款時只要改內文，不用另外維護目錄 */
 (function () {
   var toc = document.querySelector('.legal__toc'), heads = [].slice.call(document.querySelectorAll('.legal-body h2'));
