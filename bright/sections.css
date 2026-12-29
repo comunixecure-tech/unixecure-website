@@ -925,4 +925,4 @@ body:has(.page-tabs:not([hidden])) .moc-pains__head{top:176px}
 
 /* 頁籤列右側的產品名稱：螢幕較窄、英日文較長時會壓到頁籤，先收起來 */
 @media (max-width:1280px){.page-tabs__brand{display:none}}
-@media (min-width:1282px){.page-tabs__links{flex-shrink:0}.page-tabs__brand{flex-shrink:1;min-width:0}.page-tabs__brand-logo-img{flex-shrink:0}.page-tabs__brand-name{overflow:hidden;text-overflow:ellipsis}}
+@media (min-width:1282px){.page-tabs__links:has(+ .page-tabs__brand){flex:1 0 auto}.page-tabs__brand{flex-shrink:1;min-width:0}.page-tabs__brand-logo,.page-tabs__brand-logo-img{flex-shrink:0}.page-tabs__brand-name{min-width:0;overflow:hidden;text-overflow:ellipsis}}
