@@ -8,7 +8,12 @@
   if (!it) return;
   var d = it._d;
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function md(t) { return window.UXMD ? UXMD.render(t || '') : ''; }
+  function md(t) { return window.UXMD ? UXMD.render(t || '', { rich: true }) : ''; }
+  /* 內文第一行常重複文章標題，上方已有大標就不再放一次 */
+  function body(t) {
+    var f = function (x) { return x.replace(/^標題：/, '').replace(/[\s#*]/g, ''); }, m = /^\s*([^\n]+)\n+/.exec(t || '');
+    return md(m && f(m[1]) === f(it.title) ? t.slice(m[0].length) : t);
+  }
   function inl(t) { return md(t).replace(/^<p>|<\/p>$/g, ''); }
   function same(body, desc) { var f = function (t) { return (t || '').replace(/[\s*]/g, ''); }; return f(body).indexOf(f(desc).slice(0, 24)) > -1; }
   function put(sel, o) {
@@ -30,7 +35,7 @@
       /* 摘要常是內文第一段的開頭，內文已經有就不重複放 */
       { sel: '.article__lead', text: it.desc, hide: !it.desc || same(d.body, it.desc) },
       { sel: '.article__banner', html: banner, hide: !banner },
-      { sel: '.article__body', html: md(d.body) },
+      { sel: '.article__body', html: body(d.body) },
       { sel: '.article__promo-cta', html: cta, hide: !cta },
       { sel: '.article__tags', html: tags, hide: !tags });
   } else if (/cases-detail/.test(location.pathname)) {
