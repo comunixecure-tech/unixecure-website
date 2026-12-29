@@ -182,7 +182,6 @@
       if (on && to === 'product-new') on = q.get('id') === (here.get('id') || '').toLowerCase();
       else if (on && to === 'products') on = (q.get('scope') || '') === (here.get('scope') || '') && (q.get('cat') || '') === (here.get('cat') || '');
       else if (on && to === 'newsroom') on = (q.get('tab') || '') === (here.get('tab') || '');
-      else if (on && to === 'about') on = (u.hash === '#certs') === (location.hash === '#certs');
       /* 內頁不在選單裡，標示它所屬的那一項 */
       if (to === 'newsroom' && page !== 'newsroom') on = q.get('tab') === section;
       if (a.closest('.nav__mobile')) {
@@ -319,7 +318,6 @@
         <a class="nav__link" href="about.html" aria-haspopup="true"${active === 'about' ? ' aria-current="page"' : ''}>關於</a>
         <div class="nav__drop">
           ${dropLink('about', 'about.html', '公司簡介')}
-          ${dropLink('certs', 'about.html#certs', '認證與得獎')}
           ${dropLink('terms', 'security-service-terms.html', '資訊安全服務條款')}
         </div>
       </div>
@@ -360,7 +358,6 @@
     <a class="nav__m-link nav__m-sub" href="newsroom.html?tab=reports">報告書專區</a>
     <a class="nav__m-label" href="about.html">關於</a>
     <a class="nav__m-link nav__m-sub" href="about.html">公司簡介</a>
-    <a class="nav__m-link nav__m-sub" href="about.html#certs">認證與得獎</a>
     <a class="nav__m-link nav__m-sub" href="security-service-terms.html">資訊安全服務條款</a>
     <div class="nav__m-divider"></div>
     <a class="nav__m-link" href="admin/index.html">後台（Demo）</a>

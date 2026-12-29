@@ -53,12 +53,13 @@
       { sel: '.article__promo-cta', html: cta, hide: !cta },
       { sel: '.article__tags', html: tags, hide: !tags });
   } else if (/reports-detail/.test(location.pathname)) {
-    ops.push({ sel: '.gd', hide: true }, { sel: '.rep-hero__meta', text: [it.year, it.rtype].filter(Boolean).join(' · ') },
+    /* 內文有寫 ## 就用 report-page.js 的版型；沒有就維持一行一項的打勾清單 */
+    var pts = (d.points || []).map(function (x) { return '<div class="rep-point"><i class="fa-solid fa-circle-check"></i><span>' + esc(x) + '</span></div>'; }).join('');
+    ops.push({ sel: '.rep-hero__meta', text: [it.year, it.rtype].filter(Boolean).join(' · ') },
       { sel: '.rep-hero__desc', text: it.desc, hide: !it.desc },
       { sel: '.rep-hero__cover', html: banner, hide: !banner },
-      /* 內容自己有寫標題時，就不再放「本報告內容」這個固定標題 */
-      { sel: '.rep-points__head', hide: !(d.points || []).length || /^#{2,3} /m.test(d.pointsMd) },
-      { sel: '.rep-points', html: /^#{2,3} /m.test(d.pointsMd) ? '<div class="article__body">' + md(d.pointsMd) + '</div>' : (d.points || []).map(function (x) { return '<div class="rep-point"><i class="fa-solid fa-circle-check"></i><span>' + esc(x) + '</span></div>'; }).join('') });
+      { sel: '.rep-form__name', text: it.title },
+      { sel: '#repBody', html: /^## /m.test(d.pointsMd) ? UXReport.render(d.pointsMd) : pts ? UXBlocks.section('white', '<h2 class="prod-h2">本報告內容</h2><div class="rep-points">' + pts + '</div>') : '' });
   }
   ops.forEach(function (o) { put(o.sel, o); });
 })();

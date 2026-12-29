@@ -29,39 +29,65 @@
 <link rel="stylesheet" href="bright/sections.css" />
 <link rel="stylesheet" href="bright/back-to-top.css" />
 <link rel="stylesheet" href="bright/list-page.css" />
-<script src="image-slot.js"></script>
+<link rel="stylesheet" href="bright/product.css" />
 <style>
 .detail-page{background:var(--primary-50);min-height:100vh}
 [data-theme="dark"] .detail-page{background:oklch(12% 0.04 266)}
 .article-hero{background:var(--primary-950);padding:112px 0 48px;position:relative;overflow:hidden}
 .article-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px);background-size:28px 28px;pointer-events:none}
 .article-hero .wrap{position:relative;z-index:1}
-.article-hero__inner{max-width:840px;margin:0 auto}
 .article-hero__crumb{margin-bottom:24px}
 .article-hero__crumb a,.article-hero__crumb .breadcrumb__current-mid{color:rgba(255,255,255,.55)}
 .article-hero__crumb a:hover{color:#fff}
 .article-hero__crumb .breadcrumb__sep{color:rgba(255,255,255,.3)}
-.rep-hero__body{display:flex;gap:32px;align-items:flex-end}
-.rep-hero__cover{width:160px;height:224px;border-radius:4px;overflow:hidden;flex-shrink:0;box-shadow:var(--site-shadow-hover)}
-.rep-hero__cover image-slot{width:100%;height:100%}
-.rep-hero__meta{font-family:var(--font-family);font-size:14px;color:var(--secondary-400);margin-bottom:12px}
-.rep-hero__title{font-size:clamp(24px,3.2vw,36px);font-weight:600;line-height:1.3;letter-spacing:0;color:#fff;margin:0 0 12px}
-.rep-hero__desc{font-size:16px;line-height:1.75;color:rgba(255,255,255,.72);margin:0 0 24px;max-width:480px}
-@media(max-width:640px){.rep-hero__body{flex-direction:column;align-items:flex-start}}
-.article__body{font-size:16px;line-height:1.75;color:var(--text-color)}
-.article__body p{margin:0 0 24px}
-.article__body a{color:var(--text-link);text-decoration:underline;text-decoration-color:var(--primary-100);text-underline-offset:2px;font-weight:600;transition:color var(--site-dur-fast),text-decoration-color var(--site-dur-fast)}
-.article__body a:hover{color:var(--btn-hover);text-decoration-color:var(--btn-hover)}
-.article__body ul{margin:0 0 24px;padding-left:24px}
-.article__body li{margin-bottom:8px}
-.article__body h2{font-size:20px;font-weight:600;color:var(--text-color);margin:0 0 16px;letter-spacing:0}
-.rep-points{display:flex;flex-direction:column;gap:16px;margin:0 0 48px}
+.rep-hero__body{display:flex;gap:64px;align-items:center;justify-content:space-between}
+.rep-hero__text{max-width:600px}
+.rep-hero__cover{width:280px;height:396px;border-radius:4px;overflow:hidden;flex-shrink:0;margin-right:64px;box-shadow:var(--site-shadow-hover)}
+.rep-hero__cover img{display:block;width:100%;height:100%;object-fit:cover}
+.rep-hero__meta{font-size:14px;color:var(--secondary-400);margin-bottom:12px}
+.rep-hero__title{font-size:clamp(30px,4vw,50px);font-weight:600;line-height:1.3;color:#fff;margin:0 0 16px}
+.rep-hero__desc{font-size:16px;line-height:1.75;color:rgba(255,255,255,.72);margin:0 0 32px;white-space:pre-line}
+@media(max-width:860px){.rep-hero__body{flex-direction:column;align-items:flex-start;gap:32px}.rep-hero__cover{width:200px;height:282px;margin:0}}
+/* 內文區塊 */
+.rep-block + .rep-block{margin-top:96px}
+.rep-md :is(p,ul){margin:0}
+.rep-md ul{padding-left:24px}
+.rep-md li + li{margin-top:4px}
+.rep-md ul + p{margin-top:12px;text-align:right;font-size:14px;color:var(--text-disable)}
+.rep-lead{font-size:20px;line-height:1.5;font-weight:600;text-align:center;margin:-32px 0 48px;text-wrap:balance}
+.page-section--dark .rep-lead{color:var(--secondary-400)}
+.rep-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rep-steps li{padding:16px;border-radius:8px;background:color-mix(in srgb, #a4bbec 16%, transparent);color:#fff;font-size:20px;line-height:1.5;font-weight:600;text-align:center}
+.page-section--dark .prod-pain{background:rgba(255,255,255,.06);box-shadow:none}
+.page-section--dark .prod-pain__title{color:#fff}
+.page-section--dark .prod-pain__icon{color:#a4bbec}
+.page-section--dark .prod-pain__desc{color:rgba(255,255,255,.7)}
+/* 六角圖：四格圍著中間的 logo */
+.rep-hex{position:relative;width:760px;height:524px;margin:64px auto 0;filter:drop-shadow(0 0 16px color-mix(in srgb, #a4bbec 40%, transparent))}
+.rep-hex>div{position:absolute;width:288px;height:250px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:flex;align-items:center;justify-content:center;text-align:center}
+.rep-hex__cell{background:#fff}
+.rep-hex__cell:nth-child(2){left:0;top:0}
+.rep-hex__cell:nth-child(3){right:0;top:0}
+.rep-hex__cell:nth-child(4){left:0;bottom:0}
+.rep-hex__cell:nth-child(5){right:0;bottom:0}
+.rep-hex__cell h3{margin:0 0 8px;font-size:24px;line-height:1.5;font-weight:600;color:#3c49ba}
+.page-section--dark .rep-hex__cell p{margin:0;font-size:16px;line-height:1.75;color:#333}
+.rep-hex__core{left:236px;top:136px;background:linear-gradient(120deg,#3c49ba,#2a3383)}
+.rep-hex__core::before{content:"";position:absolute;inset:12px;background:var(--secondary-400);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%,25% 0,calc(25% + 1px) 2px,2px 50%,calc(25% + 1px) calc(100% - 2px),calc(75% - 1px) calc(100% - 2px),calc(100% - 2px) 50%,calc(75% - 1px) 2px,calc(25% + 1px) 2px)}
+.rep-hex__core img{display:block;width:160px;height:auto;margin:0 auto 8px}
+.rep-hex__core span{font-size:16px;line-height:1.5;font-weight:600;color:#fff}
+@media(max-width:860px){.rep-block + .rep-block{margin-top:64px}.rep-steps{grid-template-columns:1fr;gap:12px}
+.rep-hex{width:auto;height:auto;margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:12px;filter:none}
+.rep-hex>div{position:static;width:auto;height:auto;clip-path:none;border-radius:8px;padding:24px 12px}
+.rep-hex__core{grid-column:1/-1}.rep-hex__core::before{display:none}
+.rep-hex__cell h3{font-size:20px}.page-section--dark .rep-hex__cell p{font-size:14px}}
+/* 舊格式：一行一項重點 */
+.rep-points{display:flex;flex-direction:column;gap:16px;max-width:840px;margin:0 auto}
 .rep-point{display:flex;gap:12px;align-items:flex-start}
 .rep-point i{color:var(--text-link);font-size:16px;margin-top:4px;flex-shrink:0}
 .rep-point span{font-size:16px;line-height:1.75;color:var(--text-color)}
-.dl-box{background:var(--site-card);border:1px solid var(--border-table);box-shadow:var(--shadow-normal);border-radius:8px;padding:32px;margin:0 0 48px}
-.dl-box__title{font-size:20px;font-weight:600;color:var(--text-color);margin:0 0 8px}
-.dl-box__sub{font-size:14px;color:var(--site-text-muted);margin:0 0 24px}
+.dl-box{background:var(--site-card);box-shadow:var(--shadow-normal);border-radius:8px;padding:32px;max-width:840px;margin:0 auto}
+.dl-box__title{font-size:20px;line-height:1.5;font-weight:600;color:var(--text-color);margin:0 0 24px;text-align:center;text-wrap:balance}
 .dl-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
 .dl-field{display:flex;flex-direction:column;gap:8px}
 .dl-field--full{grid-column:1/-1}
@@ -75,27 +101,13 @@
 .dl-submit{height:52px;border-radius:8px;background:var(--btn-default);color:#fff;font:inherit;font-size:16px;font-weight:600;border:none;cursor:pointer;transition:background var(--site-dur-fast),transform var(--site-dur-fast);display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .dl-submit:hover{background:var(--btn-hover);transform:translateY(-2px)}
 @media(max-width:640px){.dl-form{grid-template-columns:1fr}.dl-box{padding:24px 24px}}
-.thanks-box{display:none;background:var(--site-card);border:1px solid var(--border-table);box-shadow:var(--shadow-normal);border-radius:8px;padding:64px 48px;margin:0 0 48px;text-align:center}
+.thanks-box{display:none;background:var(--site-card);box-shadow:var(--shadow-normal);border-radius:8px;padding:64px 48px;max-width:840px;margin:0 auto;text-align:center}
 .thanks-box.is-visible{display:block}
 .thanks-box__icon{width:64px;height:64px;border-radius:999px;background:var(--bg-actived);color:var(--text-link);display:inline-flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:24px}
 .thanks-box__title{font-size:20px;font-weight:600;color:var(--text-color);margin:0 0 12px}
 .thanks-box__desc{font-size:16px;line-height:1.75;color:var(--site-text-muted);margin:0 auto 32px;max-width:440px}
 .thanks-box__actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
 .thanks-box.is-visible ~ .dl-box{display:none}
-.more-sec{padding:0;position:relative;z-index:1}
-.more-sec__title{font-size:16px;font-weight:600;color:var(--site-text-muted);margin:0 0 24px;letter-spacing:0}
-.rep-grid{display:grid;gap:24px;grid-template-columns:repeat(3,1fr)}
-@media(max-width:900px){.rep-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:540px){.rep-grid{grid-template-columns:1fr}}
-.rep-card{background:rgba(255,255,255,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:none;border:none;border-radius:8px;text-decoration:none;color:inherit;transition:transform var(--site-dur) var(--site-ease),box-shadow var(--site-dur) var(--site-ease);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:32px 24px 24px;text-align:center}
-.rep-card:hover{transform:translateY(-4px);box-shadow:var(--site-shadow-hover);background:rgba(255,255,255,.98)}
-[data-theme="dark"] .rep-card{background:color-mix(in srgb, #21234a 90%, transparent)}
-.rep-cover{position:relative;width:132px;height:186px;border-radius:4px;overflow:hidden;box-shadow:var(--site-shadow-hover);flex-shrink:0}
-.rep-cover image-slot{position:absolute;inset:0;width:100%;height:100%}
-.rep-body{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px}
-.rep-title{font-size:16px;font-weight:600;color:var(--text-link);line-height:1.3;margin:0}
-.rep-card:hover .rep-title{color:oklch(62% 0.18 266)}
-.rep-year{font-family:var(--font-family);font-size:12px;color:var(--text-disable);margin:0}
 </style>
 </head>
 <body class="detail-page">
@@ -103,7 +115,6 @@
 
 <header class="article-hero" data-screen-label="報告書內頁">
   <div class="wrap">
-  <div class="article-hero__inner">
     <nav class="breadcrumb article-hero__crumb" aria-label="麵包屑">
       <a href="index.html"><i class="fa-solid fa-house" style="font-size:12px"></i></a>
       <span class="breadcrumb__sep">/</span>
@@ -112,26 +123,22 @@
       <a href="newsroom.html?tab=reports">報告書專區</a>
     </nav>
     <div class="rep-hero__body">
-      <div class="rep-hero__cover"><image-slot id="rep-detail-cover" placeholder="報告封面" shape="rect" src="assets/reports/global-defense-guide.jpg"></image-slot></div>
-      <div>
+      <div class="rep-hero__text">
         <div class="rep-hero__meta">2023 · 白皮書</div>
         <h1 class="rep-hero__title">全域聯防終極指南</h1>
         <p class="rep-hero__desc">近年因疫情加上全球政經情勢動盪，多數商業服務由地端環境轉至雲端平台，因此遠端網路服務需求攀升的同時，資安威脅也相對提升。同時，許多企業依然苦於沒有足夠的資安人力全天候監控，也缺乏跨品牌、跨平台的資安關聯分析與回應，而形成了「孤島式資安」防禦模式。</p>
         <a class="nav__cta" href="#downloadForm">立即下載 <i class="fa-solid fa-arrow-down"></i></a>
       </div>
+      <div class="rep-hero__cover"><img src="assets/reports/global-defense-guide.jpg" alt="" /></div>
     </div>
-  </div>
   </div>
 </header>
 
-<div class="detail-content">
-  <div class="wrap">
-    <article class="article">
-      <div class="article__body rep-points__head" style="display:none">
-        <h2>本報告內容</h2>
-      </div>
-      <div class="rep-points"><div class="article__body"><h2>現今企業正面臨...</h2><h3>資安轉型合規</h3><p>政府針對資安合規要求各產業設立資安長與企業資安事件處置透明化。</p><h3>供應鏈攻擊</h3><ul><li>軟體供應鏈攻擊為 2022 年的第二大資安威脅</li><li>預計 2025 年全球將有 45% 的企業遭受一次或多次的攻擊</li></ul><p>國際分析師機構 Gartner</p><h3>資安隱憂與挑戰</h3><ul><li>缺人才：資安人才與知識不足</li><li>缺技術：企業防護技術能力跟不上攻擊手法更新速度</li><li>缺整合：現有資安工具呈現的數據有限，加上人才與技術缺口，很難應變威脅</li></ul><p>iThome 2021 資安大調查評比報告</p><h3>永續發展</h3><ul><li>67% 的歐美及亞洲企業將資安議題列為 ESG 必要揭露項目</li><li>公司治理已從「管理層的管理」延伸到「資料的管理」</li><li>資訊安全等於企業的「競爭力」及「組織聲譽」</li></ul><h2>因應各式資安威脅及「孤島式資安」現象</h2><p>智慧資安提出全新概念－「全域聯防」，打造高效、全面、可靠的資安聯防機制</p><ol start="1"><li>事前預防</li><li>事中偵測</li><li>事後應處</li></ol><h2>打造高效、全面、可靠的全域式資安聯防</h2><h3>全方位資安防護</h3><p>包含雲端、網路、應用程式和設備等不同層面的防護。</p><h3>顧問級服務團隊</h3><p>從顧問諮詢到資安服務提供一站式服務體驗。</p><h3>智能化監控維運</h3><p>透過 AI 智能監控即時協助威脅介入應對處置。</p><h3>效益化企業成本</h3><p>優質服務助企業減少資安開支，有效維運。</p></div></div>
+<!-- 內文由 report-page.js 依試算表產生；下面是目前這一本的內容，試算表還沒載入時先顯示 -->
+<div id="repBody"><section class="page-section sg-sec page-section--white"><div class="wrap"><div class="rep-block"><h2 class="prod-h2">現今企業正面臨...</h2><div class="prod-pains__grid prod-pains__grid--2"><div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div><h3 class="prod-pain__title">資安轉型合規</h3><div class="prod-pain__desc rep-md"><p>政府針對資安合規要求各產業設立資安長與企業資安事件處置透明化。</p></div></div><div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-link" aria-hidden="true"></i></div><h3 class="prod-pain__title">供應鏈攻擊</h3><div class="prod-pain__desc rep-md"><ul><li>軟體供應鏈攻擊為 2022 年的第二大資安威脅</li><li>預計 2025 年全球將有 45% 的企業遭受一次或多次的攻擊</li></ul><p>國際分析師機構 Gartner</p></div></div><div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div><h3 class="prod-pain__title">資安隱憂與挑戰</h3><div class="prod-pain__desc rep-md"><ul><li>缺人才：資安人才與知識不足</li><li>缺技術：企業防護技術能力跟不上攻擊手法更新速度</li><li>缺整合：現有資安工具呈現的數據有限，加上人才與技術缺口，很難應變威脅</li></ul><p>iThome 2021 資安大調查評比報告</p></div></div><div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div><h3 class="prod-pain__title">永續發展</h3><div class="prod-pain__desc rep-md"><ul><li>67% 的歐美及亞洲企業將資安議題列為 ESG 必要揭露項目</li><li>公司治理已從「管理層的管理」延伸到「資料的管理」</li><li>資訊安全等於企業的「競爭力」及「組織聲譽」</li></ul></div></div></div></div></div></section><section class="page-section sg-sec page-section--dark"><div class="wrap"><div class="rep-block"><h2 class="prod-h2">因應各式資安威脅及「孤島式資安」現象</h2><p class="rep-lead">智慧資安提出全新概念－「全域聯防」，打造高效、全面、可靠的資安聯防機制</p><ol class="rep-steps"><li>1. 事前預防</li><li>2. 事中偵測</li><li>3. 事後應處</li></ol><div class="rep-hex"><div class="rep-hex__core"><div><img src="ds/unixecure-logo-white.png" alt="uniXecure" /><span>智慧資安 全域聯防</span></div></div><div class="rep-hex__cell"><div><h3>零死角</h3><p>從端點、伺服器、雲端<br />進行 360 度<br />全方位監控</p></div></div><div class="rep-hex__cell"><div><h3>零失誤</h3><p>威脅事件精準調查<br />顧問團隊到場提供<br />客製化解決方案</p></div></div><div class="rep-hex__cell"><div><h3>零信任</h3><p>多元零信任方案<br />滿足各產業需求</p></div></div><div class="rep-hex__cell"><div><h3>零延遲</h3><p>全台北中南 MOC<br />資安監控維運中心</p></div></div></div></div><div class="rep-block"><h2 class="prod-h2">打造高效、全面、可靠的全域式資安聯防</h2><div class="prod-pains__grid prod-pains__grid--2"><div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div><h3 class="prod-pain__title">全方位資安防護</h3><div class="prod-pain__desc rep-md"><p>包含雲端、網路、應用程式和設備等不同層面的防護。</p></div></div><div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></div><h3 class="prod-pain__title">顧問級服務團隊</h3><div class="prod-pain__desc rep-md"><p>從顧問諮詢到資安服務提供一站式服務體驗。</p></div></div><div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></div><h3 class="prod-pain__title">智能化監控維運</h3><div class="prod-pain__desc rep-md"><p>透過 AI 智能監控即時協助威脅介入應對處置。</p></div></div><div class="prod-pain reveal"><div class="prod-pain__icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div><h3 class="prod-pain__title">效益化企業成本</h3><div class="prod-pain__desc rep-md"><p>優質服務助企業減少資安開支，有效維運。</p></div></div></div></div></div></section></div>
 
+<section class="page-section page-section--tint rep-form">
+  <div class="wrap">
       <div class="thanks-box" id="thanksBox">
         <div class="thanks-box__icon"><i class="fa-solid fa-check"></i></div>
         <h3 class="thanks-box__title">感謝您的填寫！</h3>
@@ -143,26 +150,22 @@
       </div>
 
       <div class="dl-box" id="downloadForm">
-        <h3 class="dl-box__title">填寫資料，取得完整報告</h3>
-        <p class="dl-box__sub">我們將於送出後透過電子郵件寄送報告書下載連結。</p>
+        <h2 class="dl-box__title">欲獲得完整版《<span class="rep-form__name">全域聯防終極指南</span>》請留下您的資訊，將有專人與您聯繫</h2>
         <form class="dl-form" id="repForm">
           <div class="dl-field"><label>姓名<em>*</em></label><input type="text" required placeholder="請輸入姓名" /></div>
           <div class="dl-field"><label>公司名稱<em>*</em></label><input type="text" required placeholder="請輸入公司名稱" /></div>
           <div class="dl-field"><label>電子郵件<em>*</em></label><input type="email" required placeholder="name@company.com" /></div>
           <div class="dl-field"><label>聯絡電話</label><input type="tel" placeholder="請輸入聯絡電話" /></div>
           <div class="dl-field dl-field--full">
-            <label class="dl-check"><input type="checkbox" required />我已閱讀並同意 uniXecure 的<a href="#">隱私權政策</a>，並同意接收相關產品與活動資訊。</label>
+            <label class="dl-check"><input type="checkbox" required /><span>我已閱讀並同意 uniXecure 的<a href="privacy.html" target="_blank" rel="noopener">隱私權政策</a>，並同意接收相關產品與活動資訊。</span></label>
           </div>
           <div class="dl-field dl-field--full">
             <button type="submit" class="dl-submit"><i class="fa-solid fa-download"></i>立即下載報告</button>
           </div>
         </form>
       </div>
-    </article>
-
-    <!-- 更多報告書：目前僅一本報告，暫時隱藏；有第二本後改用 reports.html 的卡片格式復原 -->
   </div>
-</div>
+</section>
 
 <site-cta></site-cta>
 <site-footer></site-footer>
@@ -183,6 +186,8 @@ document.getElementById('repForm').addEventListener('submit', function (e) {
   <script src="catalog-data.js"></script>
   <script src="catalog.js"></script>
   <script src="md-lite.js"></script>
+  <script src="site-blocks.js"></script>
+  <script src="report-page.js"></script>
   <script src="newsroom-sheet.js"></script>
   <script src="detail-sheet.js"></script>
   <script src="site-chrome.js"></script>

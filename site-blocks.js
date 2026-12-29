@@ -75,7 +75,7 @@
   /* 依內容挑圖示，挑不到就照順序輪替 */
   var ICONS = [[/告警|雜訊|誤報/, 'fa-bell'], [/關聯|整合|串聯|分散|孤立/, 'fa-diagram-project'], [/勒索|惡意|無檔案|零時差|病毒/, 'fa-virus'], [/人力|人才|專家|團隊/, 'fa-user-shield'],
     [/耗時|緩慢|延宕|貿然|時間/, 'fa-user-clock'], [/法規|合規|稽核/, 'fa-scale-balanced'], [/自動化|劇本/, 'fa-gears'], [/雲端/, 'fa-cloud'], [/金鑰|加密|憑證/, 'fa-key'], [/報告|報表|儀表板/, 'fa-chart-line'],
-    [/獵捕|狩獵|搜尋|偵測/, 'fa-magnifying-glass-chart'], [/政策|規則|調校/, 'fa-sliders'], [/AI|智慧/, 'fa-microchip'], [/郵件|釣魚/, 'fa-envelope-open-text'], [/權限|帳號|身分/, 'fa-user-lock'], [/供應/, 'fa-link'], [/弱點|漏洞/, 'fa-bug']];
+    [/獵捕|狩獵|搜尋|偵測/, 'fa-magnifying-glass-chart'], [/政策|規則|調校/, 'fa-sliders'], [/AI|智慧/, 'fa-microchip'], [/郵件|釣魚/, 'fa-envelope-open-text'], [/權限|帳號|身分/, 'fa-user-lock'], [/供應/, 'fa-link'], [/弱點|漏洞/, 'fa-bug'], [/永續/, 'fa-leaf'], [/隱憂/, 'fa-triangle-exclamation']];
   var SPARE = ['fa-shield-halved', 'fa-eye', 'fa-layer-group', 'fa-network-wired', 'fa-server', 'fa-bullseye'];
   function icons(list) {
     var used = {}, k = 0;
