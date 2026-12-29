@@ -54,9 +54,11 @@
       { sel: '.article__tags', html: tags, hide: !tags });
   } else if (/reports-detail/.test(location.pathname)) {
     ops.push({ sel: '.gd', hide: true }, { sel: '.rep-hero__meta', text: [it.year, it.rtype].filter(Boolean).join(' · ') },
-      { sel: '.rep-hero__desc', text: it.desc },
+      { sel: '.rep-hero__desc', text: it.desc, hide: !it.desc },
       { sel: '.rep-hero__cover', html: banner, hide: !banner },
-      { sel: '.rep-points', html: (d.points || []).map(function (x) { return '<div class="rep-point"><i class="fa-solid fa-circle-check"></i><span>' + esc(x) + '</span></div>'; }).join('') });
+      /* 內容自己有寫標題時，就不再放「本報告內容」這個固定標題 */
+      { sel: '.rep-points__head', hide: !(d.points || []).length || /^#{2,3} /m.test(d.pointsMd) },
+      { sel: '.rep-points', html: /^#{2,3} /m.test(d.pointsMd) ? '<div class="article__body">' + md(d.pointsMd) + '</div>' : (d.points || []).map(function (x) { return '<div class="rep-point"><i class="fa-solid fa-circle-check"></i><span>' + esc(x) + '</span></div>'; }).join('') });
   }
   ops.forEach(function (o) { put(o.sel, o); });
 })();

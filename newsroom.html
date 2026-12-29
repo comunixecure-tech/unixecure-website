@@ -182,7 +182,7 @@
     },
     report: function (it, i) {
       return '<a class="rep-card" href="' + esc(it.link) + '"><div class="rep-cover">' + slot(it, i, '報告封面') + '</div><div class="rep-body">' +
-        '<span class="rep-year">' + esc(it.year) + ' · ' + esc(it.rtype) + '</span><h3 class="rep-title">' + esc(it.title) + '</h3>' +
+        '<span class="rep-year">' + [it.year, it.rtype].filter(Boolean).map(esc).join(' · ') + '</span><h3 class="rep-title">' + esc(it.title) + '</h3>' +
         '<span class="rep-cta">前往了解 <i class="fa-solid fa-arrow-right"></i></span></div></a>';
     },
   };
@@ -190,7 +190,7 @@
   function allCard(it, i) {
     var href = esc(it.link), ext = it.type === 'video' ? ' target="_blank" rel="noopener"' : '';
     var meta = it.type === 'news' ? dateLabel(it) + (it.event ? ' · 活動' : '') : it.type === 'case' ? esc(it.ind) : it.type === 'video' ? '' :
-      esc(it.year) + ' · ' + esc(it.rtype);
+      [it.year, it.rtype].filter(Boolean).map(esc).join(' · ');
     return '<a class="lc-card lc-card--col" href="' + href + '"' + ext + '><div class="lc-thumb' + (it.type === 'video' ? ' lc-thumb--video' : '') + '">' + slot(it, i, TYPE_LABEL[it.type]) +
       '<span class="nr-type nr-type--' + it.type + '">' + TYPE_LABEL[it.type] + '</span>' + (it.type === 'video' ? '<div class="lc-playbtn"><i class="fa-solid fa-play"></i></div>' : '') + '</div>' +
       '<div class="lc-body"><div class="lc-meta-line"><span>' + meta + '</span>' + logos(it) + '</div><h3 class="lc-title">' + esc(it.title) + '</h3></div></a>';

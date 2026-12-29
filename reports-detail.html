@@ -59,14 +59,6 @@
 .rep-point{display:flex;gap:12px;align-items:flex-start}
 .rep-point i{color:var(--text-link);font-size:16px;margin-top:4px;flex-shrink:0}
 .rep-point span{font-size:16px;line-height:1.75;color:var(--text-color)}
-.gd{margin:0 0 48px}
-.gd-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
-@media (max-width:760px){.gd-cols{grid-template-columns:1fr}}
-.gd-col{background:var(--site-card);border-radius:8px;padding:24px 24px}
-.gd-col__head{font-size:14px;font-weight:600;color:var(--text-color);margin-bottom:16px}
-.gd-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.gd-col li{font-size:14px;color:var(--site-text-muted);line-height:1.5;padding-left:16px;position:relative}
-.gd-col li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:999px;background:var(--text-disable)}
 .dl-box{background:var(--site-card);border:1px solid var(--border-table);box-shadow:var(--shadow-normal);border-radius:8px;padding:32px;margin:0 0 48px}
 .dl-box__title{font-size:20px;font-weight:600;color:var(--text-color);margin:0 0 8px}
 .dl-box__sub{font-size:14px;color:var(--site-text-muted);margin:0 0 24px}
@@ -120,11 +112,11 @@
       <a href="newsroom.html?tab=reports">報告書專區</a>
     </nav>
     <div class="rep-hero__body">
-      <div class="rep-hero__cover"><image-slot id="rep-detail-cover" placeholder="報告封面" shape="rect" src="assets/reports/rep-detail-cover.jpg"></image-slot></div>
+      <div class="rep-hero__cover"><image-slot id="rep-detail-cover" placeholder="報告封面" shape="rect" src="assets/reports/global-defense-guide.jpg"></image-slot></div>
       <div>
-        <div class="rep-hero__meta">2026 · 白皮書</div>
+        <div class="rep-hero__meta">2023 · 白皮書</div>
         <h1 class="rep-hero__title">全域聯防終極指南</h1>
-        <p class="rep-hero__desc">從跨機關情資共享到自動化應變，掌握建構全域聯防體系的關鍵步驟與實務案例。</p>
+        <p class="rep-hero__desc">近年因疫情加上全球政經情勢動盪，多數商業服務由地端環境轉至雲端平台，因此遠端網路服務需求攀升的同時，資安威脅也相對提升。同時，許多企業依然苦於沒有足夠的資安人力全天候監控，也缺乏跨品牌、跨平台的資安關聯分析與回應，而形成了「孤島式資安」防禦模式。</p>
         <a class="nav__cta" href="#downloadForm">立即下載 <i class="fa-solid fa-arrow-down"></i></a>
       </div>
     </div>
@@ -135,34 +127,10 @@
 <div class="detail-content">
   <div class="wrap">
     <article class="article">
-      <div class="article__body">
+      <div class="article__body rep-points__head" style="display:none">
         <h2>本報告內容</h2>
       </div>
-      <div class="rep-points">
-        <div class="rep-point"><i class="fa-solid fa-circle-check"></i><span>跨機關情資共享的架構設計與常見導入挑戰</span></div>
-        <div class="rep-point"><i class="fa-solid fa-circle-check"></i><span>自動化威脅應變流程的建置步驟與工具選型建議</span></div>
-        <div class="rep-point"><i class="fa-solid fa-circle-check"></i><span>3 個公部門與關鍵基礎設施產業實務導入案例</span></div>
-        <div class="rep-point"><i class="fa-solid fa-circle-check"></i><span>聯防成效評估指標與治理框架建議</span></div>
-      </div>
-
-      <div class="gd">
-        <h3 style="font-size:20px;font-weight:600;color:var(--text-color);margin-top:0;text-align:center">全域聯防 2.0<span class="ink-indigo">，強化資安效度、維度</span></h3>
-        <p class="arch__sub" style="margin:16px auto 0;max-width:640px;text-align:center">以人員、技術與程序三位一體，從安全敏捷開發、資安檢測到數據治理，提升防禦深度</p>
-        <div class="gd-cols">
-          <div class="gd-col">
-            <div class="gd-col__head">安全敏捷開發</div>
-            <ul><li>自動化測試</li><li>持續整合／持續部署</li><li>容器化與微服務架構</li></ul>
-          </div>
-          <div class="gd-col">
-            <div class="gd-col__head">資安檢測與服務</div>
-            <ul><li>資產盤點與漏洞管理</li><li>端點防護與監控</li><li>OT 法規遵循</li></ul>
-          </div>
-          <div class="gd-col">
-            <div class="gd-col__head">數據加密與保全</div>
-            <ul><li>日誌管理與監控</li><li>可視化分析</li><li>異地備份／備援</li></ul>
-          </div>
-        </div>
-      </div>
+      <div class="rep-points"><div class="article__body"><h2>現今企業正面臨...</h2><h3>資安轉型合規</h3><p>政府針對資安合規要求各產業設立資安長與企業資安事件處置透明化。</p><h3>供應鏈攻擊</h3><ul><li>軟體供應鏈攻擊為 2022 年的第二大資安威脅</li><li>預計 2025 年全球將有 45% 的企業遭受一次或多次的攻擊</li></ul><p>國際分析師機構 Gartner</p><h3>資安隱憂與挑戰</h3><ul><li>缺人才：資安人才與知識不足</li><li>缺技術：企業防護技術能力跟不上攻擊手法更新速度</li><li>缺整合：現有資安工具呈現的數據有限，加上人才與技術缺口，很難應變威脅</li></ul><p>iThome 2021 資安大調查評比報告</p><h3>永續發展</h3><ul><li>67% 的歐美及亞洲企業將資安議題列為 ESG 必要揭露項目</li><li>公司治理已從「管理層的管理」延伸到「資料的管理」</li><li>資訊安全等於企業的「競爭力」及「組織聲譽」</li></ul><h2>因應各式資安威脅及「孤島式資安」現象</h2><p>智慧資安提出全新概念－「全域聯防」，打造高效、全面、可靠的資安聯防機制</p><ol start="1"><li>事前預防</li><li>事中偵測</li><li>事後應處</li></ol><h2>打造高效、全面、可靠的全域式資安聯防</h2><h3>全方位資安防護</h3><p>包含雲端、網路、應用程式和設備等不同層面的防護。</p><h3>顧問級服務團隊</h3><p>從顧問諮詢到資安服務提供一站式服務體驗。</p><h3>智能化監控維運</h3><p>透過 AI 智能監控即時協助威脅介入應對處置。</p><h3>效益化企業成本</h3><p>優質服務助企業減少資安開支，有效維運。</p></div></div>
 
       <div class="thanks-box" id="thanksBox">
         <div class="thanks-box__icon"><i class="fa-solid fa-check"></i></div>

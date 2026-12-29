@@ -289,98 +289,12 @@ window.UX_NEWSROOM = {
   {
    "id": "r1",
    "type": "report",
-   "date": "2026-03-01",
+   "date": "2023-01-01",
    "title": "全域聯防終極指南",
    "prods": [],
    "rtype": "白皮書",
-   "year": "2026",
-   "link": "reports-detail.html",
-   "dom": [
-    "soc"
-   ]
-  },
-  {
-   "id": "r2",
-   "type": "report",
-   "date": "2026-02-01",
-   "title": "RAVEN 資安監控維運中心技術架構白皮書",
-   "prods": [
-    "raven"
-   ],
-   "rtype": "技術文件",
-   "year": "2026",
-   "link": "reports-detail.html"
-  },
-  {
-   "id": "r3",
-   "type": "report",
-   "date": "2026-01-15",
-   "title": "HEIS 資安意識人因分析系統產品型錄",
-   "prods": [
-    "heis"
-   ],
-   "rtype": "產品型錄",
-   "year": "2026",
-   "link": "reports-detail.html"
-  },
-  {
-   "id": "r4",
-   "type": "report",
-   "date": "2025-11-20",
-   "title": "公部門 G-SOC 聯防架構導入指南",
-   "prods": [
-    "raven"
-   ],
-   "rtype": "白皮書",
-   "year": "2025",
-   "link": "reports-detail.html"
-  },
-  {
-   "id": "r5",
-   "type": "report",
-   "date": "2025-09-10",
-   "title": "SRMAS 系統資源監控暨告警系統技術手冊",
-   "prods": [
-    "srmas"
-   ],
-   "rtype": "技術文件",
-   "year": "2025",
-   "link": "reports-detail.html"
-  },
-  {
-   "id": "r6",
-   "type": "report",
-   "date": "2025-07-05",
-   "title": "LUCAS 跡證保存系統產品型錄",
-   "prods": [
-    "lucas"
-   ],
-   "rtype": "產品型錄",
-   "year": "2025",
-   "link": "reports-detail.html"
-  },
-  {
-   "id": "r7",
-   "type": "report",
-   "date": "2025-05-12",
-   "title": "2025 台灣企業資安意識調查報告",
-   "prods": [
-    "heis"
-   ],
-   "rtype": "白皮書",
-   "year": "2025",
-   "link": "reports-detail.html"
-  },
-  {
-   "id": "r8",
-   "type": "report",
-   "date": "2025-03-18",
-   "title": "跡證保存與法遵鑑識實務指引",
-   "prods": [
-    "lucas"
-   ],
-   "rtype": "技術文件",
-   "year": "2025",
+   "year": "2023",
+   "__cover": "assets/reports/global-defense-guide.jpg",
    "link": "reports-detail.html"
   },
   {
