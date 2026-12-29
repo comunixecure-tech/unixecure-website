@@ -40,7 +40,7 @@
 .heis-hero__cta:hover{background:var(--btn-hover);transform:translateY(-2px)}
 .heis-hero__shot{position:relative;z-index:1;flex:1 1 420px;min-width:280px;align-self:center;display:flex;align-items:center;justify-content:flex-start;padding:0 clamp(24px,5vw,96px) 0 0}
 .heis-hero__device{position:relative;width:min(600px,100%)}
-.heis-hero__win{position:relative;width:100%;border-radius:8px;overflow:hidden;background:#fff;box-shadow:var(--site-shadow-hover)}
+.heis-hero__win{position:relative;width:100%;border-radius:8px;overflow:hidden;box-shadow:var(--site-shadow-hover)}
 .heis-hero__winbar{position:relative;display:flex;align-items:center;gap:8px;height:34px;padding:0 16px;background:linear-gradient(#f8f8f8,#f0f0f0);border-bottom:1px solid #dddddd}
 [data-theme="dark"] .heis-hero__winbar{background:linear-gradient(#333333,#0d0d0d);border-bottom-color:rgba(255,255,255,.08)}
 .heis-hero__dot{width:12px;height:12px;border-radius:999px;box-shadow:inset 0 0 0 .6px rgba(0,0,0,.12)}
@@ -48,7 +48,7 @@
 .heis-hero__dot--y{background:var(--secondary-400)}
 .heis-hero__dot--g{background:#41a320}
 .heis-hero__wintitle{position:absolute;left:0;right:0;text-align:center;font-size:12px;font-weight:600;color:#888888;pointer-events:none}
-.heis-hero__winscreen{position:relative;width:100%;height:330px;overflow:hidden;background:#fff}
+.heis-hero__winscreen{position:relative;width:100%;height:330px;overflow:hidden}
 .heis-hero__pic{display:block;width:100%;height:auto;border-radius:8px;box-shadow:var(--site-shadow-hover)}
 /* 疊在視窗右下角的局部畫面小卡（Q-Atlas），手機版收起 */
 .heis-hero__card{position:absolute;right:-32px;bottom:-48px;width:240px;height:auto;border-radius:8px;box-shadow:var(--site-shadow-hover)}

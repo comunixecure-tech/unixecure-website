@@ -906,7 +906,7 @@ window.UX_CATALOG = {
      "url": "https://uanalyze.com.tw/articles/6549334352"
     }
    ],
-   "shot": "assets/products/heis-dashboard-shot.png",
+   "shot": "assets/products/heis-dashboard.webp",
    "href": "heis.html",
    "logoDark": "assets/products/HEIS-white.svg"
   },

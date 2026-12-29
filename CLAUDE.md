@@ -160,7 +160,7 @@
 | Hero 副標 | `page-hero__sub` |
 | 內頁 Section | `page-section` |
 | Section 背景 | `page-section--tint` / `--white` / `--dark`；區塊多的頁面盡量用 `site-blocks.js` 的 6 款背景（glow／white／amber／dark／dots／scene，沿用產品頁設計），避免藍白純色一直交錯 |
-| 流程步驟清單 | `UXBlocks.steps([[名稱, 說明], …])`（`site-blocks.js`），由上往下排，每一步的說明都直接看得到，步數和字長不限 |
+| 流程步驟清單 | `UXBlocks.steps([[名稱, 說明], …])`（`site-blocks.js`），由上往下排，每一步的說明都直接看得到，步數和字長不限；步驟之間的虛線會往下流動，跟首頁三層圖一致 |
 | 展開收合（常見問題等） | `fold-list` ＞ `fold`（`details`），載入 `site-blocks.js` 就有動畫，不另外寫 |
 | 麵包屑 | `breadcrumb` / `breadcrumb__sep` / `breadcrumb__current` |
 | 卡片 hover 動畫 | `card-hover`（搭配任何卡片元素） |
@@ -238,7 +238,7 @@
 | 只有 desktop 截圖 | 只放 macOS 視窗框，置中或靠右（如 heis.html） |
 | 只有 mobile 截圖 | 只放手機框，置中即可，不硬湊桌機框 |
 | 兩者都有 | 桌機視窗為主，手機框疊在右下角（如 raven.html） |
-| 完全沒有截圖 | 不放裝置框佔位圖，改用 `bright/hero-art.css` 的抽象裝飾插畫（純裝飾、無 UI 文案、跨語系安全） |
+| 完全沒有截圖 | 不放裝置框佔位圖，改用 `bright/hero-art.css` 的抽象裝飾插畫（純裝飾、無 UI 文案、跨語系安全）；只留三片飄浮的透明玻璃，不加底板（2026-12-29 Aimi），樣式在 `bright/product-hero.css`，SRMAS、LUCAS、SOC、XDR 共用 |
 
 - 主視覺圖不是產品畫面時不加視窗外框，用 `.heis-hero__pic`；Q-Atlas 主視覺是儀表板視窗，右下角疊風險矩陣小卡 `.heis-hero__card`，不用 AI 生成的情境圖（2026-12-29 Aimi）；同一張圖在一頁盡量只出現一次，沒有其他圖時核心功能改用卡片（2026-12-28 Aimi）。Q-Atlas 已有四張產品截圖（`assets/products/qatlas/`，左上角是完整 logo，上方列的架構模式、權限預覽已拿掉），核心功能比照 RAVEN 用左邊清單、右邊截圖（2026-12-29 Aimi）
 
@@ -280,6 +280,7 @@
 
 ### Nav 連結規範
 - 子選單的產品與服務一律顯示完整全名（各語系都不截斷），名稱在上、全名在下，下拉跟版心同寬（2026-12-28 Aimi）
+- 子選單不加外框，用陰影區分；「產品與服務」右側不留圖片位置（2026-12-29 Aimi）
 - 子選單會標示目前所在頁面（`site-chrome.js` 的 `markCurrent`）；新增自有產品或服務頁時，把檔名加進 `OWN_PAGES`
 - 關於我們 → 公司簡介：`about.html`
 - 「關於」下拉（2026-12-29）：公司簡介、認證與得獎（`about.html#certs`）、資訊安全服務條款（`security-terms.html`），頁尾也有條款連結

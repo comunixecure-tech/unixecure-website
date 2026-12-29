@@ -302,8 +302,6 @@
             </div>
           </div>
           </div>
-          <!-- 右側預留給行銷之後放的圖（2026-12-08） -->
-          <div class="nav__mega-art" aria-hidden="true"><span>圖片預留區</span></div>
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="products.html?scope=agency"${agencyActive ? ' aria-current="page"' : ''}>代理</a></div>

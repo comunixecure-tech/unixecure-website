@@ -12,6 +12,13 @@
 .prod-hero .heis-hero__shot{justify-content:center}
 .prod-hero .heis-hero__shot{padding-top:96px;padding-bottom:48px}
 .prod-hero .hero-art{width:min(440px,100%)}
-.prod-hero .hero-art__glow--amber{background:var(--pa)}
+/* 沒有底板，只留三片飄浮的透明玻璃（2026-12-29 Aimi） */
+.prod-hero .hero-art__stage{background:none;box-shadow:none;overflow:visible}
+.prod-hero :is(.hero-art__grid,.hero-art__node,.hero-art__glow){display:none}
+.prod-hero .hero-art__pane--a{top:4%;left:0;width:64%;height:48%}
+.prod-hero .hero-art__pane--b{top:26%;left:34%;width:64%;height:48%}
+.prod-hero .hero-art__pane--c{top:54%;left:12%;width:48%;height:36%;background:linear-gradient(150deg,color-mix(in srgb,var(--pa) 40%,transparent),color-mix(in srgb,var(--pa) 12%,transparent));border-color:color-mix(in srgb,var(--pa) 40%,transparent)}
+[data-theme="light"] .prod-hero .hero-art__pane{box-shadow:var(--site-shadow-hover)}
+[data-theme="light"] .prod-hero :is(.hero-art__pane--a,.hero-art__pane--b){background:linear-gradient(150deg,color-mix(in srgb,#3c49ba 24%,transparent),color-mix(in srgb,#3c49ba 6%,transparent));border-color:rgba(255,255,255,.8)}
 /* 沒有標題的差異化優勢：說明文字直接當主文 */
 .prod-diff__row .prod-diff__desc:only-child{font-size:16px;color:#fff;line-height:1.75}

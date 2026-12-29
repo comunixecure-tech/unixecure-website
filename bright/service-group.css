@@ -38,7 +38,10 @@ a.sg-card h3{font-size:20px}
 :root:is(:lang(en),:lang(ja)) .sg-hero .heis-hero__title{font-size:36px}
 .step-list{margin:0;padding:16px 32px;list-style:none;border-radius:8px;background:var(--site-card);box-shadow:var(--shadow-normal)}
 .step-list li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:16px;padding:12px 0}
-.step-list li:not(:last-child)::before{content:"";position:absolute;left:15px;top:48px;bottom:-8px;border-left:2px dashed color-mix(in srgb,#5a75d7 48%,transparent)} /* token-ok：2px 的線對齊 32px 圓圈中心 */
+/* 步驟之間的線：淡色底線加往下流動的虛線，顏色、間隔、速度跟首頁三層圖的 .flow-base／.flow-dash 相同（2026-12-29 Aimi） */
+.step-list li:not(:last-child)::before{content:"";position:absolute;left:15px;top:48px;bottom:-8px;width:2px;border-radius:2px;background:repeating-linear-gradient(var(--text-link) 0 6px,transparent 6px 20px),color-mix(in srgb,#5a75d7 24%,transparent);background-size:100% 20px,auto;animation:stepflow 1.1s linear infinite} /* token-ok：2px 的線對齊 32px 圓圈中心 */
+@keyframes stepflow{to{background-position:0 20px,0 0}}
+@media (prefers-reduced-motion:reduce){.step-list li:not(:last-child)::before{animation:none}}
 .step-list__n{display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:color-mix(in srgb,#5a75d7 16%,transparent);font-size:14px;font-weight:600;color:var(--text-link)}
 [data-theme="dark"] .step-list__n{background:color-mix(in srgb,#5a75d7 32%,transparent);color:#a4bbec}
 .step-list b{display:block;padding-top:4px;font-size:16px;font-weight:600;line-height:1.5;color:var(--text-color)}
