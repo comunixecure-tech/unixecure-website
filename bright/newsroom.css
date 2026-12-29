@@ -6,13 +6,15 @@
 #nrTabs{background:var(--site-bg);box-shadow:none;transition:background var(--site-dur),box-shadow var(--site-dur)}
 #nrTabs.is-stuck{background:color-mix(in srgb, var(--site-bg) 80%, transparent);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);box-shadow:var(--site-shadow-hover)}
 #nrTabs .page-tab{display:inline-flex;align-items:center;gap:8px;padding:16px 24px}
-.nr-n{font-family:var(--font-family);font-size:12px;font-weight:600;color:var(--text-disable);background:var(--site-card);border-radius:999px;padding:1px 8px;line-height:1.5}
-#nrTabs .page-tab.is-active .nr-n{color:var(--text-link);background:var(--bg-actived)}
+/* 頁籤不放數字，筆數只在最右側放一個（2026-12-29） */
+#nrTabLinks{overflow-x:auto;scrollbar-width:none}
+#nrTabLinks::-webkit-scrollbar{display:none}
+.nr-count{flex:none;padding-left:16px;font-size:14px;color:var(--site-text-muted);white-space:nowrap}
 /* 頁籤專屬篩選（產業、文件類型）放在列表上方，不會把 hero 撐高 */
 .nr-extras{display:flex;flex-direction:column;gap:12px}
 .nr-extras:not(:empty){margin-bottom:32px}
 .nr-list-main.list-main{padding-top:32px}
-@media(max-width:640px){#nrTabs .page-tab{padding:16px 16px}}
+@media(max-width:640px){#nrTabs .page-tab{padding:16px 8px}}
 
 /* 卡片共用 */
 .nr-logos{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto}

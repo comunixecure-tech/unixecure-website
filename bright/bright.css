@@ -193,6 +193,9 @@ img, svg { display: block; max-width: 100%; }
 .nav__mega-item b { flex: none; font-size: 16px; font-weight: 600; color: var(--text-color); }
 .nav__mega-item span { line-height: 1.5; text-wrap: pretty; }
 .nav__mega-item span:empty { display: none; }
+/* 自有產品：logo 在左、全名在右，左欄同寬，全名才會對齊；服務那一欄沒有 logo，維持文字（2026-12-29） */
+.nav__mega-item--logo { flex-direction: row; align-items: center; gap: 24px; min-height: 64px; }
+.nav__mega-logo { flex: none; display: block; width: 120px; height: 28px; color: var(--text-color); }
 .nav__mega-item:hover { background: var(--site-bg-alt); color: var(--text-color); }
 
 .nav__link {

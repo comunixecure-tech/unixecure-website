@@ -40,7 +40,6 @@
   <div class="wrap">
     <div class="page-hero__titlerow">
       <h1 class="page-hero__title">最新<em>消息</em></h1>
-      <span class="page-hero__count" id="nrCount"></span>
     </div>
     <p class="page-hero__sub">新聞、成功案例、影音與報告書，依產品類別或防護領域找到需要的資訊</p>
     <div class="filter-bar">
@@ -57,7 +56,7 @@
   </div>
 </header>
 
-<nav class="page-tabs page-tabs--light nr-tabs" id="nrTabs" aria-label="最新消息類型"><div class="wrap"><div class="page-tabs__links" id="nrTabLinks"></div></div></nav>
+<nav class="page-tabs page-tabs--light nr-tabs" id="nrTabs" aria-label="最新消息類型"><div class="wrap"><div class="page-tabs__links" id="nrTabLinks"></div><span class="nr-count" id="nrCount" aria-live="polite"></span></div></nav>
 
 <section class="list-main nr-list-main">
   <div class="wrap">
@@ -213,8 +212,7 @@
 
   function renderTabs() {
     document.getElementById('nrTabLinks').innerHTML = TABS.map(function (t) {
-      var n = N.filter(function (it) { return passes(it, null, t.type, true); }).length;
-      return '<a class="page-tab' + (t.key === state.tab ? ' is-active' : '') + '" data-tab="' + t.key + '" href="newsroom.html' + (t.key === 'all' ? '' : '?tab=' + t.key) + '">' + t.label + '<span class="nr-n">' + n + '</span></a>';
+      return '<a class="page-tab' + (t.key === state.tab ? ' is-active' : '') + '" data-tab="' + t.key + '" href="newsroom.html' + (t.key === 'all' ? '' : '?tab=' + t.key) + '">' + t.label + '</a>';
     }).join('');
   }
 
@@ -260,7 +258,7 @@
   function renderList() {
     var tab = curTab(), list = N.filter(function (it) { return passes(it, null, tab.type); });
     var box = document.getElementById('nrList'), pager = document.getElementById('nrPager');
-    document.getElementById('nrCount').textContent = (activeFilters() ? '符合 ' : '共 ') + list.length + ' 則';
+    document.getElementById('nrCount').textContent = (activeFilters() ? '符合 ' : '共 ') + list.length + ' 筆';
     var pages = Math.max(1, Math.ceil(list.length / tab.per));
     if (state.page > pages) state.page = pages;
     var slice = list.slice((state.page - 1) * tab.per, state.page * tab.per);

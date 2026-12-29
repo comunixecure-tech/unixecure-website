@@ -285,11 +285,11 @@
           <div class="nav__mega-group">
             <a class="nav__mega-title" href="products.html?scope=own&cat=own">自研產品／檢測服務 <i class="fa-solid fa-arrow-right"></i></a>
             <div class="nav__mega-list">
-              <a class="nav__mega-item" href="raven.html"><b>RAVEN</b><span data-sheet-name="raven"></span></a>
-              <a class="nav__mega-item" href="heis.html"><b>HEIS</b><span data-sheet-name="heis"></span></a>
-              <a class="nav__mega-item" href="srmas.html"><b>SRMAS</b><span data-sheet-name="srmas"></span></a>
-              <a class="nav__mega-item" href="lucas.html"><b>LUCAS</b><span data-sheet-name="lucas"></span></a>
-              <a class="nav__mega-item" href="q-atlas.html"><b>Q-Atlas</b><span data-sheet-name="q-atlas"></span></a>
+              <a class="nav__mega-item nav__mega-item--logo" href="raven.html"><svg class="nav__mega-logo" viewBox="170 83 1431 332" preserveAspectRatio="xMinYMid meet" role="img" aria-label="RAVEN"><use href="#lg-raven" width="1770" height="500"></use></svg><span data-sheet-name="raven"></span></a>
+              <a class="nav__mega-item nav__mega-item--logo" href="heis.html"><svg class="nav__mega-logo" viewBox="281 83 1206 332" preserveAspectRatio="xMinYMid meet" role="img" aria-label="HEIS"><use href="#lg-heis" width="1770" height="500"></use></svg><span data-sheet-name="heis"></span></a>
+              <a class="nav__mega-item nav__mega-item--logo" href="srmas.html"><svg class="nav__mega-logo" viewBox="170 83 1431 332" preserveAspectRatio="xMinYMid meet" role="img" aria-label="SRMAS"><use href="#lg-srmas" width="1770" height="500"></use></svg><span data-sheet-name="srmas"></span></a>
+              <a class="nav__mega-item nav__mega-item--logo" href="lucas.html"><svg class="nav__mega-logo" viewBox="170 83 1431 332" preserveAspectRatio="xMinYMid meet" role="img" aria-label="LUCAS"><use href="#lg-lucas" width="1770" height="500"></use></svg><span data-sheet-name="lucas"></span></a>
+              <a class="nav__mega-item nav__mega-item--logo" href="q-atlas.html"><svg class="nav__mega-logo" viewBox="170 83 1431 332" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Q-Atlas"><use href="#lg-qatlas" width="1770" height="500"></use></svg><span data-sheet-name="q-atlas"></span></a>
             </div>
           </div>
           <div class="nav__mega-group">
