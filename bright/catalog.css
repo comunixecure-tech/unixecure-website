@@ -339,6 +339,7 @@ html[data-theme] .cat-hero--space::before{background-image:radial-gradient(rgba(
 .cat-hero--space .cat-tag--invest{--cc-l:var(--site-art-pink)}
 .cat-hero--space .cat-chip[class*="cat-tag--"].is-on{background:color-mix(in srgb,var(--cc-l) 26%,transparent);border-color:var(--cc-l);color:#fff}
 .cat-hero--space .cat-clear,.cat-hero--space .cat-more{color:#a4bbec}
+.cat-hero--space .ux-search__clear{color:#fff}
 .cat-hero--space .ux-search__btn{color:rgba(255,255,255,.8)}
 .cat-hero--space .ux-search--collapse .ux-search__btn:hover{color:#fff;background:rgba(255,255,255,.12)}
 .cat-hero--space .ux-search--collapse input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}

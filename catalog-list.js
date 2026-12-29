@@ -89,8 +89,6 @@
     var list = scoped().filter(function (p) {
       return inCats(p) && inDoms(p) && terms.every(function (t) { return hay(p).indexOf(t) > -1; });
     });
-    var active = state.q || state.cats.size || state.doms.size;
-    document.getElementById('clearBtn').hidden = !active;
     document.getElementById('resultCount').textContent = '共 ' + list.length + ' 項';
     document.getElementById('grid').innerHTML = list.length ? list.map(UXC.tile).join('')
       : '<div class="cat-empty">找不到符合的產品，換個關鍵字或<button type="button" class="cat-clear" data-clear>清除條件</button>試試</div>';
@@ -114,7 +112,6 @@
     set.has(key) ? set.delete(key) : set.add(key);
     render();
   });
-  document.getElementById('clearBtn').addEventListener('click', clearAll);
   document.getElementById('catMore').addEventListener('click', function () { scope = ''; render(); });
   kw.addEventListener('input', function () { state.q = kw.value.trim(); render(); });
   // 收合搜尋的展開、收起在 search-collapse.js

@@ -46,8 +46,7 @@
       </div>
     </div>
     <p class="page-hero__sub">新聞、成功案例、影音與報告書，依產品類別或防護領域找到需要的資訊</p>
-    <div class="filter-bar filter-bar--clear">
-      <button class="cat-clear" id="nrClear" type="button" hidden><i class="fa-solid fa-rotate-left"></i> 清除條件</button>
+    <div class="filter-bar">
       <div class="cat-filter" id="nrRowCat" hidden><span class="cat-filter__label">產品類別</span><div class="cat-chips" id="nrChipsCat"></div></div>
       <div class="cat-filter" id="nrRowDom" hidden><span class="cat-filter__label">防護領域</span><div class="cat-chips" id="nrChipsDom"></div></div>
     </div>
@@ -207,8 +206,6 @@
     box.innerHTML = m.kind === 'report' ? '<div class="rep-grid">' + one + '</div>' : m.kind === 'video' ? '<div class="lc-grid lc-grid--3 nr-cols">' + one + '</div>' : '<div class="lc-grid lc-grid--1 nr-rows">' + one + '</div>';
   });
 
-  function activeFilters() { return !!(state.q || state.cats.size || state.doms.size || Object.keys(state.x).some(function (f) { return state.x[f].size; })); }
-
   function renderTabs() {
     document.getElementById('nrTabLinks').innerHTML = TABS.map(function (t) {
       return '<a class="page-tab' + (t.key === state.tab ? ' is-active' : '') + '" data-tab="' + t.key + '" href="newsroom.html' + (t.key === 'all' ? '' : '?tab=' + t.key) + '">' + t.label + '</a>';
@@ -251,7 +248,6 @@
       return chips ? '<div class="cat-filter"><span class="cat-filter__label">' + e.label + '</span><div class="cat-chips">' + chips + '</div></div>' : '';
     }).join('');
     document.getElementById('nrExtras').innerHTML = ex;
-    document.getElementById('nrClear').hidden = !activeFilters();
   }
 
   function renderList() {
@@ -308,7 +304,6 @@
     var zone = e.target.closest('.nr-hero,.nr-list-main');
     if (zone && !e.target.closest('a,button,input,label,.ux-search,.lc-card,.rep-card,.cat-chip') && !String(window.getSelection())) clearAll();
   });
-  document.getElementById('nrClear').addEventListener('click', clearAll);
   document.getElementById('nrQ').addEventListener('input', function (e) { state.q = e.target.value.trim(); state.page = 1; render(false); });
   window.addEventListener('popstate', function () { readUrl(); render(false); });
   // 頁籤列吸頂後換成半透明毛玻璃底，沒吸頂時跟標題區同色融在一起
