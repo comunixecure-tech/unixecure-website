@@ -56,7 +56,7 @@
         pains: bullets(it['企業需求痛點']),
         features: bullets(it['核心功能']).map(function (l) { return pair(l, '｜'); }),
         uses: bullets(it['效益與應用情境']).map(function (l) { return pair(l, '：'); }),
-        match: bullets(it['相關方案搭配']), archText: tidy(it['架構圖說明']), storyHtml: '' };
+        match: bullets(it['相關方案搭配']).join('\n'), archText: tidy(it['架構圖說明']), storyHtml: '' };
       /* 同一句話貼在好幾欄時只留一次 */
       if (first.length > 1 && same(first[0], d.lede)) intro = first.slice(1).join('\n\n');
       d.intro = intro;
@@ -198,6 +198,36 @@
     });
   }
 
+  function tileHtml(p, href, name, sub, doms, full, desc) {
+    return '<a class="b-tile pt cat-tag--' + p.cat + '" href="' + esc(href) + '">' +
+      (full ? '<span class="pt__cat">' + esc(CAT[p.cat].name) + '</span>' : '') +
+      '<span class="b-tile__logo-slot">' + UXC.logoImgs(p) + '</span>' +
+      '<span class="pt__name">' + esc(name) + '</span>' + (desc ? '<span class="pt__desc">' + esc(desc) + '</span>' : '<span class="pt__sub">' + esc(sub) + '</span>') +
+      (full && !desc ? '<span class="pt__doms">' + doms + '</span>' : '') + '</a>';
+  }
+  function target(p) { return { p: p, href: UXC.href(p), name: p.name, sub: p.sub, doms: p.dom.map(function (k) { return esc(DOM[k].name); }).join('、') }; }
+  /* 文字裡可以認得的名稱：品牌（含去掉中文名或公司名的寫法）與代理品牌旗下產品，長的排前面 */
+  function pickNames(selfId) {
+    var out = [];
+    D.products.forEach(function (p) {
+      if (p.id !== selfId) {
+        var t = target(p), short = p.name.replace(/^(?:[\u4e00-\u9fff]+|AIFT|Trend Micro)\s+/, '');
+        out.push({ key: p.name, t: t });
+        if (short !== p.name) out.push({ key: short, t: t });
+      }
+      if (p.cat !== 'agency' || (p.items || []).length < 2) return;
+      p.items.forEach(function (o) {
+        var c = o.code || o.name, n = c.indexOf(p.name + ' ') === 0 ? c.slice(p.name.length + 1) : c, w = n.split(' ')[0];
+        var key = /^Insight/.test(w) ? w : n;
+        if (!/^[A-Z][A-Za-z ]{5,}$/.test(key)) return;
+        /* 產品名稱拿掉開頭的英文代號，剩下的就是說明 */
+        var at = o.name.indexOf(key), rest = at < 0 ? '' : o.name.slice(at + key.length).trim();
+        out.push({ key: key, t: { p: p, href: 'product.html?id=' + encodeURIComponent(p.id) + '&item=' + encodeURIComponent(o.id), name: key, sub: rest || o.sub || '', doms: '' } });
+      });
+    });
+    return out.sort(function (a, b) { return b.key.length - a.key.length; });
+  }
+
   window.UXC = {
     data: D, CAT: CAT, DOM: DOM, PROD: PROD, esc: esc,
     href: function (p) { return p.href || ('product.html?id=' + encodeURIComponent(p.id)); },
@@ -214,12 +244,52 @@
     // 卡片頂端色條與漸層用類別色；compact 給解決方案步驟用，不放類別與領域
     tile: function (p, compact) {
       var full = compact !== true;
-      var doms = p.dom.map(function (k) { return esc(DOM[k].name); }).join('、');
-      return '<a class="b-tile pt cat-tag--' + p.cat + '" href="' + UXC.href(p) + '">' +
-        (full ? '<span class="pt__cat">' + esc(CAT[p.cat].name) + '</span>' : '') +
-        '<span class="b-tile__logo-slot">' + UXC.logoImgs(p) + '</span>' +
-        '<span class="pt__name">' + esc(p.name) + '</span><span class="pt__sub">' + esc(p.sub) + '</span>' +
-        (full ? '<span class="pt__doms">' + doms + '</span>' : '') + '</a>';
+      return tileHtml(p, UXC.href(p), p.name, p.sub, full ? p.dom.map(function (k) { return esc(DOM[k].name); }).join('、') : '', full);
+    },
+    /* 「相關方案搭配」「導入方案」共用：文字裡提到的產品做成產品卡片，文字照原文放在卡片上方，不加超連結。
+       寫法不限：整句話、只寫產品名稱（一行一個或用「、」分隔）、「產品名稱｜說明」（說明放在那張卡片上）。
+       selfId 是目前所在的品牌，旗下產品也認得；extra 是另外要加的產品 id（成功案例的「相關產品」） */
+    picks: function (text, selfId, extra) {
+      var cards = [], seen = {}, notes = [];
+      var names = pickNames(selfId);
+      function add(t, desc) {
+        if (seen[t.href]) return;
+        seen[t.href] = 1;
+        cards.push(tileHtml(t.p, t.href, t.name, desc ? '' : t.sub, desc ? '' : t.doms, true, desc));
+      }
+      function exact(v) {
+        var k = v.replace(/[™®]/g, '').trim(), c = UXC.byCode(k);
+        if (c && c.id !== selfId) return target(c);
+        return names.filter(function (n) { return n.key.toLowerCase() === k.toLowerCase(); }).map(function (n) { return n.t; })[0];
+      }
+      String(text || '').split('\n').forEach(function (l) {
+        l = l.trim().replace(/。$/, '');
+        if (!l) return;
+        var i = l.indexOf('｜'), one = i > 0 && exact(l.slice(0, i));
+        if (one) { add(one, l.slice(i + 1).trim()); return; }
+        var parts = l.split(/[、,，]/).map(function (x) { return x.trim(); }).filter(Boolean), hits = parts.map(exact);
+        if (hits.every(Boolean)) { hits.forEach(function (t) { add(t); }); return; }
+        notes.push(l);
+        /* 依出現順序，長的名稱優先，避免「Exposure Command」被拆開認 */
+        var rest = l, found = [];
+        names.forEach(function (n) {
+          var m = new RegExp('(^|[^A-Za-z0-9])' + n.key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])').exec(rest);
+          if (!m) return;
+          found.push([m.index, n.t]);
+          rest = rest.split(n.key).join(new Array(n.key.length + 1).join('\u0000'));
+        });
+        found.sort(function (x, y) { return x[0] - y[0]; }).forEach(function (f) { add(f[1]); });
+        hits.filter(Boolean).forEach(function (t) { add(t); });
+      });
+      (extra || []).forEach(function (id) { if (PROD[id]) add(target(PROD[id])); });
+      return { cards: cards, notes: notes };
+    },
+    /* 成功案例的「導入方案」整塊 */
+    picksCase: function (text, extra) {
+      var m = UXC.picks(text, '', extra);
+      if (!m.cards.length && !m.notes.length) return '';
+      return '<h2 class="case-product__title">導入方案</h2>' + m.notes.map(function (n) { return '<p class="case-product__text">' + esc(n) + '</p>'; }).join('') +
+        (m.cards.length ? '<div class="pick-grid">' + m.cards.join('') + '</div>' : '');
     },
     meta: function (p) { return CAT[p.cat].name; },
     domPills: function (p, linked) {

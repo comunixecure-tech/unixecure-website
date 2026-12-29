@@ -36,13 +36,12 @@
   var ids = {};
   ((window.UXC && UXC.data.products) || []).forEach(function (p) { ids[p.id] = 1; });
   function prods(v) { return (v || '').split(/[、,，\s]+/).map(function (x) { x = x.trim().toLowerCase(); var p = window.UXC && UXC.byCode && UXC.byCode(x); /* 產品代號（SOC-MSSP、Q-Atlas）與頁面代號都認得 */ return p ? p.id : x; }).filter(function (x, i, a) { return x && a.indexOf(x) === i && (!window.UXC || ids[x]); }); }
-  function words(v) { return (v || '').split(/[、,，\n]+/).map(function (x) { return x.trim(); }).filter(Boolean); }
   function ytThumb(u) { var m = /(?:v=|youtu\.be\/|\/shorts\/)([\w-]{6,})/.exec(u || ''); return m ? 'https://img.youtube.com/vi/' + m[1] + '/hqdefault.jpg' : ''; }
   function base(r, type, i, dateKey) {
     var d = (r[dateKey] || '').slice(0, 10);
     /* _d 是內頁（news-detail 等）要用的欄位；網址代稱有填就用它當 ?s= 的值，沒填用「類型＋第幾列」 */
     return { id: (r['網址代稱'] || '').toLowerCase() || ('s' + type[0] + i), type: type, date: d || '2000-01-01', title: r['標題'] || PLACEHOLDER, desc: r['摘要'] || '', prods: prods(r['相關產品']), link: '#', __cover: r['封面圖網址'] || '',
-      _d: { body: r['內文'] || '', ctaText: r['按鈕文字'] || '', ctaUrl: r['按鈕連結'] || '', intro: r['說明'] || '', need: r['客戶需求'] || '', solution: r['解決方案'] || '', value: r['創造價值'] || '', solutions: words(r['導入方案']), points: (r['本報告內容'] || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean), file: r['報告檔案網址'] || '' } };
+      _d: { body: r['內文'] || '', ctaText: r['按鈕文字'] || '', ctaUrl: r['按鈕連結'] || '', intro: r['說明'] || '', need: r['客戶需求'] || '', solution: r['解決方案'] || '', value: r['創造價值'] || '', solutions: r['導入方案'] || '', points: (r['本報告內容'] || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean), file: r['報告檔案網址'] || '' } };
   }
   var MAP = {
     news: function (rows) {

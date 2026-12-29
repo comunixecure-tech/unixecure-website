@@ -449,13 +449,8 @@ function renderPreview() {
 
   cardFrame.post({ type: 'ux-card-draft', kind: 'case', cover: d.cover ? feSrc(d.cover) : '', prods: d.productIds, item: { title: title || '(尚未輸入標題)', desc: desc || '(尚未輸入摘要)', ind: industryLabel || '尚未選擇產業', date: (d.publishAt || '').slice(0, 10) || '2026-01-01' } });
 
-  const solutionsHtml = d.solutions.map(s => `
-        <div class="case-product__item">
-          <div class="case-product__logobox">${solutionLogoHtml(s.name, '')}</div>
-          ${s.url
-            ? `<a class="case-product__link" href="#">${escapeHtml(getSolutionDisplayName(s.name, lang))} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`
-            : `<span class="case-product__name">${escapeHtml(getSolutionDisplayName(s.name, lang))}</span>`}
-        </div>`).join('');
+  /* 對得到產品的方案送產品代號，前台會做成產品卡片，其他文字照原文放 */
+  const picks = d.solutions.map(s => productIdOfSolution(s.name) || s.name).filter(Boolean).join('\n');
   const sec = (h, t) => t ? `<h2>${h}</h2>${mdToHtml(t)}` : '';
   articleFrame.send([
     { sel: '#articleTitle', text: title || '(尚未輸入標題)' },
@@ -464,7 +459,7 @@ function renderPreview() {
     { sel: '.article__lead', html: mdInline(introText) || '(尚未輸入說明)' },
     { sel: '.article__banner', html: d.cover ? `<img src="${escapeHtml(feSrc(d.cover))}" alt="" style="width:100%;height:100%;object-fit:cover" />` : '', hide: !d.cover },
     { sel: '.article__body', html: sec('客戶需求', needText) + sec('解決方案', solutionText) + sec('創造價值', valueText) || '<p>(尚未輸入內文)</p>' },
-    { sel: '.case-product', html: '<div class="case-product__label">導入方案</div>' + solutionsHtml, hide: !d.solutions.length },
+    { sel: '.case-product', attr: { 'data-picks': picks }, hide: !picks },
     { sel: '.article__promo', hide: true },
     { sel: '.article__promo-cta', html: feCta(ctaTextLocalized, d.ctaUrl), hide: !(ctaTextLocalized && d.ctaUrl) },
     { sel: '.article__tags', html: feTags(d.tags) || '<span style="color:var(--text-disable);font-size:14px">(尚未輸入標籤)</span>' },

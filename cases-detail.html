@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="bright/bright.css" />
 <link rel="stylesheet" href="bright/sections.css" />
 <link rel="stylesheet" href="bright/back-to-top.css" />
+<link rel="stylesheet" href="bright/catalog.css" />
 <link rel="stylesheet" href="bright/list-page.css" />
 <script src="image-slot.js"></script>
 <style>
@@ -161,17 +162,8 @@
         <p>導入後，該機關已完成 27 個下屬機關的連線整合，建立起跨機關威脅情資聯防機制，大幅提升整體資安韌性。</p>
       </div>
 
-      <div class="case-product">
-        <div class="case-product__label">導入方案</div>
-        <div class="case-product__item">
-          <div class="case-product__logobox"><svg class="case-product__logo" viewBox="0 0 1770 500" role="img" aria-label="RAVEN"><use href="#lg-raven"></use></svg></div>
-          <a class="case-product__link" href="raven.html">資安監控維運中心 <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-        </div>
-        <div class="case-product__item">
-          <div class="case-product__logobox case-product__logobox--chip"><img class="case-product__logo-img" src="assets/agents/claroty.png" alt="Claroty" /></div>
-          <span class="case-product__name">Claroty OT 資安防護平台</span>
-        </div>
-      </div>
+      <!-- 導入方案：data-picks 寫產品，自動做成產品卡片（後台預覽也用這個屬性） -->
+      <div class="case-product" data-picks="RAVEN、Claroty"></div>
 
       <!-- 相關連結：若本案沒有額外連結，整個 .article__promo 區塊可隱藏 -->
       <div class="article__promo">
@@ -272,6 +264,14 @@
 <site-back-to-top></site-back-to-top>
   <script src="catalog-data.js"></script>
   <script src="catalog.js"></script>
+  <script>
+  (function () {
+    var el = document.querySelector('.case-product');
+    function draw() { el.innerHTML = UXC.picksCase(el.getAttribute('data-picks')); }
+    draw();
+    if (window.UX_IS_PREVIEW) new MutationObserver(draw).observe(el, { attributes: true, attributeFilter: ['data-picks'] });
+  })();
+  </script>
   <script src="md-lite.js"></script>
   <script src="newsroom-sheet.js"></script>
   <script src="detail-sheet.js"></script>
