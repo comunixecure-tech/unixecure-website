@@ -35,7 +35,7 @@
   }
   var ids = {};
   ((window.UXC && UXC.data.products) || []).forEach(function (p) { ids[p.id] = 1; });
-  function prods(v) { return (v || '').split(/[、,，\s]+/).map(function (x) { x = x.trim().toLowerCase(); return window.UXC && UXC.alias ? UXC.alias(x) : x; }).filter(function (x, i, a) { return x && a.indexOf(x) === i && (!window.UXC || ids[x]); }); }
+  function prods(v) { return (v || '').split(/[、,，\s]+/).map(function (x) { x = x.trim().toLowerCase(); var p = window.UXC && UXC.byCode && UXC.byCode(x); /* 產品代號（SOC-MSSP、Q-Atlas）與頁面代號都認得 */ return p ? p.id : x; }).filter(function (x, i, a) { return x && a.indexOf(x) === i && (!window.UXC || ids[x]); }); }
   function words(v) { return (v || '').split(/[、,，\n]+/).map(function (x) { return x.trim(); }).filter(Boolean); }
   function ytThumb(u) { var m = /(?:v=|youtu\.be\/|\/shorts\/)([\w-]{6,})/.exec(u || ''); return m ? 'https://img.youtube.com/vi/' + m[1] + '/hqdefault.jpg' : ''; }
   function base(r, type, i, dateKey) {
