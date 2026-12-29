@@ -98,7 +98,7 @@
     if (UXList.onChange) UXList.onChange();
   }
 
-  function clearAll() { state.q = ''; kw.value = ''; kwBox && kwBox.classList.remove('is-open'); state.cats.clear(); state.doms.clear(); render(); }
+  function clearAll() { state.q = ''; kw.value = ''; kw.blur(); UXSearch.sync(kwBox); state.cats.clear(); state.doms.clear(); render(); }
 
   // 在篩選區或列表的空白處點一下就重置
   var zones = [document.querySelector('.cat-hero'), document.querySelector('.list-main')];
@@ -117,16 +117,9 @@
   document.getElementById('clearBtn').addEventListener('click', clearAll);
   document.getElementById('catMore').addEventListener('click', function () { scope = ''; render(); });
   kw.addEventListener('input', function () { state.q = kw.value.trim(); render(); });
-  // 搜尋框平常收成放大鏡，點了才展開；有關鍵字時維持展開
+  // 收合搜尋的展開、收起在 search-collapse.js
   var kwBox = document.getElementById('kwBox');
-  function openKw(on) { kwBox.classList.toggle('is-open', on); }
-  if (state.q) openKw(true);
-  document.getElementById('kwBtn').addEventListener('click', function () {
-    if (kwBox.classList.contains('is-open') && !kw.value) { openKw(false); return; }
-    openKw(true); kw.focus();
-  });
-  kw.addEventListener('blur', function () { if (!kw.value) openKw(false); });
-  kw.addEventListener('keydown', function (e) { if (e.key === 'Escape') { kw.value = ''; state.q = ''; render(); kw.blur(); } });
+  UXSearch.sync(kwBox);
   /* 防護領域圖（hero-orbit.js）和防護領域標籤互相連動：圖讀 isOn／hasDom，篩選有變動時由 onChange 通知圖重畫 */
   window.UXList = { hasDom: function (k) { return state.doms.has(k) || scoped().some(function (p) { return p.dom.indexOf(k) > -1 && inCats(p); }); }, isOn: function (k) { return state.doms.has(k); }, onChange: null, toggleDom: function (k) { state.doms.has(k) ? state.doms.delete(k) : state.doms.add(k); render(); } };
   render();

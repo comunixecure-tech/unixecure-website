@@ -34,6 +34,14 @@
 /* ── Hero ───────────────────────────────────────── */
 .contract-hero__deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 
+/* 這頁頁首固定深底，搜尋和年度選單改半透明，跟產品列表頁首一致 */
+.contract-hero .ux-search__btn { color: rgba(255,255,255,.8); }
+.contract-hero .ux-search--collapse .ux-search__btn:hover { color: #fff; background: rgba(255,255,255,.12); }
+.contract-hero .ux-search--collapse.is-open .ux-search__btn:hover { background: none; }
+html[data-theme] .contract-hero :is(.ux-search--collapse input, .cselect-trigger, .filter-bar__select) { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: #fff; }
+.contract-hero .ux-search input::placeholder { color: rgba(255,255,255,.5); }
+.contract-hero .filter-bar__select-icon { color: rgba(255,255,255,.7); }
+
 /* ── Card ───────────────────────────────────────── */
 .c-card {
   background: rgba(255,255,255,0.88);
@@ -90,25 +98,23 @@
     <div class="page-hero__titlerow">
       <h1 class="page-hero__title">共同<em>供應契約</em></h1>
       <span class="page-hero__count" id="resultCount"></span>
+      <div class="page-hero__tools">
+        <div class="filter-bar__select-wrap">
+          <select class="filter-bar__select" id="yearFilter">
+            <option value="">所有年度</option>
+            <option value="112">112 年</option>
+            <option value="113">113 年</option>
+            <option value="114">114 年</option>
+          </select>
+          <i class="fa-solid fa-chevron-down filter-bar__select-icon"></i>
+        </div>
+        <div class="ux-search ux-search--collapse">
+          <button type="button" class="ux-search__btn" aria-label="關鍵字搜尋" title="關鍵字搜尋"><i class="fa-solid fa-magnifying-glass"></i></button>
+          <input type="text" id="kwFilter" placeholder="關鍵字搜尋" aria-label="關鍵字搜尋" />
+        </div>
+      </div>
     </div>
     <p class="page-hero__sub">uniXecure 通過政府採購電子交易系統認證，提供公部門便捷、合規的採購管道，所有項目均依政府採購法辦理。</p>
-    <div class="filter-bar">
-      <div class="filter-bar__row">
-      <div class="filter-bar__select-wrap">
-        <select class="filter-bar__select" id="yearFilter">
-          <option value="">所有年度</option>
-          <option value="112">112 年</option>
-          <option value="113">113 年</option>
-          <option value="114">114 年</option>
-        </select>
-        <i class="fa-solid fa-chevron-down filter-bar__select-icon"></i>
-      </div>
-      <div class="ux-search">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="kwFilter" placeholder="關鍵字搜尋" />
-      </div>
-      </div>
-    </div>
   </div>
 </header>
 
@@ -128,6 +134,7 @@
 
 <script src="contract-data.js"></script>
 <script src="contract-sheet.js"></script>
+<script src="search-collapse.js"></script>
 <script>
 /* ── Contract data：在 contract-data.js ── */
 const contracts = window.UX_CONTRACTS;

@@ -763,6 +763,26 @@ section[id] { scroll-margin-top: 128px; }
 .ux-search i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-disable); font-size: 14px; pointer-events: none; }
 [data-theme="dark"] .ux-search input { background: #21234a; color: #cccccc; border-color: #21234a; }
 
+/* 頁首搜尋：平常只露放大鏡，點了才展開輸入框；有關鍵字時維持展開 */
+.page-hero__titlerow:has(.ux-search--collapse){align-items:center}
+.page-hero__titlerow .cat-clear{margin-left:auto}
+.ux-search--collapse{flex:none;min-width:0;display:flex;align-items:center;margin-left:auto}
+.cat-clear:not([hidden]) + .ux-search--collapse{margin-left:8px}
+.ux-search--collapse .ux-search__btn{position:absolute;left:0;top:0;width:40px;height:40px;border:none;background:none;border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--site-text-muted);cursor:pointer;z-index:1;transition:color var(--site-dur),background var(--site-dur)}
+.ux-search--collapse .ux-search__btn:hover{color:var(--text-link);background:var(--bg-actived)}
+.ux-search--collapse .ux-search__btn i{position:static;transform:none;font-size:16px;color:inherit}
+.ux-search--collapse{position:relative;width:40px;height:40px;transition:width var(--site-dur) var(--site-ease)}
+.ux-search--collapse input{height:40px;padding:0 12px 0 48px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity var(--site-dur)}
+.ux-search--collapse.is-open{width:280px}
+.ux-search--collapse.is-open input{opacity:1;pointer-events:auto}
+.ux-search--collapse.is-open .ux-search__btn:hover{background:none}
+@media(max-width:640px){.ux-search--collapse.is-open{width:100%}.cat-clear:not([hidden]) + .ux-search--collapse.is-open{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.ux-search--collapse,.ux-search--collapse input{transition:none}}
+.page-hero__tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.page-hero__tools .ux-search--collapse{margin-left:0}
+.page-hero__tools :is(.filter-bar__select,.cselect-trigger){height:40px;min-width:120px}
+@media(max-width:640px){.page-hero__tools:has(.is-open.ux-search--collapse){flex:1 0 100%}.page-hero__tools .ux-search--collapse.is-open{flex:1;width:auto}}
+
 /* ════ 共用卡片 shell ══════════════════════════════════ */
 /* 加在任何卡片元素上，獲得一致的懸停動畫 */
 .card-hover {

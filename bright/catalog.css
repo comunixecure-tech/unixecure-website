@@ -299,21 +299,6 @@ a.dom-pill:hover{color:var(--text-color);text-decoration:underline;text-underlin
 .agency-hero__orbit .hero-orbit .hero-art__stage{padding:8px}
 @media(max-width:980px){.agency-hero{grid-template-columns:1fr}.agency-hero__orbit{max-width:400px}}
 
-/* 頁首搜尋：平常只露放大鏡，點了才展開輸入框；有關鍵字時維持展開 */
-.cat-hero .page-hero__titlerow{align-items:center}
-.cat-hero .page-hero__titlerow .cat-clear{margin-left:auto}
-.ux-search--collapse{flex:none;min-width:0;display:flex;align-items:center;margin-left:auto}
-.cat-clear:not([hidden]) + .ux-search--collapse{margin-left:8px}
-.ux-search--collapse .ux-search__btn{position:absolute;left:0;top:0;width:40px;height:40px;border:none;background:none;border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--site-text-muted);cursor:pointer;z-index:1;transition:color var(--site-dur),background var(--site-dur)}
-.ux-search--collapse .ux-search__btn:hover{color:var(--text-link);background:var(--bg-actived)}
-.ux-search--collapse .ux-search__btn i{position:static;transform:none;font-size:16px;color:inherit}
-.ux-search--collapse{position:relative;width:40px;height:40px;transition:width var(--site-dur) var(--site-ease)}
-.ux-search--collapse input{height:40px;padding:0 12px 0 48px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity var(--site-dur)}
-.ux-search--collapse.is-open{width:280px}
-.ux-search--collapse.is-open input{opacity:1;pointer-events:auto}
-.ux-search--collapse.is-open .ux-search__btn:hover{background:none}
-@media(max-width:640px){.ux-search--collapse.is-open{width:100%}}
-@media (prefers-reduced-motion:reduce){.ux-search--collapse,.ux-search--collapse input{transition:none}}
 
 /* 產品類別列右側的「看更多類別」 */
 .cat-more{display:inline-flex;align-items:center;height:36px;padding:0 4px;font-size:14px;font-weight:600;color:var(--text-link);text-decoration:none;white-space:nowrap}
