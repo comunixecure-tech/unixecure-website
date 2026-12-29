@@ -453,7 +453,7 @@
     rows.slice(1).forEach(r => {
       const f = n => (r[head.indexOf(n)] || '').trim();
       const id = f('產品代號').toLowerCase();
-      if (!/^(待審核|完成)$/.test(f('狀態')) || (f('語系') && f('語系') !== '中')) return;
+      if (!/^(已填寫|比照舊官網|待審核|完成)$/.test(f('狀態')) || (f('語系') && f('語系') !== '中')) return;
       const name = f('產品中文名稱').split('\n').map(x => x.trim()).filter(Boolean);
       const squash = v => v.replace(/\s/g, '');
       /* 第一行跟下拉裡的產品名重複時拿掉，避免「資安健診／資安健診」 */
@@ -468,7 +468,7 @@
     rows.slice(1).forEach(r => {
       const f = n => (r[head.indexOf(n)] || '').trim();
       const id = f('產品代號').toLowerCase(), name = f('產品中文名稱').split('\n').map(x => x.trim()).filter(Boolean);
-      if (!id || seen[id] || KNOWN.indexOf(id) > -1 || !name.length || !/^(待審核|完成)$/.test(f('狀態')) || (f('語系') && f('語系') !== '中')) return;
+      if (!id || seen[id] || KNOWN.indexOf(id) > -1 || !name.length || !/^(已填寫|比照舊官網|待審核|完成)$/.test(f('狀態')) || (f('語系') && f('語系') !== '中')) return;
       seen[id] = 1;
       const t = f('類別'), cat = /服務/.test(t) ? 'service' : /第三方/.test(t) ? 'third' : /投資/.test(t) ? 'invest' : /代理/.test(t) ? '' : 'own';
       const short = name.length > 1 ? name[0] : f('產品代號'), long = name.length > 1 ? name.slice(1).join(' ') : name[0];

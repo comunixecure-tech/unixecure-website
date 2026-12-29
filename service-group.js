@@ -1,6 +1,6 @@
 /* 一個服務底下有多個子服務的頁面：上方用試算表「產品文案」該服務的列，頁籤與內容用「資安檢測」分頁
    （服務代號＝<body data-code>，列順序＝頁籤順序，子服務代號填「總覽」的列放共用的大標與流程）。
-   每個子服務有自己的網址 ?item=代號。只讀狀態「待審核」「完成」、語系「中」；空白欄位整段不顯示 */
+   每個子服務有自己的網址 ?item=代號。只讀狀態「已填寫」「比照舊官網」、語系「中」；空白欄位整段不顯示 */
 (function () {
   var BASE = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&headers=1&gid=';
   var CACHE = 'ux_sheet_service_group_v1';
@@ -26,7 +26,7 @@
   function rowsOf(csv, key) {
     var rows = parseCsv(csv || ''), head = (rows[0] || []).map(function (h) { return h.trim(); });
     return rows.slice(1).map(function (r) { var o = {}; head.forEach(function (h, i) { o[h] = (r[i] || '').trim(); }); return o; })
-      .filter(function (o) { return (o[key] || '').toLowerCase() === code && (o['狀態'] === '待審核' || o['狀態'] === '完成') && (!o['語系'] || o['語系'] === '中'); });
+      .filter(function (o) { return (o[key] || '').toLowerCase() === code && /^(已填寫|比照舊官網|待審核|完成)$/.test(o['狀態']) && (!o['語系'] || o['語系'] === '中'); });
   }
   function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   /* 只有一句的短文結尾不放句號，多句段落保留 */

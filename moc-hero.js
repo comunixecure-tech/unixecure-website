@@ -95,9 +95,9 @@
   /* 治理循環圖：左邊三層防線匯入中間的 MOC 核心，右邊是成效，下面接事前、事中、事後三個階段 */
   function wires(n, out) {
     var d = '';
-    for (var i = 0; i < n; i++) for (var j = -1; j < 2; j++) {
-      var y = 100 * (i + .5) / n + j * 2, m = 50 + j * 2, path = out ? 'M0,' + m + ' C60,' + m + ' 40,' + y + ' 100,' + y : 'M0,' + y + ' C60,' + y + ' 40,' + m + ' 100,' + m, c = out ? '#a0e375' : COLOR[i % 4];
-      d += '<path class="moc__line" style="--lc:' + c + '" d="' + path + '" /><path class="moc__dash" style="--lc:' + c + ';--d:' + ((i * 3 + j + 1) * .2).toFixed(1) + 's" d="' + path + '" />';
+    for (var i = 0; i < n; i++) {
+      var y = 100 * (i + .5) / n, m = 50 + (i - (n - 1) / 2) * 8, path = out ? 'M0,' + m + ' C60,' + m + ' 40,' + y + ' 100,' + y : 'M0,' + y + ' C60,' + y + ' 40,' + m + ' 100,' + m, c = out ? '#a0e375' : COLOR[i % 4];
+      d += '<path class="moc__line moc__line--run" style="--lc:' + c + '" d="' + path + '" /><path class="moc__run" style="--lc:' + c + ';--d:' + (-i * .7).toFixed(1) + 's" d="' + path + '" />';
     }
     return '<svg class="moc-loop__wire" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + d + '</svg>';
   }
@@ -157,7 +157,7 @@
     var f = {};
     parseCsv(csv || '').forEach(function (r) { f[(r[0] || '').trim()] = (r[1] || '').trim(); });
     /* 「狀態」列可以不放，有寫的話照其他分頁的規則 */
-    var ok = (!f['狀態'] || /^(待審核|完成)$/.test(f['狀態'])) && f['名稱'];
+    var ok = (!f['狀態'] || /^(已填寫|比照舊官網|待審核|完成)$/.test(f['狀態'])) && f['名稱'];
     hero.classList.toggle('has-moc', !!ok);
     document.body.classList.toggle('is-moc', !!ok);
     before.innerHTML = after.innerHTML = '';

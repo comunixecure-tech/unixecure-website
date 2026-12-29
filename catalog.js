@@ -4,12 +4,12 @@
   var CAT = {}, DOM = {}, PROD = {};
 
   /* 代理品牌與產品：上線前以 Google 試算表的「代理品牌」「代理產品」分頁為準（2026-12-08 決定）。
-     列的順序就是官網顯示順序；狀態「待審核」「完成」才採用，「下架」會拿掉，其他狀態先沿用 catalog-data.js 的內容。
+     列的順序就是官網顯示順序；狀態「已填寫」「比照舊官網」才採用，「下架」會拿掉，其他狀態先沿用 catalog-data.js 的內容。
      試算表沒有的品牌不顯示。讀到的內容先存在瀏覽器，下次開頁直接用，同時抓最新版，有變就重新整理一次。
      正式上線後改讀後台（admin/agency.html、agency-items.html），這段換成後台 API */
   var AG_SHEET = 'https://docs.google.com/spreadsheets/d/10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8/gviz/tq?tqx=out:csv&headers=1&gid=';
   var AG_GID = { brands: 3101, items: 3102, solutions: 1581824273, copy: 2037813989 }, AG_CACHE = 'ux_sheet_agency_v1';
-  var OK = ['待審核', '完成'];
+  var OK = ['已填寫', '比照舊官網', '待審核', '完成'];
   function parseCsv(text) {
     var rows = [], row = [], cell = '', q = false;
     for (var i = 0; i < text.length; i++) {

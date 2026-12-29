@@ -1,5 +1,5 @@
 /* 通用產品頁（product-new.html、xdr-mdr.html）：整頁內容讀試算表「產品文案」分頁中代號相符、語系中、
-   狀態待審核／完成的列。代號由 <body data-code> 或網址 ?id= 指定。兩種寫法都吃：
+   狀態「已填寫」「比照舊官網」的列（舊值待審核、完成也認得）。代號由 <body data-code> 或網址 ?id= 指定。兩種寫法都吃：
    照欄位說明填（「標題｜說明」、1. 2. 3.、【產業別】），或行銷貼的簡報式長文（英文小標、01 / XXX、情境 01）。
    簡報式長文常整段貼到隔壁欄，所以關鍵數據、核心功能、差異化優勢、法規四欄是看內容判斷放哪個區塊，不看貼在哪一欄（kindOf）。
    版型與背景用 site-blocks.js，頁面只放 <div id="pgBody"> */
@@ -24,7 +24,7 @@
   function pick(csv) {
     var rows = parseCsv(csv || ''), head = (rows[0] || []).map(function (h) { return h.trim(); });
     return rows.slice(1).map(function (r) { var o = {}; head.forEach(function (h, i) { o[h] = (r[i] || '').replace(/\r/g, '').trim(); }); return o; })
-      .filter(function (o) { return (o['產品代號'] || '').trim().toLowerCase() === code && (!o['語系'] || o['語系'] === '中') && (o['狀態'] === '待審核' || o['狀態'] === '完成'); })[0];
+      .filter(function (o) { return (o['產品代號'] || '').trim().toLowerCase() === code && (!o['語系'] || o['語系'] === '中') && /^(已填寫|比照舊官網|待審核|完成)$/.test(o['狀態']); })[0];
   }
 
   var MARK = /^(?:\d{1,2}\s*\/.*|(?:情境|SCENARIO|シナリオ)\s*\d+|\d{1,2}[.、](?!\d)\s*)/;

@@ -1,11 +1,11 @@
-/* 產品頁文案即時串接 Google Sheets：只吃狀態為「待審核」「完成」的列，欄位格式依試算表第 2 列的說明解析。
+/* 產品頁文案即時串接 Google Sheets：只吃狀態為「已填寫」「比照舊官網」的列，欄位格式依試算表第 2 列的說明解析。
    以試算表為準（2026-12-24 她定）：欄位寫「（待補）」就顯示「（待補）」；有填但格式解析不出來就照原文顯示。
    行銷補完文案後（2026-12-28），名稱、一句話以外的欄位整格空白代表這個產品沒有這段，整段不顯示。
    只有試算表讀不到時，才會看到頁面裡原本的字。 */
 (function () {
   var SHEET_ID = '10muKVa2PGvPXsEP-07fZ1GzVV4pKK3DIxrxkDrC8xc8';
   var GID = '2037813989';
-  var OK_STATUS = ['待審核', '完成'];
+  var OK_STATUS = ['已填寫', '比照舊官網', '待審核', '完成'];
   var PAGE_LANG = '中'; /* 試算表「語系」欄的值：中／英／日，之後做英日文版時依頁面語系切換 */
   var URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&headers=1&gid=' + GID;
   var MARK = /^\s*(?:\d+[.、．)](?!\d)|[-•・])\s*/;

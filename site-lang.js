@@ -61,7 +61,7 @@
     var keyOf = function (r) { return keys.map(function (i) { return (r[i] || '').trim().toLowerCase(); }).join('|'); };
     var by = {};
     rows.slice(1).forEach(function (r) {
-      if ((r[iLang] || '').trim() === col && /^(待審核|完成)$/.test((r[iSt] || '').trim()) && keyOf(r).replace(/\|/g, '')) by[keyOf(r)] = r;
+      if ((r[iLang] || '').trim() === col && /^(已填寫|比照舊官網|待審核|完成)$/.test((r[iSt] || '').trim()) && keyOf(r).replace(/\|/g, '')) by[keyOf(r)] = r;
     });
     return toCsv(rows.filter(function (r, i) { return !i || !/^[英日]$/.test((r[iLang] || '').trim()); }).map(function (r, i) {
       var t = i && by[keyOf(r)];

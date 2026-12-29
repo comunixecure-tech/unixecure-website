@@ -1,5 +1,5 @@
 /* 最新消息：新聞、成功案例、影音、報告書改讀 Google 試算表（同一份文件的四個分頁），行銷改表就上線。
-   規則：只讀狀態「待審核」「完成」、語系「中」的列；日期晚於今天的視為排程，先不顯示。
+   規則：只讀狀態「已填寫」「比照舊官網」、語系「中」的列；日期晚於今天的視為排程，先不顯示。
    某一類在試算表有至少一列可用資料，就整類取代 newsroom-data.js 的示範資料；沒有就維持示範資料。
    做法同 catalog.js：先用上次存的快取同步套用，再背景更新，內容有變才重新整理一次。
    需先載入 catalog.js、newsroom-data.js */
@@ -28,7 +28,7 @@
   }
   var today = new Date().toISOString().slice(0, 10);
   function usable(r, dateKey) {
-    if (!(r['狀態'] === '待審核' || r['狀態'] === '完成')) return false;
+    if (!/^(已填寫|比照舊官網|待審核|完成)$/.test(r['狀態'])) return false;
     if (r['語系'] && r['語系'] !== '中') return false;
     var d = (r[dateKey] || '').slice(0, 10);
     return !d || d <= today;
