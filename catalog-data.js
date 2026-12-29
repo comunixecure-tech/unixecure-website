@@ -873,7 +873,7 @@ window.UX_CATALOG = {
      "url": "https://www.ctee.com.tw/news/20260429701998-430502"
     }
    ],
-   "shot": "assets/catalog/shots/pqc_map.jpg",
+   "shot": "assets/products/qatlas/dashboard.webp",
    "logoDark": "assets/products/Q-Atlas-white.svg"
   },
   {

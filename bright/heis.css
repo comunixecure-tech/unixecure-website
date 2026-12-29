@@ -50,6 +50,9 @@
 .heis-hero__wintitle{position:absolute;left:0;right:0;text-align:center;font-size:12px;font-weight:600;color:#888888;pointer-events:none}
 .heis-hero__winscreen{position:relative;width:100%;height:330px;overflow:hidden;background:#fff}
 .heis-hero__pic{display:block;width:100%;height:auto;border-radius:8px;box-shadow:var(--site-shadow-hover)}
+/* 疊在視窗右下角的局部畫面小卡（Q-Atlas），手機版收起 */
+.heis-hero__card{position:absolute;right:-32px;bottom:-48px;width:240px;height:auto;border-radius:8px;box-shadow:var(--site-shadow-hover)}
+@media (max-width:640px){.heis-hero__card{display:none}}
 @media (max-width:900px){.heis-hero__row{flex-direction:column}.heis-hero__shot{flex:none;width:100%;padding:0 48px 32px 24px;justify-content:center}.heis-hero__device{width:min(560px,100%)}}
 .heis-hero + .prod-pains{position:relative;z-index:2}
 @media (max-width:900px){.heis-hero + .prod-pains{margin-top:-64px;border-radius:8px 8px 0 0}}
