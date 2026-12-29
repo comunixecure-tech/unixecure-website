@@ -628,6 +628,7 @@ a.cta__tile:hover { background: rgba(255,255,255,0.14); transform: translateX(4p
 }
 .footer__base a { color: #888888; transition: color var(--site-dur); }
 .footer__base a:hover { color: #aaaaaa; }
+.footer__legal { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 
 /* SGS certification image */
 .footer__sgs { width: 220px; height: auto; display: block; margin-top: 24px; opacity: 0.88; transition: opacity var(--site-dur); }

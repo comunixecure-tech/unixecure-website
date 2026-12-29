@@ -282,6 +282,8 @@
 - 子選單的產品與服務一律顯示完整全名（各語系都不截斷），名稱在上、全名在下，下拉跟版心同寬（2026-12-28 Aimi）
 - 子選單會標示目前所在頁面（`site-chrome.js` 的 `markCurrent`）；新增自有產品或服務頁時，把檔名加進 `OWN_PAGES`
 - 關於我們 → 公司簡介：`about.html`
+- 「關於」下拉（2026-12-29）：公司簡介、認證與得獎（`about.html#certs`）、資訊安全服務條款（`security-terms.html`），頁尾也有條款連結
+- 條款與聲明類的頁面共用 `.legal`／`.legal-body`（`bright/list-page.css`），左側目錄由 `legal-page.js` 依 h2 自動產生，換條文只改內文
 - 共契採購（Nav 頂層）：`contract.html`
 - 暫時隱藏（2026-12-24）：解決方案、Janus、uberAgent、Cortex XDR／XSIAM、Cortex XSOAR。頁面與資料保留，之後一直沒有要上再刪
 - 其餘未完成頁面暫用 `href="#"`
