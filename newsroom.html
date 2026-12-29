@@ -258,7 +258,7 @@
   function renderList() {
     var tab = curTab(), list = N.filter(function (it) { return passes(it, null, tab.type); });
     var box = document.getElementById('nrList'), pager = document.getElementById('nrPager');
-    document.getElementById('nrCount').textContent = (activeFilters() ? '符合 ' : '共 ') + list.length + ' 筆';
+    document.getElementById('nrCount').textContent = '共 ' + list.length + ' 筆';
     var pages = Math.max(1, Math.ceil(list.length / tab.per));
     if (state.page > pages) state.page = pages;
     var slice = list.slice((state.page - 1) * tab.per, state.page * tab.per);
