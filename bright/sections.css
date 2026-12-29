@@ -926,3 +926,32 @@ body:has(.page-tabs:not([hidden])) .moc-pains__head{top:176px}
 /* 頁籤列右側的產品名稱：螢幕較窄、英日文較長時會壓到頁籤，先收起來 */
 @media (max-width:1280px){.page-tabs__brand{display:none}}
 @media (min-width:1282px){.page-tabs__links{flex-shrink:0}.page-tabs__brand{flex-shrink:1;min-width:0}.page-tabs__brand-logo-img{flex-shrink:0}.page-tabs__brand-name{overflow:hidden;text-overflow:ellipsis}}
+
+/* 產品清單（成功案例的導入方案、代理產品的相關方案搭配共用） */
+.case-product{display:flex;flex-direction:column;gap:0;background:var(--site-card);border-radius:8px;padding:24px 24px;margin:0 0 32px;box-shadow:var(--shadow-normal)}
+.case-product__item{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:24px;padding:12px 0}
+.case-product__item+.case-product__item{border-top:1px solid var(--border-table)}
+.case-product__logobox{width:96px;height:32px;display:flex;align-items:center;justify-content:flex-start}
+.case-product__logo{height:28px;width:auto;max-width:100%;color:var(--text-color);flex-shrink:0}
+.case-product__logobox--chip{width:auto;min-width:96px;justify-content:flex-start}
+.case-product__logo-img{height:20px;width:auto;max-width:100%;object-fit:contain;display:block}
+.case-product__logobox img{height:24px;width:auto;max-width:100%;object-fit:contain}
+.case-product__item--text{grid-template-columns:1fr}
+.case-product__logobox .logo-d{display:none}
+[data-theme="dark"] .case-product__logobox .logo-l{display:none}
+[data-theme="dark"] .case-product__logobox .logo-d{display:block}
+[data-theme="dark"] .case-product__logobox .logo-auto{filter:brightness(0) invert(1)}
+.case-product__link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text-link);text-decoration:none}
+.case-product__link:hover{color:var(--btn-hover)}
+.case-product__link i{font-size:12px}
+.case-product__name{font-size:14px;font-weight:600;color:var(--text-color)}
+.case-product__label{font-size:12px;font-weight:600;color:var(--text-disable);margin-bottom:16px}
+@media(max-width:480px){.case-product__item{grid-template-columns:72px 1fr;gap:16px}.case-product__logobox{width:72px;min-width:0}}
+/* 相關方案搭配：跟導入方案同一種清單，左邊 logo 或產品名稱，右邊搭配說明 */
+.case-product--match{max-width:800px;margin:0 auto;padding:12px 24px}
+.case-product--match .case-product__item{grid-template-columns:160px 1fr;padding:16px 0}
+.case-product--match .case-product__logobox{width:auto}
+.case-product--match .case-product__logobox img{max-width:128px}
+.case-product--match :is(.case-product__name,.case-product__link){font-size:16px;line-height:1.5}
+.case-product__note{max-width:800px;margin:16px auto 0;font-size:14px;line-height:1.5;color:var(--site-text-muted);text-align:center}
+@media(max-width:480px){.case-product--match .case-product__item{grid-template-columns:1fr;gap:8px}}

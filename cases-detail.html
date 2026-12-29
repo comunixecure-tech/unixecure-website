@@ -75,27 +75,12 @@
 .case-stat__label{font-size:14px;color:var(--site-text-muted);margin-top:8px;line-height:1.5}
 @media(max-width:640px){.case-stats{grid-template-columns:1fr}}
 .article__body blockquote{margin:32px 0;padding:24px 24px;border-left:3px solid var(--text-link);background:var(--bg-actived);border-radius:0 8px 8px 0;font-size:16px;color:var(--text-color);font-style:normal}
-.case-product{display:flex;flex-direction:column;gap:0;background:var(--site-card);border-radius:8px;padding:24px 24px;margin:0 0 32px;box-shadow:var(--shadow-normal)}
-.case-product__label{font-size:12px;font-weight:600;color:var(--text-disable);letter-spacing:0;text-transform:uppercase;margin-bottom:16px}
-.case-product__item{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:24px;padding:12px 0}
-.case-product__item+.case-product__item{border-top:1px solid var(--border-table)}
-.case-product__logobox{width:96px;height:32px;display:flex;align-items:center;justify-content:flex-start}
-.case-product__logo{height:28px;width:auto;max-width:100%;color:var(--text-color);flex-shrink:0}
-.case-product__logobox--chip{width:auto;min-width:96px;justify-content:flex-start}
-.case-product__logo-img{height:20px;width:auto;max-width:100%;object-fit:contain;display:block}
 /* 試算表帶入的產品 logo：淺色用 logo-l，深色用 logo-d */
-.case-product__logobox img{height:24px;width:auto;max-width:100%;object-fit:contain}
-.case-product__item--text{grid-template-columns:1fr}
 .read-subnav__plogo img{height:20px;width:auto;max-width:96px;object-fit:contain}
-:is(.case-product__logobox,.read-subnav__plogo) .logo-d{display:none}
-[data-theme="dark"] :is(.case-product__logobox,.read-subnav__plogo) .logo-l{display:none}
-[data-theme="dark"] :is(.case-product__logobox,.read-subnav__plogo) .logo-d{display:block}
-[data-theme="dark"] :is(.case-product__logobox,.read-subnav__plogo) .logo-auto{filter:brightness(0) invert(1)}
-.case-product__link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text-link);text-decoration:none}
-.case-product__link:hover{color:var(--btn-hover)}
-.case-product__link i{font-size:12px}
-.case-product__name{font-size:14px;font-weight:600;color:var(--text-color)}
-@media(max-width:480px){.case-product__item{grid-template-columns:72px 1fr;gap:16px}.case-product__logobox{width:72px;min-width:0}}
+.read-subnav__plogo .logo-d{display:none}
+[data-theme="dark"] .read-subnav__plogo .logo-l{display:none}
+[data-theme="dark"] .read-subnav__plogo .logo-d{display:block}
+[data-theme="dark"] .read-subnav__plogo .logo-auto{filter:brightness(0) invert(1)}
 .article__promo{background:var(--site-bg-alt);border:1px solid var(--border-table);border-radius:8px;padding:16px 24px;margin-bottom:24px}
 .article__promo-label{font-size:14px;font-weight:600;color:var(--site-text-muted);margin-bottom:8px}
 .article__promo-links{display:flex;flex-direction:column;gap:8px}
