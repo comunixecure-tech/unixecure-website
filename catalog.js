@@ -43,19 +43,44 @@
   /* 去掉列點符號、重複空格，PDF 複製過來的部首字（⽅）換回一般字 */
   function tidy(v) { return (v || '').replace(/[\u2F00-\u2FDF]/g, function (c) { return c.normalize('NFKC'); }).replace(/[ \t]{2,}/g, ' ').trim(); }
   function bullets(v) { return lines(tidy(v)).map(function (l) { return l.replace(/^[•・\-]\s*/, ''); }).filter(Boolean); }
+  /* 「代理產品」分頁的欄位名稱跟「產品文案」一致（2026-12-29 Aimi），改名前的舊名稱也認得 */
+  var COL = { '產品中文名稱': '產品名稱', 'Hero 一句話價值主張': '一句話說明', '痛點描述': '企業需求痛點', '產業應用情境': '效益與應用情境', 'SEO Title': 'SEO 標題', 'Meta Description': 'SEO 描述' };
+  function rename(r) { Object.keys(COL).forEach(function (k) { if (!r[k] && r[COL[k]]) r[k] = r[COL[k]]; }); return r; }
+  /* 一行一項「標題｜說明」；有編號時，編號下一行沒有編號的字是這一項的說明；【標題】下一行起是說明 */
+  function entries(v) {
+    var out = [], cur = null;
+    lines(tidy(v)).forEach(function (l) {
+      var b = /^【(.+?)】(.*)$/.exec(l), n = /^\d+[.、．)](?!\d)\s*/.exec(l), t = l.replace(/^(?:\d+[.、．)](?!\d)|[-•・])\s*/, ''), i = t.indexOf('｜');
+      if (b) out.push(cur = { title: b[1].trim(), desc: b[2].trim() });
+      else if (i > 0) { out.push({ title: t.slice(0, i).trim(), desc: t.slice(i + 1).trim() }); cur = null; }
+      else if (n) out.push(cur = { title: t, desc: '' });
+      else if (cur) cur.desc += (cur.desc ? '\n' : '') + t;
+      else out.push({ title: '', desc: t });
+    });
+    /* 只有一句話的項目，短的當標題，長的當說明 */
+    out.forEach(function (x) { if (x.title && !x.desc && (x.title.length > 16 || /[，、；。,;]/.test(x.title))) { x.desc = x.title; x.title = ''; } });
+    return out;
+  }
   /* 「標題｜說明」或「標題：說明」 */
   function pair(l, sep) { var i = l.indexOf(sep); return i < 0 ? { title: l, desc: '' } : { title: l.slice(0, i).trim(), desc: l.slice(i + 1).trim() }; }
   function same(a, b) { var f = function (x) { return (x || '').replace(/[\s。]/g, ''); }; return !!f(a) && f(a) === f(b); }
   function toItem(it) {
+    it = rename(it);
     var o = { id: slug(it['產品代號']), code: tidy(it['產品代號'].split('｜')[0]) };
-    o.name = tidy(it['產品名稱']).replace(/\s*｜\s*/, ' ') || o.code;
-    o.sub = tidy(it['一句話說明']);
+    o.name = tidy(it['產品中文名稱']).replace(/\s*｜\s*/, ' ') || o.code;
+    o.sub = tidy(it['Hero 一句話價值主張']);
+    o.en = tidy(it['產品英文全名']); o.seoTitle = tidy(it['SEO Title']); o.seoDesc = tidy(it['Meta Description']);
+    o.links = lines(it['外部網址']).map(function (l) { var i = l.lastIndexOf('｜'); return { type: 'link', label: l.slice(0, i).trim(), url: l.slice(i + 1).trim() }; })
+      .filter(function (l) { return l.label && /^https?:\/\//i.test(l.url); });
     if (it['產品簡介']) {
       var intro = tidy(it['產品簡介']), first = lines(intro);
       var d = o.detail = { lede: tidy(it['產品導言']), featuresLead: tidy(it['核心功能導言']),
-        pains: bullets(it['企業需求痛點']),
+        pains: bullets(it['痛點描述']),
         features: bullets(it['核心功能']).map(function (l) { return pair(l, '｜'); }),
-        uses: bullets(it['效益與應用情境']).map(function (l) { return pair(l, '：'); }),
+        stats: lines(it['關鍵數據']).filter(function (l) { return !/^來源[：:]/.test(l); }).map(function (l) { return pair(l.replace(/^(?:\d+[.、．)](?!\d)|[-•・])\s*/, ''), '｜'); }),
+        statsSrc: (lines(it['關鍵數據']).filter(function (l) { return /^來源[：:]/.test(l); })[0] || '').replace(/^來源[：:]\s*/, ''),
+        diff: entries(it['差異化優勢']), law: bullets(it['法規合規對應']).map(function (l) { return l.split('｜').map(function (x) { return x.trim(); }); }),
+        uses: /【.+?】|｜/.test(it['產業應用情境'] || '') ? entries(it['產業應用情境']) : bullets(it['產業應用情境']).map(function (l) { return pair(l, '：'); }),
         match: bullets(it['相關方案搭配']).join('\n'), archText: tidy(it['架構圖說明']), storyHtml: '' };
       /* 同一句話貼在好幾欄時只留一次 */
       if (first.length > 1 && same(first[0], d.lede)) intro = first.slice(1).join('\n\n');
@@ -179,7 +204,7 @@
       if (next === agCached) return;
       localStorage.setItem(AG_CACHE, next);
       /* 資料有變就重新整理一次套用；3 秒內不重複，避免一直重整 */
-      if (!window.UX_IS_PREVIEW && Date.now() - (+sessionStorage.getItem('ux_ag_reloaded') || 0) > 3000) { sessionStorage.setItem('ux_ag_reloaded', Date.now()); location.reload(); }
+      if (!window.UX_IS_PREVIEW && !window.UX_NO_RELOAD && Date.now() - (+sessionStorage.getItem('ux_ag_reloaded') || 0) > 3000) { sessionStorage.setItem('ux_ag_reloaded', Date.now()); location.reload(); }
     }).catch(function () { /* 連不到試算表就用上次存的或原本資料 */ });
   }
 

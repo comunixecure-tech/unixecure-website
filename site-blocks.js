@@ -150,7 +150,37 @@
   }
   var ticking = false;
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; scrollAcc(); }); } }, { passive: true });
-  function diff(list) { return '<div class="prod-diff__list">' + list.map(function (x, i) { return '<div class="prod-diff__row reveal"><div class="prod-diff__num">' + no(i) + '</div><div><h3 class="prod-diff__title">' + x[0] + '</h3>' + p(x[1], 'prod-diff__desc') + '</div></div>'; }).join('') + '</div>'; }
+  function diff(list) { return '<div class="prod-diff__list">' + list.map(function (x, i) { return '<div class="prod-diff__row reveal"><div class="prod-diff__num">' + no(i) + '</div><div>' + (x[0] ? '<h3 class="prod-diff__title">' + x[0] + '</h3>' : '') + p(x[1], 'prod-diff__desc') + '</div></div>'; }).join('') + '</div>'; }
+  /* 法規合規對應表格：rows＝[[法規, 要求, 如何滿足], …]，只寫兩欄時就放兩欄 */
+  function law(rows, name) {
+    var three = rows.some(function (r) { return r.length > 2; });
+    return '<div class="prod-diff__proof-label">法規合規對應</div><div class="prod-table-wrap reveal"><table class="prod-table"><thead><tr><th>法規名稱</th>' + (three ? '<th>對應要求</th>' : '') + '<th>' + name + ' 如何滿足</th></tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr>' + (three ? [r[0], r[1] || '', r.slice(2).join('｜')] : [r[0], r[1] || '']).map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+  }
+  /* 相關方案搭配：文字照原文，提到的產品做成卡片。自有、代理產品頁共用，自有產品頁沒有產品清單，有填這一欄時才載入 */
+  function load(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  function catalog() {
+    if (window.UXC) return Promise.resolve();
+    window.UX_NO_RELOAD = true;
+    if (!document.querySelector('link[href*="bright/catalog.css"]')) { var c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'bright/catalog.css'; document.head.appendChild(c); }
+    return load('catalog-data.js').then(function () { return load('catalog.js'); });
+  }
+  function match(text, selfId, fallback) {
+    var m = UXC.picks(text, selfId), list = m.cards.length ? m.cards : fallback || [];
+    return h2('相關方案搭配') + m.notes.map(function (n) { return '<p class="pg-text pg-text--center">' + UXC.esc(n) + '</p>'; }).join('') +
+      (list.length ? '<div class="pick-grid' + (m.notes.length ? ' pg-gap' : '') + '">' + list.join('') + '</div>' : '');
+  }
+  /* 自有產品頁：在 before 前面（沒有就在 after 後面）補上這一段 */
+  function addMatch(text, code, after, before) {
+    if (!text || !after) return;
+    catalog().then(function () {
+      var self = UXC.byCode(code), box = document.createElement('div');
+      box.innerHTML = section('dots', match(text, self && self.id));
+      var s = box.firstChild; s.id = 'match';
+      s.querySelectorAll('.reveal').forEach(function (x) { x.classList.add('is-visible'); });
+      if (before) before.parentNode.insertBefore(s, before); else after.parentNode.insertBefore(s, after.nextSibling);
+    });
+  }
   /* 情境卡片的照片是示意圖：依內容挑，同一頁不重複，挑不到就照順序輪替 */
   var PHOTO = [[/製造|工廠|產線/, '12'], [/金融|銀行|保險/, '04'], [/科技|電信|軟體公司/, '08'], [/能源|石化|電力/, '09'], [/勒索|惡意/, '11'], [/帳號|權限/, '10'], [/CVE|程式碼/, '02'], [/USB|外洩|外接/, '01'], [/團隊|7×24/, '13'], [/稽核|法遵|評鑑/, '08'], [/更新/, '05']];
   function photos(list, prev) {
@@ -170,5 +200,5 @@
     }).join('') + '</div>';
   }
   function shot(src, alt, wide, noCap) { return '<figure class="pg-shot' + (wide ? ' pg-shot--wide' : '') + '"><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + alt + '" /></a>' + (noCap ? '' : '<figcaption>' + alt + '</figcaption>') + '</figure>'; }
-  window.UXBlocks = { h2: h2, texts: texts, pains: pains, dilemma: dilemma, gains: gains, stats: stats, cards: cards, acc: acc, hold: hold, diff: diff, scenes: scenes, sceneDeco: DECO, shot: shot, steps: steps, section: section, sections: sections, fold: fold, folds: folds };
+  window.UXBlocks = { h2: h2, texts: texts, pains: pains, dilemma: dilemma, gains: gains, stats: stats, cards: cards, acc: acc, hold: hold, diff: diff, law: law, match: match, addMatch: addMatch, scenes: scenes, sceneDeco: DECO, shot: shot, steps: steps, section: section, sections: sections, fold: fold, folds: folds };
 })();

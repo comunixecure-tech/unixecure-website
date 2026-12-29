@@ -213,6 +213,20 @@
     return t;
   }
 
+  function syncLede(v) {
+    var wrap = v && $('#intro .wrap');
+    if (!wrap) return;
+    var el = document.createElement('p'), at = $('.prod-section__lead', wrap);
+    el.className = 'prod-section__lead'; el.style.fontWeight = 600; el.textContent = noDot(v);
+    wrap.insertBefore(el, at);
+  }
+  function addLead() {
+    var h = $('#features .prod-h2'), el = document.createElement('p');
+    el.className = 'prod-features__lead';
+    if (h) h.parentNode.insertBefore(el, h.nextSibling);
+    return el;
+  }
+
   function syncPains(v) {
     var s = $('#pains');
     if (!s) return;
@@ -419,10 +433,10 @@
     if (!cards.length) return s && plain(s, v);
     cards.forEach(function (c) { c.desc = noDot(join(c.text.filter(Boolean))); });
     if (!s) {
-      s = makeScenario('產業情境');
+      s = makeScenario('應用情境');
       if (!s) return;
       var wrap = $('.wrap', s);
-      add(wrap, 'h2', 'prod-h2', h2 || '產業情境');
+      add(wrap, 'h2', 'prod-h2', h2 || '應用情境');
       if (lead) add(wrap, 'p', 'prod-scenario__lead', lead);
       scenes(s, wrap, cards.map(function (c) { return [c.industry, c.desc]; }));
       return;
@@ -480,6 +494,10 @@
     guard(syncLaw, f('法規合規對應'));
     sec(syncScenario, '產業應用情境', '#scenario');
     guard(syncLinks, f('外部網址'));
+    /* 跟代理產品共用的欄位：導言放在該段說明上方，相關方案搭配放在相關資訊前面 */
+    guard(syncLede, f('產品導言'));
+    if (f('核心功能導言')) setText($('#features .prod-features__lead') || addLead(), f('核心功能導言'));
+    if (window.UXBlocks) UXBlocks.addMatch(f('相關方案搭配'), code, $('#scenario') || $('#diff'), $('#related'));
   }
 
   function finish() { if (typeof window.initProductPage === 'function') window.initProductPage(); }

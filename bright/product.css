@@ -257,3 +257,8 @@ section:has(> .wrap .prod-related__foot.is-open){overflow:clip !important}
 @media (max-width:900px){.prod-related__grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.prod-related__grid{grid-template-columns:1fr}}
 .prod-intro .prod-section__lead:not(:last-child){margin-bottom:24px}
+/* 法規表格放在淺色區塊時（後面沒有其他段落，深底會換成淺底） */
+.page-section:not(.page-section--dark) > .wrap > .prod-table-wrap .prod-table{background:var(--site-card);border-color:var(--border-table)}
+.page-section:not(.page-section--dark) > .wrap > .prod-table-wrap .prod-table th{color:var(--text-link);background:var(--site-bg-alt)}
+.page-section:not(.page-section--dark) > .wrap > .prod-table-wrap .prod-table td{color:var(--text-color);border-top-color:var(--border-table)}
+.page-section:not(.page-section--dark) > .wrap > .prod-diff__proof-label{color:var(--text-color)}

@@ -455,6 +455,7 @@ html[data-theme] .cat-hero--space::before{background-image:radial-gradient(rgba(
 .it-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
 .it-hero--solo{grid-template-columns:minmax(0,960px);justify-content:center;text-align:center}
 .it-hero h2{margin:0;font-size:30px;font-weight:600;line-height:1.3;color:var(--text-color);text-wrap:balance}
+.it-hero__en{margin:0 0 8px;font-size:16px;color:var(--site-text-muted)}
 .it-hero__sub{margin:8px 0 0;font-size:20px;font-weight:600;line-height:1.5;color:var(--text-link)}
 .it-hero__lede{margin:24px 0 8px;font-size:16px;font-weight:600;line-height:1.75;color:var(--text-color)}
 .it-hero .pd-desc{margin:16px 0 0;color:var(--site-text-muted)}
