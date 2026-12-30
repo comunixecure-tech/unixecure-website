@@ -165,9 +165,11 @@
     var n = /^(MOC)\s*(.+)$/.exec(f['名稱']), layers = parts(f['分層']), core = parts(f['核心'])[0] || [], stages = parts(f['三階段']);
     var full = !!f['治理循環'], list = services(f['服務項目'], layers); /* 有填這兩列時用完整版：循環圖移到下方，服務項目取代產品卡片 */
     document.body.classList.toggle('has-svc', !!list);
-    before.innerHTML = pains(f['企業困境']) + (full ? loop(f, layers.slice(0, 3), core, stages) : '') + (full ? list + gains('', f['關鍵數字']) : gains(f['服務成效'], f['關鍵數字']) + list);
+    before.innerHTML = pains(f['企業困境']) + (full ? loop(f, layers.slice(0, 3), core, stages) : '') + (full ? list : gains(f['服務成效'], f['關鍵數字']) + list);
     after.innerHTML = certs(f['認證說明']) + trades(f['產業情境']);
     var top = layers.slice(0, 3), low = layers.slice(3);
+    /* 完整版的關鍵數字放在主視覺最下面一排，不另開一段（沒有標題會突兀） */
+    var nums = full ? UXBlocks.gains(parts(f['關鍵數字']).map(function (x) { return [esc(x[0]), lines(x[1])]; }), []) : '';
     box.innerHTML = '<div class="moc__copy">' +
         '<h1 class="moc__name">' + (n ? esc(n[1]) + ' <em>' + esc(n[2]) + '</em>' : esc(f['名稱'])) + '</h1>' +
         (f['一句話'] ? '<p class="moc__lede">' + esc(f['一句話'].replace(/。$/, '')) + '</p>' : '') +
@@ -181,7 +183,7 @@
           '<ol class="moc__stages">' + stages.map(function (p, i) { return '<li><b><i class="fa-solid ' + STAGE_IC[i % 3] + '" aria-hidden="true"></i>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></li>'; }).join('') + '</ol>' +
         '</div></div>' +
         (low.length ? flow(low.length, 3, false) + row(low, 3) : '') +
-      '</div>');
+      '</div>') + nums;
   }
   var cached = null;
   try { cached = localStorage.getItem(CACHE); } catch (e) {}

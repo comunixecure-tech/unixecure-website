@@ -419,7 +419,17 @@ html[data-theme] .cat-hero--space::before{background-image:radial-gradient(rgba(
 .moc__stages b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;line-height:1.75;color:#fff}
 .moc__stages b i,.moc__stages b svg{font-size:14px;color:#ffcd4a}
 .moc__stages li>span{display:block;text-wrap:balance;font-size:12px;line-height:1.5;color:rgba(255,255,255,.8)}
+/* 關鍵數字：主視覺最下面一排，三欄、白字，跟上方用細線隔開 */
+.moc .moc-nums{grid-column:1/-1;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));margin:0;padding-top:32px;border-top:1px solid rgba(255,255,255,.16)}
+.moc .moc-nums dt{font-size:36px;color:#fff}
+.moc .moc-nums dd{color:rgba(255,255,255,.7)}
 @media(max-width:1100px){.cat-hero.is-own.has-moc .moc{grid-template-columns:minmax(0,1fr);gap:48px}}
+@media(max-width:860px){
+  .moc .moc-nums{grid-template-columns:minmax(0,1fr);gap:16px}
+  .moc .moc-nums div{display:grid;grid-template-columns:152px minmax(0,1fr);gap:16px;align-items:center;text-align:left}
+  .moc .moc-nums.moc-nums dt{font-size:24px}
+  .moc .moc-nums dd{margin:0}
+}
 @media(max-width:640px){
   .moc__row{grid-template-columns:minmax(0,1fr);gap:12px}
   .moc__row .moc__chips{grid-template-columns:repeat(2,minmax(0,1fr))}
