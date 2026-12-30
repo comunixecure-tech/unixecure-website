@@ -90,7 +90,7 @@
       return inCats(p) && inDoms(p) && terms.every(function (t) { return hay(p).indexOf(t) > -1; });
     });
     document.getElementById('resultCount').textContent = '共 ' + list.length + ' 項';
-    document.getElementById('grid').innerHTML = list.length ? list.map(UXC.tile).join('')
+    document.getElementById('grid').innerHTML = list.length ? list.map(function (p) { return UXC.tile(p, false, Array.from(state.doms)); }).join('')
       : '<div class="cat-empty">找不到符合的產品，換個關鍵字或<button type="button" class="cat-clear" data-clear>清除條件</button>試試</div>';
     syncUrl();
     if (UXList.onChange) UXList.onChange();

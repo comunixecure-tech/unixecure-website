@@ -64,11 +64,21 @@
   /* 「標題｜說明」或「標題：說明」 */
   function pair(l, sep) { var i = l.indexOf(sep); return i < 0 ? { title: l, desc: '' } : { title: l.slice(0, i).trim(), desc: l.slice(i + 1).trim() }; }
   function same(a, b) { var f = function (x) { return (x || '').replace(/[\s。]/g, ''); }; return !!f(a) && f(a) === f(b); }
+  function domKeys(v) {
+    return (v || '').split(/[、,，\n]+/).map(function (n) { n = n.trim(); return (D.domains.filter(function (d) { return d.name === n; })[0] || {}).key; }).filter(Boolean);
+  }
+  /* 品牌的防護領域＝旗下產品加總、重複的只算一次；有產品還沒填（或沒有產品）時，連品牌自己那欄一起算 */
+  function sumDoms(items, own) {
+    var out = [], add = function (k) { if (out.indexOf(k) < 0) out.push(k); };
+    items.forEach(function (o) { o.dom.forEach(add); });
+    if (!items.length || items.some(function (o) { return !o.dom.length; })) own.forEach(add);
+    return out;
+  }
   function toItem(it) {
     it = rename(it);
     var o = { id: slug(it['產品代號']), code: tidy(it['產品代號'].split('｜')[0]) };
     o.name = tidy(it['產品中文名稱']).replace(/\s*｜\s*/, ' ') || o.code;
-    o.sub = tidy(it['Hero 一句話價值主張']);
+    o.sub = tidy(it['Hero 一句話價值主張']); o.dom = domKeys(it['防護領域']);
     o.en = tidy(it['產品英文全名']); o.seoTitle = tidy(it['SEO Title']); o.seoDesc = tidy(it['Meta Description']);
     o.links = lines(it['外部網址']).map(function (l) { var i = l.lastIndexOf('｜'); return { type: 'link', label: l.slice(0, i).trim(), url: l.slice(i + 1).trim() }; })
       .filter(function (l) { return l.label && /^https?:\/\//i.test(l.url); });
@@ -90,7 +100,6 @@
     return o;
   }
   function applyAgency(raw) {
-    var domKey = {}; D.domains.forEach(function (d) { domKey[d.name] = d.key; });
     var base = {}; D.products.forEach(function (p) { if (p.cat === 'agency') base[p.id] = p; });
     var langOk = function (r) { return !r['語系'] || r['語系'] === '中'; };
     var all = table(parseCsv(raw.items || '')).filter(function (r) { return r['品牌代號'] && r['產品代號'] && langOk(r) && r['狀態'] !== '下架'; });
@@ -116,7 +125,7 @@
         });
         if (r['品牌介紹']) p.desc = tidy(r['品牌介紹']);
         if (r['核心能力']) p.caps = bullets(r['核心能力']);
-        if (r['防護領域']) p.dom = r['防護領域'].split(/[、,，\n]+/).map(function (n) { return domKey[n.trim()]; }).filter(Boolean);
+        if (r['防護領域']) p.dom = domKeys(r['防護領域']);
         if (r['Logo']) p.logo = mediaImg(r['Logo']);
         if (r['深色 Logo']) p.logoDark = mediaImg(r['深色 Logo']);
         if (r['相關資源']) p.links = lines(r['相關資源']).map(function (l) {
@@ -127,7 +136,7 @@
       }
       p.dom = p.dom || []; p.caps = p.caps || []; p.links = p.links || [];
       var live = rows.filter(function (it) { return OK.indexOf(it['狀態']) > -1; });
-      if (live.length) p.items = live.map(toItem);
+      if (live.length) { p.items = live.map(toItem); p.dom = sumDoms(p.items, p.dom); }
       out.push(p);
     });
     /* 代理產品分頁有、代理品牌分頁還沒開列的品牌：先用產品那一列的內容補一張品牌卡，沒有 logo 時顯示品牌名稱 */
@@ -136,7 +145,7 @@
       if (used.indexOf(it) > -1 || OK.indexOf(it['狀態']) < 0) return;
       var id = brandKeys(it['品牌代號'])[0], o = toItem(it), name = tidy(it['品牌代號']);
       if (!extra[id]) out.push(extra[id] = { id: id, cat: 'agency', name: name, sub: o.name.indexOf(name) === 0 && o.name !== name ? o.name.slice(name.length).trim() : o.sub, tag: o.sub, desc: o.detail ? o.detail.intro : o.sub, dom: [], caps: [], links: [], items: [] });
-      extra[id].items.push(o);
+      extra[id].items.push(o); extra[id].dom = sumDoms(extra[id].items, []);
     });
     if (out.length) D.products = D.products.filter(function (p) { return p.cat !== 'agency'; }).concat(out);
   }
@@ -230,6 +239,16 @@
       '<span class="pt__name">' + esc(name) + '</span>' + (desc ? '<span class="pt__desc">' + esc(desc) + '</span>' : '<span class="pt__sub">' + esc(sub) + '</span>') +
       (full && !desc ? '<span class="pt__doms">' + doms + '</span>' : '') + '</a>';
   }
+  /* 卡片裡有好幾個連結，外層改用 div，品牌名稱的連結鋪滿整張卡片 */
+  function brandTile(p, hits) {
+    var max = hits.length > 5 ? 4 : 5;
+    return '<div class="b-tile pt pt--items cat-tag--' + p.cat + '"><span class="pt__cat">' + esc(CAT[p.cat].name) + '</span>' +
+      '<span class="b-tile__logo-slot">' + UXC.logoImgs(p) + '</span>' +
+      '<a class="pt__name" href="' + esc(UXC.href(p)) + '">' + esc(p.name) + '</a><ul class="pt__items">' +
+      hits.slice(0, max).map(function (n) { return '<li><a href="' + esc(n.t.href) + '">' + esc(n.key) + '</a></li>'; }).join('') +
+      (hits.length > max ? '<li><a href="' + esc(UXC.href(p)) + '">+' + (hits.length - max) + '</a></li>' : '') + '</ul>' +
+      '<span class="pt__doms">' + target(p).doms + '</span></div>';
+  }
   function target(p) { return { p: p, href: UXC.href(p), name: p.name, sub: p.sub, doms: p.dom.map(function (k) { return esc(DOM[k].name); }).join('、') }; }
   function squash(v) { return String(v || '').normalize('NFKC').toLowerCase().replace(/tm$|[™®\s\/+\-_.]/g, ''); }
   /* 去掉中文名或公司名的寫法：台眾 UPAS → UPAS */
@@ -244,7 +263,7 @@
       var key = /^Insight/.test(w) ? w : n;
       /* 產品名稱拿掉開頭的英文代號，剩下的就是說明 */
       var at = o.name.indexOf(key), rest = at < 0 ? '' : o.name.slice(at + key.length).trim();
-      return { id: o.id, key: key, full: c.indexOf(p.name + ' ') === 0 ? p.name + ' ' + key : c,
+      return { id: o.id, dom: o.dom || [], key: key, full: c.indexOf(p.name + ' ') === 0 ? p.name + ' ' + key : c,
         t: { p: p, href: 'product.html?id=' + encodeURIComponent(p.id) + '&item=' + encodeURIComponent(o.id), name: key, sub: rest || o.sub || '', doms: '' } };
     });
   }
@@ -280,8 +299,10 @@
     catTag: function (p) { return '<span class="cat-tag cat-tag--' + p.cat + '">' + esc(CAT[p.cat].name) + '</span>'; },
     // compact：解決方案步驟用，名稱下面改放產品說明，讓人看得懂這一步用的是什麼
     // 卡片頂端色條與漸層用類別色；compact 給解決方案步驟用，不放類別與領域
-    tile: function (p, compact) {
-      var full = compact !== true;
+    // doms：列表頁選了防護領域時傳入，代理品牌卡片會列出符合的旗下產品，各自連到該產品
+    tile: function (p, compact, doms) {
+      var full = compact !== true, hits = doms && doms.length ? itemTargets(p).filter(function (n) { return n.dom.some(function (k) { return doms.indexOf(k) > -1; }); }) : [];
+      if (hits.length) return brandTile(p, hits);
       return tileHtml(p, UXC.href(p), p.name, p.sub, full ? p.dom.map(function (k) { return esc(DOM[k].name); }).join('、') : '', full);
     },
     /* 「相關方案搭配」「導入方案」共用：文字裡提到的產品做成產品卡片，文字照原文放在卡片上方，不加超連結。

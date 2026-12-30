@@ -425,8 +425,9 @@ function initAgencyItemEditor() {
     onChange: () => renderPreview(), exclude: () => $('f_brand').value + '/' + (existing ? existing.id : ''),
   });
   syncIntroState();
+  const domainPicker = createDomainPicker($('domainPicker'), src ? src.dom : []);
   function currentData() {
-    const d = { ...(src || {}), brand: $('f_brand').value, picks: pickField.get() };
+    const d = { ...(src || {}), brand: $('f_brand').value, dom: domainPicker.getDomains(), picks: pickField.get() };
     KEYS.forEach(k => { d[k] = $('f_' + k).value.trim(); });
     d.sub = d.hero; /* 列表和卡片讀 sub */
     /* 簡介維持預設文字或沒填：視為還沒有完整介紹，其他文案一起清空 */
