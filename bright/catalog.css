@@ -82,9 +82,16 @@ img.logo-d{display:none}
 .pt__sub{display:block;text-wrap:balance;font-size:16px;font-weight:600;color:var(--text-color);line-height:1.5;margin-top:4px}
 .pt--items .pt__name{text-decoration:none}
 .pt--items .pt__name::after{content:"";position:absolute;inset:0}
-.pt__items{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;width:100%}
-.pt__items a{position:relative;display:block;font-size:14px;font-weight:600;line-height:1.5;color:var(--text-color);text-decoration:none}
+.pt__items{list-style:none;width:calc(100% + 24px);margin:12px -12px 0;padding:4px 12px;background:#fff;border-radius:8px;box-shadow:var(--shadow-normal)}
+[data-theme="dark"] .pt__items{background:color-mix(in srgb,#fff 8%,transparent);box-shadow:none}
+.pt__items li+li{border-top:1px solid var(--border-table)}
+[data-theme="dark"] .pt__items li+li{border-top-color:color-mix(in srgb,#fff 12%,transparent)}
+.pt__items a{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;font-size:14px;font-weight:600;line-height:1.5;color:var(--text-color);text-decoration:none}
+.pt__items a::after{content:"";flex:none;width:6px;height:6px;border-top:2px solid var(--text-link);border-right:2px solid var(--text-link);transform:rotate(45deg)}
 .pt__items a:hover{color:var(--text-link)}
+.pt--items .pt__doms{margin-top:auto;padding-top:16px}
+.dom-note{margin:0 0 16px;font-size:14px;line-height:1.75;color:var(--site-text-muted)}
+.dom-note[hidden]{display:none}
 .pt__doms{margin-top:16px;font-size:12px;color:var(--site-text-muted);line-height:1.5}
 
 /* 品牌旗下產品卡：沿用舊品牌頁格式 */

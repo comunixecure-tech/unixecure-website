@@ -239,13 +239,13 @@
       '<span class="pt__name">' + esc(name) + '</span>' + (desc ? '<span class="pt__desc">' + esc(desc) + '</span>' : '<span class="pt__sub">' + esc(sub) + '</span>') +
       (full && !desc ? '<span class="pt__doms">' + doms + '</span>' : '') + '</a>';
   }
-  /* 卡片裡有好幾個連結，外層改用 div，品牌名稱的連結鋪滿整張卡片 */
+  /* 產品跟品牌同名時改放產品說明，避免重複。卡片裡有好幾個連結，外層改用 div，品牌名稱的連結鋪滿整張卡片 */
   function brandTile(p, hits) {
     var max = hits.length > 5 ? 4 : 5;
     return '<div class="b-tile pt pt--items cat-tag--' + p.cat + '"><span class="pt__cat">' + esc(CAT[p.cat].name) + '</span>' +
       '<span class="b-tile__logo-slot">' + UXC.logoImgs(p) + '</span>' +
       '<a class="pt__name" href="' + esc(UXC.href(p)) + '">' + esc(p.name) + '</a><ul class="pt__items">' +
-      hits.slice(0, max).map(function (n) { return '<li><a href="' + esc(n.t.href) + '">' + esc(n.key) + '</a></li>'; }).join('') +
+      hits.slice(0, max).map(function (n) { return '<li><a href="' + esc(n.t.href) + '">' + esc(squash(n.key) === squash(p.name) && n.t.sub || n.key) + '</a></li>'; }).join('') +
       (hits.length > max ? '<li><a href="' + esc(UXC.href(p)) + '">+' + (hits.length - max) + '</a></li>' : '') + '</ul>' +
       '<span class="pt__doms">' + target(p).doms + '</span></div>';
   }
@@ -258,7 +258,10 @@
     '趨勢科技': 'tippingpoint', trendmicro: 'tippingpoint', trendai: 'tippingpoint' };
   /* 代理品牌旗下的產品：full 是含品牌名的寫法，key 是單獨寫產品名 */
   function itemTargets(p) {
-    return p.cat !== 'agency' || (p.items || []).length < 2 ? [] : p.items.map(function (o) {
+    return p.cat !== 'agency' || (p.items || []).length < 2 ? [] : allTargets(p);
+  }
+  function allTargets(p) {
+    return (p.cat === 'agency' && p.items || []).map(function (o) {
       var c = o.code || o.name, n = c.indexOf(p.name + ' ') === 0 ? c.slice(p.name.length + 1) : c, w = n.split(' ')[0];
       var key = /^Insight/.test(w) ? w : n;
       /* 產品名稱拿掉開頭的英文代號，剩下的就是說明 */
@@ -300,8 +303,11 @@
     // compact：解決方案步驟用，名稱下面改放產品說明，讓人看得懂這一步用的是什麼
     // 卡片頂端色條與漸層用類別色；compact 給解決方案步驟用，不放類別與領域
     // doms：列表頁選了防護領域時傳入，代理品牌卡片會列出符合的旗下產品，各自連到該產品
+    domHits: function (p, doms) {
+      return doms && doms.length ? allTargets(p).filter(function (n) { return n.dom.some(function (k) { return doms.indexOf(k) > -1; }); }) : [];
+    },
     tile: function (p, compact, doms) {
-      var full = compact !== true, hits = doms && doms.length ? itemTargets(p).filter(function (n) { return n.dom.some(function (k) { return doms.indexOf(k) > -1; }); }) : [];
+      var full = compact !== true, hits = UXC.domHits(p, doms);
       if (hits.length) return brandTile(p, hits);
       return tileHtml(p, UXC.href(p), p.name, p.sub, full ? p.dom.map(function (k) { return esc(DOM[k].name); }).join('、') : '', full);
     },

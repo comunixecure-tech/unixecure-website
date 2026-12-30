@@ -89,8 +89,12 @@
     var list = scoped().filter(function (p) {
       return inCats(p) && inDoms(p) && terms.every(function (t) { return hay(p).indexOf(t) > -1; });
     });
-    document.getElementById('resultCount').textContent = '共 ' + list.length + ' 項';
-    document.getElementById('grid').innerHTML = list.length ? list.map(function (p) { return UXC.tile(p, false, Array.from(state.doms)); }).join('')
+    document.getElementById('resultCount').textContent = '共 ' + list.length + (scope === 'agency' && list.every(function (p) { return p.cat === 'agency'; }) ? ' 個品牌' : ' 項');
+    // 選了防護領域、而且卡片有列出旗下產品時，列表上方放一行說明，讓人知道列的是產品
+    var doms = Array.from(state.doms), note = document.getElementById('domNote');
+    note.hidden = !list.some(function (p) { return UXC.domHits(p, doms).length; });
+    note.textContent = note.hidden ? '' : '以下是「' + doms.map(function (k) { return UXC.DOM[k].name; }).join('、') + '」符合的產品';
+    document.getElementById('grid').innerHTML = list.length ? list.map(function (p) { return UXC.tile(p, false, doms); }).join('')
       : '<div class="cat-empty">找不到符合的產品，換個關鍵字或<button type="button" class="cat-clear" data-clear>清除條件</button>試試</div>';
     syncUrl();
     if (UXList.onChange) UXList.onChange();
