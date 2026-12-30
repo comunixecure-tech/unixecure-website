@@ -78,8 +78,24 @@
     return one.length <= SHORT && !/[，、；。,;]/.test(one) ? { title: one, desc: '' } : { desc: one };
   }
 
+  /* 沒有編號也沒有｜，寫成「短標題換行接一段說明」、項目之間空一行：短標題之前的段落都屬於上一項，上一項接著的段落照原文分行。
+     第一段不是這種寫法就回傳空陣列，交給原本的規則 */
+  function titled(v) {
+    if (v.indexOf('｜') > -1) return [];
+    var b = blocks(v), out = [];
+    function isHead(x) { return x.length > 1 && x[0].length <= 40 && !MARK.test(x[0]) && !/[，。；：:!！?？]|[.,]$/.test(x[0]) && x[1].length > x[0].length && /[，。、]|[,.](\s|$)/.test(x[1]); }
+    if (!b.length || !isHead(b[0])) return [];
+    b.forEach(function (x) {
+      if (isHead(x)) out.push({ title: x[0], d: [join(x.slice(1))] });
+      else out[out.length - 1].d.push(x.join('\n'));
+    });
+    return out.map(function (x) { return { title: x.title, desc: noDot(x.d.join('\n\n')) }; });
+  }
+
   // 標題列（沒有編號）＋ 編號項目；編號下一行沒有編號的字是這一項的說明，中間有沒有空白行都可以
   function parseNumbered(v) {
+    var t = titled(v);
+    if (t.length) return { lead: '', items: t };
     var b = blocks(v);
     var anyMark = b.some(function (x) { return MARK.test(x[0]); });
     /* 有數字編號時，「- 」開頭的列點屬於上一項，不另外算一項 */
@@ -304,6 +320,7 @@
     var s = $('#features');
     if (!s) return;
     var heading = '', lead = '', items = numbered(v);
+    if (!items.length) items = titled(v);
     if (!items.length) blocks(v).forEach(function (x, i) {
       var line = x.join(' ');
       /* 第一項漏打｜，寫成「標題：副標」換行接說明，還是當功能，不當區塊標題 */
@@ -361,14 +378,27 @@
     /* 法規是選配欄：空白就整張表連小標一起不顯示 */
     show($('.prod-diff__proof-label', s), !!v);
     show(table.closest('.prod-table-wrap') || table, !!v);
+    var note = $('.prod-diff__law-lead', s);
+    if (note) note.remove();
     if (!v) return;
-    var rows = blocks(v).map(function (x) {
+    var rows, lines = v.split('\n').map(strip).filter(Boolean), cut = /：|:\s/, colon = v.indexOf('｜') < 0 && lines.filter(function (l) { return cut.test(l); }).length > 1;
+    if (colon) {
+      /* 沒打｜、用冒號隔開的「法規：要求」一行一列；開頭沒有冒號的句子放在表格上方 */
+      var lead = [];
+      while (lines.length && !cut.test(lines[0])) lead.push(lines.shift());
+      if (lead.length) {
+        note = document.createElement('p'); note.className = 'prod-diff__desc prod-diff__law-lead'; note.textContent = lead.map(noDot).join('\n');
+        var box = table.closest('.prod-table-wrap') || table;
+        box.parentNode.insertBefore(note, box);
+      }
+      rows = lines.map(function (l) { var m = cut.exec(l); return m ? [l.slice(0, m.index).trim(), l.slice(m.index + m[0].length).trim()] : [l]; });
+    } else rows = blocks(v).map(function (x) {
       return strip(x.join(' ')).split('｜').map(function (p) { return p.trim(); });
     }).filter(function (p) { return p[0]; });
     if (!rows.length) return;
     var three = rows.some(function (p) { return p.length >= 3; });
     var ths = $$('thead th', table);
-    if (!three && ths.length === 3) ths[1].remove();
+    if (!three && ths.length === 3) ths[colon ? 2 : 1].remove();
     var tbody = $('tbody', table);
     tbody.textContent = '';
     rows.forEach(function (p) {
