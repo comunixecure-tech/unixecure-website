@@ -96,18 +96,18 @@
   // 標題列（沒有編號）＋ 編號項目；編號下一行沒有編號的字是這一項的說明，中間有沒有空白行都可以
   function parseNumbered(v) {
     var t = titled(v);
-    if (t.length) return { lead: '', items: t };
+    if (t.length) return { lead: '', leadLines: [], items: t };
     var b = blocks(v);
     var anyMark = b.some(function (x) { return MARK.test(x[0]); });
     /* 有數字編號時，「- 」開頭的列點屬於上一項，不另外算一項 */
     var num = /^\d+[.、．)](?!\d)/, anyNum = b.some(function (x) { return num.test(x[0]); });
-    var lead = [], items = [];
+    var lead = [], lines = [], items = [];
     b.forEach(function (x) {
       if ((anyNum ? num : MARK).test(x[0]) || !anyMark) items.push(x);
-      else if (!items.length) lead.push(x.join(' '));
+      else if (!items.length) { lead.push(x.join(' ')); lines = lines.concat(x); }
       else items[items.length - 1] = items[items.length - 1].concat(x);
     });
-    return { lead: lead.join(' '), items: items.map(splitItem) };
+    return { lead: lead.join(' '), leadLines: lines, items: items.map(splitItem) };
   }
 
   // 沿用既有節點（保留圖示、圖片、動畫 class），不夠就複製最後一個，多的移除
@@ -250,7 +250,16 @@
     if (!s) return;
     var d = v && parseNumbered(v);
     if (!d || !d.items.length) return plain(s, v);
-    if (d.lead) setText($('.prod-h2', s), d.lead);
+    /* 第一行是大標、下面接說明文字時分開放，不要整段塞進大標 */
+    var h = $('.prod-h2', s), old = $('.js-pains-note', s), note = d.leadLines.length > 1 && /[，。、；]|[,.;](\s|$)/.test(d.leadLines.slice(1).join(' '));
+    if (old) old.remove();
+    if (d.lead) setText(h, note ? d.leadLines[0] : d.lead);
+    if (note && h) {
+      var p = document.createElement('p');
+      p.className = 'pg-text pg-text--center js-pains-note'; p.style.whiteSpace = 'pre-line';
+      p.textContent = d.leadLines.slice(1).join('\n');
+      h.parentNode.insertBefore(p, h.nextSibling);
+    }
     rebuild($('.prod-pains__grid', s), d.items, function (node, it) {
       var t = titleOf(node, 'prod-pain');
       setText(t, it.title || ''); show(t, !!it.title);
