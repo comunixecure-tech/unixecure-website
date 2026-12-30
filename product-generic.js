@@ -23,7 +23,7 @@
   }
   function pick(csv) {
     var rows = parseCsv(csv || ''), head = (rows[0] || []).map(function (h) { return h.trim(); });
-    return rows.slice(1).map(function (r) { var o = {}; head.forEach(function (h, i) { o[h] = (r[i] || '').replace(/\r/g, '').trim(); }); return o; })
+    return rows.slice(1).map(function (r) { var o = {}; head.forEach(function (h, i) { o[h] = (r[i] || '').replace(/\r/g, '').replace(/[ \t]*\|[ \t]*/g, '｜').trim(); }); return o; })
       .filter(function (o) { return (o['產品代號'] || '').trim().toLowerCase() === code && (!o['語系'] || o['語系'] === '中') && /^(已填寫|比照舊官網|待審核|完成)$/.test(o['狀態']); })[0];
   }
 

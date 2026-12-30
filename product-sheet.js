@@ -39,7 +39,8 @@
   }
 
   function clean(v) {
-    v = (v || '').trim();
+    /* 半形「|」當成全形「｜」 */
+    v = (v || '').replace(/[ \t]*\|[ \t]*/g, '｜').trim();
     return (!v || /^（待補/.test(v)) ? '' : v;
   }
 
