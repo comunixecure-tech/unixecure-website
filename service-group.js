@@ -6,6 +6,9 @@
   var CACHE = 'ux_sheet_service_group_v1';
   var code = (document.body.getAttribute('data-code') || '').toLowerCase();
   var ICON = { health: 'fa-stethoscope', va: 'fa-magnifying-glass-chart', pt: 'fa-crosshairs', sast: 'fa-code', sca: 'fa-cubes', ai: 'fa-robot' };
+  /* 每項服務的主色：總覽卡片 hover 與該項詳細頁（大標、光暈、步驟、圖示）共用，順序是一般、文字用深色、深色模式用淺色。沒列到的用頁面預設綠色 */
+  var HUE = { health: ['#41a320', '#1b7510', '#a0e375'], va: ['#2795fb', '#1356b4', '#7dcdfd'], pt: ['#e1251b', '#a20d1e', '#f69074'],
+    sast: ['#5a75d7', '#3c49ba', '#a4bbec'], sca: ['#dd6e02', '#b74c06', '#ffcd4a'], ai: ['#8449ae', '#602c82', '#bd95e3'] };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var nav = $('#itemTabs'), links = $('.page-tabs__links', nav), scroller = $('.wrap', nav), box = $('#sgContent');
   var data = null, svcName = '資安檢測服務', copy = {};
@@ -62,18 +65,19 @@
       }).join(''), i === 0);
     }));
   }
+  function hue(id) { var c = HUE[id] || HUE.health; return '--pa:' + c[0] + ';--pa2:' + c[1] + ';--pa-soft:' + c[2]; }
   function url(id) { return location.pathname.split('/').pop() + (id ? '?item=' + encodeURIComponent(id) : ''); }
 
   function overview() {
     var o = data.home || {};
     return [
-      ['amber', h2(o['大標'] || '服務項目') + '<div class="sg-grid">' + data.subs.map(function (s) {
-        return '<a class="sg-card" data-item="' + esc(s.id) + '" href="' + url(s.id) + '"><i class="fa-solid ' + (ICON[s.id] || 'fa-shield-halved') + ' sg-card__icon" aria-hidden="true"></i>' +
-          '<h3>' + t(s['子服務名稱']) + '</h3><p>' + t(s['一句話說明']) + '</p><span class="sg-card__more">查看內容 →</span></a>';
+      ['dots', h2(o['大標'] || '服務項目') + '<div class="sg-grid">' + data.subs.map(function (s) {
+        return '<a class="sg-card" data-item="' + esc(s.id) + '" href="' + url(s.id) + '" style="' + hue(s.id) + '"><i class="fa-solid ' + (ICON[s.id] || 'fa-shield-halved') + ' sg-card__icon" aria-hidden="true"></i>' +
+          '<h3>' + t(s['子服務名稱']) + '</h3><p>' + t(s['一句話說明']) + '</p><i class="fa-solid fa-arrow-right sg-card__go" aria-hidden="true"></i></a>';
       }).join('') + '</div>']
     ];
   }
-  /* 同功能的區塊跟產品頁用同一個版型：檢測項目＝核心功能（琥珀底卡片，有分組時改展開收合）、情境示例與服務效益＝產業情境卡片、
+  /* 同功能的區塊跟產品頁用同一個版型：檢測項目＝核心功能的卡片（淺藍底，有分組時改展開收合）、情境示例與服務效益＝產業情境卡片、
      報告內容＝打勾重點、常見問題與檢測前準備＝左標題右清單。格式對不上時退回 either() */
   function pairs(v) {
     var p = parts(v);
@@ -90,7 +94,7 @@
     var prep = lines(s['檢測前準備']).map(function (l) { return t(l.replace('｜', '：')); });
     return [
       ['glow', h2(s['大標'] || s['子服務名稱']) + lines(s['服務說明']).map(function (l) { return '<p class="sg-lead">' + t(l) + '</p>'; }).join('')],
-      ['amber', s['檢測項目'] && h2('檢測項目') + (flat ? B.cards(items.map(function (x) {
+      ['dots', s['檢測項目'] && h2('檢測項目') + (flat ? B.cards(items.map(function (x) {
         return x.length > 2 ? [t(x[1]), t(x[2]) + (x[3] ? '<span class="sg-ask">' + t(x[3]) + '</span>' : '')] : [t(x[0]), t(x[1])];
       })) : checks(s['檢測項目']))],
       ['scene', (scene || gain) && (scene ? h2('情境示例') + scene : '') + gain],
@@ -116,6 +120,8 @@
   function current() { return new URLSearchParams(location.search).get('item') || ''; }
   function open(id, scroll) {
     var s = data.subs.filter(function (x) { return x.id === id; })[0];
+    document.body.style.cssText = hue(s ? s.id : '');
+    document.body.classList.toggle('sg-item', !!s);
     box.innerHTML = UXBlocks.sections(s ? detail(s) : overview());
     var from = $('.page-tab.is-active', links), to = null;
     links.querySelectorAll('.page-tab').forEach(function (a) { var on = a.dataset.item === (s ? s.id : ''); a.classList.toggle('is-active', on); if (on) to = a; });

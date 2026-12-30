@@ -3,7 +3,6 @@
 .page-section--dark .sg-card{background:rgba(255,255,255,.06);box-shadow:none}
 .page-section--dark .sg-card h3{color:#fff}
 .page-section--dark :is(.sg-lead,.sg-card p){color:rgba(255,255,255,.7)}
-.page-section--dark .sg-card__icon{color:#a4bbec}
 .sg-lead{max-width:800px;margin:0 auto;font-size:16px;line-height:1.75;color:var(--site-text-muted);text-wrap:pretty}
 .sg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .sg-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -13,13 +12,25 @@
 .page-section--white .sg-card{background:var(--site-bg-alt);box-shadow:none}
 .sg-card h3,.sg-card h4{margin:0;font-size:16px;font-weight:600;line-height:1.5;color:var(--text-color)}
 .sg-card p{margin:0;font-size:16px;line-height:1.75;color:var(--site-text-muted)}
-/* 總覽小卡 */
-a.sg-card{padding:32px 24px;transition:transform var(--site-dur),box-shadow var(--site-dur)}
-a.sg-card:hover{transform:translateY(-4px);box-shadow:var(--site-shadow-hover)}
-a.sg-card h3{font-size:20px}
-.sg-card__icon{align-self:flex-start;font-size:24px;color:var(--text-link);margin-bottom:8px}
-.sg-card__more{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--text-link)}
-.fold__inner .sg-ask{margin-top:4px;font-size:14px;color:var(--text-link)}
+/* 總覽小卡：平常只有深灰，hover 時圖示、標題、箭頭染上該項服務的主色，底色浮出同色光暈（2026-12-30 Aimi） */
+a.sg-card{--hc:var(--pa2);position:relative;isolation:isolate;overflow:hidden;padding:32px;transition:transform var(--site-dur),box-shadow var(--site-dur)}
+[data-theme="dark"] a.sg-card{--hc:var(--pa-soft)}
+a.sg-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity var(--site-dur-slow) var(--site-ease);
+  background:radial-gradient(120% 90% at 0 0,color-mix(in srgb,var(--pa) 20%,transparent) 0,transparent 60%),radial-gradient(90% 80% at 100% 100%,color-mix(in srgb,var(--pa) 12%,transparent) 0,transparent 64%)}
+a.sg-card h3{font-size:20px;transition:color var(--site-dur)}
+.sg-card__icon{align-self:flex-start;height:24px;margin-bottom:16px;font-size:24px;color:var(--text-color);transition:color var(--site-dur)}
+.sg-card__go{position:absolute;top:36px;right:32px;font-size:16px;color:var(--site-text-muted);transition:transform var(--site-dur),color var(--site-dur)}
+a.sg-card:is(:hover,:focus-visible){transform:translateY(-4px);box-shadow:var(--site-shadow-hover)}
+a.sg-card:is(:hover,:focus-visible)::before{opacity:1}
+a.sg-card:is(:hover,:focus-visible) :is(h3,.sg-card__icon,.sg-card__go){color:var(--hc)}
+a.sg-card:is(:hover,:focus-visible) .sg-card__go{transform:translateX(4px)}
+/* 詳細頁的步驟與圖示跟著該項主色 */
+.sg-item{--hc:var(--pa2)}
+[data-theme="dark"] .sg-item{--hc:var(--pa-soft)}
+.sg-item .step-list li:not(:last-child)::before{background-image:repeating-linear-gradient(var(--hc) 0 6px,transparent 6px 20px);background-color:color-mix(in srgb,var(--pa) 24%,transparent)}
+.sg-item .step-list .step-list__n{background:color-mix(in srgb,var(--pa) 16%,transparent);color:var(--hc)}
+.sg-item .heis-hero__title,.sg-item .moc-pains__list li>:is(i,svg),.sg-item .fold summary>:is(i,svg),.sg-item .fold summary:hover,.sg-item .prod-scenario__card .prod-scenario__industry{color:var(--hc)}
+.fold__inner .sg-ask{margin-top:4px;color:var(--text-color)}
 .prod-feat__desc .sg-ask{display:block;margin-top:8px;font-weight:600;color:var(--text-color)}
 .sg-sec .moc-pains__head b{display:block;margin:32px 0 8px;font-size:20px;font-weight:600;line-height:1.5;color:var(--text-color)}
 .sg-note{text-align:center;padding:48px 0;color:var(--site-text-muted)}
